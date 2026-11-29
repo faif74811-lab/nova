@@ -82,7 +82,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.45</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.46</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="cross"></div>
 <div id="hint"></div>
@@ -2409,6 +2409,7 @@ function stepBots(dt){
     }
     let f=(teState===2)?0:(bt.id===domCasterBody?1:domFrz(p.x,p.z));
     if(bt.stunT>0){bt.stunT-=dt;f=0;}
+    const fdt=dt*f;
     if(fdt>0&&(bt.vy||bt.yOff>0)){bt.vy=(bt.vy||0)-12.5*fdt;bt.yOff=(bt.yOff||0)+bt.vy*fdt;if(bt.yOff<=0){bt.yOff=0;bt.vy=0;}}
     if(fdt>0&&bt.slideT>0){bt.slideT-=fdt;p.x+=(bt.sldX||0)*8.2*fdt;p.z+=(bt.sldZ||0)*8.2*fdt;if(bt.slideT<=0)botSlideCol(bt,false);}
     if(BOT_GUN&&!bt.dead){
@@ -2420,7 +2421,6 @@ function stepBots(dt){
       }
     }else bt.see=false;
     if(bt.gun)bt.gun.visible=BOT_GUN>0;
-    const fdt=dt*f;
     let moving=false,spd=0,evMove=false,evSpd=0;
     if(BOT_MV>0&&fdt>0&&!bt.see){
       if(bt.waitT>0){bt.waitT-=fdt;}
