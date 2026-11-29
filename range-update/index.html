@@ -476,11 +476,11 @@ transformed.x+=(sin(uT*1.7+gph)*.2+sin(uT*3.1+gph*2.)*.05)*gb;transformed.z+=cos
 vec4 grc=projectionMatrix*viewMatrix*vec4(gw.x,.3,gw.y,1.0);
 if(grc.w<0.||abs(grc.x)>grc.w*1.4||abs(grc.y)>grc.w*1.6)gl_Position=vec4(2.,2.,2.,1.);`)
 .replace('#include <worldpos_vertex>','vec4 worldPosition=modelMatrix*(gim*vec4(transformed,1.0));');
-sh.fragmentShader='uniform vec3 uSunV;uniform vec3 uSunC;uniform float uSnow;uniform float uWet;\n'+sh.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal=normalize(mix(normal,normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz),.7));').replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.9,.95),uSnow*.85);diffuseColor.rgb*=1.-uWet*.3;').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nfloat bl=pow(max(dot(-normalize(vViewPosition),uSunV),0.),3.);totalEmissiveRadiance+=vColor.rgb*uSunC*bl*.35;');};
+sh.fragmentShader='uniform vec3 uSunV;uniform vec3 uSunC;uniform float uSnow;uniform float uWet;\n'+sh.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal=normalize(mix(normal,normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz),.7));').replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.9,.95),uSnow*.85);diffuseColor.rgb*=1.-uWet*.3;').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nfloat bl=pow(max(dot(-normalize(vViewPosition),uSunV),0.),3.);totalEmissiveRadiance+=vColor.rgb*uSunC*bl*.35;').replace('#include <envmap_fragment>','');};
 const g=new T.InstancedMesh(bladeGeo(seg),gMat,N);
 for(let gi=0;gi<N;gi++){const h=(0.35+rnd()*0.65)*hm,w=(0.8+rnd()*0.8)*wm;dm.position.set(rnd()*R,0,rnd()*R);dm.rotation.set((rnd()-.5)*0.3,rnd()*6.28,(rnd()-.5)*0.3);dm.scale.set(w,h,w);dm.updateMatrix();g.setMatrixAt(gi,dm.matrix);
 col.setHSL(0.19+rnd()*0.1,0.5,0.5+rnd()*0.35);g.setColorAt(gi,col);}
-g.receiveShadow=true;g.frustumCulled=false;scene.add(g);return g;}
+g.receiveShadow=false;g.frustumCulled=false;scene.add(g);return g;}
 const GL=[mkGrass(40,80000,4,1,1,.25,.9,16,20),mkGrass(110,70000,4,1.25,1,15,19,50,55),mkGrass(260,30000,2,1.8,1,45,55,125,130)];
 const GC=[[0,6000,14000,22000,44000],[0,4000,9000,16000,36000],[0,0,2000,6000,14000]];
 const peb=new T.InstancedMesh(new T.IcosahedronGeometry(1,1),PBR({color:0x8a8780,roughness:0.95}),500);
