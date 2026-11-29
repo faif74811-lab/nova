@@ -59,7 +59,7 @@ body.touch #bdm{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.11</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.12</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="cross"></div>
 <div id="hint"></div>
@@ -1093,10 +1093,11 @@ bn.quaternion.copy(_ikPQ.invert().multiply(_ikWQ));
 bn.updateWorldMatrix(false,true);
 }
 const _ikPQ=new T.Quaternion(),_ikQ=new T.Quaternion(),_ikWQ=new T.Quaternion();
-const _ikS=new T.Vector3(),_ikE=new T.Vector3(),_ikW=new T.Vector3(),_ikT=new T.Vector3(),_ikD=new T.Vector3(),_ikN=new T.Vector3(),_ikP=new T.Vector3(),_ikHQ=new T.Quaternion(),_ikV=new T.Vector3(),_ikT3=new T.Vector3(),_ikB1=new T.Vector3(),_ikB2=new T.Vector3(),_ikSC=new T.Vector3();const _ikOff=new T.Vector3();
+const _ikS=new T.Vector3(),_ikE=new T.Vector3(),_ikW=new T.Vector3(),_ikT=new T.Vector3(),_ikD=new T.Vector3(),_ikN=new T.Vector3(),_ikP=new T.Vector3(),_ikHQ=new T.Quaternion(),_ikV=new T.Vector3(),_ikT3=new T.Vector3(),_ikB1=new T.Vector3(),_ikB2=new T.Vector3(),_ikSC=new T.Vector3();const _ikOff=new T.Vector3();const HC_R={q:new T.Quaternion(-0.5051,-0.3507,-0.7041,-0.3552),o:new T.Vector3(0.0196,-0.0506,-0.0992)};const HC_L={q:new T.Quaternion(0.5192,-0.3330,-0.6889,0.3807),o:new T.Vector3(-0.0134,-0.0503,-0.0997)};
 function charIKArm(s,hroot){
 const ua=charBones['upperarm.'+s]||charBones['upperarm'+s],fa=charBones['forearm.'+s]||charBones['forearm'+s],hd=charBones['hand.'+s]||charBones['hand'+s];if(!ua||!fa||!hd)return;
 hroot.updateWorldMatrix(true,false);hroot.matrixWorld.decompose(_ikT,_ikHQ,_ikSC);
+const HC=s==='R'?HC_R:HC_L;_ikOff.copy(HC.o).applyQuaternion(_ikHQ);_ikT.add(_ikOff);
 ua.getWorldPosition(_ikS);
 if(!charArmLen){fa.getWorldPosition(_ikE);hd.getWorldPosition(_ikW);charArmLen={u:_ikS.distanceTo(_ikE),f:_ikE.distanceTo(_ikW)};}
 const L1=charArmLen.u,L2=charArmLen.f,REACH=(L1+L2)*0.995;
@@ -1108,7 +1109,7 @@ cam.getWorldDirection(_ikP);_ikP.multiplyScalar(-0.55);_ikP.y-=0.9;_ikP.add(_ikS
 _ikN.copy(_ikP).sub(_ikS);_ikN.addScaledVector(_ikD,-_ikN.dot(_ikD));if(_ikN.lengthSq()<1e-6)_ikN.set(0,-1,0);_ikN.normalize();
 _ikE.copy(_ikS).addScaledVector(_ikD,L1*cosS).addScaledVector(_ikN,L1*Math.sqrt(Math.max(0,1-cosS*cosS)));
 charAimBone(ua,fa,_ikE);charAimBone(fa,hd,_ikT);
-hd.parent.updateWorldMatrix(true,false);hd.parent.matrixWorld.decompose(_ikB1,_ikPQ,_ikSC);hd.quaternion.copy(_ikPQ.invert().multiply(_ikHQ));
+hd.parent.updateWorldMatrix(true,false);hd.parent.matrixWorld.decompose(_ikB1,_ikPQ,_ikSC);hd.quaternion.copy(_ikPQ.invert().multiply(_ikHQ).multiply(HC.q));
 }
 function charHandsIK(){
 if(!charBones)return;
