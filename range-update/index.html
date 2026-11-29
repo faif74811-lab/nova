@@ -790,9 +790,21 @@ for(let i=0;i<rings.length-1;i++)for(let j=0;j<RS;j++){const a=i*RS+j,b=i*RS+(j+
 const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(Nr,3));g.setIndex(IDX);g.computeVertexNormals();
 root.add(new T.Mesh(g,gloveH));
 }
-const w1=new T3(0,.004,-.1);segM(new T3(0,0,-.03),w1,.025,.021,gloveH);
+ell(0,0.002,-0.048,.029,.0135,.052,gloveH);ell(0,-0.004,-0.045,.027,.011,.048,gloveH);
 const fd=fdir.clone().normalize().applyQuaternion(root.quaternion.clone().invert());
-segM(w1,w1.clone().addScaledVector(fd,flen),.021,.034,armA);segM(w1.clone().addScaledVector(fd,.04),w1.clone().addScaledVector(fd,.085),.0245,.0255,armB);
+const prof=(ctrl)=>t=>{for(let i=0;i<ctrl.length-1;i++){const a=ctrl[i],b=ctrl[i+1];if(t<=b[0]){const u=(t-a[0])/(b[0]-a[0]),e=(1-Math.cos(u*Math.PI))/2;return a[1]+(b[1]-a[1])*e;}}return ctrl[ctrl.length-1][1];};
+const sweep=(pts,rFn,mat,ovFn,SEG,RS)=>{
+const curve=new T.CatmullRomCurve3(pts),fr=curve.computeFrenetFrames(SEG,false),P=[],Nr=[],IDX=[];
+for(let i=0;i<=SEG;i++){const t=i/SEG,c=curve.getPointAt(t),r=rFn(t),ov=ovFn?ovFn(t):1;
+for(let j=0;j<RS;j++){const a=j/RS*Math.PI*2,nx=Math.cos(a),ny=Math.sin(a),ox=fr.normals[i].x*nx+fr.binormals[i].x*ny,oy=fr.normals[i].y*nx+fr.binormals[i].y*ny,oz=fr.normals[i].z*nx+fr.binormals[i].z*ny;
+P.push(c.x+ox*r,c.y+oy*r*ov,c.z+oz*r);Nr.push(0,0,1);}}
+for(let i=0;i<SEG;i++)for(let j=0;j<RS;j++){const a=i*RS+j,b=i*RS+(j+1)%RS,c2=(i+1)*RS+j,d=(i+1)*RS+(j+1)%RS;IDX.push(a,c2,b,b,c2,d);}
+const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(Nr,3));g.setIndex(IDX);g.computeVertexNormals();
+root.add(new T.Mesh(g,mat));};
+const wC=new T3(0,0.002,-0.09);
+sweep([new T3(0,-0.002,0.03),new T3(0,-0.003,-0.035),wC.clone(),wC.clone().addScaledVector(fd,0.055)],prof([[0,0.0165],[0.45,0.0205],[1,0.0225]]),gloveH,prof([[0,0.78],[0.6,0.88],[1,0.97]]),18,12);
+sweep([wC.clone().addScaledVector(fd,0.005),wC.clone().addScaledVector(fd,0.10),wC.clone().addScaledVector(fd,0.24),wC.clone().addScaledVector(fd,Math.max(0.3,flen))],prof([[0,0.0195],[0.35,0.024],[1,0.034]]),armA,null,18,12);
+segM(wC.clone().addScaledVector(fd,0.095),wC.clone().addScaledVector(fd,0.14),0.0265,0.0275,armB);
 }
 function handPose(grp,bas,org,Ac,dur,yaw){
 const H=HANDS[grp];if(!H||!H.root.parent)return;
