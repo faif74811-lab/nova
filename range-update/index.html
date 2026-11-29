@@ -82,7 +82,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.47</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.48</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="cross"></div>
 <div id="hint"></div>
@@ -2413,7 +2413,7 @@ function stepBots(dt){
     if(bt.stunT>0){bt.stunT-=dt;f=0;}
     const fdt=dt*f;
     if(fdt>0&&(bt.vy||bt.yOff>0)){bt.vy=(bt.vy||0)-12.5*fdt;bt.yOff=(bt.yOff||0)+bt.vy*fdt;if(bt.yOff<=0){bt.yOff=0;bt.vy=0;}}
-    if(fdt>0&&bt.slideT>0){bt.slideT-=fdt;p.x+=(bt.sldX||0)*8.2*fdt;p.z+=(bt.sldZ||0)*8.2*fdt;if(bt.slideT<=0)botSlideCol(bt,false);}
+    if(fdt>0&&bt.slideT>0){bt.slideT-=fdt;p.x+=(bt.sldX||0)*9.2*fdt;p.z+=(bt.sldZ||0)*9.2*fdt;if(bt.slideT<=0)botSlideCol(bt,false);}
     if(BOT_GUN&&!bt.dead){
       bt.losT=(bt.losT||0)-dt;
       if(bt.losT<=0){bt.losT=0.15;
@@ -2442,15 +2442,15 @@ function stepBots(dt){
     if(bt.see&&fdt>0){const _wx=cam.position.x-p.x,_wz=cam.position.z-p.z;const _want=Math.atan2(_wx,_wz);let _da=_want-bt.face;while(_da>Math.PI)_da-=Math.PI*2;while(_da<-Math.PI)_da+=Math.PI*2;bt.face+=_da*Math.min(1,fdt*6);bt.grp.rotation.y=bt.face;
       const _dlp=Math.hypot(_wx,_wz)||1,_fx=_wx/_dlp,_fz=_wz/_dlp;
       bt.stfT=(bt.stfT||0)-fdt;
-      if(bt.stfT<=0){bt.stfT=0.55+Math.random()*0.85;bt.stfDir=Math.random()<0.5?-1:1;bt.stfRad=Math.random()<0.4?(Math.random()<0.5?1:-1):0;}
+      if(bt.stfT<=0){bt.stfT=0.4+Math.random()*0.6;bt.stfDir=Math.random()<0.5?-1:1;bt.stfRad=Math.random()<0.55?(Math.random()<0.5?1:-1):0;}
       const _sx=-_fz*bt.stfDir,_sz=_fx*bt.stfDir;
-      let _mvx=_sx*4.3,_mvz=_sz*4.3;
+      let _mvx=_sx*5.2,_mvz=_sz*5.2;
       if(bt.stfRad&&_dlp<9){_mvx-=_fx*2.2;_mvz-=_fz*2.2;}else if(bt.stfRad&&_dlp>26){_mvx+=_fx*2.2;_mvz+=_fz*2.2;}
-      if(!(bt.slideT>0)){p.x+=_mvx*fdt;p.z+=_mvz*fdt;evMove=true;evSpd=4.3;}
+      if(!(bt.slideT>0)){p.x+=_mvx*fdt;p.z+=_mvz*fdt;evMove=true;evSpd=5.2;}
       bt.jmpCD=(bt.jmpCD==null?1+Math.random()*1.5:bt.jmpCD)-fdt;
-      if(bt.jmpCD<=0&&bt.yOff<=0&&!(bt.slideT>0)){bt.jmpCD=1.7+Math.random()*1.8;bt.vy=5.4;}
+      if(bt.jmpCD<=0&&bt.yOff<=0&&!(bt.slideT>0)){bt.jmpCD=1.2+Math.random()*1.2;bt.vy=5.4;}
       bt.sldCD=(bt.sldCD==null?1.5+Math.random()*2:bt.sldCD)-fdt;
-      if(bt.sldCD<=0&&bt.yOff<=0&&!(bt.slideT>0)){bt.sldCD=2.6+Math.random()*2.2;bt.slideT=0.55;bt.sldX=_sx;bt.sldZ=_sz;botSlideCol(bt,true);}
+      if(bt.sldCD<=0&&bt.yOff<=0&&!(bt.slideT>0)){bt.sldCD=1.8+Math.random()*1.4;bt.slideT=0.55;bt.sldX=_sx;bt.sldZ=_sz;botSlideCol(bt,true);}
     }
     if(moving)botSetAct(bt,BOT_MV===2?'run':'walk',BOT_MV===2?spd/5.6:spd/2.6);
     else if(evMove)botSetAct(bt,'run',evSpd/5.6);
@@ -2460,8 +2460,9 @@ function stepBots(dt){
       botAimPose(bt);
       bt.fireT=(bt.fireT==null?0.4+Math.random()*0.6:bt.fireT)-fdt;
       if(bt.fireT<=0){
-        if((bt.burst||0)>0){bt.burst--;bt.fireT=0.09;botShoot(bt);}
-        else{bt.burst=2;bt.fireT=(0.7+Math.random()*0.4)*((bt.meltT>0)?1.5:1);botShoot(bt);}
+        bt.mag=(bt.mag==null?15:bt.mag)-1;botShoot(bt);
+        if(bt.mag<=0){bt.mag=15;bt.fireT=(1.1+Math.random()*0.3)*((bt.meltT>0)?1.5:1);}
+        else bt.fireT=0.11*((bt.meltT>0)?1.5:1);
       }
     }
     p.y=(bt.yOff||0)-(bt.sliding?0.32:0);
