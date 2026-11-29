@@ -82,7 +82,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.25</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.26</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="cross"></div>
 <div id="hint"></div>
@@ -1325,8 +1325,11 @@ function teVoidStep(){
     if(domState===0){ gm.visible=true; peb.visible=true; for(const r of GL)r.visible=true; }
   }
 }
+let meltInst=null;
 function startMeltdown(){
-  meltUntil=gTime+30;meltOn=true;meltFading=false;if(renderer&&renderer.domElement)renderer.domElement.style.transition='';meltT=0;meltBleed=false;meltTickT=0;meltBW=Math.random()<0.4;meltBaseFilter=meltBW?'grayscale(1) contrast(1.06)':'';if(renderer&&renderer.domElement)renderer.domElement.style.filter=meltBaseFilter;$('bheal').classList.add('ready');meltBlinkT=2.5+Math.random()*3;meltBlinkP=-1;meltGhostT=4+Math.random()*4;meltPulseT=6+Math.random()*5;meltBtnSec=-1;
+  meltInst={owner:domCasterBody,until:gTime+30,bw:Math.random()<0.4,bleed:false};if(curBodyId!==meltInst.owner)return;engageMeltdown();}
+function engageMeltdown(){
+  meltUntil=meltInst.until;meltOn=true;meltFading=false;if(renderer&&renderer.domElement)renderer.domElement.style.transition='';meltT=0;meltBleed=meltInst.bleed;meltTickT=0;meltBW=meltInst.bw;meltBaseFilter=meltBW?'grayscale(1) contrast(1.06)':'';if(renderer&&renderer.domElement)renderer.domElement.style.filter=meltBaseFilter;$('bheal').classList.add('ready');meltBlinkT=2.5+Math.random()*3;meltBlinkP=-1;meltGhostT=4+Math.random()*4;meltPulseT=6+Math.random()*5;meltBtnSec=-1;
   meltDrawVeins();
   if(aOK()){const t=AC.currentTime;tn(t,1.6,54,50,0.16,'sine');tn(t,1.6,57.5,53,0.16,'sine');tn(t+0.02,0.9,220,90,0.06,'sawtooth');}
 }
@@ -1361,7 +1364,7 @@ function meltDrawVeins(){
 
 function endMeltdown(){
   if(!meltOn)return;
-  meltOn=false;meltBleed=false;meltBtnSec=-1;epiBtnSec=-1;teBtnSec=-1;
+  meltOn=false;if(meltInst)meltInst.bleed=meltBleed;meltBleed=false;meltBtnSec=-1;epiBtnSec=-1;teBtnSec=-1;
   meltFV0=parseFloat($('meltV').style.opacity)||0;
   meltFF0=parseFloat($('meltFx').style.opacity)||0;
   meltFB0=parseFloat($('meltBlood').style.opacity)||0;
@@ -1392,7 +1395,7 @@ function castHeal(){   if(voidPen)return;
   requestAnimationFrame(()=>{fl.style.transition='opacity .9s';fl.style.opacity=0;});
   if(aOK()){const t=AC.currentTime;tn(t,0.7,880,1320,0.12,'sine');tn(t+0.05,0.9,1320,1760,0.08,'sine');}
   if(Math.random()<0.40){
-    endMeltdown();epiCDUntil=gTime;teCDUntil=gTime;
+    endMeltdown();meltInst=null;epiCDUntil=gTime;teCDUntil=gTime;
     pop('治疗成功，熔断解除，技能已刷新');
   }else{
     dmgHP(9999);
@@ -1409,7 +1412,7 @@ function meltPenalty(){
   pop('术士熔断中，技能被封锁');
 }
 function stepMeltdown(dt){
-  if(!meltOn){
+  if(meltInst){if(gTime>=meltInst.until){if(meltOn)endMeltdown();meltInst=null;}else if(curBodyId===meltInst.owner&&!meltOn&&!dead)engageMeltdown();else if(curBodyId!==meltInst.owner&&meltOn)endMeltdown();}   if(!meltOn){
     if(meltFading){
       meltFadeK-=dt/1.8;
       if(meltFadeK<=0){meltFadeK=0;meltFading=false;
@@ -2212,7 +2215,6 @@ function switchPossess(){
   yaw=nface+Math.PI;pitch=0;slideT=0;
   const nb=spawnBotAt(oldX,oldZ,oldFace);if(leavingOrigin&&nb){nb.origin=true;nb.id='me';}
   epiCDUntil=gTime;teCDUntil=gTime;epiBtnSec=-1;teBtnSec=-1;
-  if(meltOn)endMeltdown();
   HP=HPG;updHPBar();
   if(aOK()){const t=AC.currentTime;tn(t,0.15,660,990,0.12,'sine');}
   pop('已切换到最近的人机，技能已刷新');
@@ -2242,8 +2244,19 @@ function drawVoidSeq(){
   }else{
     const ft=t-3.0;
     if(recSnap&&recSnap.length){
-      if(Math.random()<0.16){x.fillStyle=Math.random()<0.5?'#ffffff':'#000000';x.fillRect(0,0,W,H);}
-      else{const img=recSnap[Math.floor(ft*14)%recSnap.length];x.drawImage(img,0,0,W,H);x.fillStyle='rgba(255,255,255,0.10)';x.fillRect(0,Math.random()*H,W,2);}
+      const ret=ft>voidFlashDur;
+      if(!ret&&Math.random()<0.16){x.fillStyle=Math.random()<0.5?'rgba(255,255,255,0.55)':'rgba(0,0,0,0.5)';x.fillRect(0,0,W,H);}
+      else if(ret){
+        const img=recSnap[Math.floor(voidFlashDur*14+(ft-voidFlashDur)*3.5)%recSnap.length];
+        x.drawImage(img,0,0,W,H);
+        x.fillStyle='rgba(255,255,255,0.12)';x.fillRect(0,0,W,H);
+      }
+      else{
+        const fi=ft*14,i0=Math.floor(fi)%recSnap.length,i1=(i0+1)%recSnap.length,fa=fi-Math.floor(fi);
+        x.drawImage(recSnap[i0],0,0,W,H);
+        if(fa>0.35){x.globalAlpha=(fa-0.35)/0.65;x.drawImage(recSnap[i1],0,0,W,H);x.globalAlpha=1;}
+        x.fillStyle='rgba(255,255,255,0.10)';x.fillRect(0,Math.random()*H,W,2);
+      }
     }
     else if(Math.random()<0.5){x.fillStyle='#ffffff';x.fillRect(0,0,W,H);}
     else if(Math.random()<0.68){x.fillStyle='#000000';x.fillRect(0,0,W,H);}
@@ -2270,7 +2283,7 @@ function stepVoid(dt){
     voidSeq=1;voidSeqT=0;voidFlashDur=5+Math.random()*2;recSnap=recSnapshot();
     voidFxC.width=innerWidth;voidFxC.height=innerHeight;voidFxC.style.display='block';
   }
-  if(!pen&&voidPen){voidSeq=0;voidFxC.style.display='none';}
+  if(!pen&&voidPen){voidSeq=0;voidFxC.style.display='none';voidFxC.style.opacity='1';}
   voidPen=pen;
   if(voidPen){
     firing=false;adsHold=false;
@@ -2279,7 +2292,9 @@ function stepVoid(dt){
   if(voidSeq===1){
     voidSeqT+=dt;
     drawVoidSeq();
-    if(voidSeqT>=3.0+voidFlashDur){voidSeq=0;voidFxC.style.display='none';}
+    const rt=voidSeqT-(3.0+voidFlashDur);
+    voidFxC.style.opacity=rt>0?String(Math.max(0,1-rt/1.6)):'1';
+    if(rt>=1.6){voidSeq=0;voidFxC.style.display='none';voidFxC.style.opacity='1';}
   }
 }
 $('bswap').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;switchPossess();});
