@@ -82,7 +82,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.18</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.19</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="cross"></div>
 <div id="hint"></div>
@@ -2290,13 +2290,16 @@ function fxInitMarks(){if(fxMarkInit)return;fxMarkInit=true;for(let i=0;i<12;i++
 function spawnKillMark(hp){fxInitMarks();const s=fxMarks[fxMarkIdx++%fxMarks.length];s.m.material.map=Math.random()<0.5?_texEmbA:_texEmbB;s.m.material.needsUpdate=true;s.m.position.set(hp.x,hp.y,hp.z);s.life=0.85;s.rot=(Math.random()-0.5)*0.5;s.m.visible=true;}
 
 // ---------- 击败特效2：桂冠圣轮 / 星爆（随机，屏幕中心线条演出） ----------
-const kfxList=[];
+const kfxList=[],kfxQueue=[];let kfxDirty=[];
 function spawnKillEmblem(hp){
   if(!hp)return;
   const type=Math.random()<0.5?0:1;
   const jit=[];for(let i=0;i<10;i++)jit.push(0.9+Math.random()*0.3);
-  kfxList.push({type:type,t:0,dur:type===0?1.5:0.95,jit:jit,x:hp.x,y:hp.y,z:hp.z});
+  const inst={type:type,t:0,dur:type===0?1.5:0.95,jit:jit,x:hp.x,y:hp.y,z:hp.z};
+  if(domState===2){kfxQueue.push(inst);return;}
+  kfxList.push(inst);
   if(kfxList.length>24)kfxList.shift();
+  $('killFx').style.display='block';
 }
 function kfxEnv(p,a,b,c,d){
   if(p<a||p>d)return 0;
@@ -2307,7 +2310,7 @@ function kfxEnv(p,a,b,c,d){
 function drawLaurel(cx,X,Y,R,side,alpha){
   if(alpha<=0)return;
   cx.save();cx.globalAlpha=alpha;cx.strokeStyle='#fff';cx.fillStyle='#fff';
-  cx.shadowColor='rgba(255,255,255,.9)';cx.shadowBlur=10;
+  cx.shadowColor='rgba(255,255,255,.9)';cx.shadowBlur=7;
   const r=R*1.22;
   cx.beginPath();cx.arc(X,Y,r,side>0?-1.12:Math.PI-1.12,side>0?1.12:Math.PI+1.12);cx.lineWidth=2;cx.stroke();
   const N=7;
@@ -2329,7 +2332,7 @@ function drawKfxWheel(cx,X,Y,R,p){
   bg.addColorStop(0,'rgba(0,0,0,0.20)');bg.addColorStop(1,'rgba(0,0,0,0)');
   cx.fillStyle=bg;cx.fillRect(X-R*2.1,Y-R*2.1,R*4.2,R*4.2);cx.restore();
   cx.save();cx.globalCompositeOperation='lighter';
-  cx.strokeStyle='#fff';cx.fillStyle='#fff';cx.shadowColor='rgba(255,255,255,.95)';cx.shadowBlur=16;cx.lineCap='round';
+  cx.strokeStyle='#fff';cx.fillStyle='#fff';cx.shadowColor='rgba(255,255,255,.95)';cx.shadowBlur=11;cx.lineCap='round';
   const rayA=kfxEnv(p,0,0.10,0.30,0.45)*0.8+kfxEnv(p,0.30,0.38,0.52,0.62)*0.5;
   if(rayA>0){cx.globalAlpha=Math.min(1,rayA);cx.lineWidth=2;
     for(let i=0;i<4;i++){const a=Math.PI/4+i*Math.PI/2;
@@ -2347,7 +2350,7 @@ function drawKfxWheel(cx,X,Y,R,p){
   if(crossA>0&&p>0.5){
     const hLen=R*(p<0.82?1:Math.max(0,1-(p-0.82)/0.10));
     const vLen=R*(p<0.90?1:Math.max(0.06,1-(p-0.90)/0.10));
-    cx.globalAlpha=crossA;cx.lineWidth=5;cx.shadowBlur=20;
+    cx.globalAlpha=crossA;cx.lineWidth=5;cx.shadowBlur=13;
     if(hLen>R*0.02){cx.beginPath();cx.moveTo(X-hLen,Y);cx.lineTo(X+hLen,Y);cx.stroke();}
     cx.beginPath();cx.moveTo(X,Y-vLen);cx.lineTo(X,Y+vLen);cx.stroke();
   }
@@ -2367,7 +2370,7 @@ function drawKfxStar(cx,X,Y,R,p,jit){
   bg.addColorStop(0,'rgba(0,0,0,0.18)');bg.addColorStop(1,'rgba(0,0,0,0)');
   cx.fillStyle=bg;cx.fillRect(X-R*2,Y-R*2,R*4,R*4);cx.restore();
   cx.save();cx.globalCompositeOperation='lighter';
-  cx.strokeStyle='#fff';cx.fillStyle='#fff';cx.shadowColor='rgba(255,255,255,.95)';cx.shadowBlur=18;cx.lineCap='round';
+  cx.strokeStyle='#fff';cx.fillStyle='#fff';cx.shadowColor='rgba(255,255,255,.95)';cx.shadowBlur=12;cx.lineCap='round';
   const sA=kfxEnv(p,0,0.10,0.34,0.52);
   if(sA>0){
     const sc=(0.35+0.85*Math.min(1,p/0.30))*(p>0.4?1-(p-0.4)*0.8:1);
@@ -2399,16 +2402,24 @@ function drawKfxStar(cx,X,Y,R,p,jit){
 }
 const _kfv=new T.Vector3(),_kfd=new T.Vector3();
 function killFxTick(dt){
-  if(!kfxList.length)return;
+  if(domState!==2&&kfxQueue.length){
+    for(const q of kfxQueue)kfxList.push(q);
+    kfxQueue.length=0;
+    if(kfxList.length>24)kfxList.splice(0,kfxList.length-24);
+    $('killFx').style.display='block';
+  }
   const cv=$('killFx');if(!cv)return;
   const dpr=Math.min(window.devicePixelRatio||1,2);
   const bw=Math.round(innerWidth*dpr),bh=Math.round(innerHeight*dpr);
   if(cv.width!==bw||cv.height!==bh){cv.width=bw;cv.height=bh;}
   const cx=cv.getContext('2d');
   cx.setTransform(dpr,0,0,dpr,0,0);
-  cx.clearRect(0,0,innerWidth,innerHeight);
+  for(const r of kfxDirty)cx.clearRect(r[0],r[1],r[2]-r[0],r[3]-r[1]);
+  kfxDirty=[];
+  if(!kfxList.length){cv.style.display='none';return;}
   cam.getWorldDirection(_kfd);
   const tanF=2*Math.tan(T.MathUtils.degToRad(cam.fov*0.5));
+  const W=innerWidth,H=innerHeight;
   for(let i=kfxList.length-1;i>=0;i--){
     const k=kfxList[i];k.t+=dt;
     const p=k.t/k.dur;
@@ -2419,10 +2430,14 @@ function killFxTick(dt){
     if(_kfv.dot(_kfd)<=0)continue;
     _kfv.set(k.x,k.y,k.z).project(cam);
     if(_kfv.z>1)continue;
-    const sx=(_kfv.x*0.5+0.5)*innerWidth,sy=(-_kfv.y*0.5+0.5)*innerHeight;
-    let R=0.85*innerHeight/(tanF*Math.max(0.6,dist));
-    R=Math.max(12,Math.min(innerHeight*0.30,R));
+    const sx=(_kfv.x*0.5+0.5)*W,sy=(-_kfv.y*0.5+0.5)*H;
+    let R=0.58*H/(tanF*Math.max(0.6,dist));
+    R=Math.max(9,Math.min(H*0.22,R));
+    const pad=R*3.3+26;
+    kfxDirty.push([Math.max(0,sx-pad),Math.max(0,sy-pad),Math.min(W,sx+pad),Math.min(H,sy+pad)]);
+    cx.save();cx.globalAlpha=0.72;
     if(k.type===0)drawKfxWheel(cx,sx,sy,R,p);else drawKfxStar(cx,sx,sy,R,p,k.jit);
+    cx.restore();
   }
 }
 function stepKillUI(dt){killFxTick(dt);
