@@ -82,7 +82,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.38</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.39</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="cross"></div>
 <div id="hint"></div>
@@ -206,7 +206,7 @@ const cv0=document.createElement('canvas'),gl0=cv0.getContext('webgl2',{antialia
 const renderer=new T.WebGLRenderer(gl0?{canvas:cv0,context:gl0}:{antialias:true,powerPreference:'high-performance'});
 document.body.prepend(renderer.domElement);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
-const scene=new T.Scene(),cam=new T.PerspectiveCamera(75,1,0.1,2500);scene.add(cam);
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(75,1,0.025,2500);scene.add(cam);
 scene.fog=new T.FogExp2(0xbcd4ea,0.006);
 const LV=[{n:'低',pr:1,sh:1024,post:0,vig:0,bl:0},{n:'标准',pr:1.25,sh:1024,post:0,vig:0,bl:0},{n:'高',pr:1.35,sh:2048,post:0,vig:0,bl:0},{n:'超高',pr:2.0,sh:2048,post:1,vig:0,bl:0.25},{n:'极致',pr:2.6,sh:3072,post:1,vig:0.45,bl:0.35}];
 const S={q:2,res:100,fov:75,shadow:1,look:1,gyro:0,gs:1,inv:0,gx:0,tf:-1};
@@ -758,7 +758,7 @@ if(CW.knife){knifeHand(CW.knife);}else{const c=Math.cos(-.27),sn=Math.sin(-.27);
 if(two)mkHand('lh',-1,[new T3(0,0,1),new T3(0,-1,0),new T3(1,0,0)],new T3(-2*lhr,lhy,lhz),[[.2,.9,.9],[.2,1.25,1.2],[.2,1.3,1.2],[.2,1.3,1.25]],new T3(-.45,-.35,.82),.5);else mkHand('lh',-1,[new T3(0.974,-0.148,-0.022),new T3(-0.15,-0.97,-0.1),new T3(0,0.149,-0.989)],new T3(-0.008,-0.148,0.13),[[.2,.9,.9],[.2,1.25,1.2],[.2,1.3,1.2],[.2,1.3,1.25]],new T3(-.45,-.35,.82),.5);}
 lhG.visible=two&&!charRig;bakeG(gun,GI.main);bakeG(magG,GI.mag);bakeG(boltG,GI.bolt);bakeG(rhG,GI.rh);bakeG(lhG,GI.lh);bakeG(brlG,GI.brl);boltG.position.z=bz;brlG.position.z=bz;CW.bz=bz;
 if(trgMesh){gun.remove(trgMesh);trgMesh.geometry.dispose();trgMesh=null;}
-if(CW.id===4){const tg=new T.Mesh(ext([[.004,-.036],[.011,-.036],[.004,-.06],[-.001,-.06]],.005),mS);tg.geometry.translate(0,0.036,-0.002);tg.position.set(0,-0.036,0.002);gun.add(tg);trgMesh=tg;}}
+if(CW.id===4){const tg=new T.Mesh(ext([[.004,-.036],[.011,-.036],[.004,-.06],[-.001,-.06]],.005),mS);tg.geometry.translate(0,0.036,-0.002);tg.position.set(0,-0.036,0.002);gun.add(tg);trgMesh=tg;}charCupL=!two&&!CW.knife;}
 
 const skinTex=mkTex((x)=>{x.fillStyle='#c48a72';x.fillRect(0,0,256,256);for(let i=0;i<110;i++){const px=Math.random()*256,py=Math.random()*256,r=8+Math.random()*28,g=x.createRadialGradient(px,py,0,px,py,r);const lt=Math.random()<0.5;g.addColorStop(0,lt?'rgba(226,164,128,0.07)':'rgba(150,96,70,0.07)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,7);x.fill();}for(let i=0;i<17000;i++){const g=140+Math.random()*70|0;x.fillStyle='rgba('+(g+40)+','+(g-18)+','+(g-52)+','+(0.03+Math.random()*0.05)+')';x.fillRect(Math.random()*256,Math.random()*256,0.4,0.4);}for(let i=0;i<200;i++){x.strokeStyle='rgba(120,70,50,'+(0.02+Math.random()*0.04)+')';x.lineWidth=0.2+Math.random()*0.25;x.beginPath();const px=Math.random()*256,py=Math.random()*256;x.moveTo(px,py);x.lineTo(px+(Math.random()-0.5)*9,py+(Math.random()-0.5)*9);x.stroke();}},1,true,1024);
 const skinH=PBR({map:skinTex,normalMap:nmS(skinTex,0.8),roughness:0.5,metalness:0});skinH.envMapIntensity=0.85;skinH.normalScale=new T.Vector2(0.5,0.5);
@@ -1086,7 +1086,7 @@ boltG.rotation.x=KREST[k].x+P.spin;boltG.rotation.z=KREST[k].z;
 if(k==='fan'){brlG.rotation.z=0.837*(1-P.fan);magG.rotation.z=-0.873*(1-P.fan);}
 }
 const flashL={intensity:0};buildW();{const bz0=CW.bz;CW=effW(WI);CW.bz=bz0;}
-gun.position.set(0.19,-0.2,-0.3);cam.add(gun);
+gun.position.set(0.19,-0.2,-0.36);cam.add(gun);
 
 // ---------- 人物模型：参照图片的分组着色肌肉解剖人体（A 姿势，无面部头盔）----------
 function buildFigure(ghost){
@@ -1157,12 +1157,13 @@ knife:{index:[0.85,0.95,0.70],middle:[0.95,1.05,0.75],ring:[1.00,1.10,0.80],pink
 cup:{index:[0.80,0.90,0.65],middle:[0.80,0.90,0.65],ring:[0.85,0.95,0.70],pinky:[0.85,0.95,0.70],thumb:[0.30,0.25,0.20]},
 relax:{index:[0,0,0],middle:[0,0,0],ring:[0,0,0],pinky:[0,0,0],thumb:[0,0,0]}};
 const _fq=new T.Quaternion(),_fxAxis=new T.Vector3(1,0,0);
+let charCupL=false;
 function charFingers(dt){
 if(!charFing||!charCurlCur)return;
 const k=1-Math.exp(-10*Math.min(dt||0.016,0.05));
 const rhOn=HANDS.rh&&HANDS.rh.root&&HANDS.rh.root.parent,lhOn=HANDS.lh&&HANDS.lh.root&&HANDS.lh.root.parent;
 let pR='relax',pL='relax';
-if(rhOn&&typeof CW!=='undefined'&&CW){pR=CW.knife?'knife':'gun';if(lhOn&&!CW.knife)pL='cup';}
+if(rhOn&&typeof CW!=='undefined'&&CW){pR=CW.knife?'knife':'gun';if(lhOn&&!CW.knife&&!charCupL)pL='cup';}
 const trig=(pR==='gun'&&typeof firing!=='undefined'&&firing)?1:0;
 for(const s of ['R','L']){
 const prof=FING_PROF[s==='R'?pR:pL],cur=charCurlCur[s],bones=charFing[s];
@@ -1182,7 +1183,7 @@ if(!charBones)return;
 if(rhG.visible)rhG.visible=false;if(lhG.visible)lhG.visible=false;
 const hb=charHeadBone||charBones['head'];if(hb){hb.getWorldPosition(_ikT3);const d=cam.position.distanceTo(_ikT3);hb.scale.setScalar(d<0.5?0.001:1);}
 const HR=HANDS.rh;if(HR&&HR.root&&HR.root.parent)charIKArm('R',HR.root);
-const HL=HANDS.lh;if(HL&&HL.root&&HL.root.parent)charIKArm('L',HL.root);
+const HL=HANDS.lh;if(HL&&HL.root&&HL.root.parent&&!charCupL)charIKArm('L',HL.root);
 charFingers(dt);
 }
 
@@ -3112,7 +3113,7 @@ if(reloadT>0){reloadT-=dt;if(reloadT<=0){ammo=CW.mag;updHud();if(lockBack){lockB
 rk-=rk*Math.min(1,dt*7);kick=Math.max(0,kick-dt*9);if(cycT>0){const cy3=CYC[WI];if(cy3){if(cycLock&&(1-cycT/cy3.dur)>=.5){lockBack=true;cycLock=false;cycT=0;}else cycT=Math.max(0,cycT-dt);}}flashT-=dt;
 const rp=reloadT>0?(CW.rl-reloadT)/CW.rl:0,rl=reloadT>0?Math.sin(rp*Math.PI):0;
 sprT+=(((hs>6.5&&grounded&&adsT<0.1&&slideT<=0&&reloadT<=0)?1:0)-sprT)*Math.min(1,dt*8);
-const vsc=S.vs*CW.vs;gun.scale.setScalar(vsc);gun.position.set((0.19+S.vx)*(1-adsT)-0.04*sprT,(-0.2+S.vy)*(1-adsT)-CS.sy*vsc*adsT+bob*0.5*(1-adsT)-rl*0.2-0.06*sprT,-0.3+S.vz+kick*0.06*(1-0.5*adsT));
+const vsc=S.vs*CW.vs*1.15;gun.scale.setScalar(vsc);gun.position.set((0.19+S.vx)*(1-adsT)-0.04*sprT,(-0.2+S.vy)*(1-adsT)-CS.sy*vsc*adsT+bob*0.5*(1-adsT)-rl*0.2-0.06*sprT,-0.36+S.vz+kick*0.06*(1-0.5*adsT));
 gun.rotation.set(kick*0.4*(1-0.6*adsT)+rl*0.6+0.25*sprT,0.5*sprT,-rl*0.5+(slideT>0?0.3:0));stepKnife(dt);stepSpin(dt);stepHands(dt);stepTrigger(dt);
 const mo=rp<0.25?-rp/0.25*0.2:rp<0.5?-0.2:rp<0.7?-0.2+(rp-0.5)/0.2*0.2:0;magG.position.y=reloadT>0?mo:0;magG.visible=!(reloadT>0&&rp>0.3&&rp<0.45);
 const lw=reloadT>0?Math.sin(Math.min(1,rp/0.7)*Math.PI):0;lhG.position.set(0,-0.09*lw,0.1*lw);let cycOff=0;const cy2=CYC[WI];if(cy2){if(lockBack)cycOff=cy2.tr;else if(cycT>0){const ph=1-cycT/cy2.dur;cycOff=cy2.tr*(ph<.35?ph/.35:ph<.55?1:1-(ph-.55)/.45);}}boltG.position.z=CW.bz+kick*0.03+cycOff;brlG.position.z=CW.bz+cycOff*.32;brlG.position.y=CW.knife?brlG.position.y:(cy2?-.005*(cycOff/cy2.tr):0);
