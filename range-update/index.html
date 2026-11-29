@@ -1314,9 +1314,9 @@ float dop2=.82+.4*sin(angP-uT*.4);
 float pr=exp(-abs(r-.62)*40.)*2.6*arcF*dop2;
 float pr2=exp(-abs(r-.575)*45.)*.9*(.6+.4*sin(angP*2.+uT*1.1));
 float core=1.-smoothstep(.585,.605,r);
-vec3 coreC=mix(vec3(.012,.014,.030),vec3(0.),smoothstep(0.,.58,r));
-float glow=(exp(-r*2.1)*.55+exp(-r*5.)*.30)*(.88+.12*sin(uT*.7-r*3.))*smoothstep(1.,.7,r);
-col+=coreC*core;
+float glow=(exp(-max(r-.62,0.)*3.0)*.50+exp(-r*5.)*.12)*smoothstep(.56,.74,r)*(.88+.12*sin(uT*.7-r*3.))*smoothstep(1.,.78,r);
+float arcT=exp(-abs(r-.68)*30.)*smoothstep(.05,.5,p.y)*.30;
+col+=vec3(.9,.95,1.)*arcT;
 col+=dcol*disk*1.6;
 col+=vec3(1.,.99,.97)*arc*1.1;
 col+=vec3(1.)*pr;
@@ -1453,7 +1453,7 @@ domKnow.style.cssText='position:fixed;inset:0;background-position:center;backgro
 document.body.appendChild(domKnow);
 function domFlashKnow(){domKnowFlip^=1;domKnow.style.backgroundImage='url('+domKnowTex[domKnowFlip]+')';domKnow.animate([{opacity:0},{opacity:.5,offset:.25},{opacity:0}],{duration:180,easing:'ease-out'});}
 const domBH2U={uT:{value:0},uA:{value:0}};
-const domBH2=new T.Mesh(new T.PlaneGeometry(150,150),new T.ShaderMaterial({uniforms:domBH2U,transparent:true,depthWrite:false,fog:false,
+const domBH2=new T.Mesh(new T.PlaneGeometry(110,110),new T.ShaderMaterial({uniforms:domBH2U,transparent:true,depthWrite:false,fog:false,
 vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
 fragmentShader:DOM_NOISE+`
 uniform float uT;uniform float uA;varying vec2 vUv;
@@ -1461,7 +1461,7 @@ void main(){
 vec2 p=vUv*2.-1.;float r=length(p);
 float ca=cos(uT*.09),sa=sin(uT*.09);p=mat2(ca,-sa,sa,ca)*p;
 float sm=dfbm(p*2.6+vec2(uT*.03,0.));
-float band=smoothstep(.36,.50,r)*(1.-smoothstep(.66,1.0,r));
+float band=smoothstep(.36,.50,r)*(1.-smoothstep(.66,.85,r));
 float a=band*smoothstep(.45,.85,sm)*.5;
 vec3 col=mix(vec3(.62,.72,1.),vec3(1.,.9,.7),smoothstep(.6,.95,sm));
 gl_FragColor=vec4(col*a*uA,a*uA);}`}));
@@ -1555,8 +1555,9 @@ domFloorU.uC.value.set(domCX,domCZ);
 gUni.domC.value.set(domCX,domCZ);
 domFlowU.uC.value.set(domCX,1.5,domCZ);domFlowU.uFlow.value.copy(_bhDir);
 domFogD=scene.fog.density;domFogC.copy(scene.fog.color);domSunI=sun.intensity;
-domCastT=0;domCastStage=0;domGenCracks();domGenInk();
-domSeal.animate([{opacity:0,transform:'translate(-50%,-50%) scale(.92)'},{opacity:1,transform:'translate(-50%,-50%) scale(1)',offset:.3},{opacity:1,offset:.78},{opacity:0,transform:'translate(-50%,-50%) scale(1.02)'}],{duration:2100,easing:'ease-out',fill:'forwards'});
+domCastT=0;domCastStage=0;domGenInk();
+try{domClearProps();}catch(e){pop('清空出错:'+e.message);}
+domBH.visible=domBH2.visible=domBall.visible=domMotes.visible=domFlow.visible=true;
 domState=1;sndDomain(true);
 $('bdm').classList.add('on');$('bdm').textContent='展开中';
 }
@@ -1565,23 +1566,13 @@ if(domState===0)return;
 const now=performance.now()/1000;
 if(domState===1){
 domCastT+=dt;const t=domCastT;
-if(t<2.1){
-const ctx=domFxC;ctx.clearRect(0,0,domFx.width,domFx.height);
-if(t>.12&&t<1.0)domDrawEye(Math.sin(Math.min(1,(t-.12)/.88)*Math.PI)*.9);
-if(t>=.9){domDrawCracks(Math.min(1,(t-.9)/1.15));
-if(t>1.92){ctx.fillStyle='rgba(255,255,255,'+Math.min(1,(t-1.92)/.18)+')';ctx.fillRect(0,0,domFx.width,domFx.height);}}
-return;}
-if(domCastStage<1){domCastStage=1;try{domClearProps();}catch(e){pop('清空出错:'+e.message);}
-domFxC.fillStyle='#fff';domFxC.fillRect(0,0,domFx.width,domFx.height);}
-if(t<3.0)return;
-if(domCastStage<2){domCastStage=2;
-domBH.visible=domBH2.visible=domBall.visible=domMotes.visible=domFlow.visible=true;
-domFlash.animate([{opacity:0},{opacity:.55,offset:.12},{opacity:0}],{duration:700,easing:'ease-out'});}
-const bx=Math.min(1,(t-3.0)/.9);domR=DOM_RMAX*(1+2.70158*Math.pow(bx-1,3)+1.70158*Math.pow(bx-1,2));
-const wa=1-Math.max(0,(t-3.0)/.9);
-{const ctx=domFxC;ctx.clearRect(0,0,domFx.width,domFx.height);
-if(wa>0){ctx.fillStyle='rgba(255,255,255,'+wa+')';ctx.fillRect(0,0,domFx.width,domFx.height);}}
-if(t>=3.9){domR=DOM_RMAX;domState=2;domOpenT=0;domFloodT=0;domNextFlash=0;domBtnSec=-1;domFxC.clearRect(0,0,domFx.width,domFx.height);}
+if(t<0.32){const ctx=domFxC,w=domFx.width,h=domFx.height;ctx.clearRect(0,0,w,h);
+const a=(1-t/0.32)*0.9;const g=ctx.createRadialGradient(w/2,h*.55,Math.min(w,h)*.16,w/2,h*.55,Math.max(w,h)*.72);
+g.addColorStop(0,'rgba(255,255,255,'+(a*.18)+')');g.addColorStop(.55,'rgba(255,255,255,'+(a*.55)+')');g.addColorStop(1,'rgba(255,255,255,'+a+')');
+ctx.fillStyle=g;ctx.fillRect(0,0,w,h);}
+else if(domCastStage<1){domCastStage=1;domFxC.clearRect(0,0,domFx.width,domFx.height);}
+const bx=Math.min(1,t/0.85);domR=DOM_RMAX*(1-Math.pow(1-bx,3));
+if(t>=0.85){domR=DOM_RMAX;domState=2;domOpenT=0;domFloodT=0;domNextFlash=0;domBtnSec=-1;}
 }
 else if(domState===2){domOpenT+=dt;domFloodT+=dt;const left=Math.ceil(DOM_DUR-domOpenT);
 if(left!==domBtnSec){domBtnSec=left;$('bdm').textContent='领域 '+Math.max(0,left);}
