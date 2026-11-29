@@ -712,7 +712,7 @@ else if(CW.id===8){revolverP();rt=.036;zEnd=-.25;r=.01;zs=-.02;zr=.065;zf=-.24;b
 else if(CW.knife){knifeP(CW.knife);two=false;bz=CW.knife==='fan'?0.045:(CW.knife==='kara'?0.095:0.055);}
 else{pistolP();A_('main',mP,bxg(.034,.1,.06),0,-.19,.088);A_('main',mB,cyg(.006,.2,8),.02,.02,.2);rt=.03;zEnd=-.17;r=.008;zs=-.03;zr=.06;zf=-.13;bz=0;two=false;}
 CS.sy=CW.knife?0.035:((CW.id===4&&CS.sight==='iron')?pistolSight():sightP(CS.sight,rt,zs,zr,zf));const end=muzzleP(CS.mz,zEnd,r);muz.position.z=end;flash.position.z=end-.115;attP(hz,hr,mbot,mz0,two);
-if(CW.knife){knifeHand(CW.knife);}else{const c=Math.cos(-.27),sn=Math.sin(-.27);handYaw=0.332;mkHand('rh',1,[new T3(0,c,sn),new T3(1,0,0),new T3(0,sn,-c)],new T3(.03,-.075,.135),[[.253,.021,.476],[.1,1.5,1.3],[.1,1.5,1.3],[.1,1.5,1.3]],new T3(.35,-.45,.82),.5);handYaw=0;
+if(CW.knife){knifeHand(CW.knife);}else{const c=Math.cos(-.27),sn=Math.sin(-.27);handYaw=0.332;mkHand('rh',1,[new T3(0,c,sn),new T3(1,0,0),new T3(0,sn,-c)],new T3(.03,-.075,.135),[[.253,.021,.476],[.12,1.38,1.28],[.16,1.48,1.32],[.22,1.58,1.38]],new T3(.35,-.45,.82),.5);handYaw=0;
 if(two)mkHand('lh',-1,[new T3(0,0,1),new T3(0,-1,0),new T3(1,0,0)],new T3(-2*lhr,lhy,lhz),[[.2,.9,.9],[.2,1.25,1.2],[.2,1.3,1.2],[.2,1.3,1.25]],new T3(-.45,-.35,.82),.5);}
 lhG.visible=two;bakeG(gun,GI.main);bakeG(magG,GI.mag);bakeG(boltG,GI.bolt);bakeG(rhG,GI.rh);bakeG(lhG,GI.lh);bakeG(brlG,GI.brl);boltG.position.z=bz;brlG.position.z=bz;CW.bz=bz;
 if(trgMesh){gun.remove(trgMesh);trgMesh.geometry.dispose();trgMesh=null;}
@@ -723,6 +723,7 @@ const skinH=PBR({map:skinTex,normalMap:nmS(skinTex,0.8),roughness:0.5,metalness:
 const skinCrease=PBR({color:0x8f5a44,roughness:0.7,metalness:0});
 const skinKnuckle=PBR({color:0xb87a5e,roughness:0.62,metalness:0});
 const nailH=PBR({color:0xf2d5c9,roughness:0.22,metalness:0});nailH.envMapIntensity=1.35;
+const gloveH=PBR({color:0x1a1b1d,roughness:0.85,metalness:0});gloveH.envMapIntensity=0.5;
 const sphH=new T.SphereGeometry(1,18,14);
 const HANDS={};
 let handYaw=0;
@@ -735,25 +736,23 @@ const H={root:root,joints:[],ac:Ac.map(r=>r.slice()),blend:null,yaw:handYaw,f0:n
 const segM=(a,b,r0,r1,mat)=>{const d=b.clone().sub(a),L=d.length();const m=new T.Mesh(new T.CylinderGeometry(r1,r0,L,14),mat);m.position.copy(a).addScaledVector(d,0.5);m.quaternion.setFromUnitVectors(new T3(0,1,0),d.clone().normalize());root.add(m);};
 const ell=(x,y,z,sx,sy,sz,mat)=>{const m=new T.Mesh(sphH,mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);root.add(m);};
 const Lf=[[.048,.03,.023],[.052,.034,.025],[.048,.031,.023],[.04,.025,.02]],xs=[.0245,.0085,-.0075,-.0225],R0=[.0098,.0098,.0094,.0086];
-ell(0,0,0,.036,.013,.046,skinH);ell(0,.011,.004,.03,.009,.04,skinH);ell(0,-.002,-.035,.028,.012,.03,skinH);
+ell(0,0,0,.036,.013,.046,gloveH);ell(0,.011,.004,.03,.009,.04,gloveH);ell(0,-.002,-.035,.028,.012,.03,gloveH);
 for(let f=0;f<4;f++){
 let parent=root;const js=[];let r=R0[f];
 const base=new T.Group();base.position.set(xs[f]*th,0,.042);if(f===0){base.rotation.y=handYaw;H.f0=base;}root.add(base);
-const bs=new T.Mesh(sphH,skinKnuckle);bs.scale.setScalar(r);base.add(bs);parent=base;
+const bs=new T.Mesh(sphH,gloveH);bs.scale.setScalar(r*1.05);base.add(bs);parent=base;
 for(let k=0;k<3;k++){
 const jg=new T.Group();if(k>0)jg.position.set(0,0,Lf[f][k-1]);jg.rotation.x=Ac[f][k];parent.add(jg);js.push(jg);
-const r1=r*(k===2?.82:.9),L=Lf[f][k];
-const cm=new T.Mesh(new T.CylinderGeometry(r1,r,L,14).rotateX(Math.PI/2),skinH);cm.position.z=L/2;jg.add(cm);
-const jsph=new T.Mesh(sphH,skinKnuckle);jsph.position.z=L;jsph.scale.setScalar(r1);jg.add(jsph);
-const ring=new T.Mesh(new T.TorusGeometry(r1-0.0004,0.0009,6,20),skinCrease);ring.position.z=L;jg.add(ring);const ring2=new T.Mesh(new T.TorusGeometry(r1-0.0004,0.0006,6,20),skinCrease);ring2.position.z=L-0.0017;jg.add(ring2);
-if(k===2){const nm2=new T.Mesh(sphH,nailH);nm2.position.set(0,r1*0.7,L*0.68);nm2.scale.set(0.0064,0.0022,0.0092);jg.add(nm2);}
+const r1=r*(k===2?.88:.95),L=Lf[f][k];
+const cm=new T.Mesh(new T.CylinderGeometry(r1,r,L+0.003,14).rotateX(Math.PI/2),gloveH);cm.position.z=L/2;jg.add(cm);
+const jsph=new T.Mesh(sphH,gloveH);jsph.position.z=L;jsph.scale.setScalar(r1*1.12);jg.add(jsph);
 parent=jg;r=r1;
 }
 H.joints.push(js);
 }
 const TP=[[.03,-.004,.004],[.046,-.014,.02],[.05,-.03,.036],[.046,-.046,.046]];
-for(let i=0;i<3;i++){const a=TP[i],b=TP[i+1],ra=.0118-i*.001,rb=ra-.001;segM(new T3(a[0]*th,a[1],a[2]),new T3(b[0]*th,b[1],b[2]),ra,rb,skinH);const e=new T.Mesh(sphH,skinH);e.position.set(b[0]*th,b[1],b[2]);e.scale.setScalar(rb);root.add(e);}
-const w1=new T3(0,.004,-.1);segM(new T3(0,0,-.03),w1,.025,.021,skinH);
+for(let i=0;i<3;i++){const a=TP[i],b=TP[i+1],ra=.0118-i*.001,rb=ra-.001;segM(new T3(a[0]*th,a[1],a[2]),new T3(b[0]*th,b[1],b[2]),ra,rb,gloveH);const e=new T.Mesh(sphH,gloveH);e.position.set(b[0]*th,b[1],b[2]);e.scale.setScalar(rb);root.add(e);}
+const w1=new T3(0,.004,-.1);segM(new T3(0,0,-.03),w1,.025,.021,gloveH);
 const fd=fdir.clone().normalize().applyQuaternion(root.quaternion.clone().invert());
 segM(w1,w1.clone().addScaledVector(fd,flen),.021,.034,armA);segM(w1.clone().addScaledVector(fd,.04),w1.clone().addScaledVector(fd,.085),.0245,.0255,armB);
 }
@@ -924,7 +923,7 @@ let spinT=-1,spinKind=0,spinHandOn=false;
 const SPINP=new T.Vector3(0.012,-0.045,0.005);
 const _sq=new T.Quaternion(),_se=new T.Euler(),_sd=new T.Vector3(),_sr=new T.Vector3();
 const _s01=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
-let trgMesh=null,trgPull=0,trgKick=0;const _qPull=new T.Quaternion(),_te=new T.Euler();
+let trgMesh=null,trgPull=0,trgKick=0,tHand=0;const _qPull=new T.Quaternion(),_te=new T.Euler();
 function spinSet(Q,dip){
 for(const G of [gun,boltG,brlG,magG]){
 const gx=G===gun?0:G.position.x,gy=G===gun?0:G.position.y,gz=G===gun?0:G.position.z;
@@ -946,11 +945,20 @@ trgPull+=(tgt-trgPull)*Math.min(1,dt*(tgt>trgPull?26:13));
 if(trgPull<0.001&&tgt===0)trgPull=0;
 _qPull.setFromEuler(_te.set(-0.16*trgPull,0,0));
 if(trgMesh&&spinT<0)trgMesh.quaternion.copy(_qPull);
-if(isGun&&trgPull>0.002){const H=HANDS.rh;if(H&&H.joints.length===4){H.joints[0][0].rotation.x=H.ac[0][0]+0.12*trgPull;H.joints[0][1].rotation.x=H.ac[0][1]+0.10*trgPull;H.joints[0][2].rotation.x=H.ac[0][2]+0.04*trgPull;}}
+tHand+=dt;
+for(const key of ['rh','lh']){const H=HANDS[key];if(!H||H.joints.length!==4)continue;
+for(let f=0;f<4;f++){
+if(key==='rh'&&f===0&&spinT>=0)continue;
+for(let j=0;j<3;j++){
+let v=H.ac[f][j]+Math.sin(tHand*1.7+f*1.93+j*0.9+(key==='lh'?2.1:0))*(f===0?0.012:0.022);
+if(f===0){if(key==='rh'&&isGun)v+=trgPull*(j===0?0.042:(j===1?0.035:0.014));}
+else v+=trgPull*(j===0?0.05:(j===1?0.045:0.03));
+H.joints[f][j].rotation.x=v;
+}}}
 }
 function spinHand(on){
 if(on)handPose('rh',[new T3(0,0,1),new T3(1,0,0),new T3(0,1,0)],new T3(.012,-.142,-.0195),[[.06,.08,.06],[.25,1.15,1.1],[.3,1.25,1.15],[.35,1.2,1.1]],0.23,0);
-else{const c=Math.cos(-.27),sn=Math.sin(-.27);handPose('rh',[new T3(0,c,sn),new T3(1,0,0),new T3(0,sn,-c)],new T3(.03,-.075,.135),[[.253,.021,.476],[.1,1.5,1.3],[.1,1.5,1.3],[.1,1.5,1.3]],0.22,0.332);}
+else{const c=Math.cos(-.27),sn=Math.sin(-.27);handPose('rh',[new T3(0,c,sn),new T3(1,0,0),new T3(0,sn,-c)],new T3(.03,-.075,.135),[[.253,.021,.476],[.12,1.38,1.28],[.16,1.48,1.32],[.22,1.58,1.38]],0.22,0.332);}
 }
 function stepSpin(dt){
 if(spinT<0)return;
