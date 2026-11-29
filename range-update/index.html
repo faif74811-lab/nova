@@ -724,6 +724,7 @@ const skinCrease=PBR({color:0x8f5a44,roughness:0.7,metalness:0});
 const skinKnuckle=PBR({color:0xb87a5e,roughness:0.62,metalness:0});
 const nailH=PBR({color:0xf2d5c9,roughness:0.22,metalness:0});nailH.envMapIntensity=1.35;
 const gloveH=PBR({color:0x1a1b1d,roughness:0.85,metalness:0});gloveH.envMapIntensity=0.5;
+const gloveSkin=gloveH.clone();gloveSkin.skinning=true;
 const sphH=new T.SphereGeometry(1,18,14);
 const HANDS={};
 let handYaw=0;
@@ -737,21 +738,58 @@ const segM=(a,b,r0,r1,mat)=>{const d=b.clone().sub(a),L=d.length();const m=new T
 const ell=(x,y,z,sx,sy,sz,mat)=>{const m=new T.Mesh(sphH,mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);root.add(m);};
 const Lf=[[.048,.03,.023],[.052,.034,.025],[.048,.031,.023],[.04,.025,.02]],xs=[.0245,.0085,-.0075,-.0225],R0=[.0098,.0098,.0094,.0086];
 ell(0,0,0,.036,.013,.046,gloveH);ell(0,.011,.004,.03,.009,.04,gloveH);ell(0,-.002,-.035,.028,.012,.03,gloveH);
+// ---- 手指：整根蒙皮管 + 骨骼弯曲（连续表面，无拼接）----
+const sstep=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);};
+const tubeFinger=(f)=>{
+const L=Lf[f],J=[0,L[0],L[0]+L[1]],Lt=L[0]+L[1]+L[2],R=R0[f];
+const h1=0.4*Math.min(L[0],L[1]),h2=0.4*Math.min(L[1],L[2]);
+const rCtrl=[[-0.012,1.04],[0,1.0],[J[1],0.955],[J[2],0.885],[Lt,0.76]];
+const rad=z=>{for(let i=0;i<rCtrl.length-1;i++){const a=rCtrl[i],b=rCtrl[i+1];if(z<=b[0]){const t=(z-a[0])/(b[0]-a[0]),e=(1-Math.cos(t*Math.PI))/2;return R*(a[1]+(b[1]-a[1])*e);}}return R*0.76;};
+const zs=[-0.012];
+for(let sg=0;sg<3;sg++)for(let i=1;i<=4;i++)zs.push(J[sg]+L[sg]*i/4);
+zs.push(Lt+0.004,Lt+0.0075,Lt+0.0098);
+const RS=12,P=[],Nr=[],SI=[],SW=[],IDX=[];
+const wAt=z=>{
+if(z<J[1]){const f1=sstep(J[1]-h1,J[1]+h1,z);return [1-f1,f1,0];}
+if(z<J[2]){const f2=sstep(J[2]-h2,J[2]+h2,z);return [0,1-f2,f2];}
+return [0,0,1];};
+zs.forEach((z,ri)=>{
+let r=rad(z);if(z>Lt)r=R*0.76*[0.8,0.5,0.16][ri-(zs.length-3)];
+const w=wAt(Math.min(z,Lt));
+for(let i=0;i<RS;i++){const a=i/RS*Math.PI*2;P.push(Math.cos(a)*r*1.08,Math.sin(a)*r*0.94,z);Nr.push(0,0,1);SI.push(0,1,2,0);SW.push(w[0],w[1],w[2],0);}
+});
+for(let ri=0;ri<zs.length-1;ri++)for(let i=0;i<RS;i++){const a=ri*RS+i,b=ri*RS+(i+1)%RS,c=(ri+1)*RS+i,d=(ri+1)*RS+(i+1)%RS;IDX.push(a,c,b,b,c,d);}
+const g=new T.BufferGeometry();
+g.setAttribute('position',new T.Float32BufferAttribute(P,3));
+g.setAttribute('normal',new T.Float32BufferAttribute(Nr,3));
+g.setAttribute('skinIndex',new T.Uint16BufferAttribute(SI,4));
+g.setAttribute('skinWeight',new T.Float32BufferAttribute(SW,4));
+g.setIndex(IDX);g.computeVertexNormals();return g;};
 for(let f=0;f<4;f++){
-let parent=root;const js=[];let r=R0[f];
 const base=new T.Group();base.position.set(xs[f]*th,0,.042);if(f===0){base.rotation.y=handYaw;H.f0=base;}root.add(base);
-const bs=new T.Mesh(sphH,gloveH);bs.scale.setScalar(r*1.05);base.add(bs);parent=base;
-for(let k=0;k<3;k++){
-const jg=new T.Group();if(k>0)jg.position.set(0,0,Lf[f][k-1]);jg.rotation.x=Ac[f][k];parent.add(jg);js.push(jg);
-const r1=r*(k===2?.88:.95),L=Lf[f][k];
-const cm=new T.Mesh(new T.CylinderGeometry(r1,r,L+0.003,14).rotateX(Math.PI/2),gloveH);cm.position.z=L/2;jg.add(cm);
-const jsph=new T.Mesh(sphH,gloveH);jsph.position.z=L;jsph.scale.setScalar(r1*1.12);jg.add(jsph);
-parent=jg;r=r1;
+const b0=new T.Bone(),b1=new T.Bone(),b2=new T.Bone();
+b1.position.z=Lf[f][0];b2.position.z=Lf[f][1];b0.add(b1);b1.add(b2);base.add(b0);
+const sm=new T.SkinnedMesh(tubeFinger(f),gloveSkin);sm.frustumCulled=false;base.add(sm);
+root.updateMatrixWorld(true);sm.bind(new T.Skeleton([b0,b1,b2]));
+b0.rotation.x=Ac[f][0];b1.rotation.x=Ac[f][1];b2.rotation.x=Ac[f][2];
+H.joints.push([b0,b1,b2]);
 }
-H.joints.push(js);
-}
+// ---- 大拇指：整根扫掠管 ----
 const TP=[[.03,-.004,.004],[.046,-.014,.02],[.05,-.03,.036],[.046,-.046,.046]];
-for(let i=0;i<3;i++){const a=TP[i],b=TP[i+1],ra=.0118-i*.001,rb=ra-.001;segM(new T3(a[0]*th,a[1],a[2]),new T3(b[0]*th,b[1],b[2]),ra,rb,gloveH);const e=new T.Mesh(sphH,gloveH);e.position.set(b[0]*th,b[1],b[2]);e.scale.setScalar(rb);root.add(e);}
+{
+const curve=new T.CatmullRomCurve3(TP.map(p=>new T3(p[0]*th,p[1],p[2])));
+const SEG=14,RS=10,fr=curve.computeFrenetFrames(SEG,false),P=[],Nr=[],IDX=[],rings=[];
+for(let i=0;i<=SEG;i++){const t=i/SEG;rings.push({c:curve.getPointAt(t),r:0.0125-0.003*t*t,n:fr.normals[i],b:fr.binormals[i]});}
+const endC=curve.getPointAt(1),tan=curve.getTangentAt(1),last=rings[rings.length-1];
+rings.push({c:endC.clone().addScaledVector(tan,0.004),r:last.r*0.55,n:last.n,b:last.b});
+rings.push({c:endC.clone().addScaledVector(tan,0.007),r:last.r*0.16,n:last.n,b:last.b});
+rings.forEach(rg=>{
+for(let j=0;j<RS;j++){const a=j/RS*Math.PI*2,nx=Math.cos(a),ny=Math.sin(a);
+P.push(rg.c.x+(rg.n.x*nx+rg.b.x*ny)*rg.r,rg.c.y+(rg.n.y*nx+rg.b.y*ny)*rg.r,rg.c.z+(rg.n.z*nx+rg.b.z*ny)*rg.r);Nr.push(0,0,1);}});
+for(let i=0;i<rings.length-1;i++)for(let j=0;j<RS;j++){const a=i*RS+j,b=i*RS+(j+1)%RS,c2=(i+1)*RS+j,d=(i+1)*RS+(j+1)%RS;IDX.push(a,c2,b,b,c2,d);}
+const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(Nr,3));g.setIndex(IDX);g.computeVertexNormals();
+root.add(new T.Mesh(g,gloveH));
+}
 const w1=new T3(0,.004,-.1);segM(new T3(0,0,-.03),w1,.025,.021,gloveH);
 const fd=fdir.clone().normalize().applyQuaternion(root.quaternion.clone().invert());
 segM(w1,w1.clone().addScaledVector(fd,flen),.021,.034,armA);segM(w1.clone().addScaledVector(fd,.04),w1.clone().addScaledVector(fd,.085),.0245,.0255,armB);
