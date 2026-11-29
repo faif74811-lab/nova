@@ -1291,7 +1291,7 @@ col+=vec3(.05,.04,.10)*pow(1.-abs(d.y),3.)*.6;
 gl_FragColor=vec4(col,uA);}`}));
 domSky.visible=false;domSky.renderOrder=1;scene.add(domSky);
 const domBHU={uT:{value:0},uA:{value:0}};
-const domBH=new T.Mesh(new T.PlaneGeometry(24,24),new T.ShaderMaterial({uniforms:domBHU,transparent:true,depthWrite:false,fog:false,
+const domBH=new T.Mesh(new T.PlaneGeometry(30,30),new T.ShaderMaterial({uniforms:domBHU,transparent:true,depthWrite:false,fog:false,
 vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
 fragmentShader:DOM_NOISE+`
 uniform float uT;uniform float uA;varying vec2 vUv;
@@ -1310,7 +1310,7 @@ float disk=0.;
 float arc=0.;
 float pr=exp(-abs(r-.295)*55.)*2.4;
 float core=1.-smoothstep(.278,.292,r);
-float glow=exp(-r*4.5)*.16;
+float glow=exp(-r*4.5)*.22;
 col+=dcol*disk*1.6;
 col+=vec3(1.,.99,.97)*arc*1.1;
 col+=vec3(1.)*pr;
@@ -1319,30 +1319,51 @@ alpha=clamp(core+disk*1.2+arc+pr+glow,0.,1.);
 gl_FragColor=vec4(col*uA,alpha*uA);}`}));
 domBH.visible=false;domBH.renderOrder=5;scene.add(domBH);
 const domBallU={uT:{value:0}};
-const domBall=new T.Mesh(new T.SphereGeometry(1,48,32),new T.ShaderMaterial({uniforms:domBallU,fog:false,side:T.BackSide,depthWrite:true,
+const domBall=new T.Mesh(new T.SphereGeometry(1,96,64),new T.ShaderMaterial({uniforms:domBallU,fog:false,side:T.BackSide,depthWrite:true,
 vertexShader:`varying vec3 vD;varying vec3 vW;void main(){vD=position;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
 fragmentShader:DOM_NOISE+`
 uniform float uT;varying vec3 vD;varying vec3 vW;
 void main(){
 vec3 d=normalize(vD);
 float ca=cos(uT*.004),sa=sin(uT*.004);d.xz=mat2(ca,-sa,sa,ca)*d.xz;
-vec2 sp1=d.xz/(abs(d.y)+.38);
-vec2 sp2=d.xy/(abs(d.x)+.38);
-vec3 col=mix(vec3(.002,.003,.010),vec3(.006,.010,.026),dfbm(sp1*.8));
-float nb=dfbm(sp1*1.4+4.7);
-col=mix(col,vec3(.045,.028,.095),smoothstep(.5,.9,nb)*.85);
-col=mix(col,vec3(.016,.070,.095),smoothstep(.6,.95,dfbm(sp2*1.1+9.))*.55);
+vec3 aw=pow(abs(d),vec3(4.));aw/=aw.x+aw.y+aw.z;
+float nb1=dfbm(d.yz*2.3)*aw.x+dfbm(d.xz*2.3)*aw.y+dfbm(d.xy*2.3)*aw.z;
+float nb2=dfbm(d.yz*5.2+7.)*aw.x+dfbm(d.xz*5.2+7.)*aw.y+dfbm(d.xy*5.2+7.)*aw.z;
+vec3 col=mix(vec3(.002,.003,.010),vec3(.007,.011,.028),nb1);
+col=mix(col,vec3(.050,.030,.105),smoothstep(.48,.92,nb1)*.9);
+col=mix(col,vec3(.018,.075,.105),smoothstep(.55,.95,nb2)*.6);
 float mw=pow(smoothstep(.42,.0,abs(dot(d,normalize(vec3(.38,.78,.49))))),2.5);
-col+=vec3(.09,.095,.11)*mw;
-vec3 st=dstars(sp1,7.,uT,.15)+dstars(sp1*1.31+13.,13.,uT*1.2,.21);
-st+=dstars(sp2,9.,uT,.13);
-col+=st*(1.15+mw*1.7);
+col+=vec3(.10,.105,.12)*mw;
+col+=vec3(.05,.045,.09)*mw*nb2;
 col+=vec3(.16,.18,.30)*pow(1.-abs(d.y),6.)*.12;
 vec3 vd2=normalize(cameraPosition-vW);
 float fr=pow(1.-abs(dot(normalize(vD),vd2)),3.);
 col+=vec3(.30,.36,.70)*fr*.25;
+col+=(dhash(gl_FragCoord.xy)-.5)*.012;
 gl_FragColor=vec4(col,1.);}`}));
 domBall.visible=false;scene.add(domBall);
+const domStarU={uT:{value:0}};
+{const N=7000,_p=new Float32Array(N*3),_s=new Float32Array(N),_c=new Float32Array(N*3),_ph=new Float32Array(N);
+const GA=Math.PI*(3-Math.sqrt(5));
+for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(Math.max(0,1-y*y)),th=GA*i;
+_p[i*3]=Math.cos(th)*r*.985;_p[i*3+1]=y*.985;_p[i*3+2]=Math.sin(th)*r*.985;
+const q=Math.random();_s[i]=q<.82?.55+Math.random()*.8:1.4+Math.random()*1.1;
+const t=Math.random();let cr=1,cg=1,cb=1;if(t<.18){cr=.62;cg=.74;cb=1;}else if(t<.30){cr=1;cg=.85;cb=.66;}
+const b=.55+Math.random()*.45;_c[i*3]=cr*b;_c[i*3+1]=cg*b;_c[i*3+2]=cb*b;_ph[i]=Math.random();}
+const _g=new T.BufferGeometry();
+_g.setAttribute('position',new T.BufferAttribute(_p,3));
+_g.setAttribute('aS',new T.BufferAttribute(_s,1));
+_g.setAttribute('aC',new T.BufferAttribute(_c,3));
+_g.setAttribute('aP',new T.BufferAttribute(_ph,1));
+const _m=new T.ShaderMaterial({uniforms:domStarU,transparent:true,depthWrite:false,blending:T.AdditiveBlending,fog:false,
+vertexShader:`attribute float aS;attribute vec3 aC;attribute float aP;uniform float uT;varying vec3 vC;varying float vA;
+void main(){float tw=.72+.28*sin(uT*(1.1+aP*2.3)+aP*39.);vC=aC;
+vec4 mv=modelViewMatrix*vec4(position,1.);float dz=-mv.z;
+vA=tw*smoothstep(2.,13.,dz);
+gl_PointSize=min(aS*tw*(150./dz),6.5);gl_Position=projectionMatrix*mv;}`,
+fragmentShader:`varying vec3 vC;varying float vA;
+void main(){vec2 q=gl_PointCoord-.5;float m=smoothstep(.5,.06,length(q));gl_FragColor=vec4(vC*1.7,m*vA);}`});
+const domStars=new T.Points(_g,_m);domStars.frustumCulled=false;domBall.add(domStars);}
 const domWallU={uT:{value:0},uA:{value:0}};
 const domWall=new T.Mesh(new T.CylinderGeometry(1,1,1,72,1,true),new T.ShaderMaterial({uniforms:domWallU,transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,fog:false,
 vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
@@ -1356,7 +1377,7 @@ a+=pow(1.-vUv.y,9.)*1.2;
 vec3 col=mix(vec3(.30,.38,1.),vec3(.62,.45,1.),streak2);
 gl_FragColor=vec4(col*a*uA,a*uA);}`}));
 domWall.visible=false;domWall.renderOrder=6;scene.add(domWall);
-const DOM_MOTES=900,domMoteGeo=new T.BufferGeometry();
+const DOM_MOTES=1500,domMoteGeo=new T.BufferGeometry();
 {const pa=new Float32Array(DOM_MOTES*3),ph=new Float32Array(DOM_MOTES);
 for(let i=0;i<DOM_MOTES;i++){const a=Math.random()*6.283,rr=Math.sqrt(Math.random())*66;
 pa[i*3]=Math.cos(a)*rr;pa[i*3+1]=Math.random()*24+.3;pa[i*3+2]=Math.sin(a)*rr;ph[i]=Math.random()*6.283;}
@@ -1407,7 +1428,7 @@ if(domState===0){
 domCX=cam.position.x;domCZ=cam.position.z;
 cam.getWorldDirection(_bhDir);_bhDir.y=0;
 if(_bhDir.lengthSq()<.01)_bhDir.set(0,0,-1);_bhDir.normalize();
-domBH.position.set(domCX+_bhDir.x*20,10.5,domCZ+_bhDir.z*20);
+domBH.position.set(domCX+_bhDir.x*12,8.5,domCZ+_bhDir.z*12);
 domBall.position.set(domCX,0,domCZ);
 domWall.position.set(domCX,15,domCZ);
 domMotes.position.set(domCX,0,domCZ);
@@ -1441,7 +1462,7 @@ scene.fog.density=domFogD+.004*dim;
 _domFC.copy(domFogC).lerp(DOM_VOIDC,dim);scene.fog.color.copy(_domFC);
 sun.intensity=domSunI*(1-.5*dim);
 gUni.dom.value=domR;
-domBallU.uT.value=now;domBall.scale.setScalar(Math.max(domR,.01));
+domBallU.uT.value=now;domStarU.uT.value=now;domBall.scale.setScalar(Math.max(domR,.01));
 domBH.quaternion.copy(cam.quaternion);
 domBH.scale.setScalar(1+.02*Math.sin(now*.8));
 domBHU.uT.value=now;domBHU.uA.value=Math.min(1,P*2.2);
