@@ -82,7 +82,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.19</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.20</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="cross"></div>
 <div id="hint"></div>
@@ -1732,6 +1732,10 @@ col+=vec3(.30,.36,.70)*fr*.25;
 col+=(dhash(gl_FragCoord.xy)-.5)*.012;
 gl_FragColor=vec4(col,1.);}`}));
 domBall.visible=false;scene.add(domBall);
+const domRim=new T.Mesh(new T.RingGeometry(0.985,1.0,96),new T.MeshBasicMaterial({color:0xdfe6ff,transparent:true,opacity:0,side:T.DoubleSide,depthWrite:false,blending:T.AdditiveBlending,fog:false}));
+domRim.rotation.x=-Math.PI/2;domRim.visible=false;domRim.renderOrder=6;scene.add(domRim);
+const domRim2=new T.Mesh(new T.RingGeometry(0.93,1.07,96),new T.MeshBasicMaterial({color:0x7a5cff,transparent:true,opacity:0,side:T.DoubleSide,depthWrite:false,blending:T.AdditiveBlending,fog:false}));
+domRim2.rotation.x=-Math.PI/2;domRim2.visible=false;domRim2.renderOrder=6;scene.add(domRim2);
 const domStarU={uT:{value:0}};
 {const N=12000,_p=new Float32Array(N*3),_s=new Float32Array(N),_c=new Float32Array(N*3),_ph=new Float32Array(N);
 const GA=Math.PI*(3-Math.sqrt(5));
@@ -2010,10 +2014,11 @@ _domFC.copy(domFogC).lerp(DOM_VOIDC,dim);scene.fog.color.copy(_domFC);
 sun.intensity=domSunI*(1-.5*dim);
 gUni.dom.value=domR;
 domBallU.uT.value=now;domStarU.uT.value=now;domBall.scale.setScalar(Math.max(domR,.01));
+if(domState!==0){domRim.visible=true;domRim2.visible=true;domRim.position.set(domCX,0.07,domCZ);domRim2.position.set(domCX,0.07,domCZ);domRim.scale.setScalar(Math.max(domR,.01));domRim2.scale.setScalar(Math.max(domR,.01));const _ro=domState===1?0.85:(domState===3?0.7:0.16);domRim.material.opacity=_ro;domRim2.material.opacity=_ro*0.45;}else{domRim.visible=false;domRim2.visible=false;}
 domBH.quaternion.copy(cam.quaternion);
-domBH.scale.setScalar(1+.02*Math.sin(now*.8));
+domBH.scale.setScalar(Math.max(0.02,Math.min(1,(domR-15)/33))*(1+.02*Math.sin(now*.8)));
 domBHU.uT.value=now;domBHU.uA.value=Math.min(1,P*2.2);
-domBH2.position.copy(domBH.position);domBH2.quaternion.copy(cam.quaternion);
+domBH2.position.copy(domBH.position);domBH2.quaternion.copy(cam.quaternion);domBH2.scale.copy(domBH.scale);
 domBH2U.uT.value=now;domBH2U.uA.value=Math.min(1,P*2.2);
 domMoteU.uT.value=now;domMoteU.uA.value=Math.min(1,P*1.8);
 let _fi=.3,_fs=.5;
@@ -2296,7 +2301,7 @@ function spawnKillEmblem(hp){
   const type=Math.random()<0.5?0:1;
   const jit=[];for(let i=0;i<10;i++)jit.push(0.9+Math.random()*0.3);
   const inst={type:type,t:0,dur:type===0?1.5:0.95,jit:jit,x:hp.x,y:hp.y,z:hp.z};
-  if(domState===2){kfxQueue.push(inst);return;}
+  if(domState!==0){kfxQueue.push(inst);return;}
   kfxList.push(inst);
   if(kfxList.length>24)kfxList.shift();
   $('killFx').style.display='block';
@@ -2310,7 +2315,7 @@ function kfxEnv(p,a,b,c,d){
 function drawLaurel(cx,X,Y,R,side,alpha){
   if(alpha<=0)return;
   cx.save();cx.globalAlpha=alpha;cx.strokeStyle='#fff';cx.fillStyle='#fff';
-  cx.shadowColor='rgba(255,255,255,.9)';cx.shadowBlur=7;
+  cx.shadowColor='rgba(255,255,255,.9)';cx.shadowBlur=5;
   const r=R*1.22;
   cx.beginPath();cx.arc(X,Y,r,side>0?-1.12:Math.PI-1.12,side>0?1.12:Math.PI+1.12);cx.lineWidth=2;cx.stroke();
   const N=7;
@@ -2332,7 +2337,7 @@ function drawKfxWheel(cx,X,Y,R,p){
   bg.addColorStop(0,'rgba(0,0,0,0.20)');bg.addColorStop(1,'rgba(0,0,0,0)');
   cx.fillStyle=bg;cx.fillRect(X-R*2.1,Y-R*2.1,R*4.2,R*4.2);cx.restore();
   cx.save();cx.globalCompositeOperation='lighter';
-  cx.strokeStyle='#fff';cx.fillStyle='#fff';cx.shadowColor='rgba(255,255,255,.95)';cx.shadowBlur=11;cx.lineCap='round';
+  cx.strokeStyle='#fff';cx.fillStyle='#fff';cx.shadowColor='rgba(255,255,255,.95)';cx.shadowBlur=8;cx.lineCap='round';
   const rayA=kfxEnv(p,0,0.10,0.30,0.45)*0.8+kfxEnv(p,0.30,0.38,0.52,0.62)*0.5;
   if(rayA>0){cx.globalAlpha=Math.min(1,rayA);cx.lineWidth=2;
     for(let i=0;i<4;i++){const a=Math.PI/4+i*Math.PI/2;
@@ -2350,7 +2355,7 @@ function drawKfxWheel(cx,X,Y,R,p){
   if(crossA>0&&p>0.5){
     const hLen=R*(p<0.82?1:Math.max(0,1-(p-0.82)/0.10));
     const vLen=R*(p<0.90?1:Math.max(0.06,1-(p-0.90)/0.10));
-    cx.globalAlpha=crossA;cx.lineWidth=5;cx.shadowBlur=13;
+    cx.globalAlpha=crossA;cx.lineWidth=5;cx.shadowBlur=9;
     if(hLen>R*0.02){cx.beginPath();cx.moveTo(X-hLen,Y);cx.lineTo(X+hLen,Y);cx.stroke();}
     cx.beginPath();cx.moveTo(X,Y-vLen);cx.lineTo(X,Y+vLen);cx.stroke();
   }
@@ -2370,7 +2375,7 @@ function drawKfxStar(cx,X,Y,R,p,jit){
   bg.addColorStop(0,'rgba(0,0,0,0.18)');bg.addColorStop(1,'rgba(0,0,0,0)');
   cx.fillStyle=bg;cx.fillRect(X-R*2,Y-R*2,R*4,R*4);cx.restore();
   cx.save();cx.globalCompositeOperation='lighter';
-  cx.strokeStyle='#fff';cx.fillStyle='#fff';cx.shadowColor='rgba(255,255,255,.95)';cx.shadowBlur=12;cx.lineCap='round';
+  cx.strokeStyle='#fff';cx.fillStyle='#fff';cx.shadowColor='rgba(255,255,255,.95)';cx.shadowBlur=9;cx.lineCap='round';
   const sA=kfxEnv(p,0,0.10,0.34,0.52);
   if(sA>0){
     const sc=(0.35+0.85*Math.min(1,p/0.30))*(p>0.4?1-(p-0.4)*0.8:1);
@@ -2402,7 +2407,7 @@ function drawKfxStar(cx,X,Y,R,p,jit){
 }
 const _kfv=new T.Vector3(),_kfd=new T.Vector3();
 function killFxTick(dt){
-  if(domState!==2&&kfxQueue.length){
+  if(domState===0&&kfxQueue.length){
     for(const q of kfxQueue)kfxList.push(q);
     kfxQueue.length=0;
     if(kfxList.length>24)kfxList.splice(0,kfxList.length-24);
@@ -2431,11 +2436,11 @@ function killFxTick(dt){
     _kfv.set(k.x,k.y,k.z).project(cam);
     if(_kfv.z>1)continue;
     const sx=(_kfv.x*0.5+0.5)*W,sy=(-_kfv.y*0.5+0.5)*H;
-    let R=0.58*H/(tanF*Math.max(0.6,dist));
-    R=Math.max(9,Math.min(H*0.22,R));
+    let R=0.42*H/(tanF*Math.max(0.6,dist));
+    R=Math.max(8,Math.min(H*0.17,R));
     const pad=R*3.3+26;
     kfxDirty.push([Math.max(0,sx-pad),Math.max(0,sy-pad),Math.min(W,sx+pad),Math.min(H,sy+pad)]);
-    cx.save();cx.globalAlpha=0.72;
+    cx.save();cx.globalAlpha=0.55;
     if(k.type===0)drawKfxWheel(cx,sx,sy,R,p);else drawKfxStar(cx,sx,sy,R,p,k.jit);
     cx.restore();
   }
@@ -2614,7 +2619,7 @@ gUni.sv.value.copy(sunVec).transformDirection(cam.matrixWorldInverse);gUni.sc.va
 if(hzN<120){dts.push(dt);if(++hzN===120){dts.sort((a,b)=>a-b);const m=1/dts[6];hzEst=[60,72,90,120,144,165].reduce((p,c)=>Math.abs(c-m)<Math.abs(p-m)?c:p);}}
 if(rays){rays.enabled=!!Q&&S.q>=3&&!!S.fx.rays&&!wxI;if(rays.enabled){rays.uniforms.tDepth.value=fxPass.rt.depthTexture;cam.updateMatrixWorld();cam.matrixWorldInverse.copy(cam.matrixWorld).invert();sdir.copy(sunVec).multiplyScalar(900).add(cam.position);sv2.copy(sdir).project(cam);cam.getWorldDirection(fvv);
 rays.uniforms.sp.value.set(sv2.x*.5+.5,sv2.y*.5+.5);rays.uniforms.k.value=(S.q>=4?0.6:0.4)*Math.min(1,Math.max(0,fvv.dot(sunVec))*3);}}if(((fc++)%(S.q<3?3:2))===0)renderer.shadowMap.needsUpdate=true;
-fAcc+=dt;fCnt++;if(fCnt>=110){const avg=fAcc/fCnt;fAcc=0;fCnt=0;if(S.tf){const tg=1/(S.tf>0?S.tf:hzEst);let nr=resA;if(avg>tg*1.18&&resA>0.8)nr=Math.max(0.8,resA-0.05);else if(avg<tg*0.82&&resA<1)nr=Math.min(1,resA+0.04);if(Math.abs(nr-resA)>0.001){resA=nr;fit();}}}
+fAcc+=dt;fCnt++;if(fCnt>=110){const avg=fAcc/fCnt;fAcc=0;fCnt=0;if(S.tf&&domState===0){const tg=1/(S.tf>0?S.tf:hzEst);let nr=resA;if(avg>tg*1.18&&resA>0.8)nr=Math.max(0.8,resA-0.05);else if(avg<tg*0.82&&resA<1)nr=Math.min(1,resA+0.04);if(Math.abs(nr-resA)>0.001){resA=nr;fit();}}}
 if(Q&&composer){try{
 if(finalPass){finalPass.uniforms.uSh.value=S.fx.sharp;finalPass.uniforms.uAA.value=S.fx.taa?0:1;}if(dofPass){dofPass.enabled=!!S.fx.dof;dofPass.uniforms.tDepth.value=fxPass.rt.depthTexture;dofPass.uniforms.uAp.value=0.55*S.fx.dofa;
 let fd2=focusS;if(world&&pb&&(fc%3===0)){fd2=60;try{cam.getWorldDirection(fvv);const o=cam.position;if(!_rayD)_rayD=new RAPIER.Ray({x:0,y:0,z:0},{x:0,y:0,z:-1});_rayD.origin.x=o.x+fvv.x*.5;_rayD.origin.y=o.y+fvv.y*.5;_rayD.origin.z=o.z+fvv.z*.5;_rayD.dir.x=fvv.x;_rayD.dir.y=fvv.y;_rayD.dir.z=fvv.z;const hh=world.castRay(_rayD,300,true);if(hh&&hh.collider.parent()!==pb)fd2=Math.max(4,Math.min(150,hh.toi+.5));}catch(e){}}
