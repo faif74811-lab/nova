@@ -59,7 +59,7 @@ body.touch #bdm{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.8</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="cross"></div>
 <div id="hint"></div>
@@ -475,7 +475,7 @@ gMat.onBeforeCompile=sh=>{sh.uniforms.uT=gUni.t;sh.uniforms.uP=gUni.p;sh.uniform
 sh.vertexShader='uniform float uT;uniform vec2 uP;uniform float uR;uniform vec4 uF;uniform float uDom;uniform vec2 uDomC;\n'+sh.vertexShader
 .replace('#include <begin_vertex>',`#include <begin_vertex>
 mat4 gim=instanceMatrix;vec2 gw=mod(instanceMatrix[3].xz-uP+uR*.5,uR)-uR*.5+uP;gim[3].xz=gw;gim[3].y=0.;
-float gd=length(gw-uP);transformed.y*=smoothstep(uF.x,uF.y,gd)*(1.-smoothstep(uF.z,uF.w,gd))*smoothstep(uDom-2.5,uDom+.5,length(gw-uDomC));
+float gd=length(gw-uP);transformed.y*=smoothstep(uF.x,uF.y,gd)*(1.-smoothstep(uF.z,uF.w,gd))*smoothstep(uDom+1.2,uDom+2.2,length(gw-uDomC));
 float gph=gw.x*.7+gw.y*.5,gb=position.y*position.y;
 transformed.x+=(sin(uT*1.7+gph)*.2+sin(uT*3.1+gph*2.)*.05)*gb;transformed.z+=cos(uT*1.3+gph)*.12*gb;`)
 .replace('#include <project_vertex>',`vec4 mvPosition=modelViewMatrix*(gim*vec4(transformed,1.0));gl_Position=projectionMatrix*mvPosition;
@@ -1116,7 +1116,7 @@ const hb=charHeadBone||charBones['head'];if(hb){hb.getWorldPosition(_ikT3);const
 const HR=HANDS.rh;if(HR&&HR.root&&HR.root.parent)charIKArm('R',HR.root);
 const HL=HANDS.lh;if(HL&&HL.root&&HL.root.parent)charIKArm('L',HL.root);
 }
-try{new T.GLTFLoader().load('character-rigged.glb',g=>{try{let sm=null;charBones={};g.scene.traverse(o=>{if(o.isSkinnedMesh)sm=o;if(o.isBone)charBones[o.name]=o;});if(!sm||!g.animations||!g.animations.length)throw 0;sm.castShadow=true;sm.receiveShadow=true;sm.frustumCulled=false;const wrap=new T.Group();wrap.scale.setScalar(1.8/1.191);wrap.add(g.scene);pBody.remove(ghostBody);pBody.add(wrap);const dk1=new T.Group(),dk2=new T.Group(),dk3=new T.Group(),dk4=new T.Group();pBody.userData.legL=dk1;pBody.userData.legR=dk2;pBody.userData.kneeL=dk3;pBody.userData.kneeR=dk4;{const bq={};for(const n in charBones)bq[n]=charBones[n].quaternion.clone();g.animations.forEach(c=>{const F=c.name==='walk'?{shin:.62,foot:.6}:c.name==='run'?{shin:.78,foot:.7}:null;if(!F)return;c.tracks.forEach(tr=>{if(!/\.quaternion$/.test(tr.name))return;const bn=tr.name.split('.')[0].replace('.',''),kd=bn.slice(0,4);if(kd!=='shin'&&kd!=='foot')return;const b0=bq[bn];if(!b0)return;const f=F[kd],q=new T.Quaternion(),tm=new T.Quaternion();for(let i=0;i<tr.times.length;i++){q.fromArray(tr.values,i*4);tm.copy(b0).slerp(q,f);tm.toArray(tr.values,i*4);}});});}charMix=new T.AnimationMixer(g.scene);g.animations.forEach(c=>{charActs[c.name]=charMix.clipAction(c);charActs[c.name].setLoop(T.LoopRepeat);});charHeadBone=charBones['head']||null;rhG.visible=false;lhG.visible=false;charRig=true;charOK=true;charSetAct('idle',1);}catch(e){}},undefined,()=>{});}catch(e){}
+try{new T.GLTFLoader().load('character-rigged.glb',g=>{try{let sm=null;charBones={};g.scene.traverse(o=>{if(o.isSkinnedMesh)sm=o;if(o.isBone)charBones[o.name]=o;});if(!sm||!g.animations||!g.animations.length)throw 0;sm.castShadow=true;sm.receiveShadow=true;sm.frustumCulled=false;const wrap=new T.Group();wrap.scale.setScalar(1.8/1.191);wrap.add(g.scene);pBody.remove(ghostBody);pBody.add(wrap);const dk1=new T.Group(),dk2=new T.Group(),dk3=new T.Group(),dk4=new T.Group();pBody.userData.legL=dk1;pBody.userData.legR=dk2;pBody.userData.kneeL=dk3;pBody.userData.kneeR=dk4;{const bq={};for(const n in charBones)bq[n]=charBones[n].quaternion.clone();g.animations.forEach(c=>{const F=c.name==='walk'?{shin:.62,foot:.6}:c.name==='run'?{shin:.78,foot:.7}:null;if(!F)return;c.tracks.forEach(tr=>{if(!/\.quaternion$/.test(tr.name))return;const bn=tr.name.split('.')[0].replace('.',''),kd=bn.slice(0,4);if(kd!=='shin'&&kd!=='foot')return;const b0=bq[bn];if(!b0)return;const f=F[kd],q=new T.Quaternion(),tm=new T.Quaternion();for(let i=0;i<tr.times.length;i++){q.fromArray(tr.values,i*4);tm.copy(b0).slerp(q,f);tm.toArray(tr.values,i*4);}});});}charMix=new T.AnimationMixer(g.scene);g.animations.forEach(c=>{charActs[c.name]=charMix.clipAction(c);charActs[c.name].setLoop(T.LoopRepeat);});charHeadBone=charBones['head']||null;rhG.visible=false;lhG.visible=false;charRig=true;charOK=true;charSetAct('idle',1);}catch(e){}},undefined,()=>{});}catch(e){}setTimeout(()=>{if(!charRig)pop('人物模型未加载成功');},12000);
 const STAT=[];
 
 // ---------- 输入 ----------
