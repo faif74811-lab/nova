@@ -696,7 +696,7 @@ else if(u==='bipod'){[-1,1].forEach(sg=>{A_('main',mB,cyg(.004,.075,8),sg*.016,-
 if(CS.magx==='ext')A_('mag',mP,bxg(.034,.06,.06),0,mbot-.028,mz0);else if(CS.magx==='fast')A_('mag',mR,bxg(.022,.014,.034),0,mbot-.012,mz0);}}
 function buildW(){
 for(const g of [gun,magG,boltG,rhG,lhG,brlG])for(let i=g.children.length-1;i>=0;i--){const c=g.children[i];if(c.userData.baked){g.remove(c);c.traverse(o=>{if(o.geometry)o.geometry.dispose();});}}
-for(const k in GI)GI[k]=[];boltG.rotation.set(0,0,0);brlG.rotation.set(0,0,0);magG.rotation.set(0,0,0);magG.position.set(0,0,0);boltG.position.x=0;boltG.position.y=0;brlG.position.x=0;
+for(const k in GI)GI[k]=[];rhG.position.set(0,0,0);rhG.rotation.set(0,0,0);boltG.rotation.set(0,0,0);brlG.rotation.set(0,0,0);magG.rotation.set(0,0,0);magG.position.set(0,0,0);boltG.position.x=0;boltG.position.y=0;brlG.position.x=0;
 const u=S.wc[CW.id]||(S.wc[CW.id]={sight:CW.sight,mz:CW.mz,mode:CW.modes[0],grip:'none',under:CW.under||'none',magx:'std'});
 CS.sight=u.sight;CS.mz=u.mz;CS.grip=u.grip||'none';CS.under=u.under||'none';CS.magx=u.magx||'std';CS.mode=CW.modes.includes(u.mode)?u.mode:CW.modes[0];CS.zoom=SZ[CS.sight];
 let rt=.0975,zEnd=-.65,r=.0088,zs=-.09,zr=.07,zf=-.515,bz=.085,lhz=-.34,lhr=.031,lhy=-.046,two=true,hz=-.34,hr=.031,mbot=-.208,mz0=-.108;
@@ -716,10 +716,11 @@ if(CW.knife){knifeHand(CW.knife);}else{const c=Math.cos(-.27),sn=Math.sin(-.27);
 if(two)mkHand('lh',-1,[new T3(0,0,1),new T3(0,-1,0),new T3(1,0,0)],new T3(-2*lhr,lhy,lhz),[[.2,.9,.9],[.2,1.25,1.2],[.2,1.3,1.2],[.2,1.3,1.25]],new T3(-.45,-.35,.82),.5);}
 lhG.visible=two;bakeG(gun,GI.main);bakeG(magG,GI.mag);bakeG(boltG,GI.bolt);bakeG(rhG,GI.rh);bakeG(lhG,GI.lh);bakeG(brlG,GI.brl);boltG.position.z=bz;brlG.position.z=bz;CW.bz=bz;}
 
-const skinTex=mkTex((x,w)=>{x.fillStyle='#c48a72';x.fillRect(0,0,w,w);for(let i=0;i<26000;i++){const g=140+Math.random()*70|0;x.fillStyle='rgba('+(g+40)+','+(g-18)+','+(g-52)+','+(0.05+Math.random()*0.08)+')';x.fillRect(Math.random()*w,Math.random()*w,1.6,1.6);}for(let i=0;i<260;i++){x.strokeStyle='rgba(120,70,50,'+(0.03+Math.random()*0.05)+')';x.lineWidth=0.8+Math.random();x.beginPath();const px=Math.random()*w,py=Math.random()*w;x.moveTo(px,py);x.lineTo(px+(Math.random()-0.5)*36,py+(Math.random()-0.5)*36);x.stroke();}},1,true,1024);
-const skinH=PBR({map:skinTex,normalMap:nmS(skinTex,0.8),roughness:0.55,metalness:0});skinH.envMapIntensity=0.7;skinH.normalScale=new T.Vector2(0.5,0.5);
-const skinCrease=PBR({color:0x9c6650,roughness:0.7,metalness:0});
-const nailH=PBR({color:0xf2d5c9,roughness:0.3,metalness:0});nailH.envMapIntensity=1.1;
+const skinTex=mkTex((x,w)=>{x.fillStyle='#c48a72';x.fillRect(0,0,w,w);for(let i=0;i<110;i++){const px=Math.random()*w,py=Math.random()*w,r=30+Math.random()*110,g=x.createRadialGradient(px,py,0,px,py,r);const lt=Math.random()<0.5;g.addColorStop(0,lt?'rgba(226,164,128,0.07)':'rgba(150,96,70,0.07)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,7);x.fill();}for(let i=0;i<17000;i++){const g=140+Math.random()*70|0;x.fillStyle='rgba('+(g+40)+','+(g-18)+','+(g-52)+','+(0.03+Math.random()*0.05)+')';x.fillRect(Math.random()*w,Math.random()*w,1.5,1.5);}for(let i=0;i<200;i++){x.strokeStyle='rgba(120,70,50,'+(0.02+Math.random()*0.04)+')';x.lineWidth=0.8+Math.random();x.beginPath();const px=Math.random()*w,py=Math.random()*w;x.moveTo(px,py);x.lineTo(px+(Math.random()-0.5)*36,py+(Math.random()-0.5)*36);x.stroke();}},1,true,1024);
+const skinH=PBR({map:skinTex,normalMap:nmS(skinTex,0.8),roughness:0.5,metalness:0});skinH.envMapIntensity=0.85;skinH.normalScale=new T.Vector2(0.5,0.5);
+const skinCrease=PBR({color:0x8f5a44,roughness:0.7,metalness:0});
+const skinKnuckle=PBR({color:0xb87a5e,roughness:0.62,metalness:0});
+const nailH=PBR({color:0xf2d5c9,roughness:0.22,metalness:0});nailH.envMapIntensity=1.35;
 const sphH=new T.SphereGeometry(1,18,14);
 const HANDS={};
 function mkHand(grp,th,bas,org,Ac,fdir,flen){
@@ -735,14 +736,14 @@ ell(0,0,0,.036,.013,.046,skinH);ell(0,.011,.004,.03,.009,.04,skinH);ell(0,-.002,
 for(let f=0;f<4;f++){
 let parent=root;const js=[];let r=R0[f];
 const base=new T.Group();base.position.set(xs[f]*th,0,.042);root.add(base);
-const bs=new T.Mesh(sphH,skinH);bs.scale.setScalar(r);base.add(bs);parent=base;
+const bs=new T.Mesh(sphH,skinKnuckle);bs.scale.setScalar(r);base.add(bs);parent=base;
 for(let k=0;k<3;k++){
 const jg=new T.Group();if(k>0)jg.position.set(0,0,Lf[f][k-1]);jg.rotation.x=Ac[f][k];parent.add(jg);js.push(jg);
 const r1=r*(k===2?.82:.9),L=Lf[f][k];
 const cm=new T.Mesh(new T.CylinderGeometry(r1,r,L,14).rotateX(Math.PI/2),skinH);cm.position.z=L/2;jg.add(cm);
-const jsph=new T.Mesh(sphH,skinH);jsph.position.z=L;jsph.scale.setScalar(r1);jg.add(jsph);
-const ring=new T.Mesh(new T.TorusGeometry(r1-0.0004,0.0009,6,20),skinCrease);ring.position.z=L;jg.add(ring);
-if(k===2){const nm2=new T.Mesh(sphH,nailH);nm2.position.set(0,r1*0.7,L*0.68);nm2.scale.set(0.0058,0.0021,0.0082);jg.add(nm2);}
+const jsph=new T.Mesh(sphH,skinKnuckle);jsph.position.z=L;jsph.scale.setScalar(r1);jg.add(jsph);
+const ring=new T.Mesh(new T.TorusGeometry(r1-0.0004,0.0009,6,20),skinCrease);ring.position.z=L;jg.add(ring);const ring2=new T.Mesh(new T.TorusGeometry(r1-0.0004,0.0006,6,20),skinCrease);ring2.position.z=L-0.0017;jg.add(ring2);
+if(k===2){const nm2=new T.Mesh(sphH,nailH);nm2.position.set(0,r1*0.7,L*0.68);nm2.scale.set(0.0064,0.0022,0.0092);jg.add(nm2);}
 parent=jg;r=r1;
 }
 H.joints.push(js);
@@ -928,10 +929,11 @@ for(const c of G.children){if(!c.userData.baked)continue;c.quaternion.copy(Q);c.
 }
 function spinReset(){
 for(const G of [gun,boltG,brlG,magG])for(const c of G.children){if(!c.userData.baked)continue;c.quaternion.identity();c.position.set(0,0,0);}
+rhG.position.set(0,0,0);rhG.rotation.set(0,0,0);
 }
 function spinHand(on){
-if(on)handPose('rh',[new T3(0,0,1),new T3(1,0,0),new T3(0,1,0)],new T3(.012,-.142,-.0195),[[.06,.08,.06],[.25,1.15,1.1],[.3,1.25,1.15],[.35,1.2,1.1]],0.16);
-else{const c=Math.cos(-.27),sn=Math.sin(-.27);handPose('rh',[new T3(0,c,sn),new T3(1,0,0),new T3(0,sn,-c)],new T3(.03,-.075,.135),[[.2,.45,.4],[.1,1.5,1.3],[.1,1.5,1.3],[.1,1.5,1.3]],0.14);}
+if(on)handPose('rh',[new T3(0,0,1),new T3(1,0,0),new T3(0,1,0)],new T3(.012,-.142,-.0195),[[.06,.08,.06],[.25,1.15,1.1],[.3,1.25,1.15],[.35,1.2,1.1]],0.23);
+else{const c=Math.cos(-.27),sn=Math.sin(-.27);handPose('rh',[new T3(0,c,sn),new T3(1,0,0),new T3(0,sn,-c)],new T3(.03,-.075,.135),[[.2,.45,.4],[.1,1.5,1.3],[.1,1.5,1.3],[.1,1.5,1.3]],0.22);}
 }
 function stepSpin(dt){
 if(spinT<0)return;
@@ -939,10 +941,12 @@ if(CW.knife){spinT=-1;spinReset();return;}
 spinT+=dt/(spinKind===1?0.95:0.62);const t=Math.min(1,spinT),ss=t*t*(3-2*t),env=Math.sin(Math.PI*t);
 if(spinKind===0){_se.set(2*Math.PI*ss,0,-0.22*env,'XYZ');_sq.setFromEuler(_se);spinSet(_sq,-0.03*env);}
 else{
-if(t>=0.10&&!spinHandOn){spinHandOn=true;spinHand(true);}
-if(t>=0.85&&spinHandOn){spinHandOn=false;spinHand(false);}
+if(t>=0.06&&!spinHandOn){spinHandOn=true;spinHand(true);}
+if(t>=0.70&&spinHandOn){spinHandOn=false;spinHand(false);}
 const rho=1.45*_s01((t-0.06)/0.24)*(1-_s01((t-0.72)/0.20)),th=-2*Math.PI*_s01((t-0.22)/0.56);
 _se.set(0.10*env,th,rho,'YXZ');_sq.setFromEuler(_se);spinSet(_sq,0.012*env);
+const HH=HANDS.rh;if(HH&&HH.joints.length===4){const w=Math.sin(th);HH.joints[0][0].rotation.x=HH.ac[0][0]+w*0.05;HH.joints[0][1].rotation.x=HH.ac[0][1]+w*0.04;}
+rhG.position.y=Math.sin(th*2)*0.0018;rhG.rotation.z=Math.sin(th)*0.035;
 }
 if(t>=1){spinT=-1;if(spinHandOn){spinHandOn=false;spinHand(false);}spinReset();}
 }
