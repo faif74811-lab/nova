@@ -82,7 +82,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.36</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.37</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="cross"></div>
 <div id="hint"></div>
@@ -1506,7 +1506,7 @@ function stepMeltdown(dt){
 
 try{new T.GLTFLoader().load('character-rigged.glb',g=>{try{let sm=null;charBones={};g.scene.traverse(o=>{if(o.isSkinnedMesh)sm=o;if(o.isBone)charBones[o.name]=o;});;charFing={R:{},L:{}};charCurlCur={R:{},L:{}};
 for(const _s of ['R','L']){for(const _f of ['thumb','index','middle','ring','pinky']){const _bs=[];for(let _i=1;_i<=3;_i++){const _bn=charBones[_f+_i+'.'+_s]||charBones[_f+_i+_s];if(_bn){_bn.userData.fbq=_bn.quaternion.clone();_bs.push(_bn);}else _bs.push(null);}if(_bs.some(x=>x)){charFing[_s][_f]=_bs;charCurlCur[_s][_f]=[0,0,0];}}}
-if(!Object.keys(charFing.R).length&&!Object.keys(charFing.L).length)charFing=null;if(!sm||!g.animations||!g.animations.length)throw 0;sm.castShadow=true;sm.receiveShadow=true;sm.frustumCulled=false;const wrap=new T.Group();wrap.scale.setScalar(1.8/1.191);wrap.add(g.scene);pBody.remove(ghostBody);pBody.add(wrap);const dk1=new T.Group(),dk2=new T.Group(),dk3=new T.Group(),dk4=new T.Group();pBody.userData.legL=dk1;pBody.userData.legR=dk2;pBody.userData.kneeL=dk3;pBody.userData.kneeR=dk4;{const bq={};for(const n in charBones)bq[n]=charBones[n].quaternion.clone();const LF={thigh:{x:.9,yz:.15},shin:{x:.5,yz:.15},foot:{x:.5,yz:.2}};g.animations.forEach(c=>{c.tracks.forEach(tr=>{if(!/\.quaternion$/.test(tr.name))return;const bn=tr.name.split('.')[0].replace('.',''),f=LF[bn.indexOf('thigh')===0?'thigh':bn.slice(0,4)];if(!f)return;const b0=bq[bn];if(!b0)return;const qi=b0.clone().invert(),q=new T.Quaternion(),e=new T.Euler();for(let i=0;i<tr.times.length;i++){q.fromArray(tr.values,i*4);q.premultiply(qi);e.setFromQuaternion(q,'XYZ');e.x*=f.x;e.y*=f.yz;e.z*=f.yz;q.setFromEuler(e);q.premultiply(b0);q.toArray(tr.values,i*4);}});});}charMix=new T.AnimationMixer(g.scene);g.animations.forEach(c=>{charActs[c.name]=charMix.clipAction(c);charActs[c.name].setLoop(T.LoopRepeat);});charHeadBone=charBones['head']||null;charMeshEl=sm;if(sm.material){const _an=Math.min(8,renderer.capabilities.getMaxAnisotropy());['map','normalMap','roughnessMap','metalnessMap','emissiveMap'].forEach(k=>{const tx=sm.material[k];if(tx){tx.anisotropy=_an;tx.needsUpdate=true;}});}rhG.visible=false;lhG.visible=false;charRig=true;charOK=true;charSetAct('idle',1);charClips=g.animations;charSrcScene=g.scene;applyBots();}catch(e){}},undefined,()=>{});}catch(e){}setTimeout(()=>{if(!charRig)pop('人物模型未加载成功');},12000);
+if(!Object.keys(charFing.R).length&&!Object.keys(charFing.L).length)charFing=null;if(!sm||!g.animations||!g.animations.length)throw 0;sm.castShadow=true;sm.receiveShadow=true;sm.frustumCulled=false;const wrap=new T.Group();wrap.scale.setScalar(1.8/1.191);wrap.add(g.scene);pBody.remove(ghostBody);pBody.add(wrap);const dk1=new T.Group(),dk2=new T.Group(),dk3=new T.Group(),dk4=new T.Group();pBody.userData.legL=dk1;pBody.userData.legR=dk2;pBody.userData.kneeL=dk3;pBody.userData.kneeR=dk4;{const bq={};for(const n in charBones)bq[n]=charBones[n].quaternion.clone();const LF={thigh:{x:.9,yz:.15},shin:{x:.5,yz:.15},foot:{x:.5,yz:.2}};g.animations.forEach(c=>{c.tracks.forEach(tr=>{if(!/\.quaternion$/.test(tr.name))return;const bn=tr.name.split('.')[0].replace('.',''),f=LF[bn.indexOf('thigh')===0?'thigh':bn.slice(0,4)];if(!f)return;const b0=bq[bn];if(!b0)return;const qi=b0.clone().invert(),q=new T.Quaternion(),e=new T.Euler();for(let i=0;i<tr.times.length;i++){q.fromArray(tr.values,i*4);q.premultiply(qi);e.setFromQuaternion(q,'XYZ');e.x*=f.x;e.y*=f.yz;e.z*=f.yz;q.setFromEuler(e);q.premultiply(b0);q.toArray(tr.values,i*4);}});});}charMix=new T.AnimationMixer(g.scene);g.animations.forEach(c=>{charActs[c.name]=charMix.clipAction(c);charActs[c.name].setLoop(T.LoopRepeat);});charHeadBone=charBones['head']||null;charMeshEl=sm;if(sm.material){const _an=Math.min(8,renderer.capabilities.getMaxAnisotropy());['map','normalMap','roughnessMap','metalnessMap','emissiveMap'].forEach(k=>{const tx=sm.material[k];if(tx){tx.anisotropy=_an;tx.needsUpdate=true;}});}rhG.visible=false;lhG.visible=false;charRig=true;charOK=true;charSetAct('idle',1);charClips=g.animations;charSrcScene=g.scene;applyBots();loadLods();}catch(e){}},undefined,()=>{});}catch(e){}setTimeout(()=>{if(!charRig)pop('人物模型未加载成功');},12000);
 const STAT=[];
 
 // ---------- 输入 ----------
@@ -2136,32 +2136,92 @@ function drawBotBar(bt){
   bt.barTex.needsUpdate=true;
 }
 function botSetAct(bt,n,ts){
+  if(bt.rigs&&bt.visRig){
+    let any=false;
+    const list=(bt.shadowRig&&bt.shadowRig!==bt.visRig)?[bt.visRig,bt.shadowRig]:[bt.visRig];
+    for(const r of list){const nx=r.acts[n];if(!nx)continue;any=true;
+      if(bt.cur===n){nx.setEffectiveTimeScale(ts||1);continue;}
+      if(bt.cur&&r.acts[bt.cur])r.acts[bt.cur].fadeOut(0.22);
+      nx.reset();nx.setEffectiveTimeScale(ts||1);nx.setEffectiveWeight(1);nx.fadeIn(0.22);nx.play();}
+    if(any)bt.cur=n;
+    bt.acts=bt.visRig.acts;bt.mix=bt.visRig.mix;
+    return;
+  }
   const nx=bt.acts[n];if(!nx)return;
   if(bt.cur===n){nx.setEffectiveTimeScale(ts||1);return;}
   if(bt.cur&&bt.acts[bt.cur])bt.acts[bt.cur].fadeOut(0.22);
   nx.reset();nx.setEffectiveTimeScale(ts||1);nx.setEffectiveWeight(1);nx.fadeIn(0.22);nx.play();bt.cur=n;
 }
+
+// ---------- 人机 LOD：按距离切换模型档位，阴影用低一档 ----------
+const lodSrc=[null,null,null];let lodStarted=false;
+const lodShadowMat=new T.MeshBasicMaterial({colorWrite:false,depthWrite:false});
+function lodShadowsOn(){try{return !!(renderer.shadowMap.enabled&&sun.castShadow);}catch(e){return false;}}
+function loadLods(){
+  if(lodStarted)return;lodStarted=true;
+  ['character-lod1.glb','character-lod2.glb','character-lod3.glb'].forEach((f,i)=>{
+    try{new T.GLTFLoader().load(f,g=>{lodSrc[i]=g.scene;refreshBotLods();},undefined,()=>{});}catch(e){}
+  });
+}
+function refreshBotLods(){
+  for(const bt of bots){if(!bt.grp)continue;const oldVis=bt.visRig;buildBotRigs(bt);if(oldVis){syncActsTo(oldVis,bt.visRig);if(bt.shadowRig&&bt.shadowRig!==bt.visRig)syncActsTo(oldVis,bt.shadowRig);}}
+}
+function syncActsTo(fromRig,toRig){
+  if(!fromRig||!toRig||fromRig===toRig)return;
+  for(const n in toRig.acts){const a=toRig.acts[n],o=fromRig.acts[n];if(!o)continue;
+    if(o.isRunning()){a.play();a.time=o.time;try{a.setEffectiveWeight(o.getEffectiveWeight());a.setEffectiveTimeScale(o.getEffectiveTimeScale());}catch(e){}}
+    else a.stop();}
+}
+function buildBotRigs(bt){
+  const grp=bt.grp;if(!grp)return;
+  if(bt.rigs)for(const r of bt.rigs){if(r&&r.wrap)grp.remove(r.wrap);}
+  bt.rigs=[];bt.visRig=null;bt.shadowRig=null;bt.tier=-1;
+  for(let i=0;i<3;i++){
+    const src=lodSrc[i]||charSrcScene;
+    const rig=cloneRig(src);
+    const wrap=new T.Group();wrap.scale.setScalar(1.8/1.191);wrap.add(rig);grp.add(wrap);
+    let mesh=null;rig.traverse(o=>{if(o.isSkinnedMesh&&!mesh)mesh=o;});
+    if(mesh){mesh.receiveShadow=true;mesh.userData.mat0=mesh.material;}
+    const mix=new T.AnimationMixer(rig);const acts={};
+    for(const c of charClips){const ac=mix.clipAction(c);ac.setLoop(T.LoopRepeat);acts[c.name]=ac;}
+    bt.rigs.push({wrap:wrap,mix:mix,acts:acts,mesh:mesh});
+  }
+  const dx=grp.position.x-cam.position.x,dz=grp.position.z-cam.position.z,d=Math.sqrt(dx*dx+dz*dz);
+  botSetTier(bt,d<6?0:(d<=20?1:2));
+  const cur=bt.cur||'idle';
+  for(const r of [bt.visRig,bt.shadowRig]){if(!r)continue;const a=r.acts[cur];if(a){a.reset();a.setEffectiveWeight(1);a.play();}}
+  bt.cur=cur;bt.acts=bt.visRig.acts;bt.mix=bt.visRig.mix;
+}
+function botSetTier(bt,tier){
+  if(!bt.rigs)return;
+  const oldVis=bt.visRig;
+  bt.tier=tier;
+  const vis=bt.rigs[tier],sh=bt.rigs[Math.min(tier+1,2)];
+  bt.visRig=vis;bt.shadowRig=sh;
+  for(let i=0;i<3;i++){const r=bt.rigs[i];if(!r)continue;
+    if(r===vis&&r===sh){r.wrap.visible=true;if(r.mesh){r.mesh.castShadow=true;if(r.mesh.userData.mat0)r.mesh.material=r.mesh.userData.mat0;}}
+    else if(r===vis){r.wrap.visible=true;if(r.mesh){r.mesh.castShadow=false;if(r.mesh.userData.mat0)r.mesh.material=r.mesh.userData.mat0;}}
+    else if(r===sh){r.wrap.visible=lodShadowsOn();if(r.mesh){r.mesh.castShadow=true;r.mesh.material=lodShadowMat;}}
+    else r.wrap.visible=false;}
+  syncActsTo(oldVis,vis);if(sh!==vis)syncActsTo(oldVis,sh);
+  bt.acts=vis.acts;bt.mix=vis.mix;
+}
+
 function spawnBot(){
   const a=Math.random()*Math.PI*2,r=9+Math.random()*26;
   spawnBotAt(Math.sin(a)*r,Math.cos(a)*r,Math.random()*Math.PI*2);
 }
 function spawnBotAt(px,pz,face){
   if(!charSrcScene||!charClips)return;
-  const rig=cloneRig(charSrcScene);
-  const wrap=new T.Group();wrap.scale.setScalar(1.8/1.191);wrap.add(rig);
-  const grp=new T.Group();grp.add(wrap);
+  const grp=new T.Group();
   grp.position.set(px,0,pz);
   grp.rotation.y=face;
   scene.add(grp);
-  const mix=new T.AnimationMixer(rig);
-  const acts={};
-  for(const c of charClips){const ac=mix.clipAction(c);ac.setLoop(T.LoopRepeat);acts[c.name]=ac;}
   const cv=document.createElement('canvas');cv.width=128;cv.height=18;
   const tex=new T.CanvasTexture(cv);
   const spr=new T.Sprite(new T.SpriteMaterial({map:tex,transparent:true}));
   spr.scale.set(1.15,0.16,1);spr.position.y=2.02;grp.add(spr);
-  const bt={bot:true,grp:grp,g:grp,x:0,z:0,h:1.3,s:0,mix:mix,acts:acts,cur:'',hp:BOT_HP,maxHp:BOT_HP,dead:false,deadT:0,wp:null,waitT:Math.random()*1.5,face:grp.rotation.y,bar:spr,barCtx:cv.getContext('2d'),barTex:tex,body:null,col:null};
-  if(acts.idle){acts.idle.reset();acts.idle.setEffectiveWeight(1);acts.idle.play();bt.cur='idle';}
+  const bt={bot:true,grp:grp,g:grp,x:0,z:0,h:1.3,s:0,mix:null,acts:{},cur:'idle',hp:BOT_HP,maxHp:BOT_HP,dead:false,deadT:0,wp:null,waitT:Math.random()*1.5,face:grp.rotation.y,bar:spr,barCtx:cv.getContext('2d'),barTex:tex,body:null,col:null,rigs:null,visRig:null,shadowRig:null,tier:-1,lodT:Math.random()*0.2};buildBotRigs(bt);
   if(world){bt.body=world.createRigidBody(RAPIER.RigidBodyDesc.kinematicPositionBased().setTranslation(grp.position.x,0.9,grp.position.z));
     bt.col=world.createCollider(CD().capsule(0.55,0.35),bt.body);tmap.set(bt.col.handle,bt);}
   bt.id=++botSeq;bt.mp=mpMax();bots.push(bt);drawBotBar(bt);
@@ -2188,6 +2248,11 @@ function stepBots(dt){
     const p=bt.grp.position;
     bt.x=p.x;bt.z=p.z;bt.s=bt.dead?1:0;
     bt.mp=Math.min(mpMax(),(bt.mp==null?mpMax():bt.mp)+mpReg()*dt);
+    bt.lodT=(bt.lodT||0)+dt;
+    if(bt.rigs&&bt.lodT>0.2){bt.lodT=0;const dx=p.x-cam.position.x,dz=p.z-cam.position.z,d=Math.sqrt(dx*dx+dz*dz);let t=bt.tier;
+      if(t===0&&d>7)t=1;else if(t===1&&d>21)t=2;else if(t===2&&d<19)t=1;else if(t===1&&d<5)t=0;
+      if(t!==bt.tier)botSetTier(bt,t);
+      if(bt.shadowRig&&bt.shadowRig!==bt.visRig)bt.shadowRig.wrap.visible=lodShadowsOn();}
     if(bt.dead){
       bt.deadT+=dt;
       const k=Math.min(1,bt.deadT/0.35),e=k*k*(3-2*k);
@@ -2199,7 +2264,7 @@ function stepBots(dt){
         if(bt.body)bt.body.setTranslation({x:p.x,y:0.9,z:p.z},true);
         drawBotBar(bt);botSetAct(bt,'idle',1);
       }
-      bt.mix.update(dt);continue;
+      bt.mix.update(dt);if(bt.shadowRig&&bt.shadowRig!==bt.visRig)bt.shadowRig.mix.update(dt);continue;
     }
     let f=(teState===2)?0:(bt.id===domCasterBody?1:domFrz(p.x,p.z));
     if(bt.stunT>0){bt.stunT-=dt;f=0;}
@@ -2222,7 +2287,7 @@ function stepBots(dt){
     }
     if(moving)botSetAct(bt,BOT_MV===2?'run':'walk',BOT_MV===2?spd/5.6:spd/2.6);
     else botSetAct(bt,'idle',1);
-    bt.mix.update(fdt);
+    bt.mix.update(fdt);if(bt.shadowRig&&bt.shadowRig!==bt.visRig)bt.shadowRig.mix.update(fdt);
     if(bt.body)bt.body.setNextKinematicTranslation({x:p.x,y:0.9,z:p.z});
   }
 }
