@@ -82,7 +82,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.51</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.52</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -2398,8 +2398,9 @@ function stepBots(dt){
     bt.domT=(bt.domT||0)-dt;
     if(BOT_DOM&&domState===0&&!bt.dead&&(bt.meltT||0)<=0&&(bt.stunT||0)<=0&&bt.mp>=50&&bt.domT<=0){
       bt.domT=0.7;
+      bt.castLog=(bt.castLog||[]).filter(t=>gTime-t<60);
       const _ddx=cam.position.x-p.x,_ddz=cam.position.z-p.z;
-      if(_ddx*_ddx+_ddz*_ddz<4900&&Math.random()<0.3){bt.mp-=50;bt.domT=25;openDomainNowAt(p.x,p.z,bt.id,Math.sin(bt.face),Math.cos(bt.face),false);}
+      if(_ddx*_ddx+_ddz*_ddz<4900&&bt.castLog.length<2&&Math.random()<0.3){bt.mp-=50;bt.domT=25;bt.castLog.push(gTime);openDomainNowAt(p.x,p.z,bt.id,Math.sin(bt.face),Math.cos(bt.face),false);}
     }
     bt.lodT=(bt.lodT||0)+dt;if(bt.lameT>0)bt.lameT-=dt;
     if(bt.rigs&&bt.lodT>0.2){bt.lodT=0;const dx=p.x-cam.position.x,dz=p.z-cam.position.z,d=Math.sqrt(dx*dx+dz*dz);let t=bt.tier;
