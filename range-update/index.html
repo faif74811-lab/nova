@@ -82,7 +82,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.48</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.49</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="cross"></div>
 <div id="hint"></div>
@@ -167,7 +167,7 @@ body.touch #bheal{display:flex}
 <label>靶子回正时间<select id="trt"><option value="1">1 秒</option><option value="2">2 秒</option><option value="3">3 秒（默认）</option><option value="5">5 秒</option><option value="8">8 秒</option><option value="12">12 秒</option><option value="20">20 秒</option><option value="30">30 秒</option><option value="60">60 秒</option></select></label>
 <label>靶子移动<select id="tmv"><option value="0">关</option><option value="1">左右平移</option><option value="2">上下平移</option></select></label>
 <label>靶子移动速度<input id="tsp" type="range" min="0.2" max="3" step="0.1" value="1"></label> <label>靶子总开关<select id="tgtoff"><option value="0">开</option><option value="1">关</option></select></label> <label>人机数量<input id="botn" type="number" min="0" max="8" step="1" value="3"></label> <label>人机血量<input id="bothp" type="number" min="1" max="999" step="10" value="100"></label> <label>人机移动<select id="botmv"><option value="0">静止</option><option value="1">走路</option><option value="2">奔跑</option></select></label> <label>人机速度<input id="botsp" type="range" min="0.5" max="2" step="0.1" value="1"></label> <label>人机开火<select id="botgun"><option value="0">关</option><option value="1">开</option></select></label> <label>人机识别距离<input id="botrng" type="number" min="10" max="300" step="10" value="120"></label> <label>人机枪法<input id="botacc" type="range" min="0" max="100" step="5" value="60"></label> <label>人机单发伤害<input id="botdmg" type="number" min="1" max="50" step="1" value="10"></label> <label>人机开领域<select id="botdom"><option value="0">关</option><option value="1">开</option></select></label> <label>蓝量上限<input id="mpmax" type="number" min="1" max="999" step="1"></label> <label>蓝量回复/秒<input id="mpreg" type="number" min="0" max="50" step="1"></label>
-<label>开火自瞄<select id="absw"><option value="1">开</option><option value="0">关</option></select></label>
+<label>开火自瞄<select id="absw"><option value="1">开</option><option value="0">关</option></select></label> <label>辅助瞄准<select id="aasw"><option value="1">开</option><option value="0">关</option></select></label>
 <label>自瞄速度<input type="range" id="absp" min="8" max="80" step="1"><b id="abspv"></b></label>
 <label>锁定范围（度）<input type="range" id="abfv" min="15" max="180" step="5"><b id="abfvv"></b></label>
 <h3 style="margin-top:14px">按键绑定（键盘）</h3><div id="kb"></div><div class="row"><button class="b" id="kbr">恢复默认按键</button></div>
@@ -2577,9 +2577,6 @@ function sndSD(){if(!aOK())return;const t=AC.currentTime;tn(t,0.4,1180,1180,0.5,
 function castSimpleDomain(){
   if(dead||teState===2)return;
   if(sdActive()||gTime<sdCDUntil)return;
-  if(domState===0||curBodyId===domCasterBody||!pb){pop('简易领域只能在敌人领域内使用');return;}
-  const t0=pb.translation();const dx=t0.x-domCX,dz=t0.z-domCZ;
-  if(dx*dx+dz*dz>=domR*domR||gTime-domCastClock<=1.5){pop('简易领域只能在敌人领域内使用');return;}
   if(MP<25){pop('蓝量不足');return;}
   MP-=25;updMPBar();sdBody=curBodyId;sdUntil=gTime+6;sdCDUntil=gTime+20;sdBtnSec=-1;
   sndSD();pop('简易领域');
@@ -2599,9 +2596,7 @@ function stepSD(dt){
   else{
     if(sdBtnSec!==-1){sdBtnSec=-1;b.textContent='简易';}
     b.classList.remove('on');
-    let rdy=false;
-    if(domState!==0&&curBodyId!==domCasterBody&&pb&&gTime-domCastClock>1.5){const t0=pb.translation();const dx=t0.x-domCX,dz=t0.z-domCZ;rdy=(dx*dx+dz*dz<domR*domR);}
-    b.style.boxShadow=rdy?'0 0 14px rgba(140,200,255,.6)':'';
+    b.style.boxShadow='';
   }
 }
 function stepVoid(dt){
@@ -2989,6 +2984,39 @@ let AIM_ON=(S.ab==null?true:+S.ab!==0);
 {const el=$('absw');if(el){el.value=AIM_ON?'1':'0';el.addEventListener('change',()=>{AIM_ON=el.value!=='0';S.ab=AIM_ON?1:0;save();});}}
 let AIM_SPD=(S.absp==null?55:+S.absp), AIM_FOV=(S.abfv==null?120:+S.abfv);
 let aimHold=0,lookActT=-9,_rayA=null,aimLock=null,aimLockOcc=0,aimLockOn=false;
+let AAS_ON=(S.aas==null?true:+S.aas!==0);
+{const el=$('aasw');if(el){el.value=AAS_ON?'1':'0';el.addEventListener('change',()=>{AAS_ON=el.value!=='0';S.aas=AAS_ON?1:0;save();});}}
+function stepAimAssist(dt){
+  if(!AAS_ON||aimLockOn||CW.knife||dead||voidPen)return;
+  if(!(firing||adsT>0.3))return;
+  const fx=-Math.sin(yaw)*Math.cos(pitch),fy=Math.sin(pitch),fz=-Math.cos(yaw)*Math.cos(pitch);
+  let bo=null,bang=0.175,bdx=0,bdy=0,bdz=0,bdl=0;
+  const scan=(ox,oy,oz,o)=>{
+    const dx=ox-cam.position.x,dy=oy-cam.position.y,dz=oz-cam.position.z;
+    const dl=Math.hypot(dx,dy,dz);if(dl<1.2||dl>60)return;
+    const dot=(dx*fx+dy*fy+dz*fz)/dl;if(dot<0.9848)return;
+    const ang=Math.acos(Math.min(1,dot));
+    if(ang<bang){bang=ang;bo=o;bdx=dx;bdy=dy;bdz=dz;bdl=dl;}
+  };
+  for(const o of targets){if(o.s||o.off)continue;scan(o.x,o.h,o.z,o);}
+  for(const bt of bots){if(bt.dead)continue;const p=bt.grp.position;scan(p.x,p.y+1.15,p.z,bt);}
+  if(!bo)return;
+  if(world){
+    if(!_rayA)_rayA=new RAPIER.Ray({x:0,y:0,z:0},{x:0,y:0,z:-1});
+    _rayA.origin.x=cam.position.x;_rayA.origin.y=cam.position.y;_rayA.origin.z=cam.position.z;
+    _rayA.dir.x=bdx/bdl;_rayA.dir.y=bdy/bdl;_rayA.dir.z=bdz/bdl;
+    const hit=world.castRay(_rayA,bdl-0.05,true,undefined,undefined,undefined,pb);
+    if(hit&&tmap.get(hit.collider.handle)!==bo)return;
+  }
+  const tYaw=Math.atan2(-bdx,-bdz),tPitch=Math.atan2(bdy,Math.hypot(bdx,bdz));
+  let dyaw=tYaw-yaw;while(dyaw>Math.PI)dyaw-=Math.PI*2;while(dyaw<-Math.PI)dyaw+=Math.PI*2;
+  const dpit=tPitch-pitch;
+  const w=1-bang/0.175;
+  const capY=0.22*(0.35+0.65*w)*(dt||0.016),capP=0.17*(0.35+0.65*w)*(dt||0.016);
+  yaw+=Math.max(-capY,Math.min(capY,dyaw));
+  pitch+=Math.max(-capP,Math.min(capP,dpit));
+  pitch=Math.max(-1.45,Math.min(1.45,pitch));
+}
 {const e1=$('absp'),e2=$('abfv');if(e1){e1.value=AIM_SPD;$('abspv').textContent=AIM_SPD;e1.addEventListener('input',()=>{AIM_SPD=+e1.value;$('abspv').textContent=AIM_SPD;S.absp=AIM_SPD;save();});}if(e2){e2.value=AIM_FOV;$('abfvv').textContent=AIM_FOV;e2.addEventListener('input',()=>{AIM_FOV=+e2.value;$('abfvv').textContent=AIM_FOV;S.abfv=AIM_FOV;save();});}}
 
 let espTgt=null,espToi=0,espCrowd=1;
@@ -3327,7 +3355,7 @@ phase+=dt*hs*1.9;const bob=grounded?Math.sin(phase)*0.035*Math.min(1,hs/5)*(1-ey
 if(AC){const sn=Math.floor(phase/Math.PI);if(sn!==lastStep){lastStep=sn;if(grounded&&hs>1.2&&slideT<=0)sndStep(hs>6.5);}
 if(grounded&&!wasG){sndLand(slideT>0);if(fallV<-9)dmgHP(Math.min(85,Math.round((-fallV-9)*6)),{how:'坠落'});fallV=0;}if(!grounded&&wasG)sndJump();wasG=grounded;const sl2=slideT>0;if(sl2&&!wasSl)sndSlide();wasSl=sl2;audListen(ex,ey+0.7,ez,yaw,pitch);}
 eyeLow+=((slideT>0?0.5:0)-eyeLow)*Math.min(1,dt*(slideT>0?12:5.5));sRoll+=((slideT>0?0.07:0)-sRoll)*Math.min(1,dt*(slideT>0?10:6));
-cam.position.set(ex,ey+0.7+bob-eyeLow,ez);cam.rotation.set(pitch+rk+meltCamX,yaw,sRoll+meltCamZ);hackAimbot(dt);gUni.p.value.set(ex,ez);
+cam.position.set(ex,ey+0.7+bob-eyeLow,ez);cam.rotation.set(pitch+rk+meltCamX,yaw,sRoll+meltCamZ);hackAimbot(dt);stepAimAssist(dt);gUni.p.value.set(ex,ez);
 const adsGo=(reloadT<=0&&(adsHold||adsTog||keys[BK.ads]))?1:0;adsT+=(adsGo-adsT)*Math.min(1,dt*12);
 {const bf=S.fov+(innerWidth<innerHeight?10:0),nf=bf/(1+(CS.zoom-1)*adsT);if(Math.abs(nf-lastFov)>0.01){cam.fov=nf;cam.updateProjectionMatrix();lastFov=nf;}}
 {const co=1-adsT;if(Math.abs(co-_lastCO)>0.002){_lastCO=co;$('cross').style.opacity=co;}const scp=(CS.sight==='scope'||CS.sight==='scope8')?Math.pow(adsT,3):0;if(Math.abs(scp-_lastSO)>0.002){_lastSO=scp;$('scope').style.opacity=scp;}gun.visible=scp<0.6;}
