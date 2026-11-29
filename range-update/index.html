@@ -29,6 +29,9 @@ color:var(--fg);font-size:18px;font-weight:700;display:none;align-items:center;j
 #bj{bottom:calc(env(safe-area-inset-bottom,0px) + 36px)}
 #br{right:116px;width:64px;height:64px;font-size:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 42px)}
 #bs{bottom:calc(env(safe-area-inset-bottom,0px) + 128px)}
+#bdm{left:26px;right:auto;top:33%;bottom:auto;width:84px;height:84px;border-color:rgba(160,140,255,.75);color:#cfc4ff;font-size:19px;display:none}
+body.touch #bdm{display:flex}
+#bdm.on{background:rgba(88,60,220,.55);box-shadow:0 0 22px rgba(130,100,255,.85)}
 .btn:active,.btn.on{background:rgba(95,212,255,.6)}
 #load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);font-size:16px;color:var(--muted);transition:opacity .9s ease}
 #set{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,92vw);max-height:84vh;overflow:auto;background:rgba(10,18,32,.93);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:14px 16px;display:none;font-size:14px;touch-action:pan-y;z-index:40}
@@ -64,7 +67,7 @@ color:var(--fg);font-size:18px;font-weight:700;display:none;align-items:center;j
 <div id="wbar"><div class="wslot" id="slotG"><small class="wtag">枪</small><span id="wgn"></span></div><div class="wslot" id="slotK"><small class="wtag">刀</small><span id="wkn"></span></div></div>
 <div id="scope"></div>
 <div id="jb"><div id="jk"></div></div>
-<div class="btn" id="bs">射</div><div class="btn" id="br">装弹</div><div class="btn" id="bl">滑</div><div class="btn" id="ba">瞄</div><div class="btn" id="bj">跳</div>
+<div class="btn" id="bs">射</div><div class="btn" id="br">装弹</div><div class="btn" id="bl">滑</div><div class="btn" id="ba">瞄</div><div class="btn" id="bj">跳</div><div class="btn" id="bdm">领域</div>
 <div id="load">正在加载光影与物理引擎…</div>
 <div id="rot">横屏体验更好<br>若应用内无法旋转，请用 Chrome 直接打开</div>
 <div id="eb" style="position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:45;display:none;gap:8px;align-items:center;background:rgba(10,18,32,.92);padding:8px 12px;border-radius:12px;font-size:13px">拖动控件到想要的位置<button id="esm">－</button><button id="epl">＋</button><button id="edone">完成</button></div>
@@ -456,7 +459,7 @@ col.setHSL(0.22+rnd()*0.12,0.3,0.78+rnd()*0.2);Lm.setColorAt(k,col);if(world){co
 W.count=Lm.count=k;scene.add(W,Lm);TM.push({w:W,l:Lm,n:k});}});
 
 // ---------- 草丛（实例化草叶 + 风摆动）----------
-const gUni={t:{value:0},p:{value:new T.Vector2()},sv:{value:new T.Vector3(0,1,0)},sc:{value:new T.Vector3(1,.9,.7)},snow:{value:0},wet:{value:0}};
+const gUni={t:{value:0},p:{value:new T.Vector2()},sv:{value:new T.Vector3(0,1,0)},sc:{value:new T.Vector3(1,.9,.7)},snow:{value:0},wet:{value:0},dom:{value:-10},domC:{value:new T.Vector2(9999,9999)}};
 function bladeGeo(seg){const P=[],C=[],N=[],I=[];
 for(let i=0;i<seg;i++){const t=i/seg,hw=0.05*(1-t*0.8),z=t*t*0.4,c=[0.07+t*0.5,0.18+t*0.62,0.04+t*0.22];
 P.push(-hw,t,z,hw,t,z);C.push(c[0],c[1],c[2],c[0],c[1],c[2]);N.push(0,1,0,0,1,0);}
@@ -465,11 +468,11 @@ for(let i=0;i<seg-1;i++){const a=2*i;I.push(a,a+1,a+2,a+1,a+3,a+2);}I.push(2*(se
 const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setIndex(I);return g;}
 function mkGrass(R,N,seg,wm,hm,fi0,fi1,fo0,fo1){
 const gMat=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:0.75});
-gMat.onBeforeCompile=sh=>{sh.uniforms.uT=gUni.t;sh.uniforms.uP=gUni.p;sh.uniforms.uSunV=gUni.sv;sh.uniforms.uSnow=gUni.snow;sh.uniforms.uWet=gUni.wet;sh.uniforms.uSunC=gUni.sc;sh.uniforms.uR={value:R};sh.uniforms.uF={value:new T.Vector4(fi0,fi1,fo0,fo1)};
-sh.vertexShader='uniform float uT;uniform vec2 uP;uniform float uR;uniform vec4 uF;\n'+sh.vertexShader
+gMat.onBeforeCompile=sh=>{sh.uniforms.uT=gUni.t;sh.uniforms.uP=gUni.p;sh.uniforms.uSunV=gUni.sv;sh.uniforms.uSnow=gUni.snow;sh.uniforms.uWet=gUni.wet;sh.uniforms.uSunC=gUni.sc;sh.uniforms.uR={value:R};sh.uniforms.uF={value:new T.Vector4(fi0,fi1,fo0,fo1)};sh.uniforms.uDom=gUni.dom;sh.uniforms.uDomC=gUni.domC;
+sh.vertexShader='uniform float uT;uniform vec2 uP;uniform float uR;uniform vec4 uF;uniform float uDom;uniform vec2 uDomC;\n'+sh.vertexShader
 .replace('#include <begin_vertex>',`#include <begin_vertex>
 mat4 gim=instanceMatrix;vec2 gw=mod(instanceMatrix[3].xz-uP+uR*.5,uR)-uR*.5+uP;gim[3].xz=gw;gim[3].y=0.;
-float gd=length(gw-uP);transformed.y*=smoothstep(uF.x,uF.y,gd)*(1.-smoothstep(uF.z,uF.w,gd));
+float gd=length(gw-uP);transformed.y*=smoothstep(uF.x,uF.y,gd)*(1.-smoothstep(uF.z,uF.w,gd))*smoothstep(uDom-2.5,uDom+.5,length(gw-uDomC));
 float gph=gw.x*.7+gw.y*.5,gb=position.y*position.y;
 transformed.x+=(sin(uT*1.7+gph)*.2+sin(uT*3.1+gph*2.)*.05)*gb;transformed.z+=cos(uT*1.3+gph)*.12*gb;`)
 .replace('#include <project_vertex>',`vec4 mvPosition=modelViewMatrix*(gim*vec4(transformed,1.0));gl_Position=projectionMatrix*mvPosition;
@@ -1083,6 +1086,8 @@ $('bs').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;
 $('br').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;reload();});
 $('bl').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;slideReq=true;});
 $('ba').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;adsTog=!adsTog;$('ba').classList.toggle('on',adsTog);aimId=e.pointerId;aimL={x:e.clientX,y:e.clientY};});
+$('bdm').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;toggleDomain();});
+addEventListener('keydown',e=>{if(e.code==='KeyV')toggleDomain();});
 addEventListener('pointerdown',e=>{
 if(e.target.closest('button,#set,#wbox,#wbar,#hp')||e.target.classList.contains('btn'))return;
 if(e.pointerType==='touch'){
@@ -1217,6 +1222,195 @@ pndSeg(pnd.c1,_pa,P[1]);pndSeg(pnd.c2,P[1],P[2]);
 pnd.charm.position.copy(P[2]);
 _pc.copy(P[1]).sub(P[2]).normalize();_pq.setFromUnitVectors(_pup,_pc);pnd.charm.quaternion.slerp(_pq,0.5);
 }
+
+// ================= 领域展开：无量空处 =================
+const DOM_RMAX=70,DOM_DUR=25;
+let domState=0,domR=0,domOpenT=0,domExMul=1,domCX=0,domCZ=0,domFogD=0.006,domSunI=3,domBtnSec=-1;
+const domFogC=new T.Color(0xbcd4ea),DOM_VOIDC=new T.Color(0x04060e),_domFC=new T.Color();
+const DOM_NOISE=`
+float dhash(vec2 p){p=fract(p*vec2(234.34,435.345));p+=dot(p,p+34.23);return fract(p.x*p.y);}
+float dnoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+float a=dhash(i),b=dhash(i+vec2(1.,0.)),c=dhash(i+vec2(0.,1.)),d=dhash(i+vec2(1.,1.));
+return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}
+float dfbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*dnoise(p);p=p*2.03+vec2(17.3,9.1);a*=.5;}return v;}
+vec3 dstars(vec2 p,float sc,float t,float dens){
+vec2 g=p*sc;vec2 id=floor(g);vec2 f=fract(g)-.5;
+float h=dhash(id);vec2 off=vec2(dhash(id+7.1),dhash(id+3.7))-.5;
+float d=length(f-off*.72);
+float s=smoothstep(.09,.0,d)*step(1.-dens,h);
+float tw=.55+.45*sin(t*(1.5+h*3.5)+h*40.);
+vec3 tint=mix(vec3(1.),vec3(.62,.78,1.),step(.6,dhash(id+1.3)));
+tint=mix(tint,vec3(1.,.85,.6),step(.92,dhash(id+2.9))*.8);
+return tint*s*tw*(.35+h);}`;
+const domFloorU={uT:{value:0},uR:{value:0},uC:{value:new T.Vector2()}};
+const domFloor=new T.Mesh(new T.CircleGeometry(DOM_RMAX+4,72),new T.ShaderMaterial({uniforms:domFloorU,transparent:true,depthWrite:true,fog:false,
+vertexShader:`varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+fragmentShader:DOM_NOISE+`
+uniform float uT;uniform float uR;uniform vec2 uC;varying vec3 vW;
+void main(){
+vec2 c=vW.xz-uC;float r=length(c);
+if(r>uR+2.5)discard;
+vec3 vd=normalize(cameraPosition-vW);
+vec2 pp=c-vd.xz*r*.012;
+float nb=dfbm(c*.013+vec2(uT*.006,uT*.002));
+float nb2=dfbm(c*.05-vec2(0.,uT*.004));
+vec3 col=mix(vec3(.008,.012,.045),vec3(.05,.03,.11),nb);
+col=mix(col,vec3(.02,.10,.16),smoothstep(.55,.85,nb2)*.6);
+float ang=atan(c.y,c.x);
+float band=pow(max(0.,1.-abs(sin(ang+.7))),6.)*smoothstep(90.,12.,r);
+col+=vec3(.10,.11,.13)*band;
+col+=dstars(pp,.55,uT,.10)*1.5;
+col+=dstars(pp*.5+31.,1.7,uT*1.3,.16)*1.1;
+col+=vec3(.35,.30,.60)*exp(-r*.07)*.20;
+float rim=exp(-abs(r-uR)*.55);
+col+=vec3(.55,.62,1.)*rim*1.4;
+float alpha=smoothstep(uR+2.5,uR+.5,r);
+gl_FragColor=vec4(col,alpha);}`}));
+domFloor.rotation.x=-Math.PI/2;domFloor.visible=false;scene.add(domFloor);
+const domSkyU={uT:{value:0},uA:{value:0}};
+const domSky=new T.Mesh(new T.SphereGeometry(820,40,24),new T.ShaderMaterial({uniforms:domSkyU,transparent:true,depthWrite:false,side:T.BackSide,fog:false,
+vertexShader:`varying vec3 vD;void main(){vD=position;vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_Position.z=gl_Position.w;}`,
+fragmentShader:DOM_NOISE+`
+uniform float uT;uniform float uA;varying vec3 vD;
+void main(){
+vec3 d=normalize(vD);
+float ca=cos(uT*.004),sa=sin(uT*.004);d.xz=mat2(ca,-sa,sa,ca)*d.xz;
+vec2 sp1=d.xz/(abs(d.y)+.38);
+vec2 sp2=d.xy/(abs(d.x)+.38);
+vec3 col=mix(vec3(.004,.006,.020),vec3(.012,.020,.050),dfbm(sp1*.8));
+float nb=dfbm(sp1*1.4+4.7);
+col=mix(col,vec3(.070,.045,.140),smoothstep(.5,.9,nb)*.8);
+col=mix(col,vec3(.030,.110,.150),smoothstep(.6,.95,dfbm(sp2*1.1+9.))*.5);
+float mw=pow(smoothstep(.42,.0,abs(dot(d,normalize(vec3(.38,.78,.49))))),2.5);
+col+=vec3(.10,.105,.12)*mw;
+vec3 st=dstars(sp1,7.,uT,.14)+dstars(sp1*1.31+13.,13.,uT*1.2,.20);
+st+=dstars(sp2,9.,uT,.12);
+col+=st*(1.1+mw*1.6);
+col+=vec3(.05,.04,.10)*pow(1.-abs(d.y),3.)*.6;
+gl_FragColor=vec4(col,uA);}`}));
+domSky.visible=false;domSky.renderOrder=1;scene.add(domSky);
+const domBHU={uT:{value:0},uA:{value:0}};
+const domBH=new T.Mesh(new T.PlaneGeometry(74,74),new T.ShaderMaterial({uniforms:domBHU,transparent:true,depthWrite:false,fog:false,
+vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+fragmentShader:DOM_NOISE+`
+uniform float uT;uniform float uA;varying vec2 vUv;
+void main(){
+vec2 p=vUv*2.-1.;float r=length(p);
+vec3 col=vec3(0.);float alpha=0.;
+vec2 de=vec2(p.x,p.y/.30);
+float rd=length(de);
+float ang=atan(de.y,de.x);
+float flow=dnoise(vec2(ang*2.5+rd*7.-uT*1.2,rd*11.-uT*.4));
+float flow2=dnoise(vec2(ang*5.-rd*12.+uT*1.8,rd*20.));
+float band=smoothstep(.34,.44,rd)*(1.-smoothstep(.78,1.05,rd));
+band*=1.-(1.-smoothstep(.29,.31,r))*step(0.,p.y);
+float dop=1.+.55*(-p.x);
+vec3 dcol=mix(vec3(1.,.98,.94),vec3(1.,.62,.28),smoothstep(.4,1.,rd));
+float disk=band*(.45+.75*flow+.35*flow2)*dop;
+float arc=smoothstep(.030,.0,abs(r-.335))*step(0.,p.y)*(.7+.5*dnoise(vec2(ang*4.-uT*1.2,3.)));
+float pr=exp(-abs(r-.295)*55.)*2.4;
+float core=1.-smoothstep(.278,.292,r);
+float glow=exp(-r*2.6)*.30+exp(-r*7.)*.35;
+col+=dcol*disk*1.6;
+col+=vec3(1.,.99,.97)*arc*1.1;
+col+=vec3(1.)*pr;
+col+=vec3(.62,.70,1.)*glow;
+alpha=clamp(core+disk*1.2+arc+pr+glow,0.,1.);
+gl_FragColor=vec4(col*uA,alpha*uA);}`}));
+domBH.visible=false;domBH.renderOrder=5;scene.add(domBH);
+const domWallU={uT:{value:0},uA:{value:0}};
+const domWall=new T.Mesh(new T.CylinderGeometry(1,1,1,72,1,true),new T.ShaderMaterial({uniforms:domWallU,transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,fog:false,
+vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+fragmentShader:DOM_NOISE+`
+uniform float uT;uniform float uA;varying vec2 vUv;
+void main(){
+float streak=dnoise(vec2(vUv.x*90.,vUv.y*4.-uT*.7));
+float streak2=dnoise(vec2(vUv.x*36.+7.,vUv.y*2.-uT*.45));
+float a=pow(1.-vUv.y,2.2)*(.35+.65*streak)*(.6+.4*streak2);
+a+=pow(1.-vUv.y,9.)*1.2;
+vec3 col=mix(vec3(.30,.38,1.),vec3(.62,.45,1.),streak2);
+gl_FragColor=vec4(col*a*uA,a*uA);}`}));
+domWall.visible=false;domWall.renderOrder=6;scene.add(domWall);
+const DOM_MOTES=900,domMoteGeo=new T.BufferGeometry();
+{const pa=new Float32Array(DOM_MOTES*3),ph=new Float32Array(DOM_MOTES);
+for(let i=0;i<DOM_MOTES;i++){const a=Math.random()*6.283,rr=Math.sqrt(Math.random())*66;
+pa[i*3]=Math.cos(a)*rr;pa[i*3+1]=Math.random()*24+.3;pa[i*3+2]=Math.sin(a)*rr;ph[i]=Math.random()*6.283;}
+domMoteGeo.setAttribute('position',new T.BufferAttribute(pa,3));
+domMoteGeo.setAttribute('aPh',new T.BufferAttribute(ph,1));}
+const domMoteU={uT:{value:0},uA:{value:0}};
+const domMotes=new T.Points(domMoteGeo,new T.ShaderMaterial({uniforms:domMoteU,transparent:true,depthWrite:false,blending:T.AdditiveBlending,fog:false,
+vertexShader:`attribute float aPh;uniform float uT;varying float vA;
+void main(){vec3 p=position;
+p.x+=sin(uT*.24+aPh)*1.6;p.z+=cos(uT*.19+aPh*1.7)*1.6;p.y+=sin(uT*.30+aPh*2.3)*.8;
+vec4 mv=modelViewMatrix*vec4(p,1.);
+gl_PointSize=(140.*(0.5+fract(aPh*7.13)))/max(1.,-mv.z);
+vA=.35+.65*pow(.5+.5*sin(uT*(1.+fract(aPh*3.7)*2.)+aPh*9.),2.);
+gl_Position=projectionMatrix*mv;}`,
+fragmentShader:`uniform float uA;varying float vA;
+void main(){vec2 q=gl_PointCoord-.5;float d=length(q);
+float a=smoothstep(.5,.05,d)*vA*uA;
+gl_FragColor=vec4(vec3(.75,.82,1.)*a,a);}`}));
+domMotes.frustumCulled=false;domMotes.visible=false;domMotes.renderOrder=7;scene.add(domMotes);
+const domFlash=document.createElement('div');
+domFlash.style.cssText='position:fixed;inset:0;pointer-events:none;opacity:0;z-index:8;background:radial-gradient(circle at 50% 62%,rgba(190,200,255,.85),rgba(90,80,200,.35) 42%,transparent 72%);';
+document.body.appendChild(domFlash);
+function sndDomain(open){
+if(typeof AC==='undefined'||!AC)return;const t=AC.currentTime;
+if(open){tn(t,2.4,48,196,.5,'sine');tn(t,2.4,96,392,.18,'triangle');nz(t,2.2,300,5200,'bandpass',1.6,.22);tn(t+.9,1.4,1200,2400,.05,'sine');}
+else{tn(t,.8,320,42,.4,'sine');nz(t,.7,3600,240,'bandpass',1.6,.2);tn(t+.55,.5,180,50,.3,'sine');}}
+const _bhDir=new T.Vector3();
+function toggleDomain(){
+if(domState===0||domState===3){
+if(domState===0){
+domCX=ex;domCZ=ez;
+cam.getWorldDirection(_bhDir);_bhDir.y=0;
+if(_bhDir.lengthSq()<.01)_bhDir.set(0,0,-1);_bhDir.normalize();
+domBH.position.set(domCX+_bhDir.x*120,40,domCZ+_bhDir.z*120);
+domFloor.position.set(domCX,.05,domCZ);
+domWall.position.set(domCX,15,domCZ);
+domMotes.position.set(domCX,0,domCZ);
+domFloorU.uC.value.set(domCX,domCZ);
+gUni.domC.value.set(domCX,domCZ);
+domFogD=scene.fog.density;domFogC.copy(scene.fog.color);domSunI=sun.intensity;
+domFloor.visible=domSky.visible=domBH.visible=domWall.visible=domMotes.visible=true;}
+domState=1;sndDomain(true);
+domFlash.animate([{opacity:0},{opacity:.5,offset:.15},{opacity:0}],{duration:800,easing:'ease-out'});
+$('bdm').classList.add('on');
+}else{
+domState=3;sndDomain(false);$('bdm').textContent='领域';domBtnSec=-1;
+domFlash.animate([{opacity:0},{opacity:.35,offset:.2},{opacity:0}],{duration:600,easing:'ease-in'});}}
+function stepDomain(dt){
+if(domState===0)return;
+const now=performance.now()/1000;
+if(domState===1){domR+=34*(.35+.65*(1-domR/DOM_RMAX))*dt;if(domR>=DOM_RMAX){domR=DOM_RMAX;domState=2;domOpenT=0;}}
+else if(domState===2){domOpenT+=dt;const left=Math.ceil(DOM_DUR-domOpenT);
+if(left!==domBtnSec){domBtnSec=left;$('bdm').textContent='领域 '+Math.max(0,left);}
+if(domOpenT>=DOM_DUR){domState=3;sndDomain(false);$('bdm').textContent='领域';domBtnSec=-1;}}
+else if(domState===3){domR-=(46+170*(1-domR/DOM_RMAX))*dt;
+if(domR<=0){domR=0;domState=0;domExMul=1;renderer.toneMappingExposure=EXPO;
+gUni.dom.value=-10;scene.fog.density=domFogD;scene.fog.color.copy(domFogC);sun.intensity=domSunI;
+cloud.visible=true;cirrus.visible=!wxI;
+domFloor.visible=domSky.visible=domBH.visible=domWall.visible=domMotes.visible=false;
+$('bdm').classList.remove('on');$('bdm').textContent='领域';domBtnSec=-1;return;}}
+const P=domR/DOM_RMAX,dim=P*P*(3-2*P);
+domExMul=1-.5*dim;
+renderer.toneMappingExposure=EXPO*domExMul;
+scene.fog.density=domFogD+.011*dim;
+_domFC.copy(domFogC).lerp(DOM_VOIDC,dim);scene.fog.color.copy(_domFC);
+sun.intensity=domSunI*(1-.88*dim);
+gUni.dom.value=domR;
+domFloorU.uT.value=now;domFloorU.uR.value=domR;
+domSky.position.copy(cam.position);
+domSkyU.uT.value=now;domSkyU.uA.value=Math.min(1,P*1.7);
+domBH.quaternion.copy(cam.quaternion);
+domBH.scale.setScalar(1+.02*Math.sin(now*.8));
+domBHU.uT.value=now;domBHU.uA.value=Math.min(1,P*2.2);
+domWall.scale.set(Math.max(domR,.01),30,Math.max(domR,.01));
+domWallU.uT.value=now;domWallU.uA.value=(domState===2?.30:.85)*Math.min(1,P*2.);
+domMoteU.uT.value=now;domMoteU.uA.value=Math.min(1,P*1.8);
+if(P>=.85){cloud.visible=false;cirrus.visible=false;}
+else if(domState===3){cloud.visible=true;cirrus.visible=!wxI;}}
+
 let TGT_RESET=(S.trt==null?3:+S.trt);
 {const el=$('trt');if(el){el.value=String(TGT_RESET);el.addEventListener('change',()=>{TGT_RESET=+el.value;S.trt=TGT_RESET;save();});}}
 function stepT(dt){for(let i=0;i<targets.length;i++){const o=targets[i];if(o.air&&o.s===0){const bdx=cam.position.x-o.x,bdz=cam.position.z-o.z;if(bdx*bdx+bdz*bdz>1){_m4.lookAt(_tp.set(cam.position.x,cam.position.y,cam.position.z),_hv.set(o.x,o.h,o.z),_upY);_q4.setFromRotationMatrix(_m4);const qd2=Math.abs(o.g.quaternion.x*_q4.x+o.g.quaternion.y*_q4.y+o.g.quaternion.z*_q4.z+o.g.quaternion.w*_q4.w);if(qd2<0.99995){o.g.quaternion.slerp(_q4,Math.min(1,dt*6));o.qi.copy(o.g.quaternion).invert();if(o.b)o.b.setRotation(o.g.quaternion);}}}if(o.s===1){o.t+=dt;o.f.rotation.x=-Math.min(1,o.t/0.2)*1.45;
@@ -1583,12 +1777,12 @@ gun.rotation.set(kick*0.4*(1-0.6*adsT)+rl*0.6+0.25*sprT,0.5*sprT,-rl*0.5+(slideT
 const mo=rp<0.25?-rp/0.25*0.2:rp<0.5?-0.2:rp<0.7?-0.2+(rp-0.5)/0.2*0.2:0;magG.position.y=reloadT>0?mo:0;magG.visible=!(reloadT>0&&rp>0.3&&rp<0.45);
 const lw=reloadT>0?Math.sin(Math.min(1,rp/0.7)*Math.PI):0;lhG.position.set(0,-0.09*lw,0.1*lw);let cycOff=0;const cy2=CYC[WI];if(cy2){if(lockBack)cycOff=cy2.tr;else if(cycT>0){const ph=1-cycT/cy2.dur;cycOff=cy2.tr*(ph<.35?ph/.35:ph<.55?1:1-(ph-.55)/.45);}}boltG.position.z=CW.bz+kick*0.03+cycOff;brlG.position.z=CW.bz+cycOff*.32;brlG.position.y=CW.knife?brlG.position.y:(cy2?-.005*(cycOff/cy2.tr):0);
 flash.visible=flashT>0;flashL.intensity=flashT>0?3:0;if(flashT>0)flash.scale.setScalar(0.7+rnd()*0.8);
-updAtt();stepBullets(dt);stepP(dt);stepT(dt);stepFX(dt);stepPendant(dt);for(const f of STAT)f.rotation.y+=dt*0.5;
+updAtt();stepBullets(dt);stepP(dt);stepT(dt);stepFX(dt);stepPendant(dt);stepDomain(dt);for(const f of STAT)f.rotation.y+=dt*0.5;
 sun.position.set(ex+sunVec.x*90,ey+sunVec.y*90,ez+sunVec.z*90);sun.target.position.set(ex,0,ez);
 gUni.t.value=cloudU.t.value=dustU.uT.value=now/1000;dustU.uP.value.copy(cam.position);dust.visible=S.q>=2&&!!S.fx.dust&&!wxI;rainU.uT.value=snowU.uT.value=splU.uT.value=now/1000;rainU.uP.value.copy(cam.position);snowU.uP.value.copy(cam.position);splU.uP.value.copy(cam.position);
 wxF+=(wxT-wxF)*Math.min(1,dt*.6);gUni.snow.value+=((wxI===2?1:0)-gUni.snow.value)*Math.min(1,dt*.35);gUni.wet.value+=((wxI===1?1:0)-gUni.wet.value)*Math.min(1,dt*.5);
 if(wxI===1){lightT-=dt;if(lightT<=0){lightT=5+rnd()*14;lflash=1;sndThunder(.3+rnd()*1.2);}}lflash=Math.max(0,lflash-dt*3.2);hemi.intensity=(wxI?.3:.4)+(lflash>0?(Math.sin(lflash*40)>0?1:.4)*lflash*4:0);
-if(finalPass)finalPass.uniforms.ex.value=EXPO;if(rainG){rainG.gain.value+=((wxI===1?.22:wxI===2?.03:0)-rainG.gain.value)*.03;windG.gain.value+=((wxI?(wxI===2?.16:.1):.05)-windG.gain.value)*.03;}
+if(finalPass)finalPass.uniforms.ex.value=EXPO*domExMul;if(rainG){rainG.gain.value+=((wxI===1?.22:wxI===2?.03:0)-rainG.gain.value)*.03;windG.gain.value+=((wxI?(wxI===2?.16:.1):.05)-windG.gain.value)*.03;}
 gUni.sv.value.copy(sunVec).transformDirection(cam.matrixWorldInverse);gUni.sc.value.set(sun.color.r*sun.intensity,sun.color.g*sun.intensity,sun.color.b*sun.intensity);cloudU.sd.value.set(sunVec.x,-sunVec.z).normalize();cloudU.sc.value.set(sun.color.r*1.4,sun.color.g*1.4,sun.color.b*1.4);
 if(hzN<120){dts.push(dt);if(++hzN===120){dts.sort((a,b)=>a-b);const m=1/dts[6];hzEst=[60,72,90,120,144,165].reduce((p,c)=>Math.abs(c-m)<Math.abs(p-m)?c:p);}}
 if(rays){rays.enabled=!!Q&&S.q>=3&&!!S.fx.rays&&!wxI;if(rays.enabled){rays.uniforms.tDepth.value=fxPass.rt.depthTexture;cam.updateMatrixWorld();cam.matrixWorldInverse.copy(cam.matrixWorld).invert();sdir.copy(sunVec).multiplyScalar(900).add(cam.position);sv2.copy(sdir).project(cam);cam.getWorldDirection(fvv);
