@@ -19,7 +19,7 @@ padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 0;font-size:13px;font-wei
 #hud span,#hud button{background:var(--panel);padding:6px 12px;border-radius:999px;color:var(--fg);border:0;font:inherit;pointer-events:auto}
 #hud span{pointer-events:none;color:var(--muted)}
 #hud button:active{background:rgba(95,212,255,.6)}
-#cross{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(0,0,0,.4);pointer-events:none}
+
 #hint{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);width:max-content;max-width:90vw;text-align:center;
 background:var(--panel);padding:8px 14px;border-radius:12px;font-size:13px;line-height:1.6;transition:opacity .8s;pointer-events:none}
 #jb{position:fixed;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.45);display:none;pointer-events:none}
@@ -82,9 +82,8 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.49</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.50</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
-<div id="cross"></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
 <div id="wbar"><div class="wslot" id="slotG"><small class="wtag">枪</small><span id="wgn"></span></div><div class="wslot" id="slotK"><small class="wtag">刀</small><span id="wkn"></span></div></div>
@@ -1726,9 +1725,9 @@ col+=st*(1.1+mw*1.6);
 col+=vec3(.05,.04,.10)*pow(1.-abs(d.y),3.)*.6;
 gl_FragColor=vec4(col,uA);}`}));
 domSky.visible=false;domSky.renderOrder=1;scene.add(domSky);
-const domBHU={uT:{value:0},uA:{value:0},uC:{value:new T.Vector3()},uFd:{value:new T.Vector2(74,79.5)}};
+const domBHU={uT:{value:0},uA:{value:0},uC:{value:new T.Vector3()},uFd:{value:new T.Vector2(74,79.5)},uOrg:{value:new T.Vector3(0,10,-45)}};
 const domBH=new T.Mesh(new T.PlaneGeometry(110,110),new T.ShaderMaterial({uniforms:domBHU,transparent:true,depthWrite:false,fog:false,
-vertexShader:`varying vec2 vUv;varying vec3 vWp;void main(){vUv=uv;vec4 wp=modelMatrix*vec4(position,1.);vWp=wp.xyz;gl_Position=projectionMatrix*viewMatrix*wp;}`,
+vertexShader:`uniform vec3 uOrg;varying vec2 vUv;varying vec3 vWp;void main(){vUv=uv;vec4 wp=modelMatrix*vec4(position,1.);vWp=uOrg+(wp.xyz-vec3(modelMatrix[3][0],modelMatrix[3][1],modelMatrix[3][2]));gl_Position=projectionMatrix*viewMatrix*wp;}`,
 fragmentShader:DOM_NOISE+`
 uniform float uT;uniform float uA;uniform vec3 uC;uniform vec2 uFd;varying vec2 vUv;varying vec3 vWp;
 void main(){
@@ -1906,9 +1905,9 @@ const domKnow=document.createElement('div');
 domKnow.style.cssText='position:fixed;inset:0;background-position:center;background-repeat:no-repeat;background-size:min(88vmin,640px);opacity:0;pointer-events:none;z-index:5;mix-blend-mode:screen;';
 document.body.appendChild(domKnow);
 function domFlashKnow(){domKnowFlip^=1;domKnow.style.backgroundImage='url('+domKnowTex[domKnowFlip]+')';domKnow.animate([{opacity:0},{opacity:.5,offset:.25},{opacity:0}],{duration:180,easing:'ease-out'});}
-const domBH2U={uT:{value:0},uA:{value:0},uC:{value:new T.Vector3()},uFd:{value:new T.Vector2(74,79.5)}};
+const domBH2U={uT:{value:0},uA:{value:0},uC:{value:new T.Vector3()},uFd:{value:new T.Vector2(74,79.5)},uOrg:{value:new T.Vector3(0,10,-45)}};
 const domBH2=new T.Mesh(new T.PlaneGeometry(110,110),new T.ShaderMaterial({uniforms:domBH2U,transparent:true,depthWrite:false,fog:false,
-vertexShader:`varying vec2 vUv;varying vec3 vWp;void main(){vUv=uv;vec4 wp=modelMatrix*vec4(position,1.);vWp=wp.xyz;gl_Position=projectionMatrix*viewMatrix*wp;}`,
+vertexShader:`uniform vec3 uOrg;varying vec2 vUv;varying vec3 vWp;void main(){vUv=uv;vec4 wp=modelMatrix*vec4(position,1.);vWp=uOrg+(wp.xyz-vec3(modelMatrix[3][0],modelMatrix[3][1],modelMatrix[3][2]));gl_Position=projectionMatrix*viewMatrix*wp;}`,
 fragmentShader:DOM_NOISE+`
 uniform float uT;uniform float uA;uniform vec3 uC;uniform vec2 uFd;varying vec2 vUv;varying vec3 vWp;
 void main(){
@@ -2039,6 +2038,7 @@ if(_bhDir.lengthSq()<.01)_bhDir.set(0,0,-1);_bhDir.normalize();
 domBH.position.set(domCX+_bhDir.x*45,10,domCZ+_bhDir.z*45);
 domBall.position.set(domCX,0,domCZ);
 domBHU.uC.value.set(domCX,0,domCZ);domBH2U.uC.value.set(domCX,0,domCZ);
+domBHU.uOrg.value.set(domCX+_bhDir.x*45,10,domCZ+_bhDir.z*45);domBH2U.uOrg.value.copy(domBHU.uOrg.value);
 domMotes.position.set(domCX,0,domCZ);domFloor.position.set(domCX,0.03,domCZ);
 domFloorU.uC.value.set(domCX,domCZ);
 gUni.domC.value.set(domCX,domCZ);
@@ -2099,6 +2099,8 @@ sun.intensity=domSunI*(1-.5*dim);
 gUni.dom.value=domR;
 domBallU.uT.value=now;domStarU.uT.value=now;domBall.scale.setScalar(Math.max(domR,.01));
 if(domState!==0){domRim.visible=true;domRim2.visible=true;domRim.position.set(domCX,0.07,domCZ);domRim2.position.set(domCX,0.07,domCZ);domRim.scale.setScalar(Math.max(domR,.01));domRim2.scale.setScalar(Math.max(domR,.01));const _ro=domState===1?0.85:(domState===3?0.7:0);domRim.material.opacity=_ro;domRim2.material.opacity=_ro*0.45;domBallOut.visible=domCamK<0.5;domBallOut.position.set(domCX,0,domCZ);domBallOut.scale.setScalar(Math.max(domR*.995,.01));}else{domRim.visible=false;domRim2.visible=false;domBallOut.visible=false;}
+{const _fk=domCamK,_ox=domBHU.uOrg.value.x,_oy=domBHU.uOrg.value.y,_oz=domBHU.uOrg.value.z;
+domBH.position.set(_ox+(cam.position.x+_bhDir.x*45-_ox)*_fk,_oy+(cam.position.y+8.38-_oy)*_fk,_oz+(cam.position.z+_bhDir.z*45-_oz)*_fk);}
 domBH.quaternion.copy(cam.quaternion);
 domBH.scale.setScalar(Math.max(0.02,Math.min(1,(domR-15)/33))*(1+.02*Math.sin(now*.8)));
 domBHU.uT.value=now;domBHU.uA.value=Math.min(1,P*2.2);
@@ -2458,8 +2460,10 @@ function stepBots(dt){
     bt.mix.update(fdt);if(bt.shadowRig&&bt.shadowRig!==bt.visRig)bt.shadowRig.mix.update(fdt);
     if(bt.see&&fdt>0){
       botAimPose(bt);
+      const _pen=domState!==0&&bt.id!==domCasterBody&&(gTime-domCastClock>1.5)&&((p.x-domCX)*(p.x-domCX)+(p.z-domCZ)*(p.z-domCZ)<domR*domR);
       bt.fireT=(bt.fireT==null?0.4+Math.random()*0.6:bt.fireT)-fdt;
-      if(bt.fireT<=0){
+      if(_pen)bt.fireT=Math.max(bt.fireT,0.2);
+      if(bt.fireT<=0&&!_pen){
         bt.mag=(bt.mag==null?15:bt.mag)-1;botShoot(bt);
         if(bt.mag<=0){bt.mag=15;bt.fireT=(1.1+Math.random()*0.3)*((bt.meltT>0)?1.5:1);}
         else bt.fireT=0.11*((bt.meltT>0)?1.5:1);
@@ -3358,7 +3362,7 @@ eyeLow+=((slideT>0?0.5:0)-eyeLow)*Math.min(1,dt*(slideT>0?12:5.5));sRoll+=((slid
 cam.position.set(ex,ey+0.7+bob-eyeLow,ez);cam.rotation.set(pitch+rk+meltCamX,yaw,sRoll+meltCamZ);hackAimbot(dt);stepAimAssist(dt);gUni.p.value.set(ex,ez);
 const adsGo=(reloadT<=0&&(adsHold||adsTog||keys[BK.ads]))?1:0;adsT+=(adsGo-adsT)*Math.min(1,dt*12);
 {const bf=S.fov+(innerWidth<innerHeight?10:0),nf=bf/(1+(CS.zoom-1)*adsT);if(Math.abs(nf-lastFov)>0.01){cam.fov=nf;cam.updateProjectionMatrix();lastFov=nf;}}
-{const co=1-adsT;if(Math.abs(co-_lastCO)>0.002){_lastCO=co;$('cross').style.opacity=co;}const scp=(CS.sight==='scope'||CS.sight==='scope8')?Math.pow(adsT,3):0;if(Math.abs(scp-_lastSO)>0.002){_lastSO=scp;$('scope').style.opacity=scp;}gun.visible=scp<0.6;}
+{const co=1-adsT;if(Math.abs(co-_lastCO)>0.002){_lastCO=co;}const scp=(CS.sight==='scope'||CS.sight==='scope8')?Math.pow(adsT,3):0;if(Math.abs(scp-_lastSO)>0.002){_lastSO=scp;$('scope').style.opacity=scp;}gun.visible=scp<0.6;}
 const bk2=0.23+0.14*Math.max(0,-pitch)/1.5;pRoot.position.set(ex+Math.sin(yaw)*bk2,ey-0.8,ez+Math.cos(yaw)*bk2);pRoot.rotation.y=yaw+Math.PI;
 const sl=slideT>0,kk=Math.min(1,dt*14);tilt+=((sl?-0.85:(hs>6.5&&grounded?0.22:0))-tilt)*Math.min(1,dt*10);pHip.rotation.x=tilt;pHip.position.y+=((sl?0.42:0.93)-pHip.position.y)*Math.min(1,dt*12);
 const amp2=grounded?Math.min(1,hs/5)*(hs>6.5?1:0.7):0.2,sw2=Math.sin(phase)*amp2,ud=pBody.userData;
