@@ -82,7 +82,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.22</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.23</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="cross"></div>
 <div id="hint"></div>
@@ -1550,7 +1550,7 @@ for(let i=0;i<8;i++){const a=(i+.5)/8*Math.PI*2;addTgt(Math.sin(a)*20,5,Math.cos
 for(let i=0;i<8;i++){const a=i/8*Math.PI*2;addTgt(Math.sin(a)*30,8,Math.cos(a)*30,true);}
 for(let i=0;i<6;i++){const a=(i+.5)/6*Math.PI*2;addTgt(Math.sin(a)*9,11,Math.cos(a)*9,true);}
 addTgt(0,12.5,0,true);
-function hitTarget(o,hp){if(o.s)return;o.s=1;o.t=0;if(o.b)o.b.setTranslation({x:o.x,y:-20,z:o.z},false);
+function hitTarget(o,hp){if(o.s)return;o.s=1;o.t=0;if(o.b)o.b.setTranslation({x:o.x,y:-20,z:o.z},false);o.g.visible=false;
 const dd=Math.hypot(_hv.set(hp.x-o.x,hp.y-o.h,hp.z-o.z).applyQuaternion(o.qi).x,_hv.y),pts2=Math.max(1,Math.ceil(10*(1-dd/0.45)));score+=pts2;updHud();spawnKillFX(o,hp);spawnKillMark(hp);hitMark();killConfirm(pts2);spawnKillEmblem(hp);}
 // ---------- 击杀特效：碎片爆裂 + 冲击环 + 闪光（对象池复用，不挡视野） ----------
 const fxShards=[],fxRings=[],fxFlash=[];
@@ -1667,8 +1667,7 @@ col+=dstars(pp,.55,uT,.10)*1.15;
 col+=dstars(pp*.5+31.,1.7,uT*1.3,.16)*.85;
 col+=vec3(.10,.09,.20)*exp(-r*.07)*.05;
 float rim=exp(-abs(r-uR)*.55);
-col+=vec3(.55,.62,1.)*rim*1.4;
-float alpha=smoothstep(uR+2.5,uR+.5,r)*mix(.16,.95,rim);
+float alpha=smoothstep(uR+2.5,uR+.5,r)*mix(.16,.30,rim);
 gl_FragColor=vec4(col,alpha);}`}));
 domFloor.rotation.x=-Math.PI/2;domFloor.visible=false;scene.add(domFloor);
 const domSkyU={uT:{value:0},uA:{value:0}};
@@ -1751,7 +1750,7 @@ col=mix(col,vec3(.018,.075,.105),smoothstep(.55,.95,nb2)*.6);
 float mw=pow(smoothstep(.42,.0,abs(dot(d,normalize(vec3(.38,.78,.49))))),2.5);
 col+=vec3(.10,.105,.12)*mw;
 col+=vec3(.05,.045,.09)*mw*nb2;
-col+=vec3(.16,.18,.30)*pow(1.-abs(d.y),6.)*.12;
+col+=vec3(.16,.18,.30)*pow(1.-abs(d.y),3.)*.05;
 vec3 vd2=normalize(cameraPosition-vW);
 float fr=pow(1.-abs(dot(normalize(vD),vd2)),3.);
 col+=vec3(.30,.36,.70)*fr*.25;
@@ -2042,7 +2041,7 @@ _domFC.copy(domFogC).lerp(DOM_VOIDC,dim);scene.fog.color.copy(_domFC);
 sun.intensity=domSunI*(1-.5*dim);
 gUni.dom.value=domR;
 domBallU.uT.value=now;domStarU.uT.value=now;domBall.scale.setScalar(Math.max(domR,.01));
-if(domState!==0){domRim.visible=true;domRim2.visible=true;domRim.position.set(domCX,0.07,domCZ);domRim2.position.set(domCX,0.07,domCZ);domRim.scale.setScalar(Math.max(domR,.01));domRim2.scale.setScalar(Math.max(domR,.01));const _ro=domState===1?0.85:(domState===3?0.7:0.16);domRim.material.opacity=_ro;domRim2.material.opacity=_ro*0.45;domBallOut.visible=domCamK<0.5;domBallOut.position.set(domCX,0,domCZ);domBallOut.scale.setScalar(Math.max(domR*.995,.01));}else{domRim.visible=false;domRim2.visible=false;domBallOut.visible=false;}
+if(domState!==0){domRim.visible=true;domRim2.visible=true;domRim.position.set(domCX,0.07,domCZ);domRim2.position.set(domCX,0.07,domCZ);domRim.scale.setScalar(Math.max(domR,.01));domRim2.scale.setScalar(Math.max(domR,.01));const _ro=domState===1?0.85:(domState===3?0.7:0);domRim.material.opacity=_ro;domRim2.material.opacity=_ro*0.45;domBallOut.visible=domCamK<0.5;domBallOut.position.set(domCX,0,domCZ);domBallOut.scale.setScalar(Math.max(domR*.995,.01));}else{domRim.visible=false;domRim2.visible=false;domBallOut.visible=false;}
 domBH.quaternion.copy(cam.quaternion);
 domBH.scale.setScalar(Math.max(0.02,Math.min(1,(domR-15)/33))*(1+.02*Math.sin(now*.8)));
 domBHU.uT.value=now;domBHU.uA.value=Math.min(1,P*2.2);
@@ -2195,8 +2194,7 @@ if(TGT_MOVE>0){o.ph+=fdt*TGT_SPD*1.6;o.mv=1;const sn=Math.sin(o.ph);
 if(TGT_MOVE===1){const dl=Math.hypot(o.bx,o.bz)||1;ox=-o.bz/dl*sn*1.6;oz=o.bx/dl*sn*1.6;}
 else if(o.air){oy=sn*1.1;}else{oy=(1-Math.cos(o.ph))*.55;}}
 o.x=o.bx+ox;o.h=o.bh+oy;o.z=o.bz+oz;o.g.position.set(o.x,o.h,o.z);if(o.b)o.b.setTranslation({x:o.x,y:o.h,z:o.z},false);if(TGT_MOVE===0)o.mv=0;}
-if(o.air&&o.s===0){const bdx=cam.position.x-o.x,bdz=cam.position.z-o.z;if(bdx*bdx+bdz*bdz>1){_m4.lookAt(_tp.set(cam.position.x,cam.position.y,cam.position.z),_hv.set(o.x,o.h,o.z),_upY);_q4.setFromRotationMatrix(_m4);const qd2=Math.abs(o.g.quaternion.x*_q4.x+o.g.quaternion.y*_q4.y+o.g.quaternion.z*_q4.z+o.g.quaternion.w*_q4.w);if(qd2<0.99995){o.g.quaternion.slerp(_q4,Math.min(1,fdt*6));o.qi.copy(o.g.quaternion).invert();if(o.b)o.b.setRotation(o.g.quaternion);}}}if(o.s===1){o.t+=fdt;o.f.rotation.x=-Math.min(1,o.t/0.2)*1.45;
-if(o.t>TGT_RESET){o.s=0;o.f.rotation.x=0;if(o.b)o.b.setTranslation({x:o.x,y:o.h,z:o.z},false);}}}}
+if(o.air&&o.s===0){const bdx=cam.position.x-o.x,bdz=cam.position.z-o.z;if(bdx*bdx+bdz*bdz>1){_m4.lookAt(_tp.set(cam.position.x,cam.position.y,cam.position.z),_hv.set(o.x,o.h,o.z),_upY);_q4.setFromRotationMatrix(_m4);const qd2=Math.abs(o.g.quaternion.x*_q4.x+o.g.quaternion.y*_q4.y+o.g.quaternion.z*_q4.z+o.g.quaternion.w*_q4.w);if(qd2<0.99995){o.g.quaternion.slerp(_q4,Math.min(1,fdt*6));o.qi.copy(o.g.quaternion).invert();if(o.b)o.b.setRotation(o.g.quaternion);}}}if(o.s===1){o.t+=fdt; if(o.t>TGT_RESET){o.s=0;o.rs=0;o.g.visible=true;}} if(o.s===0&&o.rs!==undefined&&o.rs<1){o.rs=Math.min(1,o.rs+dt/0.9);const e2=o.rs*o.rs*(3-2*o.rs),off=(1-e2)*-1.5;const baseY=(o.air||TGT_MOVE>0||o.mv)?o.h:0;o.g.position.y=baseY+off;if(o.b)o.b.setTranslation({x:o.x,y:o.h+off,z:o.z},false);}}}
 // 弹壳（真实刚体）
 const cM=PBR({color:0xc9a14a,metalness:1,roughness:0.3}),casings=[];
 const CASES=[{r:.0055,l:.028,m:0},{r:.005,l:.019,m:0},{r:.0058,l:.03,m:0},{r:.0105,l:.046,m:1},{r:.006,l:.023,m:0},{r:.0055,l:.028,m:0},{r:.0105,l:.052,m:0},{r:.006,l:.03,m:0},null,{r:.005,l:.019,m:0}];
