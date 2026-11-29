@@ -154,7 +154,7 @@ setTimeout(()=>{const l=$('load');if(l.style.display!=='none'&&l.style.opacity!=
 const B='lib/';
 const load=u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s.onload=()=>r(1);s.onerror=()=>r(0);document.head.appendChild(s);});
 if(!await load(B+'build/three.min.js')){$('load').textContent='三维库加载失败，请检查网络后刷新页面。';throw 0;}
-for(const f of ['shaders/CopyShader','shaders/LuminosityHighPassShader','postprocessing/EffectComposer','postprocessing/RenderPass','postprocessing/ShaderPass','postprocessing/MaskPass','postprocessing/UnrealBloomPass','objects/Sky'])await load(B+'examples/js/'+f+'.js');
+for(const f of ['shaders/CopyShader','shaders/LuminosityHighPassShader','postprocessing/EffectComposer','postprocessing/RenderPass','postprocessing/ShaderPass','postprocessing/MaskPass','postprocessing/UnrealBloomPass','objects/Sky','loaders/GLTFLoader'])await load(B+'examples/js/'+f+'.js');
 let shErr='';{const _ce=console.error;console.error=function(){try{const t=Array.prototype.join.call(arguments,' ');if(/shader|Shader|Program Info Log|VALIDATE/.test(t))shErr=t.slice(0,400);}catch(e){}_ce.apply(console,arguments);};}
 const T=THREE,hasPost=!!(T.EffectComposer&&T.RenderPass&&T.UnrealBloomPass&&T.ShaderPass),hasSky=!!T.Sky;
 let RAPIER=null;
@@ -1072,7 +1072,10 @@ E(kn,PNK,.032,.13,.05,-.022,-.16,-.04);E(kn,PNK,.032,.13,.05,.022,-.16,-.04);E(k
 E(kn,WHT,.05,.04,.115,0,-.44,.05);E(kn,WHT,.035,.03,.04,0,-.415,.09);
 root.userData[s<0?'legL':'legR']=h;root.userData[s<0?'kneeL':'kneeR']=kn;});
 return root;}
-const pBody=buildFigure(true),pRoot=new T.Group(),pHip=new T.Group();pHip.position.y=0.93;pBody.position.y=-0.93;pHip.add(pBody);pRoot.add(pHip);scene.add(pRoot);
+const pBody=new T.Group(),pRoot=new T.Group(),pHip=new T.Group();pHip.position.y=0.93;pBody.position.y=-0.93;pHip.add(pBody);pRoot.add(pHip);scene.add(pRoot);
+const ghostBody=buildFigure(true);pBody.add(ghostBody);pBody.userData.legL=ghostBody.userData.legL;pBody.userData.legR=ghostBody.userData.legR;pBody.userData.kneeL=ghostBody.userData.kneeL;pBody.userData.kneeR=ghostBody.userData.kneeR;
+let charOK=false;
+try{new T.GLTFLoader().load('character.glb',g=>{try{const bn={};g.scene.traverse(o=>{if(o.isMesh)bn[o.name]=o;});if(!bn.torso||!bn.legL||!bn.legR)throw 0;const wrap=new T.Group();wrap.scale.setScalar(1.8/1.191);['torso','legL','legR'].forEach(k=>{const m=bn[k];m.castShadow=m.receiveShadow=true;m.frustumCulled=false;wrap.add(m);});pBody.remove(ghostBody);pBody.add(wrap);const dk1=new T.Group(),dk2=new T.Group();pBody.add(dk1,dk2);pBody.userData.legL=bn.legL;pBody.userData.legR=bn.legR;pBody.userData.kneeL=dk1;pBody.userData.kneeR=dk2;charOK=true;}catch(e){}},undefined,()=>{});}catch(e){}
 const STAT=[];
 
 // ---------- 输入 ----------
