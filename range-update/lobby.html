@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>曜石靶场 OBSIDIAN RANGE</title>
+<style>
+  :root{
+    --ink:#ECEAE2; --mut:#9B988D; --dim:#6E6C64;
+    --line:rgba(236,234,226,.16); --brass:#C9A44C; --bg:#060607;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; }
+  html,body { width:100%; height:100%; overflow:hidden; background:var(--bg);
+    font-family:"PingFang SC","Microsoft YaHei",sans-serif; color:var(--ink); }
+  #bg { position:fixed; inset:0; background:#060607; overflow:hidden; }
+  #bg canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  #bg::after { content:''; position:absolute; inset:0;
+    background:linear-gradient(90deg, rgba(5,5,6,.88) 0%, rgba(5,5,6,.55) 46%, rgba(5,5,6,.28) 100%),
+               linear-gradient(0deg, rgba(5,5,6,.85) 0%, transparent 42%, rgba(5,5,6,.5) 100%); }
+  body { animation:pageIn .55s ease both; }
+  @keyframes pageIn { from { opacity:0; } to { opacity:1; } }
+  #lobby { transition:opacity .55s ease, transform .55s ease; }
+  body.leaving #lobby { opacity:0; transform:scale(1.025); }
+  .phase { position:fixed; inset:0; display:flex; flex-direction:column; opacity:1; transition:opacity .55s ease; z-index:2; }
+  .phase.hidden { opacity:0; pointer-events:none; }
+
+  /* ---------- 通用 Logo ---------- */
+  .mark { display:block; }
+  .wm { font-weight:600; letter-spacing:.42em; text-indent:.42em; color:var(--ink); }
+  .wmcn { letter-spacing:.62em; text-indent:.62em; color:var(--mut); }
+
+  /* ---------- 加载页 ---------- */
+  #loading { align-items:center; justify-content:center; }
+  #loading .mark { width:min(17vw,92px); height:min(17vw,92px); }
+  #loading .mark .draw { stroke-dasharray:100; stroke-dashoffset:100; animation:draw 1.15s ease forwards; }
+  #loading .mark .draw2 { stroke-dasharray:100; stroke-dashoffset:100; animation:draw .8s .45s ease forwards; }
+  #loading .mark .dot { opacity:0; animation:fadeIn .5s 1s ease forwards; }
+  @keyframes draw { to { stroke-dashoffset:0; } }
+  @keyframes fadeIn { to { opacity:1; } }
+  #loading .wm { margin-top:26px; font-size:min(5.6vw,30px); animation:fadeUp .8s .35s ease both; }
+  #loading .wmcn { margin-top:9px; font-size:min(3vw,13px); animation:fadeUp .8s .5s ease both; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+  .barWrap { margin-top:8vh; width:min(60vw,480px); animation:fadeUp .8s .65s ease both; }
+  .bar { height:2px; background:rgba(236,234,226,.14); overflow:hidden; }
+  .barFill { height:100%; width:0%; background:var(--brass); transition:width .14s linear; }
+  .barRow { display:flex; justify-content:space-between; margin-top:10px;
+    font-size:11px; letter-spacing:.24em; color:var(--mut); }
+  #pct { color:var(--ink); font-variant-numeric:tabular-nums; letter-spacing:.1em; }
+  #tip { margin-top:4.5vh; font-size:min(3.1vw,13px); letter-spacing:.08em; color:var(--dim);
+    min-height:1.5em; text-align:center; padding:0 6vw; transition:opacity .25s ease; }
+  .ver { position:absolute; bottom:16px; width:100%; text-align:center;
+    font-size:10px; letter-spacing:.34em; color:rgba(236,234,226,.32); }
+
+  /* ---------- 大厅 ---------- */
+  #lobby { padding:3.4vh 3.6vw 3.2vh; }
+  #lobby:not(.hidden) .rise { animation:fadeUp .7s cubic-bezier(.22,.8,.3,1) both; }
+  #lobby:not(.hidden) .r1 { animation-delay:.05s; } #lobby:not(.hidden) .r2 { animation-delay:.16s; }
+  #lobby:not(.hidden) .r3 { animation-delay:.27s; } #lobby:not(.hidden) .r4 { animation-delay:.38s; }
+  #lobby:not(.hidden) .r5 { animation-delay:.49s; } #lobby:not(.hidden) .r6 { animation-delay:.6s; }
+  .topRow { display:flex; justify-content:space-between; align-items:flex-start; }
+  .player { display:flex; align-items:center; gap:12px; padding:9px 18px 9px 11px;
+    background:rgba(8,8,9,.5); border:1px solid var(--line); backdrop-filter:blur(8px); }
+  .avatar { width:38px; height:38px; flex:none; display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--line); border-radius:50%; }
+  .avatar svg { width:24px; height:24px; }
+  .pname { font-size:16px; font-weight:600; letter-spacing:.06em; line-height:1.2; }
+  .pid { font-size:11px; color:var(--mut); letter-spacing:.14em; margin-top:2px; }
+  .verChip { font-size:11px; color:var(--mut); border:1px solid var(--line);
+    background:rgba(8,8,9,.45); padding:7px 13px; letter-spacing:.22em; }
+  .spacer { flex:1; }
+  .brandBlock { margin-bottom:3.4vh; }
+  .brandBlock .mark { width:44px; height:44px; margin-bottom:14px; }
+  .brandBlock .wm { font-size:min(6.4vw,34px); }
+  .brandBlock .wmcn { margin-top:8px; font-size:min(3.2vw,13px); }
+  .menu { display:flex; flex-direction:column; gap:12px; width:min(36vw,308px); }
+  .btn { border:none; cursor:pointer; font-family:inherit; height:52px; font-size:15px;
+    letter-spacing:.3em; text-indent:.3em; transition:transform .13s ease, background .2s, color .2s; position:relative; overflow:hidden; }
+  .btn:active { transform:scale(.965); }
+  #startBtn { height:60px; background:var(--ink); color:#0B0B0C; font-weight:700; font-size:17px; }
+  #startBtn::after { content:''; position:absolute; top:0; bottom:0; width:60px; left:-90px;
+    background:linear-gradient(100deg, transparent, rgba(255,255,255,.75), transparent);
+    animation:sheen 3.2s ease-in-out infinite; }
+  @keyframes sheen { 0%,55% { left:-90px; } 85%,100% { left:110%; } }
+  .sub { background:rgba(8,8,9,.5); border:1px solid var(--line); color:var(--ink); backdrop-filter:blur(8px); font-weight:500; }
+  .bottomRow { display:flex; justify-content:space-between; align-items:flex-end; margin-top:3vh; }
+  .notice { display:flex; align-items:center; gap:11px; font-size:min(3.1vw,13px); color:var(--mut); letter-spacing:.06em; }
+  .notice b { color:var(--brass); font-weight:600; letter-spacing:.3em; font-size:11px; flex:none; }
+  #exitBtn { background:none; border:none; color:var(--dim); font-size:12px; letter-spacing:.3em;
+    cursor:pointer; font-family:inherit; padding:6px 0 6px 18px; }
+  #exitBtn:active { color:var(--ink); }
+
+  /* ---------- 说明弹窗 ---------- */
+  #help { position:fixed; inset:0; background:rgba(3,3,4,.74); display:none; align-items:center; justify-content:center; z-index:5; }
+  #help.open { display:flex; }
+  #help.open .card { animation:fadeUp .35s ease both; }
+  .card { width:min(76vw,520px); max-height:84vh; overflow:auto; background:rgba(10,10,11,.97);
+    border:1px solid var(--line); padding:26px 28px; }
+  .card h2 { font-size:17px; letter-spacing:.34em; font-weight:600; margin-bottom:16px; }
+  .card h2 span { color:var(--brass); }
+  .card p { font-size:14px; line-height:2; color:#CFCDBF; letter-spacing:.04em; }
+  .card .close { margin-top:20px; width:100%; height:46px; border:1px solid var(--line);
+    background:transparent; color:var(--ink); font-size:14px; letter-spacing:.34em; text-indent:.34em;
+    cursor:pointer; font-family:inherit; }
+  .card .close:active { background:rgba(236,234,226,.08); }
+
+  /* ---------- 进入转场 ---------- */
+  #entering { position:fixed; inset:0; background:#050506; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:20px; z-index:9;
+    opacity:0; pointer-events:none; transition:opacity .55s cubic-bezier(.4,0,.2,1); }
+  #entering.open { opacity:1; pointer-events:auto; }
+  #entering .mark { width:54px; height:54px; animation:pulse 1.1s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { transform:scale(1); opacity:.85; } 50% { transform:scale(1.07); opacity:1; } }
+  #entering .etxt { font-size:13px; letter-spacing:.5em; text-indent:.5em; color:var(--mut); }
+
+  /* ---------- 横屏适配 ---------- */
+  @media (orientation: landscape) {
+    #lobby { padding:2.2vh 3vw; overflow-y:auto; }
+    .player { padding:6px 14px 6px 9px; }
+    .avatar { width:32px; height:32px; }
+    .brandBlock { margin-bottom:2vh; }
+    .brandBlock .mark { width:34px; height:34px; margin-bottom:9px; }
+    .brandBlock .wm { font-size:26px; }
+    .brandBlock .wmcn { margin-top:5px; }
+    .menu { gap:9px; }
+    .btn { height:44px; }
+    #startBtn { height:50px; }
+    .bottomRow { margin-top:2vh; }
+    #loading .mark { width:min(10vw,64px); height:min(10vw,64px); }
+    #loading .wm { margin-top:16px; font-size:24px; }
+    .barWrap { margin-top:4vh; }
+    #tip { margin-top:2.5vh; }
+  }
+</style>
+</head>
+<body>
+<div id="bg"><canvas id="bgc"></canvas></div>
+
+<!-- 加载页 -->
+<div id="loading" class="phase">
+  <svg class="mark" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+    <circle class="draw" pathLength="100" cx="50" cy="50" r="34" stroke="#ECEAE2" stroke-width="3.2"/>
+    <path class="draw2" pathLength="100" d="M50 2v15M50 83v15M2 50h15M83 50h15" stroke="#ECEAE2" stroke-width="3.2" stroke-linecap="round"/>
+    <circle class="dot" cx="50" cy="50" r="22" stroke="#C9A44C" stroke-width="1.6"/>
+    <circle class="dot" cx="50" cy="50" r="4.2" fill="#C9A44C"/>
+  </svg>
+  <div class="wm">OBSIDIAN RANGE</div>
+  <div class="wmcn">曜石靶场</div>
+  <div class="barWrap">
+    <div class="bar"><div class="barFill" id="fill"></div></div>
+    <div class="barRow"><span id="stage">正在加载资源</span><span id="pct">0%</span></div>
+  </div>
+  <div id="tip"></div>
+  <div class="ver">OBSIDIAN RANGE · v4.6 · 单机练习作品</div>
+</div>
+
+<!-- 大厅 -->
+<div id="lobby" class="phase hidden">
+  <div class="topRow">
+    <div class="player rise r1">
+      <div class="avatar">
+        <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <circle cx="50" cy="50" r="34" stroke="#ECEAE2" stroke-width="4"/>
+          <circle cx="50" cy="50" r="22" stroke="#C9A44C" stroke-width="2"/>
+          <path d="M50 2v15M50 83v15M2 50h15M83 50h15" stroke="#ECEAE2" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="50" cy="50" r="4.6" fill="#C9A44C"/>
+        </svg>
+      </div>
+      <div>
+        <div class="pname">hgbb</div>
+        <div class="pid">靶场新兵 · ID 10001</div>
+      </div>
+    </div>
+    <div class="verChip rise r2">v4.6</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="brandBlock">
+    <svg class="mark rise r2" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <circle cx="50" cy="50" r="34" stroke="#ECEAE2" stroke-width="3.2"/>
+      <circle cx="50" cy="50" r="22" stroke="#C9A44C" stroke-width="1.6"/>
+      <path d="M50 2v15M50 83v15M2 50h15M83 50h15" stroke="#ECEAE2" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="50" cy="50" r="4.2" fill="#C9A44C"/>
+    </svg>
+    <div class="wm rise r3">OBSIDIAN RANGE</div>
+    <div class="wmcn rise r3">曜石靶场</div>
+  </div>
+  <div class="menu">
+    <button class="btn rise r4" id="startBtn">开始游戏</button>
+    <button class="btn sub rise r5" id="setBtn">靶场设置</button>
+    <button class="btn sub rise r5" id="helpBtn">操作说明</button>
+  </div>
+  <div class="bottomRow rise r6">
+    <div class="notice"><b>公告</b><span>欢迎来到曜石靶场 · 自瞄开关在「设置 → 靶场设置」里，开火愉快。</span></div>
+    <button id="exitBtn">退出游戏</button>
+  </div>
+</div>
+
+<!-- 操作说明 -->
+<div id="help">
+  <div class="card">
+    <h2>操作说明 <span>·</span> HOW TO PLAY</h2>
+    <p>左半屏滑动：移动（虚拟摇杆）<br>
+    右半屏拖动：转动视角<br>
+    「射」：开火（开火时按设置自动锁定靶子）<br>
+    「跳 / 滑」：跳跃 / 滑铲<br>
+    「装弹」：换弹匣<br>
+    「瞄」：按住瞄准<br>
+    电脑打开时：WASD 移动，鼠标瞄准，左键射击，R 装弹。</p>
+    <button class="close" id="helpClose">关闭</button>
+  </div>
+</div>
+
+<div id="entering">
+  <svg class="mark" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+    <circle cx="50" cy="50" r="34" stroke="#ECEAE2" stroke-width="3.2"/>
+    <circle cx="50" cy="50" r="22" stroke="#C9A44C" stroke-width="1.6"/>
+    <path d="M50 2v15M50 83v15M2 50h15M83 50h15" stroke="#ECEAE2" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="50" cy="50" r="4.2" fill="#C9A44C"/>
+  </svg>
+  <div class="etxt">正在进入靶场</div>
+</div>
+
+<script>
+  var tips = [
+    '小贴士：按住「射」开火时，会自动锁定准星最近的靶子。',
+    '小贴士：在靶场设置里可以调自瞄速度和锁定范围。',
+    '小贴士：靶子打倒后会自动复位，复位时间也能调。',
+    '小贴士：空中靶没有靶杆，专练跟枪和提前量。'
+  ];
+  var stages = [[0,'正在加载资源'],[30,'正在初始化物理引擎'],[60,'正在同步靶场数据'],[85,'正在进入大厅']];
+  var p = 0, ti = 0;
+  var fill = document.getElementById('fill'), pct = document.getElementById('pct'),
+      stage = document.getElementById('stage'), tip = document.getElementById('tip');
+  tip.textContent = tips[0];
+  var tipTimer = setInterval(function(){
+    tip.style.opacity = 0;
+    setTimeout(function(){ ti = (ti + 1) % tips.length; tip.textContent = tips[ti]; tip.style.opacity = 1; }, 260);
+  }, 1500);
+  var timer = setInterval(function(){
+    p += (100 - p) * 0.055 + Math.random() * 1.6;
+    if (p >= 100) {
+      p = 100;
+      clearInterval(timer); clearInterval(tipTimer);
+      setTimeout(showLobby, 420);
+    }
+    fill.style.width = p + '%';
+    pct.textContent = Math.floor(p) + '%';
+    for (var i = stages.length - 1; i >= 0; i--) {
+      if (p >= stages[i][0]) { stage.textContent = stages[i][1]; break; }
+    }
+  }, 100);
+
+  function showLobby() {
+    document.getElementById('loading').classList.add('hidden');
+    document.getElementById('lobby').classList.remove('hidden');
+  }
+  function enter(hash) {
+    document.body.classList.add('leaving');
+    document.getElementById('entering').classList.add('open');
+    setTimeout(function(){ location.replace('index.html' + (hash || '')); }, 720);
+  }
+  document.getElementById('startBtn').addEventListener('click', function(){ enter(''); });
+  document.getElementById('setBtn').addEventListener('click', function(){ enter('#settings'); });
+  document.getElementById('helpBtn').addEventListener('click', function(){ document.getElementById('help').classList.add('open'); });
+  document.getElementById('helpClose').addEventListener('click', function(){ document.getElementById('help').classList.remove('open'); });
+  var exitBtn = document.getElementById('exitBtn');
+  if (window.AndroidBridge && AndroidBridge.exitApp) {
+    exitBtn.addEventListener('click', function(){ AndroidBridge.exitApp(); });
+  } else {
+    exitBtn.style.display = 'none';
+  }
+</script>
+<script>
+(function(){
+  var cv=document.getElementById('bgc'),ctx=cv.getContext('2d');
+  var W=0,H=0;
+  function rs(){var dpr=Math.min(window.devicePixelRatio||1,2);W=window.innerWidth;H=window.innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+  rs();window.addEventListener('resize',rs);
+  var ps=[];for(var i=0;i<55;i++)ps.push({x:Math.random(),y:Math.random(),r:0.6+Math.random()*1.3,a:0.05+Math.random()*0.18,v:5+Math.random()*9,ph:Math.random()*6.28});
+  var last=performance.now(),grid=0;
+  function frame(now){
+    var dt=Math.min(0.05,(now-last)/1000);last=now;
+    var t=now/1000;
+    var g=ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,'#070708');g.addColorStop(0.55,'#0a0a0c');g.addColorStop(0.62,'#101014');g.addColorStop(1,'#050506');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    var hx=W*0.5,hy=H*0.62;
+    var pulse=0.05+0.025*(0.5+0.5*Math.sin(t*0.4));
+    var rg=ctx.createRadialGradient(hx,hy,0,hx,hy,Math.max(W,H)*0.55);
+    rg.addColorStop(0,'rgba(201,164,76,'+pulse+')');rg.addColorStop(1,'rgba(201,164,76,0)');
+    ctx.fillStyle=rg;ctx.fillRect(0,0,W,H);
+    grid=(grid+dt*0.055)%1;
+    ctx.strokeStyle='rgba(236,234,226,0.05)';ctx.lineWidth=1;ctx.beginPath();
+    for(var i=-8;i<=8;i++){ctx.moveTo(hx+i*W*0.045,hy);ctx.lineTo(hx+i*W*0.30,H);}
+    for(var j=0;j<9;j++){var p=(j+grid)/9;var y=hy+Math.pow(p,2.1)*(H-hy);ctx.moveTo(0,y);ctx.lineTo(W,y);}
+    ctx.stroke();
+    ctx.strokeStyle='rgba(201,164,76,0.13)';ctx.beginPath();ctx.moveTo(0,hy);ctx.lineTo(W,hy);ctx.stroke();
+    var cx=W*0.74,cy=H*0.44,R=Math.min(W,H)*0.30;
+    function ring(r,ang,col,lw){ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();
+      for(var k=0;k<4;k++){var a0=ang+k*Math.PI/2+0.22,a1=ang+(k+1)*Math.PI/2-0.22;ctx.moveTo(cx+Math.cos(a0)*r,cy+Math.sin(a0)*r);ctx.arc(cx,cy,r,a0,a1);}
+      ctx.stroke();ctx.beginPath();
+      for(var k2=0;k2<4;k2++){var a2=ang+k2*Math.PI/2;ctx.moveTo(cx+Math.cos(a2)*(r-9),cy+Math.sin(a2)*(r-9));ctx.lineTo(cx+Math.cos(a2)*(r+9),cy+Math.sin(a2)*(r+9));}
+      ctx.stroke();}
+    ring(R,t*0.021,'rgba(236,234,226,0.085)',1.5);
+    ring(R*0.68,-t*0.014,'rgba(236,234,226,0.06)',1);
+    ctx.fillStyle='rgba(201,164,76,0.35)';ctx.beginPath();ctx.arc(cx,cy,2.4,0,6.29);ctx.fill();
+    ctx.fillStyle='#ECEAE2';
+    for(var n=0;n<ps.length;n++){var q=ps[n];q.y-=q.v*dt/H;q.x+=Math.sin(t*0.5+q.ph)*0.00012;if(q.y<-0.02){q.y=1.02;q.x=Math.random();}
+      ctx.globalAlpha=q.a;ctx.beginPath();ctx.arc(q.x*W,q.y*H,q.r,0,6.29);ctx.fill();}
+    ctx.globalAlpha=1;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>try{AndroidBridge.setOrientation('landscape')}catch(e){}</script>
+</body>
+</html>
