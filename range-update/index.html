@@ -82,7 +82,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.43</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.44</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="cross"></div>
 <div id="hint"></div>
@@ -166,7 +166,7 @@ body.touch #bheal{display:flex}
 <h3 style="margin-top:14px">靶场设置</h3>
 <label>靶子回正时间<select id="trt"><option value="1">1 秒</option><option value="2">2 秒</option><option value="3">3 秒（默认）</option><option value="5">5 秒</option><option value="8">8 秒</option><option value="12">12 秒</option><option value="20">20 秒</option><option value="30">30 秒</option><option value="60">60 秒</option></select></label>
 <label>靶子移动<select id="tmv"><option value="0">关</option><option value="1">左右平移</option><option value="2">上下平移</option></select></label>
-<label>靶子移动速度<input id="tsp" type="range" min="0.2" max="3" step="0.1" value="1"></label> <label>人机数量<input id="botn" type="number" min="0" max="8" step="1" value="3"></label> <label>人机血量<input id="bothp" type="number" min="1" max="999" step="10" value="100"></label> <label>人机移动<select id="botmv"><option value="0">静止</option><option value="1">走路</option><option value="2">奔跑</option></select></label> <label>人机速度<input id="botsp" type="range" min="0.5" max="2" step="0.1" value="1"></label> <label>蓝量上限<input id="mpmax" type="number" min="1" max="999" step="1"></label> <label>蓝量回复/秒<input id="mpreg" type="number" min="0" max="50" step="1"></label>
+<label>靶子移动速度<input id="tsp" type="range" min="0.2" max="3" step="0.1" value="1"></label> <label>人机数量<input id="botn" type="number" min="0" max="8" step="1" value="3"></label> <label>人机血量<input id="bothp" type="number" min="1" max="999" step="10" value="100"></label> <label>人机移动<select id="botmv"><option value="0">静止</option><option value="1">走路</option><option value="2">奔跑</option></select></label> <label>人机速度<input id="botsp" type="range" min="0.5" max="2" step="0.1" value="1"></label> <label>人机开火<select id="botgun"><option value="0">关</option><option value="1">开</option></select></label> <label>人机识别距离<input id="botrng" type="number" min="10" max="300" step="10" value="120"></label> <label>人机枪法<input id="botacc" type="range" min="0" max="100" step="5" value="60"></label> <label>人机单发伤害<input id="botdmg" type="number" min="1" max="50" step="1" value="10"></label> <label>人机开领域<select id="botdom"><option value="0">关</option><option value="1">开</option></select></label> <label>蓝量上限<input id="mpmax" type="number" min="1" max="999" step="1"></label> <label>蓝量回复/秒<input id="mpreg" type="number" min="0" max="50" step="1"></label>
 <label>开火自瞄<select id="absw"><option value="1">开</option><option value="0">关</option></select></label>
 <label>自瞄速度<input type="range" id="absp" min="8" max="80" step="1"><b id="abspv"></b></label>
 <label>锁定范围（度）<input type="range" id="abfv" min="15" max="180" step="5"><b id="abfvv"></b></label>
@@ -1354,7 +1354,7 @@ function teVoidStep(){
 }
 let meltInst=null;
 function startMeltdown(){
-  meltInst={owner:domCasterBody,until:gTime+30,bw:Math.random()<0.4,bleed:false};if(curBodyId!==meltInst.owner)return;engageMeltdown();}
+  meltInst={owner:domCasterBody,until:gTime+30,bw:Math.random()<0.4,bleed:false};const _ob=bots.find(b=>b.id===meltInst.owner);if(_ob)_ob.meltT=30;if(curBodyId!==meltInst.owner)return;engageMeltdown();}
 function engageMeltdown(){
   meltUntil=meltInst.until;meltOn=true;meltFading=false;if(renderer&&renderer.domElement)renderer.domElement.style.transition='';meltT=0;meltBleed=meltInst.bleed;meltTickT=0;meltBW=meltInst.bw;meltBaseFilter=meltBW?'grayscale(1) contrast(1.06)':'';if(renderer&&renderer.domElement)renderer.domElement.style.filter=meltBaseFilter;$('bheal').classList.add('ready');meltBlinkT=2.5+Math.random()*3;meltBlinkP=-1;meltGhostT=4+Math.random()*4;meltPulseT=6+Math.random()*5;meltBtnSec=-1;
   meltDrawVeins();
@@ -2029,10 +2029,12 @@ for(const c of DOM_CRATES){const _c=c;domRestoreQ.push({d:D2(_c[0].position.x,_c
 for(const m of TM){const _m=m;domRestoreQ.push({d:D2(_m.w.position.x,_m.w.position.z),f:()=>{_m.w.visible=true;_m.l.visible=true;}});}
 domRestoreQ.push({d:8,f:()=>{try{peb.visible=true;}catch(e){}}});
 domRestoreQ.sort((a,b)=>b.d-a.d);}
-function startDomainClose(inc){if(inc)applyDomainLame();domIncomplete=inc;domState=3;sndDomain(false);$('bdm').textContent='领域';domBtnSec=-1;try{domFlash.animate([{opacity:0},{opacity:.35,offset:.2},{opacity:0}],{duration:600,easing:'ease-in'});}catch(e){}}
-function openDomainNow(){
-domCX=cam.position.x;domCZ=cam.position.z;
-cam.getWorldDirection(_bhDir);_bhDir.y=0;
+function startDomainClose(inc){if(inc)applyDomainLame();domIncomplete=inc;domState=3;domBotCast=false;sndDomain(false);$('bdm').textContent='领域';domBtnSec=-1;try{domFlash.animate([{opacity:0},{opacity:.35,offset:.2},{opacity:0}],{duration:600,easing:'ease-in'});}catch(e){}}
+function openDomainNow(){openDomainNowAt(cam.position.x,cam.position.z,curBodyId,0,0,true);}
+function openDomainNowAt(cx,cz,casterId,bdx,bdz,fromCam){
+domCX=cx;domCZ=cz;
+if(fromCam)cam.getWorldDirection(_bhDir);else _bhDir.set(bdx,0,bdz);
+_bhDir.y=0;
 if(_bhDir.lengthSq()<.01)_bhDir.set(0,0,-1);_bhDir.normalize();
 domBH.position.set(domCX+_bhDir.x*45,10,domCZ+_bhDir.z*45);
 domBall.position.set(domCX,0,domCZ);
@@ -2045,11 +2047,12 @@ domFogD=scene.fog.density;domFogC.copy(scene.fog.color);domSunI=sun.intensity;
 domCastT=0;domCastStage=0;domGenInk();
 try{domClearProps();}catch(e){pop('清空出错:'+e.message);}
 domBH.visible=domBH2.visible=domBall.visible=domMotes.visible=domFlow.visible=true;domFloor.visible=true;GL.forEach(g=>{g.visible=false;});try{peb.visible=false;}catch(e){}
-domCasterBody=curBodyId;domCastClock=gTime;domSerial++;domHit={};domCloseInit=false;domIncomplete=false;domRestoreQ=null;domDurMul=upsetNext?2:1;domUpset=upsetNext;upsetNext=false;domState=1;try{renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,3));}catch(e){}playDomSfx();playDomVoice();if(ISO_VOICE64.length&&Math.random()<0.45){setTimeout(()=>{if(domState===1||domState===2)playIsoVoice();},((_domVoiceLastDur||2.4)+0.35)*1000);}
-$('bdm').classList.add('on');$('bdm').textContent='展开中';
+domCasterBody=casterId;domBotCast=(casterId!==curBodyId);domCastClock=gTime;domSerial++;domHit={};domCloseInit=false;domIncomplete=false;domRestoreQ=null;domDurMul=upsetNext?2:1;domUpset=upsetNext;upsetNext=false;domState=1;try{renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,3));}catch(e){}playDomSfx();playDomVoice();if(ISO_VOICE64.length&&Math.random()<0.45){setTimeout(()=>{if(domState===1||domState===2)playIsoVoice();},((_domVoiceLastDur||2.4)+0.35)*1000);}
+if(casterId===curBodyId){$('bdm').classList.add('on');$('bdm').textContent='展开中';}
 }
 function toggleDomain(){
 if((domState===1||domState===2)&&curBodyId!==domCasterBody&&gTime-domCastClock<=1.5){doClash();return;}
+if(domBotCast&&curBodyId!==domCasterBody&&(domState===1||domState===2)){pop('这是敌人的领域');return;}
 if(voidPen)return;
 if(meltOn&&domState===0){pop('术士熔断中，无法展开领域');meltShake=Math.max(meltShake,0.6);return;}
 if(domState===1&&curBodyId===domCasterBody){startDomainClose(true);return;}
@@ -2079,7 +2082,7 @@ if(left!==domBtnSec){domBtnSec=left;$('bdm').textContent='领域 '+Math.max(0,le
 if(domOpenT>=DOM_DUR*domDurMul){startDomainClose(false);}}
 else if(domState===3){if(!domCloseInit){domCloseInit=true;domCloseT=0;domCloseFrom=domR;domCloseCX=domCX;domCloseCZ=domCZ;buildDomRestoreQ();}
 domCloseT+=dt;const _cu=domCloseFrom<=0?1:Math.min(1,domCloseT/0.9),_ce=_cu*_cu*(3-2*_cu);domR=domCloseFrom*(1-_ce);const _rt=domRetractTarget();domCX=domCloseCX+(_rt.x-domCloseCX)*_ce;domCZ=domCloseCZ+(_rt.z-domCloseCZ)*_ce;domBall.position.set(domCX,0,domCZ);domFloor.position.set(domCX,0.03,domCZ);domFloorU.uC.value.set(domCX,domCZ);domMotes.position.set(domCX,0,domCZ);gUni.domC.value.set(domCX,domCZ);while(domRestoreQ&&domRestoreQ.length&&domRestoreQ[0].d>domR){const _it=domRestoreQ.shift();try{_it.f();}catch(e){}}
-if(_cu>=1){domR=0;domState=0;if(domSuppressMelt){domSuppressMelt=false;}else if(domUpset){domUpset=false;}else if(domIncomplete){domIncomplete=false;}else startMeltdown();domExMul=1;renderer.toneMappingExposure=EXPO;
+if(_cu>=1){domR=0;domState=0;domBotCast=false;if(domSuppressMelt){domSuppressMelt=false;}else if(domUpset){domUpset=false;}else if(domIncomplete){domIncomplete=false;}else startMeltdown();domExMul=1;renderer.toneMappingExposure=EXPO;
 try{renderer.setPixelRatio(prOf());}catch(e){}gUni.dom.value=-10;scene.fog.density=domFogD;scene.fog.color.copy(domFogC);sun.intensity=domSunI;
 domFloor.visible=false;cloud.visible=true;cirrus.visible=!wxI;
 domBH.visible=domBH2.visible=domBall.visible=domMotes.visible=domFlow.visible=false;domCaseLock.clear();try{domRestoreProps();}catch(e){pop('恢复出错:'+e.message);}
@@ -2113,6 +2116,8 @@ else if(domState===3){cloud.visible=true;cirrus.visible=!wxI;}}
 
 // ---------- 人机（与玩家同模型，可调数量/血量/移动） ----------
 let BOT_N=(S.botn==null?3:+S.botn),BOT_HP=(S.bothp==null?100:+S.bothp),BOT_MV=(S.botmv==null?1:+S.botmv),BOT_SP=(S.botsp==null?1:+S.botsp);
+let BOT_GUN=(S.botgun==null?1:+S.botgun),BOT_RNG=(S.botrng==null?120:+S.botrng),BOT_ACC=(S.botacc==null?60:+S.botacc),BOT_DMG=(S.botdmg==null?10:+S.botdmg),BOT_DOM=(S.botdom==null?1:+S.botdom);
+let domBotCast=false;
 const bots=[];
 function cloneRig(srcRoot){
   const boneMap=new Map(),skins=[];
@@ -2197,13 +2202,17 @@ function buildBotRigs(bt){
     if(mesh){mesh.receiveShadow=true;mesh.userData.mat0=mesh.material;}
     const mix=new T.AnimationMixer(rig);const acts={};
     for(const c of charClips){const ac=mix.clipAction(c);ac.setLoop(T.LoopRepeat);acts[c.name]=ac;}
-    bt.rigs.push({wrap:wrap,mix:mix,acts:acts,mesh:mesh});
+    const bn={};rig.traverse(o=>{if(o.isBone){const nm=o.name;if(!bn.ua&&(nm==='upperarm.R'||nm==='upperarmR'))bn.ua=o;else if(!bn.fa&&(nm==='forearm.R'||nm==='forearmR'))bn.fa=o;else if(!bn.hd&&(nm==='hand.R'||nm==='handR'))bn.hd=o;}});
+    bt.rigs.push({wrap:wrap,mix:mix,acts:acts,mesh:mesh,bones:bn});
   }
   const dx=grp.position.x-cam.position.x,dz=grp.position.z-cam.position.z,d=Math.sqrt(dx*dx+dz*dz);
   botSetTier(bt,d<6?0:(d<=20?1:2));
   const cur=bt.cur||'idle';
   for(const r of [bt.visRig,bt.shadowRig]){if(!r)continue;const a=r.acts[cur];if(a){a.reset();a.setEffectiveWeight(1);a.play();}}
+  for(const r of bt.rigs){if(r.bones&&r.bones.ua&&r.bones.fa&&r.bones.hd){r.wrap.updateWorldMatrix(true,true);const _a=new T.Vector3(),_b=new T.Vector3(),_c=new T.Vector3();r.bones.ua.getWorldPosition(_a);r.bones.fa.getWorldPosition(_b);r.bones.hd.getWorldPosition(_c);r.bones.L1=_a.distanceTo(_b);r.bones.L2=_b.distanceTo(_c);}}
   bt.cur=cur;bt.acts=bt.visRig.acts;bt.mix=bt.visRig.mix;
+  if(!bt.gun)bt.gun=buildBotGun();
+  if(bt.gun){const _hb=bt.visRig&&bt.visRig.bones&&bt.visRig.bones.hd;if(_hb)_hb.add(bt.gun);bt.gun.visible=BOT_GUN>0;}
 }
 function botSetTier(bt,tier){
   if(!bt.rigs)return;
@@ -2218,6 +2227,7 @@ function botSetTier(bt,tier){
     else r.wrap.visible=false;}
   syncActsTo(oldVis,vis);if(sh!==vis)syncActsTo(oldVis,sh);
   bt.acts=vis.acts;bt.mix=vis.mix;
+  if(bt.gun&&vis.bones&&vis.bones.hd&&bt.gun.parent!==vis.bones.hd)vis.bones.hd.add(bt.gun);
 }
 
 function spawnBot(){
@@ -2256,11 +2266,98 @@ function hitBot(bt,pos,dmg){
   }
   drawBotBar(bt);
 }
+
+// ---------- 人机战斗：持枪 / 识别 / 瞄准 / 开火 ----------
+let BOT_RL_P=null,BOT_RL_Q=null;
+function botRL(){if(!BOT_RL_P){BOT_RL_P=rhG.position.clone();BOT_RL_Q=rhG.quaternion.clone();}return true;}
+let _botGunMats=null;
+function buildBotGun(){
+  botRL();
+  if(!_botGunMats){_botGunMats={dm:new T.MeshStandardMaterial({color:0x17191c,roughness:0.48,metalness:0.62}),gm:new T.MeshStandardMaterial({color:0x232528,roughness:0.62,metalness:0.3}),bm:new T.MeshStandardMaterial({color:0xc9a44c,roughness:0.35,metalness:0.8})};}
+  const M=_botGunMats,g=new T.Group();
+  const add=(geo,mat,x,y,z,rx)=>{const ms=new T.Mesh(geo,mat);ms.position.set(x,y,z);if(rx)ms.rotation.x=rx;ms.castShadow=false;g.add(ms);return ms;};
+  add(new T.BoxGeometry(0.034,0.036,0.27),M.dm,0,0.018,-0.05);
+  add(new T.BoxGeometry(0.03,0.03,0.2),M.dm,0,-0.012,-0.03);
+  add(new T.BoxGeometry(0.03,0.125,0.052),M.gm,0,-0.1,0.068,-0.5);
+  add(new T.CylinderGeometry(0.014,0.014,0.055,10).rotateX(Math.PI/2),M.dm,0,0.018,-0.212);
+  add(new T.BoxGeometry(0.008,0.014,0.02),M.dm,0,0.042,-0.16);
+  add(new T.BoxGeometry(0.004,0.006,0.004),M.bm,0,0.04,-0.183);
+  try{
+    const RL=new T.Matrix4().compose(BOT_RL_P,BOT_RL_Q,new T.Vector3(1,1,1));
+    const HCm=new T.Matrix4().compose(HC_R.o,HC_R.q,new T.Vector3(1,1,1));
+    const inv=RL.multiply(HCm).invert();
+    const p=new T.Vector3(),q=new T.Quaternion(),sc=new T.Vector3();
+    inv.decompose(p,q,sc);g.position.copy(p);g.quaternion.copy(q);
+  }catch(e){}
+  g.scale.setScalar(1.191/1.8);
+  return g;
+}
+const _botRay=new RAPIER.Ray({x:0,y:0,z:0},{x:0,y:0,z:-1});
+const _baM=new T.Matrix4(),_baRL=new T.Matrix4(),_baHC=new T.Matrix4(),_baQ=new T.Quaternion(),_baQ2=new T.Quaternion(),_baV=new T.Vector3(),_baX=new T.Vector3(),_baY=new T.Vector3(),_baZ=new T.Vector3(),_baT=new T.Vector3(),_baG=new T.Vector3(),_baOne=new T.Vector3(1,1,1);
+function botLOS(bt,dist){
+  if(!world)return true;
+  const p=bt.grp.position;
+  _botRay.origin.x=p.x;_botRay.origin.y=p.y+1.52;_botRay.origin.z=p.z;
+  _baV.set(cam.position.x-p.x,(cam.position.y-0.15)-(p.y+1.52),cam.position.z-p.z);
+  const dl=_baV.length();if(dl<1e-4)return true;_baV.divideScalar(dl);
+  _botRay.dir.x=_baV.x;_botRay.dir.y=_baV.y;_botRay.dir.z=_baV.z;
+  const hit=world.castRay(_botRay,dist,true,undefined,undefined,undefined,bt.body);
+  return !hit||hit.toi>dist-0.7;
+}
+function botAimPose(bt){
+  const rig=bt.visRig;if(!rig||!rig.bones||!BOT_RL_P)return;
+  const ua=rig.bones.ua,fa=rig.bones.fa,hd=rig.bones.hd;if(!ua||!fa||!hd)return;
+  const L1=rig.bones.L1,L2=rig.bones.L2;if(!L1||!L2)return;
+  ua.updateWorldMatrix(true,false);ua.getWorldPosition(_ikS);
+  _baV.set(cam.position.x,cam.position.y-0.15,cam.position.z).sub(_ikS);
+  const dl=_baV.length();if(dl<1e-4)return;_baV.divideScalar(dl);
+  _baZ.copy(_baV).multiplyScalar(-1);
+  _baX.set(0,1,0).cross(_baZ);if(_baX.lengthSq()<1e-6)_baX.set(1,0,0);_baX.normalize();
+  _baY.copy(_baZ).cross(_baX);
+  _baM.makeBasis(_baX,_baY,_baZ);_baQ.setFromRotationMatrix(_baM);
+  _baQ2.copy(_baQ).multiply(BOT_RL_Q).multiply(HC_R.q);
+  _baG.copy(_ikS).addScaledVector(_baV,0.62);
+  _baM.compose(_baG,_baQ,_baOne);
+  _baRL.compose(BOT_RL_P,BOT_RL_Q,_baOne);_baM.multiply(_baRL);
+  _baHC.compose(HC_R.o,HC_R.q,_baOne);_baM.multiply(_baHC);
+  _baT.setFromMatrixPosition(_baM);
+  const REACH=(L1+L2)*0.995;
+  _ikD.copy(_baT).sub(_ikS);let dist=_ikD.length();if(dist<1e-5)return;
+  if(dist>REACH){_ikD.multiplyScalar(REACH/dist);_baT.copy(_ikS).add(_ikD);dist=REACH;}
+  _ikD.normalize();
+  const cosS=Math.max(-1,Math.min(1,(L1*L1+dist*dist-L2*L2)/(2*L1*dist)));
+  _ikP.copy(_baV).multiplyScalar(-0.55);_ikP.y-=0.9;_ikP.add(_ikS);
+  _ikN.copy(_ikP).sub(_ikS);_ikN.addScaledVector(_ikD,-_ikN.dot(_ikD));if(_ikN.lengthSq()<1e-6)_ikN.set(0,-1,0);_ikN.normalize();
+  _ikE.copy(_ikS).addScaledVector(_ikD,L1*cosS).addScaledVector(_ikN,L1*Math.sqrt(Math.max(0,1-cosS*cosS)));
+  charAimBone(ua,fa,_ikE);charAimBone(fa,hd,_baT);
+  hd.parent.updateWorldMatrix(true,false);hd.parent.matrixWorld.decompose(_ikB1,_ikPQ,_ikSC);
+  hd.quaternion.copy(_ikPQ.invert().multiply(_baQ2));
+  hd.updateWorldMatrix(false,true);
+}
+function botShoot(bt){
+  if(!bt.gun)return;
+  bt.gun.updateWorldMatrix(true,false);
+  const mp=new T.Vector3(0,0.018,-0.245);bt.gun.localToWorld(mp);
+  const tp=new T.Vector3(cam.position.x,cam.position.y-0.15,cam.position.z);
+  const d=tp.sub(mp);const dl=d.length();if(dl<1e-3)return;d.divideScalar(dl);
+  const sp=(100-BOT_ACC)*0.0009+0.0015;
+  d.x+=(Math.random()*2-1)*sp;d.y+=(Math.random()*2-1)*sp;d.z+=(Math.random()*2-1)*sp;d.normalize();
+  const m=new T.Mesh(tracerG,tracerM);m.scale.z=1.6;scene.add(m);
+  bullets.push({p:mp,v:d.multiplyScalar(85),m:m,life:2.5,bm:1,bot:1,dmg:BOT_DMG});
+  sndShot(0,false);
+}
 function stepBots(dt){
   for(const bt of bots){
     const p=bt.grp.position;
     bt.x=p.x;bt.z=p.z;bt.s=bt.dead?1:0;
     bt.mp=Math.min(mpMax(),(bt.mp==null?mpMax():bt.mp)+mpReg()*dt);
+    if(bt.meltT>0&&!bt.dead){bt.meltT-=dt;bt.hp-=2*dt;if(bt.hp<=0){bt.hp=0;bt.dead=true;bt.deadT=0;botSetAct(bt,'idle',1);if(bt.body)bt.body.setTranslation({x:p.x,y:-60,z:p.z},true);drawBotBar(bt);}else if((bt._mb|0)!==(bt.hp|0)){bt._mb=bt.hp;drawBotBar(bt);}}
+    bt.domT=(bt.domT||0)-dt;
+    if(BOT_DOM&&domState===0&&!bt.dead&&(bt.meltT||0)<=0&&(bt.stunT||0)<=0&&bt.mp>=50&&bt.domT<=0){
+      bt.domT=0.7;
+      const _ddx=cam.position.x-p.x,_ddz=cam.position.z-p.z;
+      if(_ddx*_ddx+_ddz*_ddz<4900&&Math.random()<0.3){bt.mp-=50;bt.domT=25;openDomainNowAt(p.x,p.z,bt.id,Math.sin(bt.face),Math.cos(bt.face),false);}
+    }
     bt.lodT=(bt.lodT||0)+dt;if(bt.lameT>0)bt.lameT-=dt;
     if(bt.rigs&&bt.lodT>0.2){bt.lodT=0;const dx=p.x-cam.position.x,dz=p.z-cam.position.z,d=Math.sqrt(dx*dx+dz*dz);let t=bt.tier;
       if(t===0&&d>7)t=1;else if(t===1&&d>21)t=2;else if(t===2&&d<19)t=1;else if(t===1&&d<5)t=0;
@@ -2281,16 +2378,25 @@ function stepBots(dt){
     }
     let f=(teState===2)?0:(bt.id===domCasterBody?1:domFrz(p.x,p.z));
     if(bt.stunT>0){bt.stunT-=dt;f=0;}
+    if(BOT_GUN&&!bt.dead){
+      bt.losT=(bt.losT||0)-dt;
+      if(bt.losT<=0){bt.losT=0.15;
+        const _ldx=cam.position.x-p.x,_ldz=cam.position.z-p.z,_ldy=(cam.position.y-0.15)-(p.y+1.52);
+        const _ldd=Math.sqrt(_ldx*_ldx+_ldy*_ldy+_ldz*_ldz);
+        bt.see=!dead&&_ldd<BOT_RNG&&botLOS(bt,_ldd);
+      }
+    }else bt.see=false;
+    if(bt.gun)bt.gun.visible=BOT_GUN>0;
     const fdt=dt*f;
     let moving=false,spd=0;
-    if(BOT_MV>0&&fdt>0){
+    if(BOT_MV>0&&fdt>0&&!bt.see){
       if(bt.waitT>0){bt.waitT-=fdt;}
       else{
         if(!bt.wp){const a=Math.random()*Math.PI*2,r=6+Math.random()*40;bt.wp={x:Math.sin(a)*r,z:Math.cos(a)*r};}
         const dx=bt.wp.x-p.x,dz=bt.wp.z-p.z,dl=Math.hypot(dx,dz);
         if(dl<0.8){bt.wp=null;bt.waitT=0.6+Math.random()*1.4;}
         else{
-          spd=(BOT_MV===2?5.6:2.3)*BOT_SP*((bt.lameT||0)>0?0.45:1);
+          spd=(BOT_MV===2?5.6:2.3)*BOT_SP*((bt.lameT||0)>0?0.45:1)*((bt.meltT>0)?0.7:1);
           p.x+=dx/dl*spd*fdt;p.z+=dz/dl*spd*fdt;moving=true;
           const want=Math.atan2(dx,dz);
           let da=want-bt.face;while(da>Math.PI)da-=Math.PI*2;while(da<-Math.PI)da+=Math.PI*2;
@@ -2298,16 +2404,27 @@ function stepBots(dt){
         }
       }
     }
+    if(bt.see&&fdt>0){const _wx=cam.position.x-p.x,_wz=cam.position.z-p.z;const _want=Math.atan2(_wx,_wz);let _da=_want-bt.face;while(_da>Math.PI)_da-=Math.PI*2;while(_da<-Math.PI)_da+=Math.PI*2;bt.face+=_da*Math.min(1,fdt*6);bt.grp.rotation.y=bt.face;}
     if(moving)botSetAct(bt,BOT_MV===2?'run':'walk',BOT_MV===2?spd/5.6:spd/2.6);
     else botSetAct(bt,'idle',1);
     bt.mix.update(fdt);if(bt.shadowRig&&bt.shadowRig!==bt.visRig)bt.shadowRig.mix.update(fdt);
+    if(bt.see&&fdt>0){
+      botAimPose(bt);
+      bt.fireT=(bt.fireT==null?0.4+Math.random()*0.6:bt.fireT)-fdt;
+      if(bt.fireT<=0){bt.fireT=(0.8+Math.random()*0.4)*((bt.meltT>0)?1.5:1);botShoot(bt);}
+    }
     if(bt.body)bt.body.setNextKinematicTranslation({x:p.x,y:0.9,z:p.z});
   }
 }
 {const e=$('botn');if(e){e.value=String(BOT_N);e.addEventListener('change',()=>{BOT_N=Math.max(0,Math.min(8,+e.value||0));e.value=String(BOT_N);S.botn=BOT_N;save();applyBots();});}
  const e2=$('bothp');if(e2){e2.value=String(BOT_HP);e2.addEventListener('change',()=>{BOT_HP=Math.max(1,Math.min(999,+e2.value||100));e2.value=String(BOT_HP);S.bothp=BOT_HP;save();for(const bt of bots){bt.maxHp=BOT_HP;bt.hp=BOT_HP;drawBotBar(bt);}});}
  const e3=$('botmv');if(e3){e3.value=String(BOT_MV);e3.addEventListener('change',()=>{BOT_MV=+e3.value;S.botmv=BOT_MV;save();});}
- const e4=$('botsp');if(e4){e4.value=String(BOT_SP);e4.addEventListener('input',()=>{BOT_SP=+e4.value;S.botsp=BOT_SP;save();});}}
+ const e4=$('botsp');if(e4){e4.value=String(BOT_SP);e4.addEventListener('input',()=>{BOT_SP=+e4.value;S.botsp=BOT_SP;save();});}
+ const e5=$('botgun');if(e5){e5.value=String(BOT_GUN);e5.addEventListener('change',()=>{BOT_GUN=+e5.value;S.botgun=BOT_GUN;save();});}
+ const e6=$('botrng');if(e6){e6.value=String(BOT_RNG);e6.addEventListener('change',()=>{BOT_RNG=Math.max(10,Math.min(300,+e6.value||120));e6.value=String(BOT_RNG);S.botrng=BOT_RNG;save();});}
+ const e7=$('botacc');if(e7){e7.value=String(BOT_ACC);e7.addEventListener('input',()=>{BOT_ACC=+e7.value;S.botacc=BOT_ACC;save();});}
+ const e8=$('botdmg');if(e8){e8.value=String(BOT_DMG);e8.addEventListener('change',()=>{BOT_DMG=Math.max(1,Math.min(50,+e8.value||10));e8.value=String(BOT_DMG);S.botdmg=BOT_DMG;save();});}
+ const e9=$('botdom');if(e9){e9.value=String(BOT_DOM);e9.addEventListener('change',()=>{BOT_DOM=+e9.value;S.botdom=BOT_DOM;save();});}}
 
 
 // ---------- 切换人机 + 领域对敌方身体的效果（附身惩罚） ----------
@@ -2590,7 +2707,7 @@ if(n.y>0.9&&!dyn)burst(hp,n,[0.5,0.42,0.3],2.2,10);else burst(hp,n,[3,1.9,0.6],4
 function stepBullets(dt){for(let i=bullets.length-1;i>=0;i--){const b=bullets[i];
 b.v.y-=9.81*dt;const sp0=b.v.length();b.v.multiplyScalar(Math.max(0,1-0.0009*sp0*dt));
 const sp=b.v.length(),len=sp*dt,dir=_bd.copy(b.v).divideScalar(sp);let hit=null;
-if(world){if(!_rayB)_rayB=new RAPIER.Ray({x:0,y:0,z:0},{x:0,y:0,z:-1});_rayB.origin.x=b.p.x;_rayB.origin.y=b.p.y;_rayB.origin.z=b.p.z;_rayB.dir.x=dir.x;_rayB.dir.y=dir.y;_rayB.dir.z=dir.z;hit=world.castRayAndGetNormal(_rayB,len,true);if(hit&&hit.collider.parent()===pb)hit=null;}
+if(world){if(!_rayB)_rayB=new RAPIER.Ray({x:0,y:0,z:0},{x:0,y:0,z:-1});_rayB.origin.x=b.p.x;_rayB.origin.y=b.p.y;_rayB.origin.z=b.p.z;_rayB.dir.x=dir.x;_rayB.dir.y=dir.y;_rayB.dir.z=dir.z;hit=world.castRayAndGetNormal(_rayB,len,true);if(hit&&hit.collider.parent()===pb){if(b.bot){dmgHP(b.dmg||10);scene.remove(b.m);bullets.splice(i,1);continue;}hit=null;}}
 if(hit){const hp=b.p.clone().addScaledVector(dir,hit.toi);onHit(hit,hp,dir,sp,b.bm);scene.remove(b.m);bullets.splice(i,1);continue;}
 b.p.addScaledVector(dir,len);b.life-=dt;if(b.life<=0||b.p.y<-5){scene.remove(b.m);bullets.splice(i,1);continue;}
 b.m.position.copy(b.p).addScaledVector(dir,-0.5);b.m.lookAt(b.p.x+dir.x,b.p.y+dir.y,b.p.z+dir.z);}}
