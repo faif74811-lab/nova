@@ -385,7 +385,7 @@ const wall=(w,h,d,x,y,z,mat,q)=>mk(new T.Mesh(new T.BoxGeometry(w,h,d),mat||conc
 
 // 地面
 const GLSLN='float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*vn(p);p*=2.03;a*=.5;}return s;}\n';
-grassM.onBeforeCompile=sh=>{sh.uniforms.uSnow=gUni.snow;sh.uniforms.uWet=gUni.wet;sh.uniforms.uDom=gUni.dom;sh.uniforms.uDomC=gUni.domC;sh.fragmentShader=sh.fragmentShader.replace('void main() {',GLSLN+'uniform float uSnow;uniform float uWet;uniform float uDom;uniform vec2 uDomC;void main() {vec2 dw2=(vUv/220.-.5)*400.;if(uDom>0.&&length(dw2-uDomC)<uDom-.4)discard;').replace('#include <map_fragment>','#include <map_fragment>\nvec2 wp=(vUv/220.-.5)*400.;float n1=fbm(wp*.045),n2=fbm(wp*.31+7.);vec3 mac=texture2D(map,vUv*.071).rgb;diffuseColor.rgb*=mix(vec3(1.),mac*1.7,.55);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.31,.2)*(.7+n2*.6),smoothstep(.56,.72,n1)*.8);diffuseColor.rgb*=.8+.4*n2;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.88,.91,.96)*(.85+.15*n2),uSnow*.95);diffuseColor.rgb*=1.-uWet*.35;').replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nfloat hb=fbm(wp*6.)*.7+fbm(wp*14.)*.3;normal=normalize(normal-vec3(dFdx(hb),dFdy(hb),0.)*1.5);');};
+grassM.onBeforeCompile=sh=>{sh.uniforms.uSnow=gUni.snow;sh.uniforms.uWet=gUni.wet;sh.uniforms.uDom=gUni.dom;sh.uniforms.uDomC=gUni.domC;sh.fragmentShader=sh.fragmentShader.replace('void main() {',GLSLN+'uniform float uSnow;uniform float uWet;uniform float uDom;uniform vec2 uDomC;void main() {vec2 dw2=(vUv/220.-.5)*400.;if(uDom>0.&&length(dw2-uDomC)<uDom+2.)discard;').replace('#include <map_fragment>','#include <map_fragment>\nvec2 wp=(vUv/220.-.5)*400.;float n1=fbm(wp*.045),n2=fbm(wp*.31+7.);vec3 mac=texture2D(map,vUv*.071).rgb;diffuseColor.rgb*=mix(vec3(1.),mac*1.7,.55);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.31,.2)*(.7+n2*.6),smoothstep(.56,.72,n1)*.8);diffuseColor.rgb*=.8+.4*n2;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.88,.91,.96)*(.85+.15*n2),uSnow*.95);diffuseColor.rgb*=1.-uWet*.35;').replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nfloat hb=fbm(wp*6.)*.7+fbm(wp*14.)*.3;normal=normalize(normal-vec3(dFdx(hb),dFdy(hb),0.)*1.5);');};
 const gm=new T.Mesh(new T.PlaneGeometry(400,400),grassM);gm.rotation.x=-Math.PI/2;gm.receiveShadow=true;scene.add(gm);
 mk(null,false,world&&CD().cuboid(200,0.5,200).setFriction(0.9),0,-0.5,0);
 
@@ -1291,7 +1291,7 @@ col+=vec3(.05,.04,.10)*pow(1.-abs(d.y),3.)*.6;
 gl_FragColor=vec4(col,uA);}`}));
 domSky.visible=false;domSky.renderOrder=1;scene.add(domSky);
 const domBHU={uT:{value:0},uA:{value:0}};
-const domBH=new T.Mesh(new T.PlaneGeometry(36,36),new T.ShaderMaterial({uniforms:domBHU,transparent:true,depthWrite:false,fog:false,
+const domBH=new T.Mesh(new T.PlaneGeometry(24,24),new T.ShaderMaterial({uniforms:domBHU,transparent:true,depthWrite:false,fog:false,
 vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
 fragmentShader:DOM_NOISE+`
 uniform float uT;uniform float uA;varying vec2 vUv;
@@ -1337,10 +1337,10 @@ col+=vec3(.09,.095,.11)*mw;
 vec3 st=dstars(sp1,7.,uT,.15)+dstars(sp1*1.31+13.,13.,uT*1.2,.21);
 st+=dstars(sp2,9.,uT,.13);
 col+=st*(1.15+mw*1.7);
-col+=vec3(.16,.18,.30)*pow(1.-abs(d.y),6.)*.55;
+col+=vec3(.16,.18,.30)*pow(1.-abs(d.y),6.)*.12;
 vec3 vd2=normalize(cameraPosition-vW);
 float fr=pow(1.-abs(dot(normalize(vD),vd2)),3.);
-col+=vec3(.30,.36,.70)*fr*.38;
+col+=vec3(.30,.36,.70)*fr*.25;
 gl_FragColor=vec4(col,1.);}`}));
 domBall.visible=false;scene.add(domBall);
 const domWallU={uT:{value:0},uA:{value:0}};
@@ -1407,7 +1407,7 @@ if(domState===0){
 domCX=cam.position.x;domCZ=cam.position.z;
 cam.getWorldDirection(_bhDir);_bhDir.y=0;
 if(_bhDir.lengthSq()<.01)_bhDir.set(0,0,-1);_bhDir.normalize();
-domBH.position.set(domCX+_bhDir.x*42,17,domCZ+_bhDir.z*42);
+domBH.position.set(domCX+_bhDir.x*20,10.5,domCZ+_bhDir.z*20);
 domBall.position.set(domCX,0,domCZ);
 domWall.position.set(domCX,15,domCZ);
 domMotes.position.set(domCX,0,domCZ);
