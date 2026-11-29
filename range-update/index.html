@@ -134,7 +134,7 @@ body.touch #bdm{display:flex}
 <label>锁定范围（度）<input type="range" id="abfv" min="15" max="180" step="5"><b id="abfvv"></b></label>
 <h3 style="margin-top:14px">按键绑定（键盘）</h3><div id="kb"></div><div class="row"><button class="b" id="kbr">恢复默认按键</button></div>
 <h3 style="margin-top:14px">触屏按键布局</h3>
-<label>选择控件<select id="ubs"><option value="bj">跳跃键</option><option value="bs">射击键</option><option value="br">装弹键</option><option value="bl">滑铲键</option><option value="ba">瞄准键</option><option value="jk">摇杆</option></select></label>
+<label>选择控件<select id="ubs"><option value="bj">跳跃键</option><option value="bs">射击键</option><option value="br">装弹键</option><option value="bl">滑铲键</option><option value="ba">瞄准键</option><option value="bdm">领域键</option><option value="jk">摇杆</option></select></label>
 <label>大小<input type="range" id="usz" min="40" max="180" step="2"><b id="uszv"></b></label>
 <label>透明度<input type="range" id="uop" min="0.2" max="1" step="0.05"><b id="uopv"></b></label>
 <label>摇杆模式<select id="ujm"><option value="0">浮动（触到哪就在哪）</option><option value="1">固定位置</option></select></label>
@@ -174,7 +174,7 @@ const LV=[{n:'低',pr:1,sh:1024,post:0,vig:0,bl:0},{n:'标准',pr:1.25,sh:1024,p
 const S={q:2,res:100,fov:75,shadow:1,look:1,gyro:0,gs:1,inv:0,gx:0,tf:-1};
 try{Object.assign(S,JSON.parse(localStorage.getItem('fps3d_set')||'{}'));}catch(e){}
 if(S.v!==3){S.v=3;S.tf=-1;S.q=2;S.res=100;}
-const BKD={fwd:'w',back:'s',left:'a',right:'d',jump:' ',run:'shift',reload:'r',slide:'c',ads:'v'},UD={bj:{x:.9,y:.8,s:76,o:.85},bs:{x:.9,y:.58,s:76,o:.85},br:{x:.79,y:.82,s:64,o:.85},bl:{x:.7,y:.82,s:64,o:.85},ba:{x:.79,y:.58,s:64,o:.85},jk:{x:.14,y:.74,s:120,o:.8}};
+const BKD={fwd:'w',back:'s',left:'a',right:'d',jump:' ',run:'shift',reload:'r',slide:'c',ads:'v'},UD={bj:{x:.9,y:.8,s:76,o:.85},bs:{x:.9,y:.58,s:76,o:.85},br:{x:.79,y:.82,s:64,o:.85},bl:{x:.7,y:.82,s:64,o:.85},ba:{x:.79,y:.58,s:64,o:.85},bdm:{x:.08,y:.36,s:84,o:.95},jk:{x:.14,y:.74,s:120,o:.8}};
 S.bk=Object.assign({},BKD,S.bk||{});S.ui=Object.assign(JSON.parse(JSON.stringify(UD)),S.ui||{});if(S.jm===undefined)S.jm=0;
 const BK=S.bk,U=S.ui;
 const save=()=>{try{localStorage.setItem('fps3d_set',JSON.stringify(S));}catch(e){}};
@@ -1362,7 +1362,7 @@ const _bhDir=new T.Vector3();
 function toggleDomain(){
 if(domState===0||domState===3){
 if(domState===0){
-domCX=ex;domCZ=ez;
+domCX=cam.position.x;domCZ=cam.position.z;
 cam.getWorldDirection(_bhDir);_bhDir.y=0;
 if(_bhDir.lengthSq()<.01)_bhDir.set(0,0,-1);_bhDir.normalize();
 domBH.position.set(domCX+_bhDir.x*120,40,domCZ+_bhDir.z*120);
@@ -1473,7 +1473,7 @@ const kname=k=>k===' '?'空格':k==='shift'?'Shift':k.indexOf('arrow')===0?({arr
 function renderKB(){$('kb').innerHTML='';KA.forEach(a=>{const l=document.createElement('label'),b=document.createElement('button');l.textContent=a[1];b.className='b';b.textContent=bindFor===a[0]?'按下新按键…':kname(BK[a[0]]);b.onclick=()=>{bindFor=a[0];renderKB();};l.appendChild(b);$('kb').appendChild(l);});}
 on('kbr','click',()=>{Object.assign(BK,BKD);bindFor=null;save();renderKB();});
 function moveJoy(e){const R2=U.jk.s*0.42,dx=e.clientX-joyC.x,dy=e.clientY-joyC.y,len=Math.hypot(dx,dy)||1,r=Math.min(len,R2);joy.x=dx/len*r/R2;joy.y=dy/len*r/R2;jk.style.transform='translate('+(dx/len*r)+'px,'+(dy/len*r)+'px)';}
-function applyUI(){const W=innerWidth,H=innerHeight;['bj','bs','br','bl','ba'].forEach(id=>{const u=U[id],el=$(id);
+function applyUI(){const W=innerWidth,H=innerHeight;['bj','bs','br','bl','ba','bdm'].forEach(id=>{const u=U[id],el=$(id);
 Object.assign(el.style,{left:(u.x*W-u.s/2)+'px',top:(u.y*H-u.s/2)+'px',right:'auto',bottom:'auto',width:u.s+'px',height:u.s+'px',opacity:u.o,fontSize:Math.max(11,u.s*0.23)+'px'});
 el.style.display=(touch||editUI)?'flex':'none';el.classList.toggle('sel',editUI);});
 const j=U.jk;Object.assign(jb.style,{width:j.s+'px',height:j.s+'px',opacity:j.o,left:(j.x*W-j.s/2)+'px',top:(j.y*H-j.s/2)+'px'});
@@ -1489,7 +1489,7 @@ on('ued','click',()=>{editUI=true;$('set').style.display='none';$('eb').style.di
 on('edone','click',()=>{editUI=false;$('eb').style.display='none';save();applyUI();});
 on('esm','click',()=>{U[selUI].s=Math.max(40,U[selUI].s-6);save();applyUI();syncU();});
 on('epl','click',()=>{U[selUI].s=Math.min(180,U[selUI].s+6);save();applyUI();syncU();});
-[['bj','bj'],['bs','bs'],['br','br'],['bl','bl'],['ba','ba'],['jb','jk']].forEach(a=>{const el=$(a[0]),key=a[1];
+[['bj','bj'],['bs','bs'],['br','br'],['bl','bl'],['ba','ba'],['bdm','bdm'],['jb','jk']].forEach(a=>{const el=$(a[0]),key=a[1];
 el.addEventListener('pointerdown',e=>{if(!editUI)return;e.preventDefault();e.stopPropagation();dragB=key;selUI=key;syncU();el.setPointerCapture(e.pointerId);});
 el.addEventListener('pointermove',e=>{if(dragB!==key)return;U[key].x=Math.min(.97,Math.max(.03,e.clientX/innerWidth));U[key].y=Math.min(.97,Math.max(.03,e.clientY/innerHeight));applyUI();});
 el.addEventListener('pointerup',()=>{if(dragB===key){dragB=null;save();}});});
