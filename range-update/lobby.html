@@ -239,7 +239,7 @@
     <div class="barRow"><span id="stage">正在加载资源</span><span id="pct">0%</span></div>
   </div>
   <div id="tip"></div>
-  <div class="ver">OBSIDIAN RANGE · v5.21 · 单机练习作品</div>
+  <div class="ver">OBSIDIAN RANGE · v5.21.1 · 单机练习作品</div>
 </div>
 
 <!-- 大厅 -->
@@ -259,7 +259,7 @@
         <div class="pid">靶场新兵 · ID 10001</div>
       </div>
     </div>
-    <button class="verChip rise r2" id="updChip">v5.21 · 检查更新</button>
+    <button class="verChip rise r2" id="updChip">v5.21.1 · 检查更新</button>
   </div>
   <div class="spacer"></div>
   <div class="brandBlock">
@@ -312,7 +312,7 @@
       <circle cx="50" cy="50" r="4.2" fill="#C9A44C"/>
     </svg>
     <h2>发现新版本</h2>
-    <div id="updVer">v5.21</div>
+    <div id="updVer">v5.21.1</div>
     <div id="updNotes"></div>
     <div id="updBarWrap">
       <div id="updBar"><div id="updFill"></div></div>
@@ -427,6 +427,24 @@
     }
   };
   window.__updLatest = function() { toast('已是最新版本'); };
+  var UPD_MY_CODE = 65, _updLastTry = 0;
+  function updSelfCheck() {
+    var now = Date.now(); if (now - _updLastTry < 60000) return; _updLastTry = now;
+    try {
+      fetch('https://raw.githubusercontent.com/faif74811-lab/nova/main/range-update/version.json?t=' + now, {cache: 'no-store'})
+        .then(function(r){ return r.json(); })
+        .then(function(j){
+          if (j && j.code > UPD_MY_CODE && window.AndroidBridge && AndroidBridge.checkUpdateManual) {
+            var key = 'updTried' + j.code;
+            try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (e) {}
+            AndroidBridge.checkUpdateManual();
+          }
+        })
+        .catch(function(){});
+    } catch (e) {}
+  }
+  window.addEventListener('load', function(){ setTimeout(updSelfCheck, 1200); });
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) updSelfCheck(); });
   document.getElementById('updGo').addEventListener('click', function(){
     var go = this;
     go.disabled = true; go.textContent = '正在更新';
