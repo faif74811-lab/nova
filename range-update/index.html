@@ -385,7 +385,7 @@ const wall=(w,h,d,x,y,z,mat,q)=>mk(new T.Mesh(new T.BoxGeometry(w,h,d),mat||conc
 
 // 地面
 const GLSLN='float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*vn(p);p*=2.03;a*=.5;}return s;}\n';
-grassM.onBeforeCompile=sh=>{sh.uniforms.uSnow=gUni.snow;sh.uniforms.uWet=gUni.wet;sh.fragmentShader=sh.fragmentShader.replace('void main() {',GLSLN+'uniform float uSnow;uniform float uWet;void main() {').replace('#include <map_fragment>','#include <map_fragment>\nvec2 wp=(vUv/220.-.5)*400.;float n1=fbm(wp*.045),n2=fbm(wp*.31+7.);vec3 mac=texture2D(map,vUv*.071).rgb;diffuseColor.rgb*=mix(vec3(1.),mac*1.7,.55);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.31,.2)*(.7+n2*.6),smoothstep(.56,.72,n1)*.8);diffuseColor.rgb*=.8+.4*n2;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.88,.91,.96)*(.85+.15*n2),uSnow*.95);diffuseColor.rgb*=1.-uWet*.35;').replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nfloat hb=fbm(wp*6.)*.7+fbm(wp*14.)*.3;normal=normalize(normal-vec3(dFdx(hb),dFdy(hb),0.)*1.5);');};
+grassM.onBeforeCompile=sh=>{sh.uniforms.uSnow=gUni.snow;sh.uniforms.uWet=gUni.wet;sh.uniforms.uDom=gUni.dom;sh.uniforms.uDomC=gUni.domC;sh.fragmentShader=sh.fragmentShader.replace('void main() {',GLSLN+'uniform float uSnow;uniform float uWet;uniform float uDom;uniform vec2 uDomC;void main() {vec2 dw2=(vUv/220.-.5)*400.;if(uDom>0.&&length(dw2-uDomC)<uDom-.4)discard;').replace('#include <map_fragment>','#include <map_fragment>\nvec2 wp=(vUv/220.-.5)*400.;float n1=fbm(wp*.045),n2=fbm(wp*.31+7.);vec3 mac=texture2D(map,vUv*.071).rgb;diffuseColor.rgb*=mix(vec3(1.),mac*1.7,.55);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.31,.2)*(.7+n2*.6),smoothstep(.56,.72,n1)*.8);diffuseColor.rgb*=.8+.4*n2;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.88,.91,.96)*(.85+.15*n2),uSnow*.95);diffuseColor.rgb*=1.-uWet*.35;').replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nfloat hb=fbm(wp*6.)*.7+fbm(wp*14.)*.3;normal=normalize(normal-vec3(dFdx(hb),dFdy(hb),0.)*1.5);');};
 const gm=new T.Mesh(new T.PlaneGeometry(400,400),grassM);gm.rotation.x=-Math.PI/2;gm.receiveShadow=true;scene.add(gm);
 mk(null,false,world&&CD().cuboid(200,0.5,200).setFriction(0.9),0,-0.5,0);
 
@@ -1291,7 +1291,7 @@ col+=vec3(.05,.04,.10)*pow(1.-abs(d.y),3.)*.6;
 gl_FragColor=vec4(col,uA);}`}));
 domSky.visible=false;domSky.renderOrder=1;scene.add(domSky);
 const domBHU={uT:{value:0},uA:{value:0}};
-const domBH=new T.Mesh(new T.PlaneGeometry(74,74),new T.ShaderMaterial({uniforms:domBHU,transparent:true,depthWrite:false,fog:false,
+const domBH=new T.Mesh(new T.PlaneGeometry(36,36),new T.ShaderMaterial({uniforms:domBHU,transparent:true,depthWrite:false,fog:false,
 vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
 fragmentShader:DOM_NOISE+`
 uniform float uT;uniform float uA;varying vec2 vUv;
@@ -1303,15 +1303,14 @@ float rd=length(de);
 float ang=atan(de.y,de.x);
 float flow=dnoise(vec2(ang*2.5+rd*7.-uT*1.2,rd*11.-uT*.4));
 float flow2=dnoise(vec2(ang*5.-rd*12.+uT*1.8,rd*20.));
-float band=smoothstep(.34,.44,rd)*(1.-smoothstep(.78,1.05,rd));
-band*=1.-(1.-smoothstep(.29,.31,r))*step(0.,p.y);
+float band=0.;
 float dop=1.+.55*(-p.x);
 vec3 dcol=mix(vec3(1.,.98,.94),vec3(1.,.62,.28),smoothstep(.4,1.,rd));
-float disk=band*(.45+.75*flow+.35*flow2)*dop;
-float arc=smoothstep(.030,.0,abs(r-.335))*step(0.,p.y)*(.7+.5*dnoise(vec2(ang*4.-uT*1.2,3.)));
+float disk=0.;
+float arc=0.;
 float pr=exp(-abs(r-.295)*55.)*2.4;
 float core=1.-smoothstep(.278,.292,r);
-float glow=exp(-r*2.6)*.30+exp(-r*7.)*.35;
+float glow=exp(-r*4.5)*.16;
 col+=dcol*disk*1.6;
 col+=vec3(1.,.99,.97)*arc*1.1;
 col+=vec3(1.)*pr;
@@ -1319,6 +1318,31 @@ col+=vec3(.62,.70,1.)*glow;
 alpha=clamp(core+disk*1.2+arc+pr+glow,0.,1.);
 gl_FragColor=vec4(col*uA,alpha*uA);}`}));
 domBH.visible=false;domBH.renderOrder=5;scene.add(domBH);
+const domBallU={uT:{value:0}};
+const domBall=new T.Mesh(new T.SphereGeometry(1,48,32),new T.ShaderMaterial({uniforms:domBallU,fog:false,side:T.BackSide,depthWrite:true,
+vertexShader:`varying vec3 vD;varying vec3 vW;void main(){vD=position;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+fragmentShader:DOM_NOISE+`
+uniform float uT;varying vec3 vD;varying vec3 vW;
+void main(){
+vec3 d=normalize(vD);
+float ca=cos(uT*.004),sa=sin(uT*.004);d.xz=mat2(ca,-sa,sa,ca)*d.xz;
+vec2 sp1=d.xz/(abs(d.y)+.38);
+vec2 sp2=d.xy/(abs(d.x)+.38);
+vec3 col=mix(vec3(.002,.003,.010),vec3(.006,.010,.026),dfbm(sp1*.8));
+float nb=dfbm(sp1*1.4+4.7);
+col=mix(col,vec3(.045,.028,.095),smoothstep(.5,.9,nb)*.85);
+col=mix(col,vec3(.016,.070,.095),smoothstep(.6,.95,dfbm(sp2*1.1+9.))*.55);
+float mw=pow(smoothstep(.42,.0,abs(dot(d,normalize(vec3(.38,.78,.49))))),2.5);
+col+=vec3(.09,.095,.11)*mw;
+vec3 st=dstars(sp1,7.,uT,.15)+dstars(sp1*1.31+13.,13.,uT*1.2,.21);
+st+=dstars(sp2,9.,uT,.13);
+col+=st*(1.15+mw*1.7);
+col+=vec3(.16,.18,.30)*pow(1.-abs(d.y),6.)*.55;
+vec3 vd2=normalize(cameraPosition-vW);
+float fr=pow(1.-abs(dot(normalize(vD),vd2)),3.);
+col+=vec3(.30,.36,.70)*fr*.38;
+gl_FragColor=vec4(col,1.);}`}));
+domBall.visible=false;scene.add(domBall);
 const domWallU={uT:{value:0},uA:{value:0}};
 const domWall=new T.Mesh(new T.CylinderGeometry(1,1,1,72,1,true),new T.ShaderMaterial({uniforms:domWallU,transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,fog:false,
 vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
@@ -1358,6 +1382,7 @@ document.body.appendChild(domFlash);
 const DOM_CRATES=dynList.slice();
 let DOM_SUNK=null;
 function domClearProps(){
+GL.forEach(g=>{g.visible=false;});
 TM.forEach(m=>{m.w.visible=false;m.l.visible=false;});
 DOM_SUNK=[];
 const sink=b=>{if(!b)return;const t=b.translation();DOM_SUNK.push({b:b,t:t});b.setTranslation({x:t.x,y:t.y-600,z:t.z});};
@@ -1365,6 +1390,7 @@ for(const e of DOM_PROPS){e.m.visible=false;sink(e.b);}
 for(const tk of TRUNKS)sink(tk.b);
 for(const c of DOM_CRATES){c[0].visible=false;if(c[1]){const b=c[1],t=b.translation(),r=b.rotation();DOM_SUNK.push({b:b,t:t,r:r});b.setTranslation({x:t.x,y:t.y-600,z:t.z});try{b.setLinvel({x:0,y:0,z:0});b.setAngvel({x:0,y:0,z:0});b.sleep();}catch(e){}}}}
 function domRestoreProps(){
+GL.forEach(g=>{g.visible=g.count>0;});
 TM.forEach(m=>{m.w.visible=true;m.l.visible=true;});
 for(const e of DOM_PROPS)e.m.visible=true;
 for(const c of DOM_CRATES)c[0].visible=true;
@@ -1381,14 +1407,14 @@ if(domState===0){
 domCX=cam.position.x;domCZ=cam.position.z;
 cam.getWorldDirection(_bhDir);_bhDir.y=0;
 if(_bhDir.lengthSq()<.01)_bhDir.set(0,0,-1);_bhDir.normalize();
-domBH.position.set(domCX+_bhDir.x*120,40,domCZ+_bhDir.z*120);
-domFloor.position.set(domCX,.05,domCZ);
+domBH.position.set(domCX+_bhDir.x*42,17,domCZ+_bhDir.z*42);
+domBall.position.set(domCX,0,domCZ);
 domWall.position.set(domCX,15,domCZ);
 domMotes.position.set(domCX,0,domCZ);
 domFloorU.uC.value.set(domCX,domCZ);
 gUni.domC.value.set(domCX,domCZ);
 domFogD=scene.fog.density;domFogC.copy(scene.fog.color);domSunI=sun.intensity;
-domFloor.visible=domSky.visible=domBH.visible=domWall.visible=domMotes.visible=true;try{domClearProps();}catch(e){}}
+domBH.visible=domBall.visible=domMotes.visible=true;try{domClearProps();}catch(e){pop('清空出错:'+e.message);}}
 domState=1;sndDomain(true);
 domFlash.animate([{opacity:0},{opacity:.5,offset:.15},{opacity:0}],{duration:800,easing:'ease-out'});
 $('bdm').classList.add('on');
@@ -1406,23 +1432,19 @@ else if(domState===3){domR-=(46+170*(1-domR/DOM_RMAX))*dt;
 if(domR<=0){domR=0;domState=0;domExMul=1;renderer.toneMappingExposure=EXPO;
 gUni.dom.value=-10;scene.fog.density=domFogD;scene.fog.color.copy(domFogC);sun.intensity=domSunI;
 cloud.visible=true;cirrus.visible=!wxI;
-domFloor.visible=domSky.visible=domBH.visible=domWall.visible=domMotes.visible=false;try{domRestoreProps();}catch(e){}
+domBH.visible=domBall.visible=domMotes.visible=false;try{domRestoreProps();}catch(e){pop('恢复出错:'+e.message);}
 $('bdm').classList.remove('on');$('bdm').textContent='领域';domBtnSec=-1;return;}}
 const P=domR/DOM_RMAX,dim=P*P*(3-2*P);
-domExMul=1-.5*dim;
+domExMul=1-.25*dim;
 renderer.toneMappingExposure=EXPO*domExMul;
-scene.fog.density=domFogD+.011*dim;
+scene.fog.density=domFogD+.004*dim;
 _domFC.copy(domFogC).lerp(DOM_VOIDC,dim);scene.fog.color.copy(_domFC);
-sun.intensity=domSunI*(1-.88*dim);
+sun.intensity=domSunI*(1-.5*dim);
 gUni.dom.value=domR;
-domFloorU.uT.value=now;domFloorU.uR.value=domR;
-domSky.position.copy(cam.position);
-domSkyU.uT.value=now;domSkyU.uA.value=Math.min(1,P*1.7);
+domBallU.uT.value=now;domBall.scale.setScalar(Math.max(domR,.01));
 domBH.quaternion.copy(cam.quaternion);
 domBH.scale.setScalar(1+.02*Math.sin(now*.8));
 domBHU.uT.value=now;domBHU.uA.value=Math.min(1,P*2.2);
-domWall.scale.set(Math.max(domR,.01),30,Math.max(domR,.01));
-domWallU.uT.value=now;domWallU.uA.value=(domState===2?.30:.85)*Math.min(1,P*2.);
 domMoteU.uT.value=now;domMoteU.uA.value=Math.min(1,P*1.8);
 if(P>=.85){cloud.visible=false;cirrus.visible=false;}
 else if(domState===3){cloud.visible=true;cirrus.visible=!wxI;}}
