@@ -350,7 +350,7 @@ else scene.background=new T.Color(p.fog);}
 function mkTex(fn,rep,srgb=true,px=1024){const c=document.createElement('canvas');c.width=c.height=px;const g0=c.getContext('2d');g0.scale(px/256,px/256);fn(g0);g0.setTransform(1,0,0,1,0,0);const nn=24000*(px/1024)*(px/1024);for(let i=0;i<nn;i++){g0.fillStyle=rnd()<.5?'rgba(0,0,0,.09)':'rgba(255,255,255,.07)';g0.fillRect(rnd()*px,rnd()*px,1+rnd()*2,1+rnd()*2);}
 const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rep,rep);t.anisotropy=16;if(srgb)t.encoding=T.sRGBEncoding;return t;}
 const noise=(g,n,h,s,l,a,sz)=>{g.save();g.setTransform(1,0,0,1,0,0);const W=g.canvas.width,m=n*6*(W/1024)*(W/1024);for(let i=0;i<m;i++){g.fillStyle='hsla('+(h+rnd()*s)+',40%,'+(l+rnd()*a)+'%,.4)';g.fillRect(rnd()*W,rnd()*W,sz*(1+rnd()*1.5),sz*(1+rnd()*1.5));}g.restore();};
-const grassF=g=>{g.fillStyle='#4c7f35';g.fillRect(0,0,256,256);noise(g,3500,70,50,22,26,2);noise(g,500,60,60,14,30,5);g.save();g.setTransform(1,0,0,1,0,0);const W=g.canvas.width;for(let i=0;i<W*5;i++){g.strokeStyle='hsla('+(65+rnd()*55)+',50%,'+(18+rnd()*34)+'%,.7)';g.lineWidth=1+rnd()*1.3;const x=rnd()*W,y=rnd()*W;g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-.5)*10,y-(5+rnd()*18));g.stroke();}g.restore();};
+const grassF=g=>{g.fillStyle='#4c7f35';g.fillRect(0,0,256,256);noise(g,3500,70,50,22,26,2);noise(g,500,60,60,14,30,5);g.save();g.setTransform(1,0,0,1,0,0);const W=g.canvas.width;for(let i=0;i<W*5;i++){g.strokeStyle='hsla('+(65+rnd()*55)+',50%,'+(27+rnd()*21)+'%,.55)';g.lineWidth=1.2+rnd()*1.6;const x=rnd()*W,y=rnd()*W;g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-.5)*18,y-(5+rnd()*18));g.stroke();}g.restore();};
 const grassT=mkTex(grassF,220,true,2048);
 const woodT=mkTex(g=>{g.fillStyle='#a9743c';g.fillRect(0,0,256,256);noise(g,1500,25,15,25,25,1);g.fillStyle='#4a2c12';for(let i=0;i<4;i++)g.fillRect(i*64,0,3,256);g.lineWidth=14;g.strokeStyle='#6b4423';g.strokeRect(7,7,242,242);},1);
 const concT=mkTex(g=>{g.fillStyle='#8b8d8f';g.fillRect(0,0,256,256);noise(g,3000,210,40,35,30,2);},3);
@@ -363,7 +363,7 @@ o.data[i]=(-dx/l*.5+.5)*255;o.data[i+1]=(dy/l*.5+.5)*255;o.data[i+2]=(1/l*.5+.5)
 g.putImageData(o,0,0);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.copy(tex.repeat);t.anisotropy=16;return t;}
 function nmS(tex,k){const c=document.createElement('canvas');c.width=c.height=1024;c.getContext('2d').drawImage(tex.image,0,0,1024,1024);return nm({image:c,repeat:tex.repeat},k);}
 const PBR=(o)=>new T.MeshStandardMaterial(o);
-const grassM=PBR({map:grassT,normalMap:nmS(grassT,3),normalScale:new T.Vector2(1.2,1.2),roughness:0.95}),woodM=PBR({map:woodT,normalMap:nm(woodT,3),normalScale:new T.Vector2(1,1),roughness:0.7}),
+const grassM=PBR({map:grassT,normalMap:nmS(grassT,1.6),normalScale:new T.Vector2(0.55,0.55),roughness:0.95}),woodM=PBR({map:woodT,normalMap:nm(woodT,3),normalScale:new T.Vector2(1,1),roughness:0.7}),
 concM=PBR({map:concT,normalMap:nm(concT,3),normalScale:new T.Vector2(1,1),roughness:0.9}),leafM=PBR({map:leafT,roughness:0.9});
 
 // ---------- 物理世界 ----------
