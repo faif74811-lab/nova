@@ -82,7 +82,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.52</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.53</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -2645,7 +2645,7 @@ function stepVoid(dt){
   if(curBodyId!==domCasterBody&&domState!==0&&pb){
     const t0=pb.translation();
     const dx=t0.x-domCX,dz=t0.z-domCZ;
-    pen=(dx*dx+dz*dz<domR*domR)&&(gTime-domCastClock>1.5)&&!sdActive();
+    pen=(dx*dx+dz*dz<domR*domR)&&(gTime-domCastClock>1.5)&&!sdActive()&&!clashFx&&!(curBodyId===clashGraceBody&&gTime<clashGraceUntil);
   }
   if(pen&&!voidPen){
     const st=domHit[curBodyId];
@@ -2723,7 +2723,7 @@ function doClash(){
   pop('领域对拼！双方边界正在摩擦');
   if(aOK()){const t=AC.currentTime;tn(t,0.4,140,900,0.12,'sawtooth');}
 }
-let clashFx=null, clashGrp=null, clashRing1=null, clashRing2=null, clashSparks=null, clashSparkGeo=null, clashGrp2=null, clashRing3=null, clashRing4=null;
+let clashFx=null, clashGraceBody=null, clashGraceUntil=-9, clashGrp=null, clashRing1=null, clashRing2=null, clashSparks=null, clashSparkGeo=null, clashGrp2=null, clashRing3=null, clashRing4=null;
 function ensureClashFx(){
   if(clashGrp)return;
   const mkRing=(col)=>{const g=new THREE.RingGeometry(0.965,1.0,96);g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.6,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));return m;};
@@ -2778,8 +2778,10 @@ function finishClash(){
     else pop('领域对拼胜利！对方领域正在崩溃');
     if(aOK()){const t=AC.currentTime;tn(t,0.5,180,720,0.14,'sawtooth');}
   }else if(res===-1){
-    pop('领域对拼失败！承受对方领域的全部效果');
-    startVoidSeq();
+    const st=domHit[curBodyId]||(domHit[curBodyId]={serial:domSerial,t:0,dur:6,done:false});
+    st.serial=domSerial;st.done=true;
+    clashGraceBody=curBodyId;clashGraceUntil=gTime+1.5;
+    pop('领域对拼失败！必中一击被对拼抵消，趁现在脱离领域');
     if(aOK()){const t=AC.currentTime;tn(t,0.5,720,120,0.14,'sawtooth');}
   }else{
     domSuppressMelt=true;domState=3;
