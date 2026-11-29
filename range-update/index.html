@@ -82,7 +82,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.31</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.32</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="cross"></div>
 <div id="hint"></div>
@@ -2081,7 +2081,7 @@ function cloneRig(srcRoot){
     else if(o.isMesh)n=new T.Mesh(o.geometry,o.material);
     else n=new T.Group();
     n.name=o.name;n.position.copy(o.position);n.quaternion.copy(o.quaternion);n.scale.copy(o.scale);
-    if(o.isSkinnedMesh){n.castShadow=o.castShadow;n.receiveShadow=o.receiveShadow;n.frustumCulled=false;n.bindMode=o.bindMode;skins.push([n,o]);}
+    if(o.isSkinnedMesh){n.castShadow=o.castShadow;n.receiveShadow=o.receiveShadow;n.frustumCulled=true;if(!o.geometry.boundingSphere)o.geometry.boundingSphere=new T.Sphere(new T.Vector3(0,0.6,0),1.35);n.bindMode=o.bindMode;skins.push([n,o]);}
     boneMap.set(o,n);
     for(const c of o.children)n.add(cl(c));
     return n;
@@ -2329,8 +2329,8 @@ const REC_N=40, recPool=[];
 let recIdx=0, recCount=0, recFrame=0, recSnap=null;
 for(let i=0;i<REC_N;i++){const cv=document.createElement('canvas');cv.width=320;cv.height=180;recPool.push(cv);}
 function recTick(){
-  if(domState===0&&curBodyId==='me')return;
-  if((recFrame=(recFrame+1)%10)!==0)return;
+  if(domState===0||voidSeq===1)return;
+  if((recFrame=(recFrame+1)%20)!==0)return;
   try{const cv=recPool[recIdx];cv.getContext('2d').drawImage(renderer.domElement,0,0,320,180);recIdx=(recIdx+1)%REC_N;if(recCount<REC_N)recCount++;}catch(e){}
 }
 function recSnapshot(){
