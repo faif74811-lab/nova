@@ -82,7 +82,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.24</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.25</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="cross"></div>
 <div id="hint"></div>
@@ -2005,7 +2005,7 @@ domFogD=scene.fog.density;domFogC.copy(scene.fog.color);domSunI=sun.intensity;
 domCastT=0;domCastStage=0;domGenInk();
 try{domClearProps();}catch(e){pop('清空出错:'+e.message);}
 domBH.visible=domBH2.visible=domBall.visible=domMotes.visible=domFlow.visible=true;domFloor.visible=true;GL.forEach(g=>{g.visible=false;});try{peb.visible=false;}catch(e){}
-domState=1;try{renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,3));}catch(e){}playDomSfx();playDomVoice();if(ISO_VOICE64.length&&Math.random()<0.45){setTimeout(()=>{if(domState===1||domState===2)playIsoVoice();},((_domVoiceLastDur||2.4)+0.35)*1000);}
+domCasterBody=curBodyId;domState=1;try{renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,3));}catch(e){}playDomSfx();playDomVoice();if(ISO_VOICE64.length&&Math.random()<0.45){setTimeout(()=>{if(domState===1||domState===2)playIsoVoice();},((_domVoiceLastDur||2.4)+0.35)*1000);}
 $('bdm').classList.add('on');$('bdm').textContent='展开中';
 }
 function stepDomain(dt){
@@ -2124,12 +2124,13 @@ function spawnBotAt(px,pz,face){
   if(acts.idle){acts.idle.reset();acts.idle.setEffectiveWeight(1);acts.idle.play();bt.cur='idle';}
   if(world){bt.body=world.createRigidBody(RAPIER.RigidBodyDesc.kinematicPositionBased().setTranslation(grp.position.x,0.9,grp.position.z));
     bt.col=world.createCollider(CD().capsule(0.55,0.35),bt.body);tmap.set(bt.col.handle,bt);}
-  bots.push(bt);drawBotBar(bt);
+  bt.id=++botSeq;bots.push(bt);drawBotBar(bt);
+  return bt;
 }
 function removeBot(bt){const i=bots.indexOf(bt);if(i>=0)bots.splice(i,1);scene.remove(bt.grp);if(bt.body){tmap.delete(bt.col.handle);world.removeRigidBody(bt.body);}}
 function applyBots(){
   if(!charSrcScene)return;
-  while(bots.length>BOT_N)removeBot(bots[bots.length-1]);
+  while(bots.length>BOT_N){let ri=bots.length-1;while(ri>0&&bots[ri].origin)ri--;removeBot(bots[ri]);}
   while(bots.length<BOT_N)spawnBot();
 }
 function hitBot(bt,pos,dmg){
@@ -2204,11 +2205,12 @@ function switchPossess(){
   if(!bt){pop('人机都倒下了，等他们复活再切');return;}
   const oldX=t0.x,oldY=t0.y,oldZ=t0.z,oldFace=yaw+Math.PI;
   const nx=bt.grp.position.x,nz=bt.grp.position.z,nface=bt.face;
+  const leavingOrigin=(curBodyId==='me'), targetId=bt.id;
   removeBot(bt);
-  possessed=true;
+  curBodyId=targetId;possessed=(curBodyId!=='me');
   if(pb){pb.setTranslation({x:nx,y:oldY,z:nz},true);pb.setLinvel({x:0,y:0,z:0},true);}
   yaw=nface+Math.PI;pitch=0;slideT=0;
-  spawnBotAt(oldX,oldZ,oldFace);
+  const nb=spawnBotAt(oldX,oldZ,oldFace);if(leavingOrigin&&nb){nb.origin=true;nb.id='me';}
   epiCDUntil=gTime;teCDUntil=gTime;epiBtnSec=-1;teBtnSec=-1;
   if(meltOn)endMeltdown();
   HP=HPG;updHPBar();
@@ -2238,9 +2240,13 @@ function drawVoidSeq(){
   }else if(t<3.0){
     x.fillStyle='rgba(255,255,255,'+Math.min(1,(t-2.2)/0.8)+')';x.fillRect(0,0,W,H);
   }else{
-    const r=Math.random();
-    if(r<0.5){x.fillStyle='#ffffff';x.fillRect(0,0,W,H);}
-    else if(r<0.68){x.fillStyle='#000000';x.fillRect(0,0,W,H);}
+    const ft=t-3.0;
+    if(recSnap&&recSnap.length){
+      if(Math.random()<0.16){x.fillStyle=Math.random()<0.5?'#ffffff':'#000000';x.fillRect(0,0,W,H);}
+      else{const img=recSnap[Math.floor(ft*14)%recSnap.length];x.drawImage(img,0,0,W,H);x.fillStyle='rgba(255,255,255,0.10)';x.fillRect(0,Math.random()*H,W,2);}
+    }
+    else if(Math.random()<0.5){x.fillStyle='#ffffff';x.fillRect(0,0,W,H);}
+    else if(Math.random()<0.68){x.fillStyle='#000000';x.fillRect(0,0,W,H);}
     else{
       x.fillStyle='#05050c';x.fillRect(0,0,W,H);
       const glyphs='アイウエオカキクケコサシスセソタチツテト0123456789';
@@ -2255,13 +2261,13 @@ function drawVoidSeq(){
 }
 function stepVoid(dt){
   let pen=false;
-  if(possessed&&domState!==0&&pb){
+  if(curBodyId!==domCasterBody&&domState!==0&&pb){
     const t0=pb.translation();
     const dx=t0.x-domCX,dz=t0.z-domCZ;
     pen=(dx*dx+dz*dz<domR*domR);
   }
   if(pen&&!voidPen){
-    voidSeq=1;voidSeqT=0;voidFlashDur=5+Math.random()*2;
+    voidSeq=1;voidSeqT=0;voidFlashDur=5+Math.random()*2;recSnap=recSnapshot();
     voidFxC.width=innerWidth;voidFxC.height=innerHeight;voidFxC.style.display='block';
   }
   if(!pen&&voidPen){voidSeq=0;voidFxC.style.display='none';}
@@ -2277,6 +2283,23 @@ function stepVoid(dt){
   }
 }
 $('bswap').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;switchPossess();});
+
+
+// ---------- 身份（施术者豁免） + 画面记录器（过载回放素材） ----------
+let botSeq=0, curBodyId='me', domCasterBody='me';
+const REC_N=40, recPool=[];
+let recIdx=0, recCount=0, recFrame=0, recSnap=null;
+for(let i=0;i<REC_N;i++){const cv=document.createElement('canvas');cv.width=320;cv.height=180;recPool.push(cv);}
+function recTick(){
+  if(domState===0&&curBodyId==='me')return;
+  if((recFrame=(recFrame+1)%10)!==0)return;
+  try{const cv=recPool[recIdx];cv.getContext('2d').drawImage(renderer.domElement,0,0,320,180);recIdx=(recIdx+1)%REC_N;if(recCount<REC_N)recCount++;}catch(e){}
+}
+function recSnapshot(){
+  const out=[];
+  for(let i=0;i<recCount;i++)out.push(recPool[(recIdx-recCount+i+REC_N)%REC_N]);
+  return out;
+}
 
 let TGT_RESET=(S.trt==null?3:+S.trt);
 let TGT_MOVE=(S.tmv==null?0:+S.tmv),TGT_SPD=(S.tsp==null?1:+S.tsp);
@@ -2874,6 +2897,7 @@ if(finalPass){finalPass.uniforms.uSh.value=S.fx.sharp;finalPass.uniforms.uAA.val
 let fd2=focusS;if(world&&pb&&(fc%3===0)){fd2=60;try{cam.getWorldDirection(fvv);const o=cam.position;if(!_rayD)_rayD=new RAPIER.Ray({x:0,y:0,z:0},{x:0,y:0,z:-1});_rayD.origin.x=o.x+fvv.x*.5;_rayD.origin.y=o.y+fvv.y*.5;_rayD.origin.z=o.z+fvv.z*.5;_rayD.dir.x=fvv.x;_rayD.dir.y=fvv.y;_rayD.dir.z=fvv.z;const hh=world.castRay(_rayD,300,true);if(hh&&hh.collider.parent()!==pb)fd2=Math.max(4,Math.min(150,hh.toi+.5));}catch(e){}}
 focusS+=(fd2-focusS)*Math.min(1,dt*5);dofPass.uniforms.uFocus.value=focusS;}
 composer.render();if(shErr&&fxN++<40)failFX(shErr);}catch(err){failFX('渲染异常：'+(err&&err.message));}}else{renderer.render(scene,cam);if(wxI){const sz=renderer.getDrawingBufferSize(new T.Vector2());renderWx(0,null,sz.x,sz.y);}}
+recTick();
 }
 setTime(0);applyQ();gyroCheck();updHud();syncW();syncFX();applyHUD();syncHUD();
 $('load').style.opacity=0;setTimeout(()=>{$('load').style.display='none';},950);
