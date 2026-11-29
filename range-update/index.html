@@ -373,12 +373,13 @@ concM=PBR({map:concT,normalMap:nm(concT,3),normalScale:new T.Vector2(1,1),roughn
 const world=RAPIER?new RAPIER.World({x:0,y:-9.81,z:0}):null;
 if(world)world.timestep=1/90;
 const DT=(world&&world.timestep)||1/60,dynList=[];
+const DOM_PROPS=[];
 function mk(mesh,dyn,cd,x,y,z,q){
-if(mesh){mesh.position.set(x,y,z);if(q)mesh.quaternion.copy(q);mesh.castShadow=mesh.receiveShadow=true;scene.add(mesh);}
+if(mesh){mesh.position.set(x,y,z);if(q)mesh.quaternion.copy(q);mesh.castShadow=mesh.receiveShadow=true;scene.add(mesh);if(!dyn)DOM_PROPS.push({m:mesh,b:null});}
 if(!world)return null;
 const d=(dyn?RAPIER.RigidBodyDesc.dynamic():RAPIER.RigidBodyDesc.fixed()).setTranslation(x,y,z);
 if(q)d.setRotation({x:q.x,y:q.y,z:q.z,w:q.w});
-const b=world.createRigidBody(d);world.createCollider(cd,b);if(dyn&&mesh)dynList.push([mesh,b]);return b;}
+const b=world.createRigidBody(d);world.createCollider(cd,b);if(dyn&&mesh)dynList.push([mesh,b]);else if(mesh){for(const e of DOM_PROPS)if(e.m===mesh)e.b=b;}return b;}
 const CD=()=>RAPIER.ColliderDesc;
 const wall=(w,h,d,x,y,z,mat,q)=>mk(new T.Mesh(new T.BoxGeometry(w,h,d),mat||concM),false,world&&CD().cuboid(w/2,h/2,d/2).setFriction(0.9),x,y,z,q);
 
@@ -1254,14 +1255,14 @@ vec3 vd=normalize(cameraPosition-vW);
 vec2 pp=c-vd.xz*r*.012;
 float nb=dfbm(c*.013+vec2(uT*.006,uT*.002));
 float nb2=dfbm(c*.05-vec2(0.,uT*.004));
-vec3 col=mix(vec3(.008,.012,.045),vec3(.05,.03,.11),nb);
-col=mix(col,vec3(.02,.10,.16),smoothstep(.55,.85,nb2)*.6);
+vec3 col=mix(vec3(.002,.003,.010),vec3(.006,.008,.022),nb);
+col=mix(col,vec3(.004,.012,.020),smoothstep(.55,.85,nb2)*.35);
 float ang=atan(c.y,c.x);
 float band=pow(max(0.,1.-abs(sin(ang+.7))),6.)*smoothstep(90.,12.,r);
-col+=vec3(.10,.11,.13)*band;
-col+=dstars(pp,.55,uT,.10)*1.5;
-col+=dstars(pp*.5+31.,1.7,uT*1.3,.16)*1.1;
-col+=vec3(.35,.30,.60)*exp(-r*.07)*.20;
+col+=vec3(.030,.030,.035)*band;
+col+=dstars(pp,.55,uT,.10)*1.15;
+col+=dstars(pp*.5+31.,1.7,uT*1.3,.16)*.85;
+col+=vec3(.10,.09,.20)*exp(-r*.07)*.05;
 float rim=exp(-abs(r-uR)*.55);
 col+=vec3(.55,.62,1.)*rim*1.4;
 float alpha=smoothstep(uR+2.5,uR+.5,r);
@@ -1354,6 +1355,21 @@ domMotes.frustumCulled=false;domMotes.visible=false;domMotes.renderOrder=7;scene
 const domFlash=document.createElement('div');
 domFlash.style.cssText='position:fixed;inset:0;pointer-events:none;opacity:0;z-index:8;background:radial-gradient(circle at 50% 62%,rgba(190,200,255,.85),rgba(90,80,200,.35) 42%,transparent 72%);';
 document.body.appendChild(domFlash);
+const DOM_CRATES=dynList.slice();
+let DOM_SUNK=null;
+function domClearProps(){
+TM.forEach(m=>{m.w.visible=false;m.l.visible=false;});
+DOM_SUNK=[];
+const sink=b=>{if(!b)return;const t=b.translation();DOM_SUNK.push({b:b,t:t});b.setTranslation({x:t.x,y:t.y-600,z:t.z});};
+for(const e of DOM_PROPS){e.m.visible=false;sink(e.b);}
+for(const tk of TRUNKS)sink(tk.b);
+for(const c of DOM_CRATES){c[0].visible=false;if(c[1]){const b=c[1],t=b.translation(),r=b.rotation();DOM_SUNK.push({b:b,t:t,r:r});b.setTranslation({x:t.x,y:t.y-600,z:t.z});try{b.setLinvel({x:0,y:0,z:0});b.setAngvel({x:0,y:0,z:0});b.sleep();}catch(e){}}}}
+function domRestoreProps(){
+TM.forEach(m=>{m.w.visible=true;m.l.visible=true;});
+for(const e of DOM_PROPS)e.m.visible=true;
+for(const c of DOM_CRATES)c[0].visible=true;
+if(DOM_SUNK)for(const sk of DOM_SUNK){sk.b.setTranslation(sk.t);if(sk.r)sk.b.setRotation(sk.r);try{sk.b.setLinvel({x:0,y:0,z:0});sk.b.setAngvel({x:0,y:0,z:0});}catch(e){}}
+DOM_SUNK=null;}
 function sndDomain(open){
 if(typeof AC==='undefined'||!AC)return;const t=AC.currentTime;
 if(open){tn(t,2.4,48,196,.5,'sine');tn(t,2.4,96,392,.18,'triangle');nz(t,2.2,300,5200,'bandpass',1.6,.22);tn(t+.9,1.4,1200,2400,.05,'sine');}
@@ -1372,7 +1388,7 @@ domMotes.position.set(domCX,0,domCZ);
 domFloorU.uC.value.set(domCX,domCZ);
 gUni.domC.value.set(domCX,domCZ);
 domFogD=scene.fog.density;domFogC.copy(scene.fog.color);domSunI=sun.intensity;
-domFloor.visible=domSky.visible=domBH.visible=domWall.visible=domMotes.visible=true;}
+domFloor.visible=domSky.visible=domBH.visible=domWall.visible=domMotes.visible=true;try{domClearProps();}catch(e){}}
 domState=1;sndDomain(true);
 domFlash.animate([{opacity:0},{opacity:.5,offset:.15},{opacity:0}],{duration:800,easing:'ease-out'});
 $('bdm').classList.add('on');
@@ -1390,7 +1406,7 @@ else if(domState===3){domR-=(46+170*(1-domR/DOM_RMAX))*dt;
 if(domR<=0){domR=0;domState=0;domExMul=1;renderer.toneMappingExposure=EXPO;
 gUni.dom.value=-10;scene.fog.density=domFogD;scene.fog.color.copy(domFogC);sun.intensity=domSunI;
 cloud.visible=true;cirrus.visible=!wxI;
-domFloor.visible=domSky.visible=domBH.visible=domWall.visible=domMotes.visible=false;
+domFloor.visible=domSky.visible=domBH.visible=domWall.visible=domMotes.visible=false;try{domRestoreProps();}catch(e){}
 $('bdm').classList.remove('on');$('bdm').textContent='领域';domBtnSec=-1;return;}}
 const P=domR/DOM_RMAX,dim=P*P*(3-2*P);
 domExMul=1-.5*dim;
