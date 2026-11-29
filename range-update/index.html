@@ -82,7 +82,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.29</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.31</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="cross"></div>
 <div id="hint"></div>
@@ -1296,7 +1296,7 @@ function stepSkills(dt){
     if(teCDUntil>gTime&&left!==teBtnSec){teBtnSec=left;$('bte').textContent='时删 '+left;}
     else if(teCDUntil<=gTime&&teBtnSec!==-1){teBtnSec=-1;$('bte').textContent='时删';}
   }
-  stepMeltdown(dt);teVoidStep();stepVoid(dt);stepMP(dt);
+  stepMeltdown(dt);teVoidStep();stepVoid(dt);stepMP(dt);stepClash(dt);
 }
 $('bepi').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;if(gTime<meltUntil){meltPenalty();return;}toggleEpitaph();});
 $('bte').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;if(gTime<meltUntil){meltPenalty();return;}toggleTimeErase();});
@@ -2004,7 +2004,7 @@ domFogD=scene.fog.density;domFogC.copy(scene.fog.color);domSunI=sun.intensity;
 domCastT=0;domCastStage=0;domGenInk();
 try{domClearProps();}catch(e){pop('清空出错:'+e.message);}
 domBH.visible=domBH2.visible=domBall.visible=domMotes.visible=domFlow.visible=true;domFloor.visible=true;GL.forEach(g=>{g.visible=false;});try{peb.visible=false;}catch(e){}
-domCasterBody=curBodyId;domCastClock=gTime;domState=1;try{renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,3));}catch(e){}playDomSfx();playDomVoice();if(ISO_VOICE64.length&&Math.random()<0.45){setTimeout(()=>{if(domState===1||domState===2)playIsoVoice();},((_domVoiceLastDur||2.4)+0.35)*1000);}
+domCasterBody=curBodyId;domCastClock=gTime;domSerial++;domHit={};domState=1;try{renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,3));}catch(e){}playDomSfx();playDomVoice();if(ISO_VOICE64.length&&Math.random()<0.45){setTimeout(()=>{if(domState===1||domState===2)playIsoVoice();},((_domVoiceLastDur||2.4)+0.35)*1000);}
 $('bdm').classList.add('on');$('bdm').textContent='展开中';
 }
 function toggleDomain(){
@@ -2218,17 +2218,17 @@ function switchPossess(){
   if(!bt){pop('人机都倒下了，等他们复活再切');return;}
   const oldX=t0.x,oldY=t0.y,oldZ=t0.z,oldFace=yaw+Math.PI;
   const nx=bt.grp.position.x,nz=bt.grp.position.z,nface=bt.face;
-  const leavingOrigin=(curBodyId==='me'), targetId=bt.id;
+  const leavingOrigin=(curBodyId==='me'), targetId=bt.id, prevBodyId=curBodyId;
   const mpBefore=MP, targetMp=(bt.mp==null?mpMax():bt.mp);
   removeBot(bt);
   curBodyId=targetId;possessed=(curBodyId!=='me');MP=targetMp;mpLastInt=-1;updMPBar();
   if(pb){pb.setTranslation({x:nx,y:oldY,z:nz},true);pb.setLinvel({x:0,y:0,z:0},true);}
   yaw=nface+Math.PI;pitch=0;slideT=0;
-  const nb=spawnBotAt(oldX,oldZ,oldFace);if(nb){nb.mp=mpBefore;if(leavingOrigin){nb.origin=true;nb.id='me';}}
+  const nb=spawnBotAt(oldX,oldZ,oldFace);if(nb){nb.mp=mpBefore;nb.id=prevBodyId;if(prevBodyId==='me')nb.origin=true;}
   epiCDUntil=gTime;teCDUntil=gTime;epiBtnSec=-1;teBtnSec=-1;
   HP=HPG;updHPBar();
   if(aOK()){const t=AC.currentTime;tn(t,0.15,660,990,0.12,'sine');}
-  if(curBodyId===domCasterBody){voidPen=false;voidSeq=0;voidFxC.style.display='none';voidFxC.style.opacity='1';}
+  if(curBodyId===domCasterBody)voidPen=false;
   pop(targetId==='me'?'已切回自己的身体，技能已刷新':'已切换到最近的人机，技能已刷新');
 }
 function drawVoidSeq(){
@@ -2285,14 +2285,28 @@ function drawVoidSeq(){
   }
 }
 function stepVoid(dt){
+  const seqTotal=3.0+voidFlashDur+1.6;
+  // the hit belongs to the body that took it: leaving that body mid-sequence PAUSES it (progress kept) - switching can never cancel or restart it
+  if(voidSeq===1&&voidSeqOwner!==curBodyId){
+    const ost=domHit[voidSeqOwner];
+    if(ost&&ost.serial===domSerial){ost.t=voidSeqT;if(voidSeqT>=seqTotal)ost.done=true;}
+    voidSeq=0;voidFxC.style.display='none';voidFxC.style.opacity='1';
+  }
   let pen=false;
   if(curBodyId!==domCasterBody&&domState!==0&&pb){
     const t0=pb.translation();
     const dx=t0.x-domCX,dz=t0.z-domCZ;
     pen=(dx*dx+dz*dz<domR*domR);
   }
-  if(pen&&!voidPen)startVoidSeq();
-  if(!pen&&voidPen){voidSeq=0;voidFxC.style.display='none';voidFxC.style.opacity='1';}
+  if(pen&&!voidPen){
+    const st=domHit[curBodyId];
+    if(!st||st.serial!==domSerial||!st.done)startVoidSeq();
+  }
+  if(!pen&&voidPen&&voidSeq===1&&voidSeqOwner===curBodyId){
+    const st=domHit[curBodyId];
+    if(st&&st.serial===domSerial)st.t=voidSeqT;
+    voidSeq=0;voidFxC.style.display='none';voidFxC.style.opacity='1';
+  }
   voidPen=pen;
   if(voidPen){
     firing=false;adsHold=false;
@@ -2303,7 +2317,7 @@ function stepVoid(dt){
     drawVoidSeq();
     const rt=voidSeqT-(3.0+voidFlashDur);
     voidFxC.style.opacity=rt>0?String(Math.max(0,1-rt/1.6)):'1';
-    if(rt>=1.6){voidSeq=0;voidFxC.style.display='none';voidFxC.style.opacity='1';}
+    if(rt>=1.6){const st=domHit[voidSeqOwner];if(st)st.done=true;voidSeq=0;voidFxC.style.display='none';voidFxC.style.opacity='1';}
   }
 }
 $('bswap').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;switchPossess();});
@@ -2328,20 +2342,69 @@ function recSnapshot(){
 
 // ---------- 蓝量（法力） + 领域对拼 ----------
 let MP=100, mpLastInt=-1, domCastClock=-9, domSuppressMelt=false, clashOpenAfter=false;
+let domSerial=0, domHit={}, voidSeqOwner=null;
 function mpMax(){return S.mpmax==null?100:Math.max(1,+S.mpmax);}
 function mpReg(){return S.mpreg==null?4:+S.mpreg;}
 function updMPBar(){const f=document.getElementById('mpFill'),n=document.getElementById('mpNum');if(!f||!n)return;const mx=mpMax();f.style.width=Math.max(0,Math.min(100,MP/mx*100))+'%';n.textContent=Math.floor(MP);}
 function stepMP(dt){const mx=mpMax();if(MP<mx)MP=Math.min(mx,MP+mpReg()*dt);const ii=Math.floor(MP);if(ii!==mpLastInt){mpLastInt=ii;updMPBar();}}
 function identStats(id){if(id===curBodyId)return{hp:HP,mp:MP};const b=bots.find(b=>b.id===id);if(b)return{hp:b.hp,mp:(b.mp==null?mpMax():b.mp)};return{hp:100,mp:0};}
 function stunIdentity(id,sec){const b=bots.find(b=>b.id===id);if(b)b.stunT=Math.max(b.stunT||0,sec);}
-function startVoidSeq(){voidSeq=1;voidSeqT=0;voidFlashDur=5+Math.random()*2;recSnap=recSnapshot();voidFxC.width=innerWidth;voidFxC.height=innerHeight;voidFxC.style.display='block';voidFxC.style.opacity='1';}
+function startVoidSeq(){
+  let st=domHit[curBodyId];
+  if(!st||st.serial!==domSerial)st=domHit[curBodyId]={serial:domSerial,t:0,dur:5+Math.random()*2,done:false};
+  if(st.done)return;
+  voidSeqOwner=curBodyId;voidSeq=1;voidSeqT=st.t;voidFlashDur=st.dur;recSnap=recSnapshot();
+  voidFxC.width=innerWidth;voidFxC.height=innerHeight;voidFxC.style.display='block';voidFxC.style.opacity='1';
+}
 function doClash(){
+  if(clashFx)return;
   if(MP<50){pop('蓝量不足，无法对拼');return;}
   const foeId=domCasterBody, foe=identStats(foeId);
   MP-=50;mpLastInt=-1;updMPBar();
   let res=0;
   if(MP!==foe.mp)res=MP>foe.mp?1:-1;
   else if(HP!==foe.hp)res=HP>foe.hp?1:-1;
+  clashFx={t:0,dur:2.6,res:res,foeId:foeId,sndT:0};
+  ensureClashFx();
+  if(clashGrp)clashGrp.visible=true;
+  pop('领域对拼！双方边界正在摩擦');
+  if(aOK()){const t=AC.currentTime;tn(t,0.4,140,900,0.12,'sawtooth');}
+}
+let clashFx=null, clashGrp=null, clashRing1=null, clashRing2=null, clashSparks=null, clashSparkGeo=null;
+function ensureClashFx(){
+  if(clashGrp)return;
+  clashGrp=new THREE.Group();
+  const mkRing=(col)=>{const g=new THREE.RingGeometry(0.965,1.0,96);g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.6,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));return m;};
+  clashRing1=mkRing(0xdfe6ff); clashRing2=mkRing(0x8a6cff);
+  clashGrp.add(clashRing1); clashGrp.add(clashRing2);
+  clashSparkGeo=new THREE.BufferGeometry();
+  clashSparkGeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(260*3),3));
+  clashSparks=new THREE.Points(clashSparkGeo,new THREE.PointsMaterial({color:0xcfe0ff,size:1.2,transparent:true,opacity:.8,blending:THREE.AdditiveBlending,depthWrite:false,sizeAttenuation:true}));
+  clashGrp.add(clashSparks);
+  clashGrp.visible=false; scene.add(clashGrp);
+}
+function stepClash(dt){
+  if(!clashFx)return;
+  clashFx.t+=dt;
+  if(clashGrp){
+    const j=1+(Math.random()-0.5)*0.012;
+    clashGrp.position.set(domCX,0.15,domCZ);
+    clashGrp.scale.set(Math.max(0.1,domR*j),1,Math.max(0.1,domR*j));
+    clashRing1.rotation.y+=dt*2.6; clashRing2.rotation.y-=dt*3.4;
+    clashRing1.material.opacity=0.5+Math.random()*0.4;
+    clashRing2.material.opacity=0.35+Math.random()*0.35;
+    const pos=clashSparkGeo.attributes.position;
+    for(let i=0;i<pos.count;i++){const a=i/pos.count*Math.PI*2+clashFx.t*0.7;const rr=1+(Math.random()-0.5)*0.02;pos.setXYZ(i,Math.cos(a)*rr,(Math.random()-0.5)*0.03,Math.sin(a)*rr);}
+    pos.needsUpdate=true;
+    clashSparks.material.opacity=0.55+Math.random()*0.45;
+  }
+  clashFx.sndT-=dt;
+  if(clashFx.sndT<=0){clashFx.sndT=0.13+Math.random()*0.1;if(aOK()){const t=AC.currentTime;nz(t,0.08,900+Math.random()*1600,300,0.5,3,0.05);}}
+  if(clashFx.t>=clashFx.dur)finishClash();
+}
+function finishClash(){
+  const res=clashFx.res, foeId=clashFx.foeId;
+  clashFx=null; if(clashGrp)clashGrp.visible=false;
   if(res===1){
     domSuppressMelt=true;clashOpenAfter=true;domState=3;
     stunIdentity(foeId,10);
