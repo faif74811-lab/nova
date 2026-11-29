@@ -82,7 +82,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.33</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.34</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="cross"></div>
 <div id="hint"></div>
@@ -2296,7 +2296,7 @@ function stepVoid(dt){
   if(curBodyId!==domCasterBody&&domState!==0&&pb){
     const t0=pb.translation();
     const dx=t0.x-domCX,dz=t0.z-domCZ;
-    pen=(dx*dx+dz*dz<domR*domR);
+    pen=(dx*dx+dz*dz<domR*domR)&&(gTime-domCastClock>1.5);
   }
   if(pen&&!voidPen){
     const st=domHit[curBodyId];
