@@ -882,9 +882,10 @@ else if(idx===1){P.ry=-0.5*S1;P.rz=0.45*S1;P.gx=-0.04*S1;}
 else{const w=Math.min(1,t/0.5);P.spin=2*PI*(1-Math.pow(1-w,3));if(t>0.4){const q=Math.sin(PI*(t-0.4)/0.6);P.gz=-0.24*q;P.rx=-0.2*q;}}
 }
 }
-let spinT=-1,spinKind=0;
+let spinT=-1,spinKind=0,spinHandOn=false;
 const SPINP=new T.Vector3(0.012,-0.045,0.005);
 const _sq=new T.Quaternion(),_se=new T.Euler(),_sd=new T.Vector3(),_sr=new T.Vector3();
+const _s01=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
 function spinSet(Q,dip){
 for(const G of [gun,boltG,brlG,magG]){
 const gx=G===gun?0:G.position.x,gy=G===gun?0:G.position.y,gz=G===gun?0:G.position.z;
@@ -895,13 +896,25 @@ for(const c of G.children){if(!c.userData.baked)continue;c.quaternion.copy(Q);c.
 function spinReset(){
 for(const G of [gun,boltG,brlG,magG])for(const c of G.children){if(!c.userData.baked)continue;c.quaternion.identity();c.position.set(0,0,0);}
 }
+function spinHand(on){
+for(let i=rhG.children.length-1;i>=0;i--){const c=rhG.children[i];if(c.userData.baked){rhG.remove(c);c.geometry.dispose();}}
+GI.rh=[];
+if(on)mkHand('rh',1,[new T3(0,0,1),new T3(1,0,0),new T3(0,1,0)],new T3(.012,-.142,-.0195),[[.06,.08,.06],[.25,1.15,1.1],[.3,1.25,1.15],[.35,1.2,1.1]],new T3(.18,-.62,.76),.5);
+else{const c=Math.cos(-.27),sn=Math.sin(-.27);mkHand('rh',1,[new T3(0,c,sn),new T3(1,0,0),new T3(0,sn,-c)],new T3(.03,-.075,.135),[[.2,.45,.4],[.1,1.5,1.3],[.1,1.5,1.3],[.1,1.5,1.3]],new T3(.35,-.45,.82),.5);}
+bakeG(rhG,GI.rh);
+}
 function stepSpin(dt){
 if(spinT<0)return;
 if(CW.knife){spinT=-1;spinReset();return;}
-spinT+=dt/0.62;const t=Math.min(1,spinT),ss=t*t*(3-2*t),env=Math.sin(Math.PI*t);
-if(spinKind===0)_se.set(2*Math.PI*ss,0,-0.22*env);else _se.set(0.18*env,2*Math.PI*ss,0.10*env);
-_sq.setFromEuler(_se);spinSet(_sq,-0.03*env);
-if(t>=1){spinT=-1;spinReset();}
+spinT+=dt/(spinKind===1?0.95:0.62);const t=Math.min(1,spinT),ss=t*t*(3-2*t),env=Math.sin(Math.PI*t);
+if(spinKind===0){_se.set(2*Math.PI*ss,0,-0.22*env,'XYZ');_sq.setFromEuler(_se);spinSet(_sq,-0.03*env);}
+else{
+if(t>=0.10&&!spinHandOn){spinHandOn=true;spinHand(true);}
+if(t>=0.85&&spinHandOn){spinHandOn=false;spinHand(false);}
+const rho=1.45*_s01((t-0.06)/0.24)*(1-_s01((t-0.72)/0.20)),th=-2*Math.PI*_s01((t-0.22)/0.56);
+_se.set(0.10*env,th,rho,'YXZ');_sq.setFromEuler(_se);spinSet(_sq,0.012*env);
+}
+if(t>=1){spinT=-1;if(spinHandOn){spinHandOn=false;spinHand(false);}spinReset();}
 }
 function stepKnife(dt){
 if(!CW.knife){kAnim=null;return;}
@@ -1135,7 +1148,7 @@ b.m.position.copy(b.p).addScaledVector(dir,-0.5);b.m.lookAt(b.p.x+dir.x,b.p.y+di
 function tryFire(){if(!world){if(!warned){warned=true;pop('物理引擎未加载，无法射击');}return false;}if(CW.knife)return meleeSwing();if(reloadT>0||fireT>0)return false;if(ammo<=0){reload();return false;}
 ammo--;fireT=CW.rate;fireBullet();eject();startCyc();sndShot(CW.snd,wSup());sndCasing();kick=1;flashT=wSup()?0:0.05;rk+=CW.rec*S.rec;yaw+=(rnd()-.5)*0.004*S.rec;updHud();return true;}
 function reload(){if(CW.knife){if(!kAnim)startKnifeAnim('draw',Math.random()<0.5?0:1);return;}if(reloadT>0||ammo>=CW.mag)return;reloadT=CW.rl;updHud();sndReload();}
-function setWeapon(i){if(i===WI||!W[i])return;AM[WI]=ammo;WI=i;CW=effW(i);S.w=i;save();ammo=AM[i]!==undefined?AM[i]:CW.mag;reloadT=0;burstN=0;cycT=0;cycLock=false;lockBack=false;buildW();{const bz0=CW.bz;CW=effW(WI);CW.bz=bz0;if(AM[i]===undefined)ammo=CW.mag;}updHud();sndSwap();syncW();if(CW.knife)lastKnife=WI;else lastGun=WI;updWbar();if(CW.knife){kStage=0;kBuf=false;spinT=-1;startKnifeAnim('draw',Math.random()<0.5?0:1);}else{kAnim=null;spinT=(WI===4&&Math.random()<0.3)?0:-1;if(spinT===0)spinKind=Math.random()<0.5?0:1;}}
+function setWeapon(i){if(i===WI||!W[i])return;AM[WI]=ammo;WI=i;CW=effW(i);S.w=i;save();ammo=AM[i]!==undefined?AM[i]:CW.mag;reloadT=0;burstN=0;cycT=0;cycLock=false;lockBack=false;buildW();{const bz0=CW.bz;CW=effW(WI);CW.bz=bz0;if(AM[i]===undefined)ammo=CW.mag;}updHud();sndSwap();syncW();if(CW.knife)lastKnife=WI;else lastGun=WI;updWbar();if(CW.knife){kStage=0;kBuf=false;spinT=-1;startKnifeAnim('draw',Math.random()<0.5?0:1);}else{kAnim=null;spinT=(WI===4&&Math.random()<0.3)?0:-1;if(spinT===0)spinKind=Math.random()<0.5?0:1;spinHandOn=false;}}
 
 // ---------- 设置面板 / 全屏横屏 / 陀螺仪 ----------
 function syncUI(){$('sq').value=S.q;$('sr').value=S.res;$('srv').textContent=S.res+'%';$('sf').value=S.fov;$('sfv').textContent=S.fov+'°';$('ss').value=S.shadow;
