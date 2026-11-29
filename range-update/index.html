@@ -82,7 +82,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.27</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.28</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="cross"></div>
 <div id="hint"></div>
@@ -2212,7 +2212,8 @@ function switchPossess(){
   if(!bots.length){pop('没有可切换的人机（先在设置里调人机数量）');return;}
   const t0=pb?pb.translation():{x:cam.position.x,y:cam.position.y,z:cam.position.z};
   let bt=null,bd=1e18;
-  for(const b of bots){if(b.dead)continue;const dx=b.grp.position.x-t0.x,dz=b.grp.position.z-t0.z,d=dx*dx+dz*dz;if(d<bd){bd=d;bt=b;}}
+  if(curBodyId!=='me')bt=bots.find(b=>b.origin&&!b.dead)||null;
+  if(!bt)for(const b of bots){if(b.dead)continue;const dx=b.grp.position.x-t0.x,dz=b.grp.position.z-t0.z,d=dx*dx+dz*dz;if(d<bd){bd=d;bt=b;}}
   if(!bt){pop('人机都倒下了，等他们复活再切');return;}
   const oldX=t0.x,oldY=t0.y,oldZ=t0.z,oldFace=yaw+Math.PI;
   const nx=bt.grp.position.x,nz=bt.grp.position.z,nface=bt.face;
@@ -2226,7 +2227,8 @@ function switchPossess(){
   epiCDUntil=gTime;teCDUntil=gTime;epiBtnSec=-1;teBtnSec=-1;
   HP=HPG;updHPBar();
   if(aOK()){const t=AC.currentTime;tn(t,0.15,660,990,0.12,'sine');}
-  pop('已切换到最近的人机，技能已刷新');
+  if(curBodyId===domCasterBody){voidPen=false;voidSeq=0;voidFxC.style.display='none';voidFxC.style.opacity='1';}
+  pop(targetId==='me'?'已切回自己的身体，技能已刷新':'已切换到最近的人机，技能已刷新');
 }
 function drawVoidSeq(){
   const c=voidFxC,x=voidFxX,W=c.width,H=c.height,t=voidSeqT;
