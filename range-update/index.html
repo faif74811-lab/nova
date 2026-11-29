@@ -42,6 +42,11 @@ body.touch #bte{display:flex}
 #epiV.on{opacity:1}
 #teFlash{position:fixed;inset:0;pointer-events:none;z-index:7;opacity:0;background:radial-gradient(ellipse at center,rgba(255,240,245,.9) 0%,rgba(255,80,120,.35) 45%,transparent 75%)}
 #teCrack{position:fixed;inset:0;pointer-events:none;z-index:8;opacity:0}
+#meltV{position:fixed;inset:0;pointer-events:none;z-index:9;opacity:0;background:radial-gradient(ellipse at center,transparent 30%,rgba(0,0,0,.55) 62%,rgba(0,0,0,.96) 100%)}
+#meltFx{position:fixed;inset:0;pointer-events:none;z-index:10;opacity:0}
+.meltGhost{position:fixed;width:90px;height:230px;pointer-events:none;z-index:9;opacity:0;background:radial-gradient(ellipse 50% 38% at 50% 22%,rgba(5,5,10,.85) 0%,rgba(5,5,10,.55) 45%,transparent 72%);filter:blur(5px)}
+#bepi.melt,#bte.melt{border-color:rgba(255,40,40,.9);color:#ffb0b0;background:rgba(80,0,0,.5);box-shadow:0 0 18px rgba(255,0,0,.55)}
+
 
 .btn:active,.btn.on{background:rgba(95,212,255,.6)}
 #load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);font-size:16px;color:var(--muted);transition:opacity .9s ease}
@@ -84,6 +89,11 @@ body.touch #bte{display:flex}
 <div id="epiV"></div>
 <div id="teFlash"></div>
 <canvas id="teCrack"></canvas>
+<div id="meltV"></div>
+<canvas id="meltFx"></canvas>
+<div class="meltGhost" id="mg1"></div>
+<div class="meltGhost" id="mg2"></div>
+<div class="meltGhost" id="mg3"></div>
 <div id="load">正在加载光影与物理引擎…</div>
 <div id="rot">横屏体验更好<br>若应用内无法旋转，请用 Chrome 直接打开</div>
 <div id="eb" style="position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:45;display:none;gap:8px;align-items:center;background:rgba(10,18,32,.92);padding:8px 12px;border-radius:12px;font-size:13px">拖动控件到想要的位置<button id="esm">－</button><button id="epl">＋</button><button id="edone">完成</button></div>
@@ -1231,7 +1241,7 @@ function sndTE(open){
 function sndEpi(){ if(!aOK())return;const t=AC.currentTime;tn(t,0.22,920,1380,0.07,'sine');tn(t+0.13,0.22,920,1380,0.05,'sine'); }
 function toggleEpitaph(){
   if(dead)return;
-  if(epiOn){epiOn=false;epiShow(false);epiCDUntil=gTime+12;$('bepi').classList.remove('on');return;}
+  if(epiOn){epiOn=false;epiShow(false);epiCDUntil=gTime+15;$('bepi').classList.remove('on');return;}
   if(gTime<epiCDUntil||teState===2)return;
   epiOn=true;epiT=10;epiBtnSec=-1;sndEpi();epiUpdate();epiShow(true);$('bepi').classList.add('on');
 }
@@ -1241,8 +1251,8 @@ function toggleTimeErase(){
   $('bte').classList.add('on');
 }
 function teEnd(){
-  teState=0;teCDUntil=gTime+18;teBtnSec=-1;
-  if(charMeshEl){charMeshEl.material.opacity=1;charMeshEl.material.transparent=false;charMeshEl.castShadow=true;}
+  teState=0;teCDUntil=gTime+15;teBtnSec=-1;
+  if(charMeshEl){const mm=charMeshEl.material;mm.opacity=1;mm.transparent=false;mm.depthWrite=true;mm.color.setHex(0xffffff);mm.needsUpdate=true;charMeshEl.castShadow=true;}
   if(teAura)teAura.visible=false;if(teLight)teLight.intensity=0;
   if(!epiOn)epiShow(false);
   $('bte').classList.remove('on');$('bte').textContent='时删';
@@ -1251,7 +1261,7 @@ function teEnd(){
 function stepSkills(dt){
   if(epiOn){epiT-=dt;epiUpdT-=dt;if(epiUpdT<=0){epiUpdT=0.12;epiUpdate();}
     const s=Math.ceil(epiT);if(s!==epiBtnSec){epiBtnSec=s;$('bepi').textContent='墓志铭 '+Math.max(0,s);}
-    if(epiT<=0){epiOn=false;epiShow(false);epiCDUntil=gTime+12;$('bepi').classList.remove('on');$('bepi').textContent='墓志铭';epiBtnSec=-1;}
+    if(epiT<=0){epiOn=false;epiShow(false);epiCDUntil=gTime+15;$('bepi').classList.remove('on');$('bepi').textContent='墓志铭';epiBtnSec=-1;}
   } else if(teState!==1){
     const left=Math.ceil(epiCDUntil-gTime);
     if(epiCDUntil>gTime&&left!==epiBtnSec){epiBtnSec=left;$('bepi').textContent='墓志铭 '+left;}
@@ -1261,7 +1271,7 @@ function stepSkills(dt){
     teT+=dt;epiUpdT-=dt;if(epiUpdT<=0){epiUpdT=0.12;epiUpdate();}
     if(teT>=0.9){teState=2;teT=0;teDur=7+Math.random()*5;
       if(!teAura)teBuildAura();teAura.visible=true;
-      if(charMeshEl){charMeshEl.material.transparent=true;charMeshEl.material.opacity=0.28;charMeshEl.castShadow=false;}
+      if(charMeshEl){const mm=charMeshEl.material;mm.transparent=true;mm.opacity=0.35;mm.depthWrite=false;mm.color.setHex(0xb9a0ff);mm.needsUpdate=true;charMeshEl.castShadow=false;}
       if(!epiOn)epiShow(false);
     }
   } else if(teState===2){
@@ -1273,9 +1283,127 @@ function stepSkills(dt){
     if(teCDUntil>gTime&&left!==teBtnSec){teBtnSec=left;$('bte').textContent='时删 '+left;}
     else if(teCDUntil<=gTime&&teBtnSec!==-1){teBtnSec=-1;$('bte').textContent='时删';}
   }
+  stepMeltdown(dt);teVoidStep();
 }
-$('bepi').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;toggleEpitaph();});
-$('bte').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;toggleTimeErase();});
+$('bepi').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;if(gTime<meltUntil){meltPenalty();return;}toggleEpitaph();});
+$('bte').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;if(gTime<meltUntil){meltPenalty();return;}toggleTimeErase();});
+// ---------- 术士熔断 + 时间删除·纯黑虚空 ----------
+let meltUntil=0,meltOn=false,meltT=0,meltBlinkT=3,meltBlinkP=-1,meltGhostT=5,meltPulseT=7,meltShake=0,meltCamX=0,meltCamZ=0,meltBtnSec=-1;
+let teVoid=null;
+function teBuildVoid(){
+  teVoid=new T.Group();
+  const sph=new T.Mesh(new T.SphereGeometry(120,32,20),new T.MeshBasicMaterial({color:0x010102,side:T.BackSide,fog:false}));
+  sph.frustumCulled=false;teVoid.add(sph);
+  const N=1200,pos=new Float32Array(N*3);
+  for(let i=0;i<N;i++){const u=Math.random()*2-1,th=Math.random()*6.283,r=Math.sqrt(1-u*u)*118;
+    pos[i*3]=r*Math.cos(th);pos[i*3+1]=u*118;pos[i*3+2]=r*Math.sin(th);}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));
+  const stars=new T.Points(g,new T.PointsMaterial({color:0x93a7cc,size:1.6,sizeAttenuation:false,transparent:true,opacity:0.55,depthWrite:false,fog:false}));
+  stars.frustumCulled=false;teVoid.add(stars);
+  teVoid.visible=false;scene.add(teVoid);
+}
+function teVoidStep(){
+  if(teState===2){
+    if(!teVoid)teBuildVoid();
+    teVoid.visible=true;teVoid.position.copy(cam.position);
+    if(domState===0){ gm.visible=false; peb.visible=false; for(const r of GL)r.visible=false; }
+  } else if(teVoid&&teVoid.visible){
+    teVoid.visible=false;
+    if(domState===0){ gm.visible=true; peb.visible=true; for(const r of GL)r.visible=true; }
+  }
+}
+function startMeltdown(){
+  meltUntil=gTime+35;meltOn=true;meltT=0;meltBlinkT=2.5+Math.random()*3;meltBlinkP=-1;meltGhostT=4+Math.random()*4;meltPulseT=6+Math.random()*5;meltBtnSec=-1;
+  meltDrawVeins();
+  if(aOK()){const t=AC.currentTime;tn(t,1.6,54,50,0.16,'sine');tn(t,1.6,57.5,53,0.16,'sine');tn(t+0.02,0.9,220,90,0.06,'sawtooth');}
+}
+function meltDrawVeins(){
+  const cv=$('meltFx');cv.width=innerWidth;cv.height=innerHeight;const cx=cv.getContext('2d');
+  cx.clearRect(0,0,cv.width,cv.height);
+  const W=cv.width,H=cv.height;
+  function vein(x,y,ang,len,w){
+    if(w<0.35||len<8)return;
+    const segs=3+(Math.random()*3|0);let px=x,py=y;
+    cx.beginPath();cx.moveTo(px,py);
+    for(let i=0;i<segs;i++){ang+=(Math.random()-0.5)*0.7;const l=len/segs;px+=Math.cos(ang)*l;py+=Math.sin(ang)*l;cx.lineTo(px,py);}
+    cx.strokeStyle='rgba(140,8,14,0.85)';cx.lineWidth=w;cx.stroke();
+    if(Math.random()<0.8){vein(px,py,ang+0.5+Math.random()*0.5,len*0.55,w*0.6);vein(px,py,ang-0.5-Math.random()*0.5,len*0.5,w*0.55);}
+    else vein(px,py,ang+(Math.random()-0.5)*0.4,len*0.7,w*0.65);
+  }
+  for(let i=0;i<16;i++){
+    const edge=Math.random();let x,y,ang;
+    if(edge<0.3){x=Math.random()*W;y=-4;ang=Math.PI/2+(Math.random()-0.5);}
+    else if(edge<0.6){x=Math.random()*W;y=H+4;ang=-Math.PI/2+(Math.random()-0.5);}
+    else if(edge<0.8){x=-4;y=Math.random()*H;ang=(Math.random()-0.5);}
+    else{x=W+4;y=Math.random()*H;ang=Math.PI+(Math.random()-0.5);}
+    vein(x,y,ang,60+Math.random()*130,2.6);
+  }
+  for(let i=0;i<5;i++){
+    let x=W*0.2+Math.random()*W*0.6,y=H*0.2+Math.random()*H*0.6,ang=Math.random()*6.28;
+    cx.beginPath();cx.moveTo(x,y);
+    for(let k=0;k<4;k++){ang+=(Math.random()-0.5)*0.9;const l=14+Math.random()*22;x+=Math.cos(ang)*l;y+=Math.sin(ang)*l;cx.lineTo(x,y);}
+    cx.strokeStyle='rgba(150,10,16,0.5)';cx.lineWidth=1.1;cx.stroke();
+  }
+}
+function meltPenalty(){
+  if(dead)return;
+  meltShake=1;
+  const fl=$('teFlash');fl.style.transition='none';fl.style.opacity=0.9;
+  requestAnimationFrame(()=>{fl.style.transition='opacity .6s';fl.style.opacity=0;});
+  if(aOK()){const t=AC.currentTime;nz(t,0.35,2400,300,'lowpass',0.7,0.5);tn(t,0.5,160,40,0.4,'sine');}
+  if(Math.random()<0.12){dmgHP(9999);}else{dmgHP(15);}
+  pop('术士熔断中，技能被封锁');
+}
+function stepMeltdown(dt){
+  if(!meltOn){return;}
+  const V=$('meltV'),FX=$('meltFx');
+  if(dead||gTime>=meltUntil){
+    meltOn=false;meltCamX=0;meltCamZ=0;meltBtnSec=-1;epiBtnSec=-1;teBtnSec=-1;
+    V.style.opacity=0;FX.style.opacity=0;
+    for(let i=1;i<=3;i++)$('mg'+i).style.opacity=0;
+    if(renderer&&renderer.domElement)renderer.domElement.style.filter='';
+    $('bepi').textContent='墓志铭';$('bte').textContent='时删';
+    $('bepi').classList.remove('melt');$('bte').classList.remove('melt');
+    return;
+  }
+  meltT+=dt;
+  const left=meltUntil-gTime;
+  const ramp=Math.min(1,meltT/2,Math.max(0,left)/1.5);
+  let blinkDark=0;
+  if(meltBlinkP>=0){meltBlinkP+=dt/0.32;if(meltBlinkP>=1)meltBlinkP=-1;else blinkDark=Math.sin(meltBlinkP*Math.PI);}
+  else{meltBlinkT-=dt;if(meltBlinkT<=0){meltBlinkP=0;meltBlinkT=3+Math.random()*5.5;}}
+  const breathe=0.62+0.13*Math.sin(meltT*0.9)+0.05*Math.sin(meltT*2.7);
+  V.style.opacity=Math.min(0.97,(breathe+blinkDark*0.45)*ramp+meltShake*0.2);
+  const hb=meltT%1.05;
+  const thump=(hb<0.1?Math.sin(hb/0.1*Math.PI):0)+(hb>0.22&&hb<0.34?Math.sin((hb-0.22)/0.12*Math.PI)*0.7:0);
+  FX.style.opacity=(0.35+0.5*thump)*ramp;
+  meltGhostT-=dt;
+  if(meltGhostT<=0){meltGhostT=4.5+Math.random()*5;
+    const el=$('mg'+(1+(Math.random()*3|0)));
+    const leftSide=Math.random()<0.5;
+    el.style.left=(leftSide?(2+Math.random()*10):(78+Math.random()*12))+'%';
+    el.style.top=(18+Math.random()*40)+'%';
+    el.style.transition='none';el.style.opacity=0;el.style.transform='translateX(0)';
+    requestAnimationFrame(()=>{el.style.transition='opacity 1.4s ease, transform 3.2s ease';el.style.opacity=0.5;el.style.transform='translateX('+(leftSide?18:-18)+'px)';});
+    setTimeout(()=>{el.style.opacity=0;},2400+Math.random()*1200);
+  }
+  meltPulseT-=dt;
+  if(meltPulseT<=0){meltPulseT=5+Math.random()*6;
+    const de=renderer&&renderer.domElement;
+    if(de){de.style.filter='hue-rotate('+(30+Math.random()*40|0)+'deg) saturate(1.7) contrast(1.08)';
+      setTimeout(()=>{de.style.filter='';},130+Math.random()*120);}
+  }
+  meltShake=Math.max(0,meltShake-dt*2.2);
+  const sh=meltShake*meltShake;
+  meltCamX=((Math.sin(meltT*1.7)+Math.sin(meltT*2.9+1.2))*0.0055+(Math.random()-0.5)*0.05*sh)*ramp+(Math.random()-0.5)*0.03*sh;
+  meltCamZ=((Math.sin(meltT*1.3+0.5)+Math.sin(meltT*2.2))*0.0065+(Math.random()-0.5)*0.05*sh)*ramp+(Math.random()-0.5)*0.03*sh;
+  const s=Math.ceil(left);
+  if(s!==meltBtnSec){meltBtnSec=s;
+    $('bepi').textContent='熔断 '+s;$('bte').textContent='熔断 '+s;
+    $('bepi').classList.add('melt');$('bte').classList.add('melt');
+  }
+}
+
 
 try{new T.GLTFLoader().load('character-rigged.glb',g=>{try{let sm=null;charBones={};g.scene.traverse(o=>{if(o.isSkinnedMesh)sm=o;if(o.isBone)charBones[o.name]=o;});if(!sm||!g.animations||!g.animations.length)throw 0;sm.castShadow=true;sm.receiveShadow=true;sm.frustumCulled=false;const wrap=new T.Group();wrap.scale.setScalar(1.8/1.191);wrap.add(g.scene);pBody.remove(ghostBody);pBody.add(wrap);const dk1=new T.Group(),dk2=new T.Group(),dk3=new T.Group(),dk4=new T.Group();pBody.userData.legL=dk1;pBody.userData.legR=dk2;pBody.userData.kneeL=dk3;pBody.userData.kneeR=dk4;{const bq={};for(const n in charBones)bq[n]=charBones[n].quaternion.clone();const LF={thigh:{x:.9,yz:.15},shin:{x:.5,yz:.15},foot:{x:.5,yz:.2}};g.animations.forEach(c=>{c.tracks.forEach(tr=>{if(!/\.quaternion$/.test(tr.name))return;const bn=tr.name.split('.')[0].replace('.',''),f=LF[bn.indexOf('thigh')===0?'thigh':bn.slice(0,4)];if(!f)return;const b0=bq[bn];if(!b0)return;const qi=b0.clone().invert(),q=new T.Quaternion(),e=new T.Euler();for(let i=0;i<tr.times.length;i++){q.fromArray(tr.values,i*4);q.premultiply(qi);e.setFromQuaternion(q,'XYZ');e.x*=f.x;e.y*=f.yz;e.z*=f.yz;q.setFromEuler(e);q.premultiply(b0);q.toArray(tr.values,i*4);}});});}charMix=new T.AnimationMixer(g.scene);g.animations.forEach(c=>{charActs[c.name]=charMix.clipAction(c);charActs[c.name].setLoop(T.LoopRepeat);});charHeadBone=charBones['head']||null;charMeshEl=sm;rhG.visible=false;lhG.visible=false;charRig=true;charOK=true;charSetAct('idle',1);}catch(e){}},undefined,()=>{});}catch(e){}setTimeout(()=>{if(!charRig)pop('人物模型未加载成功');},12000);
 const STAT=[];
@@ -1799,7 +1927,7 @@ domCastT=0;domCastStage=0;domGenInk();
 try{domClearProps();}catch(e){pop('清空出错:'+e.message);}
 domBH.visible=domBH2.visible=domBall.visible=domMotes.visible=domFlow.visible=true;domFloor.visible=true;GL.forEach(g=>{g.visible=false;});try{peb.visible=false;}catch(e){}
 domState=1;try{renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,3));}catch(e){}playDomSfx();playDomVoice();if(ISO_VOICE64.length&&Math.random()<0.45){setTimeout(()=>{if(domState===1||domState===2)playIsoVoice();},((_domVoiceLastDur||2.4)+0.35)*1000);}
-$('bdm').classList.add('on');$('bdm').textContent='展开中';
+$('bdm').classList.add('on');$('bdm').textContent='展开中';startMeltdown();
 }
 function stepDomain(dt){
 if(domState===0)return;
@@ -2217,7 +2345,7 @@ function hackAimbot(dt) {
     if (minAng<0.035) k=1;
     let dyaw=tYaw-yaw; if(Math.hypot(best.dx,best.dz)<1.2)dyaw=0; dyaw=Math.atan2(Math.sin(dyaw),Math.cos(dyaw));
     yaw+=dyaw*k; pitch+=(tPitch-pitch)*k;
-    cam.rotation.set(pitch+rk,yaw,sRoll);
+    cam.rotation.set(pitch+rk+meltCamX,yaw,sRoll+meltCamZ);
 }
 
 const _bd=new T.Vector3();let _rayG=null,_rayD=null,_rayB=null,_lastCO=-1,_lastSO=-1,_espR=0,_espTx='';
@@ -2258,7 +2386,7 @@ phase+=dt*hs*1.9;const bob=grounded?Math.sin(phase)*0.035*Math.min(1,hs/5)*(1-ey
 if(AC){const sn=Math.floor(phase/Math.PI);if(sn!==lastStep){lastStep=sn;if(grounded&&hs>1.2&&slideT<=0)sndStep(hs>6.5);}
 if(grounded&&!wasG){sndLand(slideT>0);if(fallV<-9)dmgHP(Math.min(85,Math.round((-fallV-9)*6)));fallV=0;}if(!grounded&&wasG)sndJump();wasG=grounded;const sl2=slideT>0;if(sl2&&!wasSl)sndSlide();wasSl=sl2;audListen(ex,ey+0.7,ez,yaw,pitch);}
 eyeLow+=((slideT>0?0.5:0)-eyeLow)*Math.min(1,dt*(slideT>0?12:5.5));sRoll+=((slideT>0?0.07:0)-sRoll)*Math.min(1,dt*(slideT>0?10:6));
-cam.position.set(ex,ey+0.7+bob-eyeLow,ez);cam.rotation.set(pitch+rk,yaw,sRoll);hackAimbot(dt);gUni.p.value.set(ex,ez);
+cam.position.set(ex,ey+0.7+bob-eyeLow,ez);cam.rotation.set(pitch+rk+meltCamX,yaw,sRoll+meltCamZ);hackAimbot(dt);gUni.p.value.set(ex,ez);
 const adsGo=(reloadT<=0&&(adsHold||adsTog||keys[BK.ads]))?1:0;adsT+=(adsGo-adsT)*Math.min(1,dt*12);
 {const bf=S.fov+(innerWidth<innerHeight?10:0),nf=bf/(1+(CS.zoom-1)*adsT);if(Math.abs(nf-lastFov)>0.01){cam.fov=nf;cam.updateProjectionMatrix();lastFov=nf;}}
 {const co=1-adsT;if(Math.abs(co-_lastCO)>0.002){_lastCO=co;$('cross').style.opacity=co;}const scp=(CS.sight==='scope'||CS.sight==='scope8')?Math.pow(adsT,3):0;if(Math.abs(scp-_lastSO)>0.002){_lastSO=scp;$('scope').style.opacity=scp;}gun.visible=scp<0.6;}

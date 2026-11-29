@@ -288,7 +288,7 @@
     <div class="barRow"><span id="stage">正在加载资源</span><span id="pct">0%</span></div>
   </div>
   <div id="tip"></div>
-  <div class="ver">OBSIDIAN RANGE · v6.14 · 单机练习作品</div>
+  <div class="ver">OBSIDIAN RANGE · v6.15 · 单机练习作品</div>
 </div>
 
 <!-- 大厅 -->
@@ -308,7 +308,7 @@
         <div class="pid">靶场新兵 · ID 10001</div>
       </div>
     </div>
-    <button class="verChip rise r2" id="updChip">v6.14 · 检查更新</button>
+    <button class="verChip rise r2" id="updChip">v6.15 · 检查更新</button>
   </div>
   <div class="spacer"></div>
   <div class="brandBlock">
@@ -364,7 +364,7 @@
       <circle cx="50" cy="50" r="4.2" fill="#B8433A"/>
     </svg>
     <h2>发现新版本</h2>
-    <div id="updVer">v6.14</div>
+    <div id="updVer">v6.15</div>
     <div id="updNotes"></div>
     <div id="updBarWrap">
       <div id="updBar"><div id="updFill"></div></div>
@@ -479,7 +479,7 @@
     }
   };
   window.__updLatest = function() { toast('已是最新版本'); };
-  var UPD_MY_CODE = 80, _updLastTry = 0;
+  var UPD_MY_CODE = 81, _updLastTry = 0;
   function updSelfCheck() {
     var now = Date.now(); if (now - _updLastTry < 60000) return; _updLastTry = now;
     try {
