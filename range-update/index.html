@@ -82,7 +82,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.42</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.43</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="cross"></div>
 <div id="hint"></div>
@@ -754,7 +754,7 @@ else if(CW.id===8){revolverP();rt=.036;zEnd=-.25;r=.01;zs=-.02;zr=.065;zf=-.24;b
 else if(CW.knife){knifeP(CW.knife);two=false;bz=CW.knife==='fan'?0.045:(CW.knife==='kara'?0.095:0.055);}
 else{pistolP();A_('main',mP,bxg(.034,.1,.06),0,-.19,.088);A_('main',mB,cyg(.006,.2,8),.02,.02,.2);rt=.03;zEnd=-.17;r=.008;zs=-.03;zr=.06;zf=-.13;bz=0;two=false;}
 CS.sy=CW.knife?0.035:((CW.id===4&&CS.sight==='iron')?pistolSight():sightP(CS.sight,rt,zs,zr,zf));const end=muzzleP(CS.mz,zEnd,r);muz.position.z=end;flash.position.z=end-.115;attP(hz,hr,mbot,mz0,two);
-if(CW.knife){knifeHand(CW.knife);}else{const c=Math.cos(-.27),sn=Math.sin(-.27);handYaw=0.332;mkHand('rh',1,[new T3(0,c,sn),new T3(1,0,0),new T3(0,sn,-c)],new T3(.03,-.075,.135),[[.253,.021,.476],[.12,1.38,1.28],[.16,1.48,1.32],[.22,1.58,1.38]],new T3(.35,-.45,.82),.5);handYaw=0;
+if(CW.knife){knifeHand(CW.knife);}else{const c=Math.cos(-.27),sn=Math.sin(-.27);const m23=CW.id===4;handYaw=m23?0.41:0.332;mkHand('rh',1,[new T3(0,c,sn),new T3(1,0,0),new T3(0,sn,-c)],new T3(.03,-.075,m23?.13:.135),m23?[[-.05,.32,.85],[0,1.2,1.1],[-.02,1.12,.96],[-.05,1.1,.9]]:[[.253,.021,.476],[.12,1.38,1.28],[.16,1.48,1.32],[.22,1.58,1.38]],new T3(.35,-.45,.82),.5,m23?[[.0254,-.01,-.0019],[.0377,-.036,.0124],[.0488,-.057,.0301],[.0577,-.06,.0546]]:null);handYaw=0;
 if(two)mkHand('lh',-1,[new T3(0,0,1),new T3(0,-1,0),new T3(1,0,0)],new T3(-2*lhr,lhy,lhz),[[.2,.9,.9],[.2,1.25,1.2],[.2,1.3,1.2],[.2,1.3,1.25]],new T3(-.45,-.35,.82),.5);else mkHand('lh',-1,[new T3(0.974,-0.148,-0.022),new T3(-0.15,-0.97,-0.1),new T3(0,0.149,-0.989)],new T3(-0.008,-0.148,0.13),[[.2,.9,.9],[.2,1.25,1.2],[.2,1.3,1.2],[.2,1.3,1.25]],new T3(-.45,-.35,.82),.5);}
 lhG.visible=two;bakeG(gun,GI.main);bakeG(magG,GI.mag);bakeG(boltG,GI.bolt);bakeG(rhG,GI.rh);bakeG(lhG,GI.lh);bakeG(brlG,GI.brl);boltG.position.z=bz;brlG.position.z=bz;CW.bz=bz;
 if(trgMesh){gun.remove(trgMesh);trgMesh.geometry.dispose();trgMesh=null;}
@@ -770,7 +770,7 @@ const gloveSkin=gloveH.clone();gloveSkin.skinning=true;
 const sphH=new T.SphereGeometry(1,18,14);
 const HANDS={};
 let handYaw=0;
-function mkHand(grp,th,bas,org,Ac,fdir,flen){
+function mkHand(grp,th,bas,org,Ac,fdir,flen,tpO){
 const root=new T.Group();root.userData.baked=true;
 const Bm=new M4().makeBasis(bas[0],bas[1],bas[2]);
 root.quaternion.setFromRotationMatrix(Bm);root.position.copy(org);
@@ -779,13 +779,13 @@ const H={root:root,joints:[],ac:Ac.map(r=>r.slice()),blend:null,yaw:handYaw,f0:n
 const segM=(a,b,r0,r1,mat)=>{const d=b.clone().sub(a),L=d.length();const m=new T.Mesh(new T.CylinderGeometry(r1,r0,L,14),mat);m.position.copy(a).addScaledVector(d,0.5);m.quaternion.setFromUnitVectors(new T3(0,1,0),d.clone().normalize());root.add(m);};
 const ell=(x,y,z,sx,sy,sz,mat)=>{const m=new T.Mesh(sphH,mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);root.add(m);};
 const Lf=[[.048,.03,.023],[.052,.034,.025],[.048,.031,.023],[.04,.025,.02]],xs=[.0245,.0085,-.0075,-.0225],R0=[.0098,.0098,.0094,.0086];
-ell(0,0,0,.036,.013,.046,gloveH);ell(0,.011,.004,.03,.009,.04,gloveH);ell(0,-.002,-.035,.028,.012,.03,gloveH);
+ell(0,0,0,.036,.013,.046,gloveH);ell(0,.011,.004,.03,.009,.04,gloveH);ell(0,-.002,-.035,.028,.012,.03,gloveH);ell(0,.001,.04,.035,.0125,.021,gloveH);ell(.0245*th,-.008,.004,.016,.012,.02,gloveH);
 // ---- 手指：整根蒙皮管 + 骨骼弯曲（连续表面，无拼接）----
 const sstep=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);};
 const tubeFinger=(f)=>{
 const L=Lf[f],J=[0,L[0],L[0]+L[1]],Lt=L[0]+L[1]+L[2],R=R0[f];
 const h1=0.4*Math.min(L[0],L[1]),h2=0.4*Math.min(L[1],L[2]);
-const rCtrl=[[-0.012,1.04],[0,1.0],[J[1],0.955],[J[2],0.885],[Lt,0.76]];
+const rCtrl=[[-0.012,1.04],[0,1.0],[J[1],0.975],[J[2],0.93],[Lt,0.76]];
 const rad=z=>{for(let i=0;i<rCtrl.length-1;i++){const a=rCtrl[i],b=rCtrl[i+1];if(z<=b[0]){const t=(z-a[0])/(b[0]-a[0]),e=(1-Math.cos(t*Math.PI))/2;return R*(a[1]+(b[1]-a[1])*e);}}return R*0.76;};
 const zs=[-0.012];
 for(let sg=0;sg<3;sg++)for(let i=1;i<=4;i++)zs.push(J[sg]+L[sg]*i/4);
@@ -817,7 +817,7 @@ b0.rotation.x=Ac[f][0];b1.rotation.x=Ac[f][1];b2.rotation.x=Ac[f][2];
 H.joints.push([b0,b1,b2]);
 }
 // ---- 大拇指：整根扫掠管 ----
-const TP=[[.03,-.004,.004],[.046,-.014,.02],[.05,-.03,.036],[.046,-.046,.046]];
+const TP=tpO||[[.03,-.004,.004],[.046,-.014,.02],[.05,-.03,.036],[.046,-.046,.046]];
 {
 const curve=new T.CatmullRomCurve3(TP.map(p=>new T3(p[0]*th,p[1],p[2])));
 const SEG=14,RS=10,fr=curve.computeFrenetFrames(SEG,false),P=[],Nr=[],IDX=[],rings=[];
@@ -1181,7 +1181,7 @@ bn.quaternion.copy(bn.userData.fbq).multiply(_fq);
 function charHandsIK(dt){
 if(!charBones)return;
 const hb=charHeadBone||charBones['head'];if(hb){hb.getWorldPosition(_ikT3);const d=cam.position.distanceTo(_ikT3);hb.scale.setScalar(d<0.5?0.001:1);}
-for(const s of ['R','L']){const b=charBones['upperarm.'+s]||charBones['upperarm'+s];if(b)b.scale.setScalar(0.001);}
+for(const s of ['R']){const b=charBones['upperarm.'+s]||charBones['upperarm'+s];if(b)b.scale.setScalar(0.001);}
 }
 
 // ---------- 绯红之王：墓志铭 + 时间删除 ----------
