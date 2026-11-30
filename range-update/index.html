@@ -62,7 +62,7 @@ body.touch #bheal{display:flex}
 
 .btn:active,.btn.on{background:rgba(95,212,255,.6)}
 #load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);font-size:16px;color:var(--muted);transition:opacity .9s ease}
-#set{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,92vw);max-height:84vh;overflow:auto;background:rgba(10,18,32,.93);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:14px 16px;display:none;font-size:14px;touch-action:pan-y;z-index:40}
+#set{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(600px,94vw);max-height:86vh;overflow:auto;background:rgba(10,18,32,.94);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:16px 18px;display:none;font-size:14px;touch-action:pan-y;z-index:40}
 #set h3{margin:0 0 6px;font-size:16px}
 #set label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:9px 0}
 #set input[type=range]{flex:1;max-width:200px;touch-action:none}
@@ -70,6 +70,10 @@ body.touch #bheal{display:flex}
 #set select,#set .b{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:6px 10px;font:inherit}
 #set select option{color:#000}
 #set .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#set .sgroup{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:10px 12px 6px;margin:12px 0}
+#set .sgT{font-size:13px;font-weight:600;letter-spacing:.18em;color:#9fd0ff;margin:0 0 2px}
+#set input[type=number]{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:6px 10px;font:inherit;width:96px;text-align:right}
+#set label button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:5px 10px;font:inherit}
 #rot{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);width:max-content;max-width:86vw;background:var(--panel);display:none;padding:12px 18px;border-radius:12px;z-index:30;font-size:15px;text-align:center;line-height:1.6;pointer-events:none}
 @media (orientation: portrait){body.touch #rot{display:flex}}
 .sel{outline:2px dashed #5fd4ff;outline-offset:3px}
@@ -87,7 +91,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.65</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.66</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -122,18 +126,23 @@ body.touch #bheal{display:flex}
 <label>界面大小<input type="range" id="hsz" min="0.7" max="1.5" step="0.05"></label>
 <div class="row"><button class="b" id="hnw">切换下一把枪</button><button class="b" id="hall">全部显示</button><button class="b" id="hnone">全部隐藏</button><button class="b" id="hx">完成</button></div></div>
 <div id="set"><h3>设置</h3>
+<div class="sgroup"><div class="sgT">画面 / 环境</div>
 <label>画质档位<select id="sq"><option value="0">低</option><option value="1">标准</option><option value="2">高</option><option value="3">超高</option><option value="4">极致</option></select></label>
 <label>渲染精度<input type="range" id="sr" min="50" max="150" step="5"><b id="srv"></b></label>
 <label>视野 FOV<input type="range" id="sf" min="60" max="100" step="1"><b id="sfv"></b></label>
 <label>实时阴影<select id="ss"><option value="1">开</option><option value="0">关</option></select></label>
 <label>自适应帧率目标<select id="stf"><option value="-1">自动（匹配屏幕）</option><option value="0">关</option><option value="60">60</option><option value="90">90</option><option value="120">120</option><option value="144">144</option></select></label>
+<label>时间 / 天气<select id="wth"><option value="0">正午</option><option value="1">午后</option><option value="2">黄昏</option><option value="3">大暴雨</option><option value="4">大暴雪</option></select></label>
+<label>音量<input type="range" id="svol" min="0" max="1" step="0.05"><b id="svolv"></b></label>
+</div>
+<div class="sgroup"><div class="sgT">操作</div>
 <label>触屏灵敏度<input type="range" id="st1" min="0.3" max="3" step="0.1"><b id="st1v"></b></label>
 <label>陀螺仪<select id="sg"><option value="0">关</option><option value="1">开</option></select></label>
 <label>陀螺仪灵敏度<input type="range" id="sg1" min="0.2" max="4" step="0.1"><b id="sg1v"></b></label>
 <label>陀螺仪左右反转<select id="sgx"><option value="0">否</option><option value="1">是</option></select></label>
 <label>上下反转<select id="si"><option value="0">否</option><option value="1">是</option></select></label>
-<label>时间 / 天气<select id="wth"><option value="0">正午</option><option value="1">午后</option><option value="2">黄昏</option><option value="3">大暴雨</option><option value="4">大暴雪</option></select></label>
-<h3 style="margin-top:14px">画面特效（超高 / 极致档生效）</h3>
+</div>
+<div class="sgroup"><div class="sgT">画面特效（超高 / 极致档生效）</div>
 <label>环境光遮蔽 AO<select id="fxao"><option value="1">开</option><option value="0">关</option></select></label>
 <label>屏幕空间全局光照<select id="fxgi"><option value="1">开</option><option value="0">关</option></select></label>
 <label>体积雾 / 光散射<select id="fxfog"><option value="1">开</option><option value="0">关</option></select></label>
@@ -145,8 +154,11 @@ body.touch #bheal{display:flex}
 <label>雾浓度<input type="range" id="fxfd" min="0" max="2.5" step="0.1"><b id="fxfdv"></b></label>
 <label>景深强度<input type="range" id="fxda" min="0" max="2.5" step="0.1"><b id="fxdav"></b></label>
 <label>画面锐化<input type="range" id="fxsh" min="0" max="1.5" step="0.1"><b id="fxshv"></b></label>
-<h3 style="margin-top:14px">枪械设置</h3>
-<label>武器<select id="wsel"><option value="0">AR-7 突击步枪</option><option value="1">SM-9 冲锋枪</option><option value="2">DM-8 精确射手步枪</option><option value="3">SG-12 霰弹枪</option><option value="4">Mark 23 .45 手枪</option><option value="5">LM-6 轻机枪</option><option value="6">BA-50 栓动狙击步枪</option><option value="7">AK-4 突击步枪</option><option value="8">R-357 左轮手枪</option><option value="9">MP-18 微型冲锋枪</option><option value="10">生杀扇刃</option><option value="11">紫电爪刀</option><option value="12">金环苦无</option></select></label><label>枪槽武器<select id="gsel"><option value="0">AR-7 突击步枪</option><option value="1">SM-9 冲锋枪</option><option value="2">DM-8 精确射手步枪</option><option value="3">SG-12 霰弹枪</option><option value="4">Mark 23 .45 手枪</option><option value="5">LM-6 轻机枪</option><option value="6">BA-50 栓动狙击步枪</option><option value="7">AK-4 突击步枪</option><option value="8">R-357 左轮手枪</option><option value="9">MP-18 微型冲锋枪</option></select></label><label>刀槽武器<select id="ksel"><option value="10">生杀扇刃</option><option value="11">紫电爪刀</option><option value="12">金环苦无</option></select></label>
+</div>
+<div class="sgroup"><div class="sgT">枪械</div>
+<label>武器<select id="wsel"><option value="0">AR-7 突击步枪</option><option value="1">SM-9 冲锋枪</option><option value="2">DM-8 精确射手步枪</option><option value="3">SG-12 霰弹枪</option><option value="4">Mark 23 .45 手枪</option><option value="5">LM-6 轻机枪</option><option value="6">BA-50 栓动狙击步枪</option><option value="7">AK-4 突击步枪</option><option value="8">R-357 左轮手枪</option><option value="9">MP-18 微型冲锋枪</option><option value="10">生杀扇刃</option><option value="11">紫电爪刀</option><option value="12">金环苦无</option></select></label>
+<label>枪槽武器<select id="gsel"><option value="0">AR-7 突击步枪</option><option value="1">SM-9 冲锋枪</option><option value="2">DM-8 精确射手步枪</option><option value="3">SG-12 霰弹枪</option><option value="4">Mark 23 .45 手枪</option><option value="5">LM-6 轻机枪</option><option value="6">BA-50 栓动狙击步枪</option><option value="7">AK-4 突击步枪</option><option value="8">R-357 左轮手枪</option><option value="9">MP-18 微型冲锋枪</option></select></label>
+<label>刀槽武器<select id="ksel"><option value="10">生杀扇刃</option><option value="11">紫电爪刀</option><option value="12">金环苦无</option></select></label>
 <label>瞄具<select id="wsi"><option value="dot">红点</option><option value="holo">全息</option><option value="scope">4倍镜</option><option value="scope8">8倍镜</option><option value="mini">微型红点</option><option value="iron">机械瞄具</option></select></label>
 <label>枪口<select id="wmz"><option value="brake">制退器</option><option value="flash">消焰器</option><option value="supp">消音器</option><option value="comp">补偿器</option><option value="none">无枪口装置</option></select></label>
 <label>握把<select id="wgr"><option value="none">无</option><option value="vert">垂直握把（后坐-12%）</option><option value="ang">斜握把（后坐-8%）</option></select></label>
@@ -166,21 +178,47 @@ body.touch #bheal{display:flex}
 <label>枪械上下<input type="range" id="wvy" min="-0.1" max="0.1" step="0.005"></label>
 <label>枪械远近<input type="range" id="wvz" min="-0.1" max="0.1" step="0.005"></label>
 <label>枪械大小<input type="range" id="wvs" min="0.7" max="1.4" step="0.05"><b id="wvsv"></b></label>
-<label>音量<input type="range" id="svol" min="0" max="1" step="0.05"><b id="svolv"></b></label>
-<h3 style="margin-top:14px">靶场设置</h3>
+</div>
+<div class="sgroup"><div class="sgT">靶子</div>
 <label>靶子回正时间<select id="trt"><option value="1">1 秒</option><option value="2">2 秒</option><option value="3">3 秒（默认）</option><option value="5">5 秒</option><option value="8">8 秒</option><option value="12">12 秒</option><option value="20">20 秒</option><option value="30">30 秒</option><option value="60">60 秒</option></select></label>
 <label>靶子移动<select id="tmv"><option value="0">关</option><option value="1">左右平移</option><option value="2">上下平移</option></select></label>
-<label>靶子移动速度<input id="tsp" type="range" min="0.2" max="3" step="0.1" value="1"></label> <label>靶子总开关<select id="tgtoff"><option value="0">开</option><option value="1">关</option></select></label> <label>人机数量<input id="botn" type="number" min="0" max="8" step="1" value="3"></label> <label>人机血量<input id="bothp" type="number" min="1" max="999" step="10" value="100"></label> <label>人机移动<select id="botmv"><option value="0">静止</option><option value="1">走路</option><option value="2">奔跑</option></select></label> <label>人机速度<input id="botsp" type="range" min="0.5" max="2" step="0.1" value="1"></label> <label>人机开火<select id="botgun"><option value="0">关</option><option value="1">开</option></select></label> <label>人机识别距离<input id="botrng" type="number" min="10" max="300" step="10" value="120"></label> <label>人机枪法<input id="botacc" type="range" min="0" max="100" step="5" value="60"></label> <label>人机单发伤害<input id="botdmg" type="number" min="1" max="50" step="1" value="10"></label> <label>人机开领域<select id="botdom"><option value="0">关</option><option value="1">开</option></select></label> <label>蓝量上限<input id="mpmax" type="number" min="1" max="999" step="1"></label> <label>蓝量回复/秒<input id="mpreg" type="number" min="0" max="50" step="1"></label> <label>调试血量<button type="button" id="dbgHpM">-10</button><button type="button" id="dbgHpP">+10</button><button type="button" id="dbgHpFull">回满</button><button type="button" id="dbgHpOne">剩1</button></label>
-<label>开火自瞄<select id="absw"><option value="1">开</option><option value="0">关</option></select></label> <label>辅助瞄准<select id="aasw"><option value="1">开</option><option value="0">关</option></select></label>
+<label>靶子移动速度<input id="tsp" type="range" min="0.2" max="3" step="0.1" value="1"></label>
+<label>靶子总开关<select id="tgtoff"><option value="0">开</option><option value="1">关</option></select></label>
+</div>
+<div class="sgroup"><div class="sgT">人机</div>
+<label>人机数量<input id="botn" type="number" min="0" max="8" step="1" value="3"></label>
+<label>人机血量<input id="bothp" type="number" min="1" max="999" step="10" value="100"></label>
+<label>人机移动<select id="botmv"><option value="0">静止</option><option value="1">走路</option><option value="2">奔跑</option></select></label>
+<label>人机速度<input id="botsp" type="range" min="0.5" max="2" step="0.1" value="1"></label>
+<label>人机开火<select id="botgun"><option value="0">关</option><option value="1">开</option></select></label>
+<label>人机识别距离<input id="botrng" type="number" min="10" max="300" step="10" value="120"></label>
+<label>人机枪法<input id="botacc" type="range" min="0" max="100" step="5" value="60"></label>
+<label>人机单发伤害<input id="botdmg" type="number" min="1" max="50" step="1" value="10"></label>
+<label>人机开领域<select id="botdom"><option value="0">关</option><option value="1">开</option></select></label>
+</div>
+<div class="sgroup"><div class="sgT">角色与技能</div>
+<label>血量上限<input id="hpmax" type="number" min="1" max="99999" step="1"></label>
+<label>蓝量上限<input id="mpmax" type="number" min="1" max="999" step="1"></label>
+<label>蓝量回复/秒<input id="mpreg" type="number" min="0" max="50" step="1"></label>
+<label>调试血量<button type="button" id="dbgHpM">-10</button><button type="button" id="dbgHpP">+10</button><button type="button" id="dbgHpFull">回满</button><button type="button" id="dbgHpOne">剩1</button></label>
+</div>
+<div class="sgroup"><div class="sgT">瞄准辅助</div>
+<label>开火自瞄<select id="absw"><option value="1">开</option><option value="0">关</option></select></label>
+<label>辅助瞄准<select id="aasw"><option value="1">开</option><option value="0">关</option></select></label>
 <label>自瞄速度<input type="range" id="absp" min="8" max="80" step="1"><b id="abspv"></b></label>
 <label>锁定范围（度）<input type="range" id="abfv" min="15" max="180" step="5"><b id="abfvv"></b></label>
-<h3 style="margin-top:14px">按键绑定（键盘）</h3><div id="kb"></div><div class="row"><button class="b" id="kbr">恢复默认按键</button></div>
-<h3 style="margin-top:14px">触屏按键布局</h3>
+</div>
+<div class="sgroup"><div class="sgT">按键绑定（键盘）</div>
+<div id="kb"></div>
+<div class="row"><button class="b" id="kbr">恢复默认按键</button></div>
+</div>
+<div class="sgroup"><div class="sgT">触屏按键布局</div>
 <label>选择控件<select id="ubs"><option value="bj">跳跃键</option><option value="bs">射击键</option><option value="br">装弹键</option><option value="bl">滑铲键</option><option value="ba">瞄准键</option><option value="bdm">领域键</option><option value="jk">摇杆</option><option value="hpw">生命血条</option></select></label>
 <label>大小<input type="range" id="usz" min="40" max="180" step="2"><b id="uszv"></b></label>
 <label>透明度<input type="range" id="uop" min="0.2" max="1" step="0.05"><b id="uopv"></b></label>
 <label>摇杆模式<select id="ujm"><option value="0">浮动（触到哪就在哪）</option><option value="1">固定位置</option></select></label>
 <div class="row"><button class="b" id="ued">拖动调整位置</button><button class="b" id="urs">恢复默认布局</button></div>
+</div>
 <div class="row"><button class="b" id="sfs">全屏 / 退出</button><button class="b" id="sx">完成</button></div>
 <div id="sm" style="margin-top:8px;font-size:12px;color:#cfd9e8;line-height:1.5"></div><div id="sd" style="margin-top:6px;font-size:11px;color:#9fb0d8;line-height:1.5"></div></div>
 <script>try{AndroidBridge.setOrientation('landscape')}catch(e){}document.addEventListener('visibilitychange',function(){if(!document.hidden)try{AndroidBridge.setOrientation('landscape')}catch(e){}});</script>
@@ -2776,6 +2814,7 @@ let domSerial=0, domHit={}, voidSeqOwner=null;
 let domDurMul=1, domUpset=false, upsetNext=false;
 function cdLen(){return (domState!==0&&domDurMul===2)?30:15;}
 function mpMax(){return S.mpmax==null?100:Math.max(1,+S.mpmax);}
+function hpMax(){return S.hpmax==null?100:Math.max(1,+S.hpmax);}
 function mpReg(){return S.mpreg==null?4:+S.mpreg;}
 function updMPBar(){const f=document.getElementById('mpFill'),n=document.getElementById('mpNum');if(!f||!n)return;const mx=mpMax();f.style.width=Math.max(0,Math.min(100,MP/mx*100))+'%';n.textContent=Math.floor(MP);}
 function stepMP(dt){const mx=mpMax();const draining=(domState===1||domState===2)&&domCasterBody===curBodyId;if(draining){MP=Math.max(0,MP-1*dt);}else if(MP<mx)MP=Math.min(mx,MP+mpReg()*dt);const ii=Math.floor(MP);if(ii!==mpLastInt){mpLastInt=ii;updMPBar();}}
@@ -2967,7 +3006,8 @@ function finishClash(){
   }
 }
 {const e1=$('mpmax'),e2=$('mpreg');if(e1){e1.value=mpMax();e1.addEventListener('change',()=>{S.mpmax=Math.max(1,+e1.value||100);save();});}if(e2){e2.value=mpReg();e2.addEventListener('change',()=>{S.mpreg=Math.max(0,+e2.value||0);save();});}}
-{const adjHP=(v)=>{if(dead)return;HP=Math.max(1,Math.min(100,v));updHPBar();pop('调试血量：'+Math.ceil(HP));};const d1=$('dbgHpM'),d2=$('dbgHpP'),d3=$('dbgHpFull'),d4=$('dbgHpOne');if(d1)d1.addEventListener('click',()=>adjHP(HP-10));if(d2)d2.addEventListener('click',()=>adjHP(HP+10));if(d3)d3.addEventListener('click',()=>adjHP(100));if(d4)d4.addEventListener('click',()=>adjHP(1));}
+{const adjHP=(v)=>{if(dead)return;HP=Math.max(1,Math.min(hpMax(),v));updHPBar();pop('调试血量：'+Math.ceil(HP));};const d1=$('dbgHpM'),d2=$('dbgHpP'),d3=$('dbgHpFull'),d4=$('dbgHpOne');if(d1)d1.addEventListener('click',()=>adjHP(HP-10));if(d2)d2.addEventListener('click',()=>adjHP(HP+10));if(d3)d3.addEventListener('click',()=>adjHP(hpMax()));if(d4)d4.addEventListener('click',()=>adjHP(1));}
+{const e3=$('hpmax');if(e3){e3.value=hpMax();e3.addEventListener('change',()=>{S.hpmax=Math.max(1,+e3.value||100);save();if(HP>hpMax()){HP=hpMax();updHPBar();}pop('血量上限：'+hpMax());});}}
 
 let TGT_RESET=(S.trt==null?3:+S.trt);
 let TGT_MOVE=(S.tmv==null?0:+S.tmv),TGT_SPD=(S.tsp==null?1:+S.tsp);
@@ -3429,7 +3469,7 @@ if(kmT>0){kmT-=dt;const p=1-Math.max(0,kmT)/0.78;kmEl.style.opacity=segK(p,[[0,0
 if(kfT>0){kfT-=dt;const p=1-Math.max(0,kfT)/0.95;kfEl.style.opacity=segK(p,[[0,0],[0.18,1],[0.7,1],[1,0]]);kfEl.style.transform='translateX(-50%) translateY('+segK(p,[[0,8],[0.18,0],[0.7,0],[1,-4]])+'px)';if(kfT<=0)kfEl.style.opacity=0;}
 for(const s of fxMarks){if(s.life<=0)continue;s.life-=dt;const p=1-Math.max(0,s.life)/0.85;s.m.scale.setScalar(Math.max(0.001,0.62*segK(p,[[0,0.35],[0.18,1.12],[0.3,1],[1,0.92]])));s.m.material.opacity=segK(p,[[0,1],[0.55,1],[1,0]]);s.m.material.rotation=s.rot*p;if(s.life<=0){s.m.visible=false;s.m.material.opacity=0;}}
 }
-let HP=100,HPG=100,gTime=0,lastDmgT=-99,dmgVinA=0,dead=false,deadT=0,lidA=0,fallV=0,spawnProtUntil=-9;
+let HP=hpMax(),HPG=hpMax(),gTime=0,lastDmgT=-99,dmgVinA=0,dead=false,deadT=0,lidA=0,fallV=0,spawnProtUntil=-9;
 const hpStyle=document.createElement('style');hpStyle.textContent='@keyframes hpPulse{0%,100%{filter:drop-shadow(0 0 3px rgba(255,60,50,.25))}50%{filter:drop-shadow(0 0 9px rgba(255,60,50,.65))}}';document.head.appendChild(hpStyle);
 const hpWrap=document.createElement('div');hpWrap.id='hpw';hpWrap.style.cssText='position:fixed;left:24px;bottom:118px;width:238px;z-index:31;pointer-events:none;font-family:Georgia,"Times New Roman",serif';
 hpWrap.innerHTML='<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="letter-spacing:4px;color:#d8bc72;font-size:11px;text-shadow:0 1px 3px rgba(0,0,0,.7)">生命</span><span id="hpNum" style="font-style:italic;color:#f2e7c8;font-size:16px;text-shadow:0 1px 3px rgba(0,0,0,.8)">100</span></div><div style="margin-top:5px;padding:1px;background:linear-gradient(90deg,rgba(216,188,114,.9),rgba(146,116,54,.55),rgba(216,188,114,.9));clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)"><div style="position:relative;height:9px;background:rgba(5,5,9,.8)"><div id="hpGhost" style="position:absolute;left:0;top:0;bottom:0;width:100%;background:rgba(255,116,104,.45)"></div><div id="hpFill" style="position:absolute;left:0;top:0;bottom:0;width:100%;background:linear-gradient(90deg,#f6ecd0,#dcb95e 55%,#a37f2c)"></div></div></div>';
@@ -3439,7 +3479,7 @@ const hpFillEl=document.getElementById('hpFill'),hpGhostEl=document.getElementBy
 const dmgVEl=document.createElement('div');dmgVEl.style.cssText='position:fixed;inset:0;z-index:24;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,transparent 52%,rgba(196,12,22,.5) 100%)';document.body.appendChild(dmgVEl);
 const lidTEl=document.createElement('div');lidTEl.style.cssText='position:fixed;left:0;right:0;top:0;height:0;background:#000;z-index:80;pointer-events:none';document.body.appendChild(lidTEl);
 const lidBEl=document.createElement('div');lidBEl.style.cssText='position:fixed;left:0;right:0;bottom:0;height:0;background:#000;z-index:80;pointer-events:none';document.body.appendChild(lidBEl);
-function updHPBar(){hpFillEl.style.width=HP+'%';hpNumEl.textContent=Math.ceil(HP);if(HPG<HP){HPG=HP;hpGhostEl.style.width=HPG+'%';}const low=HP<30;hpFillEl.style.background=low?'linear-gradient(90deg,#f0b1a2,#d8402c 55%,#7e130c)':'linear-gradient(90deg,#f6ecd0,#dcb95e 55%,#a37f2c)';hpWrap.style.animation=low?'hpPulse 1.1s ease-in-out infinite':'none';}
+function updHPBar(){hpFillEl.style.width=(HP/hpMax()*100)+'%';hpNumEl.textContent=Math.ceil(HP);if(HPG<HP){HPG=HP;hpGhostEl.style.width=(HPG/hpMax()*100)+'%';}const low=HP<hpMax()*0.3;hpFillEl.style.background=low?'linear-gradient(90deg,#f0b1a2,#d8402c 55%,#7e130c)':'linear-gradient(90deg,#f6ecd0,#dcb95e 55%,#a37f2c)';hpWrap.style.animation=low?'hpPulse 1.1s ease-in-out infinite':'none';}
 let lastHitBy=null;
 function dmgHP(n,src){if(dead||n<=0||teState===2||gTime<spawnProtUntil)return;if(voidSeq===1&&!(src&&src.bot))return;if(gTime<epiDeathUntil&&src&&src.bot)n=Math.min(n,Math.max(0,HP-1));HP=Math.max(0,HP-n);lastDmgT=gTime;dmgVinA=Math.min(0.85,0.3+n/55);if(src)lastHitBy={who:src.who||'',how:src.how||'',t:gTime};updHPBar();if(HP<=0)startDeath();}
 function startDeath(){if(dead)return;dead=true;deadT=0;firing=false;
@@ -3448,10 +3488,10 @@ if(clashFx||clashCover){clashFx=null;clashCover=null;clashHideAll();}botClashPen
 if(teState!==0)teEnd();
 epiCancel();$('bepi').classList.remove('on');$('bepi').textContent='墓志铭';epiBtnSec=-1;
 kfxList.length=0;kfxQueue.length=0;$('killFx').style.display='none';if(lastHitBy&&gTime-lastHitBy.t<8)showKillInfo(lastHitBy.who?('被 '+lastHitBy.who+' 击杀'):'被击败','死因：'+(lastHitBy.how||'未知'));else showKillInfo('被击败','');if(Math.random()<0.5)playIsoVoice();}
-function respawnP(){if(typeof world!=='undefined'&&world&&typeof pb!=='undefined'&&pb){try{pb.setTranslation({x:START.x,y:START.y,z:START.z},true);pb.setLinvel({x:0,y:0,z:0},true);}catch(e){}}if(typeof FB!=='undefined'){FB.x=START.x;FB.z=START.z;FB.y=0.8;FB.vy=0;}lastHitBy=null;hideKillInfo();HP=100;HPG=100;fallV=0;dead=false;spawnProtUntil=gTime+3;updHPBar();pop('复活！3 秒内无敌');}
+function respawnP(){if(typeof world!=='undefined'&&world&&typeof pb!=='undefined'&&pb){try{pb.setTranslation({x:START.x,y:START.y,z:START.z},true);pb.setLinvel({x:0,y:0,z:0},true);}catch(e){}}if(typeof FB!=='undefined'){FB.x=START.x;FB.z=START.z;FB.y=0.8;FB.vy=0;}lastHitBy=null;hideKillInfo();HP=hpMax();HPG=hpMax();fallV=0;dead=false;spawnProtUntil=gTime+3;updHPBar();pop('复活！3 秒内无敌');}
 function stepHP(dt){gTime+=dt;
-if(!dead&&voidSeq!==1&&!voidPen&&gTime-lastDmgT>5&&HP<100){HP=Math.min(100,HP+9*dt);updHPBar();}
-if(HPG>HP){HPG=Math.max(HP,HPG-dt*(HPG-HP>25?30:14));hpGhostEl.style.width=HPG+'%';}
+if(!dead&&voidSeq!==1&&!voidPen&&gTime-lastDmgT>5&&HP<hpMax()){HP=Math.min(hpMax(),HP+9*dt);updHPBar();}
+if(HPG>HP){HPG=Math.max(HP,HPG-dt*(HPG-HP>25?30:14));hpGhostEl.style.width=(HPG/hpMax()*100)+'%';}
 dmgVinA=Math.max(0,dmgVinA-dt*1.05);
 const lowA=(!dead&&HP<30&&HP>0)?0.13+0.07*Math.sin(gTime*5.2):0;
 dmgVEl.style.opacity=Math.max(dmgVinA,lowA);
