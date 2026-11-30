@@ -101,7 +101,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.80</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.81</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -272,7 +272,7 @@ let seed=777;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483
 const cv0=document.createElement('canvas'),gl0=cv0.getContext('webgl2',{antialias:true,alpha:false,stencil:false,powerPreference:'high-performance',desynchronized:true});
 const renderer=new T.WebGLRenderer(gl0?{canvas:cv0,context:gl0}:{antialias:true,powerPreference:'high-performance'});
 document.body.prepend(renderer.domElement);
-renderer.shadowMap.enabled=true;renderer.localClippingEnabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(75,1,0.025,2500);scene.add(cam);
 scene.fog=new T.FogExp2(0xbcd4ea,0.006);
 const LV=[{n:'低',pr:1,sh:1024,post:0,vig:0,bl:0},{n:'标准',pr:1.25,sh:1024,post:0,vig:0,bl:0},{n:'高',pr:1.35,sh:2048,post:0,vig:0,bl:0},{n:'超高',pr:2.0,sh:2048,post:1,vig:0,bl:0.25},{n:'极致',pr:2.6,sh:3072,post:1,vig:0.45,bl:0.35}];
@@ -1183,7 +1183,7 @@ root.userData[s<0?'legL':'legR']=h;root.userData[s<0?'kneeL':'kneeR']=kn;});
 return root;}
 const pBody=new T.Group(),pRoot=new T.Group(),pHip=new T.Group();pHip.position.y=0.93;pBody.position.y=-0.93;pHip.add(pBody);pRoot.add(pHip);scene.add(pRoot);
 const ghostBody=buildFigure(true);pBody.add(ghostBody);pBody.userData.legL=ghostBody.userData.legL;pBody.userData.legR=ghostBody.userData.legR;pBody.userData.kneeL=ghostBody.userData.kneeL;pBody.userData.kneeR=ghostBody.userData.kneeR;
-let charOK=false,charMix=null,charActs={},charCur='',charRig=false,charBones=null,charHeadBone=null,charArmLen=null,charClips=null,charSrcScene=null;
+let charOK=false,charGeoOrig=null,charMix=null,charActs={},charCur='',charRig=false,charBones=null,charHeadBone=null,charArmLen=null,charClips=null,charSrcScene=null;
 function charSetAct(n,ts){if(!charMix||charCur===n)return;const nx=charActs[n];if(!nx)return;if(charCur&&charActs[charCur])charActs[charCur].fadeOut(0.22);nx.reset();nx.setEffectiveTimeScale(ts||1);nx.fadeIn(0.22);nx.play();charCur=n;}
 function stepChar(dt,hs,grounded,slideT){if(!charRig||!charMix)return;pProxyStep(dt,slideT);
 if(dead){if(charCur!=='idle')charSetAct('idle',1);const ia=charActs[charCur];if(ia)ia.paused=false;charMix.update(dt);charHandsIK(dt);return;}
@@ -1635,7 +1635,21 @@ function stepMeltdown(dt){
 
 try{new T.GLTFLoader().load('character-rigged.glb',g=>{try{let sm=null;charBones={};g.scene.traverse(o=>{if(o.isSkinnedMesh)sm=o;if(o.isBone)charBones[o.name]=o;});;charFing={R:{},L:{}};charCurlCur={R:{},L:{}};
 for(const _s of ['R','L']){for(const _f of ['thumb','index','middle','ring','pinky']){const _bs=[];for(let _i=1;_i<=3;_i++){const _bn=charBones[_f+_i+'.'+_s]||charBones[_f+_i+_s];if(_bn){_bn.userData.fbq=_bn.quaternion.clone();_bs.push(_bn);}else _bs.push(null);}if(_bs.some(x=>x)){charFing[_s][_f]=_bs;charCurlCur[_s][_f]=[0,0,0];}}}
-if(!Object.keys(charFing.R).length&&!Object.keys(charFing.L).length)charFing=null;if(!sm||!g.animations||!g.animations.length)throw 0;sm.castShadow=true;sm.receiveShadow=true;sm.frustumCulled=false;const wrap=new T.Group();wrap.scale.setScalar(1.8/1.191);wrap.add(g.scene);pBody.remove(ghostBody);pBody.add(wrap);const dk1=new T.Group(),dk2=new T.Group(),dk3=new T.Group(),dk4=new T.Group();pBody.userData.legL=dk1;pBody.userData.legR=dk2;pBody.userData.kneeL=dk3;pBody.userData.kneeR=dk4;{const bq={};for(const n in charBones)bq[n]=charBones[n].quaternion.clone();const LF={thigh:{x:.9,yz:.15},shin:{x:.5,yz:.15},foot:{x:.5,yz:.2}};g.animations.forEach(c=>{c.tracks.forEach(tr=>{if(!/\.quaternion$/.test(tr.name))return;const bn=tr.name.split('.')[0].replace('.',''),f=LF[bn.indexOf('thigh')===0?'thigh':bn.slice(0,4)];if(!f)return;const b0=bq[bn];if(!b0)return;const qi=b0.clone().invert(),q=new T.Quaternion(),e=new T.Euler();for(let i=0;i<tr.times.length;i++){q.fromArray(tr.values,i*4);q.premultiply(qi);e.setFromQuaternion(q,'XYZ');e.x*=f.x;e.y*=f.yz;e.z*=f.yz;q.setFromEuler(e);q.premultiply(b0);q.toArray(tr.values,i*4);}});});}charMix=new T.AnimationMixer(g.scene);g.animations.forEach(c=>{charActs[c.name]=charMix.clipAction(c);charActs[c.name].setLoop(T.LoopRepeat);});charHeadBone=charBones['head']||null;charMeshEl=sm;if(sm.material){const _an=Math.min(8,renderer.capabilities.getMaxAnisotropy());['map','normalMap','roughnessMap','metalnessMap','emissiveMap'].forEach(k=>{const tx=sm.material[k];if(tx){tx.anisotropy=_an;tx.needsUpdate=true;}});}charRig=true;charOK=true;charSetAct('idle',1);charClips=g.animations;charSrcScene=g.scene;applyBots();loadLods();}catch(e){}},undefined,()=>{});}catch(e){}setTimeout(()=>{if(!charRig)pop('人物模型未加载成功');},12000);
+if(!Object.keys(charFing.R).length&&!Object.keys(charFing.L).length)charFing=null;if(!sm||!g.animations||!g.animations.length)throw 0;sm.castShadow=true;sm.receiveShadow=true;sm.frustumCulled=false;const wrap=new T.Group();wrap.scale.setScalar(1.8/1.191);wrap.add(g.scene);pBody.remove(ghostBody);pBody.add(wrap);const dk1=new T.Group(),dk2=new T.Group(),dk3=new T.Group(),dk4=new T.Group();pBody.userData.legL=dk1;pBody.userData.legR=dk2;pBody.userData.kneeL=dk3;pBody.userData.kneeR=dk4;{const bq={};for(const n in charBones)bq[n]=charBones[n].quaternion.clone();const LF={thigh:{x:.9,yz:.15},shin:{x:.5,yz:.15},foot:{x:.5,yz:.2}};g.animations.forEach(c=>{c.tracks.forEach(tr=>{if(!/\.quaternion$/.test(tr.name))return;const bn=tr.name.split('.')[0].replace('.',''),f=LF[bn.indexOf('thigh')===0?'thigh':bn.slice(0,4)];if(!f)return;const b0=bq[bn];if(!b0)return;const qi=b0.clone().invert(),q=new T.Quaternion(),e=new T.Euler();for(let i=0;i<tr.times.length;i++){q.fromArray(tr.values,i*4);q.premultiply(qi);e.setFromQuaternion(q,'XYZ');e.x*=f.x;e.y*=f.yz;e.z*=f.yz;q.setFromEuler(e);q.premultiply(b0);q.toArray(tr.values,i*4);}});});}charMix=new T.AnimationMixer(g.scene);g.animations.forEach(c=>{charActs[c.name]=charMix.clipAction(c);charActs[c.name].setLoop(T.LoopRepeat);});charHeadBone=charBones['head']||null;charMeshEl=sm;
+try{
+  charGeoOrig=sm.geometry;
+  const _sk=sm.skeleton,_bi=_sk?[_sk.bones.indexOf(charBones['head']),_sk.bones.indexOf(charBones['neck'])]:[-1,-1];
+  if(_bi[0]>=0&&_bi[1]>=0){
+    const _cg=sm.geometry.clone(),_cp=_cg.attributes.position,_ci=_cg.attributes.skinIndex,_cw=_cg.attributes.skinWeight;
+    for(let i=0;i<_cp.count;i++){
+      let hn=0;const i0=_ci.getX(i),i1=_ci.getY(i),i2=_ci.getZ(i),i3=_ci.getW(i);
+      if(i0===_bi[0]||i0===_bi[1])hn+=_cw.getX(i);if(i1===_bi[0]||i1===_bi[1])hn+=_cw.getY(i);
+      if(i2===_bi[0]||i2===_bi[1])hn+=_cw.getZ(i);if(i3===_bi[0]||i3===_bi[1])hn+=_cw.getW(i);
+      if(hn>=0.5)_cp.setXYZ(i,0,0.955,0.005);
+    }
+    _cp.needsUpdate=true;sm.geometry=_cg;
+  }
+}catch(e){}if(sm.material){const _an=Math.min(8,renderer.capabilities.getMaxAnisotropy());['map','normalMap','roughnessMap','metalnessMap','emissiveMap'].forEach(k=>{const tx=sm.material[k];if(tx){tx.anisotropy=_an;tx.needsUpdate=true;}});}charRig=true;charOK=true;charSetAct('idle',1);charClips=g.animations;charSrcScene=g.scene;applyBots();loadLods();}catch(e){}},undefined,()=>{});}catch(e){}setTimeout(()=>{if(!charRig)pop('人物模型未加载成功');},12000);
 const STAT=[];
 
 // ---------- 输入 ----------
@@ -2261,7 +2275,7 @@ function cloneRig(srcRoot){
   const boneMap=new Map(),skins=[];
   function cl(o){
     let n;
-    if(o.isSkinnedMesh)n=new T.SkinnedMesh(o.geometry,o.material);
+    if(o.isSkinnedMesh)n=new T.SkinnedMesh((charGeoOrig&&o===charMeshEl)?charGeoOrig:o.geometry,o.material);
     else if(o.isBone)n=new T.Bone();
     else if(o.isMesh)n=new T.Mesh(o.geometry,o.material);
     else n=new T.Group();
@@ -2322,7 +2336,7 @@ function refreshBotLods(){
   for(const bt of bots){if(!bt.grp)continue;const oldVis=bt.visRig;buildBotRigs(bt);if(oldVis){syncActsTo(oldVis,bt.visRig);if(bt.shadowRig&&bt.shadowRig!==bt.visRig)syncActsTo(oldVis,bt.shadowRig);}}
 }
 
-let pProxy=null,pProxyWait=0,pClipMat=null,pClipPlane=null;const _clipV=new T.Vector3();
+let pProxy=null,pProxyWait=0;
 function buildPlayerProxy(){
   if(pProxy||!charSrcScene||!charClips||!charMix)return;
   try{
@@ -2340,23 +2354,7 @@ function buildPlayerProxy(){
   }catch(e){pProxy=null;}
 }
 function pProxyStep(dt,slideT){
-  // Near-clip for the player's own body: her material is cloned once and
-  // given a clipping plane 0.35 m in front of the camera, so the head,
-  // chin and back hair can never fill or slice through the view at any
-  // angle or speed. The look-down view (legs ~0.8 m away) is untouched.
-  if(charMeshEl){
-    charMeshEl.castShadow=false;
-    if(!pClipMat){
-      try{
-        pClipMat=charMeshEl.material.clone();
-        pClipPlane=new T.Plane(new T.Vector3(0,0,-1),0);
-        pClipMat.clippingPlanes=[pClipPlane];pClipMat.clipShadows=false;
-        renderer.localClippingEnabled=true;
-      }catch(e){pClipMat=null;pClipPlane=null;}
-    }
-    if(pClipMat&&charMeshEl.material!==pClipMat)charMeshEl.material=pClipMat;
-    if(pClipPlane){cam.getWorldDirection(_clipV);pClipPlane.normal.copy(_clipV);pClipPlane.constant=-_clipV.dot(cam.position)-0.35;}
-  }
+  if(charMeshEl)charMeshEl.castShadow=false;
   if(!pProxy){
     if(lodSrc[2]||lodSrc[1]||lodSrc[0])buildPlayerProxy();
     else{if(!pProxyWait)pProxyWait=performance.now();else if(performance.now()-pProxyWait>3000)buildPlayerProxy();}
