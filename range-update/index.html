@@ -87,7 +87,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.64</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.65</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -2128,9 +2128,10 @@ if(domState===2){startDomainClose(false,true);return;}
 if(domState!==0)return;
 if(MP<50){pop('蓝量不足，无法展开领域');return;}MP-=50;updMPBar();
 openDomainNow();
+armBotClash();
 }
 function stepDomain(dt){
-if(domState===0&&clashOpenAfter){clashOpenAfter=false;openDomainNow();}
+if(domState===0&&clashOpenAfter){clashOpenAfter=false;openDomainNow();}else if(domState===0&&clashBotOpenId!=null){const _cb=bots.find(b=>b.id===clashBotOpenId);clashBotOpenId=null;if(_cb&&!_cb.dead&&_cb.grp){const _cp=_cb.grp.position;openDomainNowAt(_cp.x,_cp.z,_cb.id,Math.sin(_cb.face||0),Math.cos(_cb.face||0),false);}}
 if(domState===0)return;
 const now=performance.now()/1000;
 domFloorU.uT.value=now;domFloorU.uR.value=domR;
@@ -2465,6 +2466,12 @@ function stepBots(dt){
     const p=bt.grp.position;
     bt.x=p.x;bt.z=p.z;bt.s=bt.dead?1:0;
     if((domState===1||domState===2)&&domCasterBody===bt.id&&bt.id!==curBodyId){bt.mp=Math.max(0,(bt.mp==null?mpMax():bt.mp)-1*dt);}else bt.mp=Math.min(mpMax(),(bt.mp==null?mpMax():bt.mp)+mpReg()*dt);
+if(botClashPend&&bt.id===botClashPend.id&&gTime>=botClashPend.at){botClashPend=null;if(!dead&&!bt.dead&&domState!==0&&domCasterBody===curBodyId&&!clashFx&&(gTime-domCastClock)<=1.6&&(bt.mp==null||bt.mp>=50))startBotClash(bt);}
+if(botClashPend&&gTime>botClashPend.at+2)botClashPend=null;
+bt.sdCD=Math.max(0,(bt.sdCD||0)-dt);
+if((bt.sdT||0)>0){bt.sdT-=dt;if(!bt.sdMesh){bt.sdMesh=sdMesh.clone();bt.sdMesh.material=sdMesh.material.clone();bt.sdMesh.visible=false;scene.add(bt.sdMesh);}bt.sdMesh.visible=bt.sdT>0&&!bt.dead;if(bt.sdMesh.visible){const sp=bt.grp.position;bt.sdMesh.position.set(sp.x,sp.y+1.35,sp.z);bt.sdMesh.material.uniforms.uA.value=(bt.sdT<0.8?Math.max(0,bt.sdT/0.8):1)*(0.9+0.1*Math.sin(gTime*3));}}
+else if(bt.sdMesh)bt.sdMesh.visible=false;
+if(bt.sdPend){bt.sdPend-=dt;if(bt.sdPend<=0)bt.sdPend=0;else if(!bt.dead&&(bt.sdCD||0)<=0&&(bt.sdT||0)<=0&&(bt.mp==null||bt.mp>=25)&&domState!==0&&domCasterBody!==bt.id&&bt.id!==curBodyId){const sp=bt.grp.position;if(Math.hypot(sp.x-domCX,sp.z-domCZ)<domR){bt.mp=Math.max(0,(bt.mp==null?mpMax():bt.mp)-25);bt.sdT=6;bt.sdCD=20;bt.sdPend=0;sndSD();}}}
     if(bt.meltT>0&&!bt.dead){bt.meltT-=dt;bt.hp-=2*dt;if(bt.hp<=0){bt.hp=0;bt.dead=true;bt.deadT=0;botSetAct(bt,'idle',1);if(bt.body)bt.body.setTranslation({x:p.x,y:-60,z:p.z},true);drawBotBar(bt);}else{if((bt._mb|0)!==(bt.hp|0)){bt._mb=bt.hp;drawBotBar(bt);}
       if(bt.meltT<25){bt.healT=(bt.healT||0)-dt;if(bt.healT<=0){bt.healT=1;if(Math.random()<0.15){if(Math.random()<0.4){bt.meltT=0;}else{bt.hp=0;bt.dead=true;bt.deadT=0;botSetAct(bt,'idle',1);if(bt.body)bt.body.setTranslation({x:p.x,y:-60,z:p.z},true);drawBotBar(bt);}}}}}}
     bt.domT=(bt.domT||0)-dt;
@@ -2494,7 +2501,7 @@ function stepBots(dt){
       }
       bt.mix.update(dt);if(bt.shadowRig&&bt.shadowRig!==bt.visRig)bt.shadowRig.mix.update(dt);continue;
     }
-    let f=(teState===2)?0:(bt.id===domCasterBody?1:domFrz(p.x,p.z));
+    let f=(teState===2)?0:((bt.id===domCasterBody||(bt.sdT||0)>0||gTime<(bt.clashGraceUntil||0))?1:domFrz(p.x,p.z));
     if(bt.stunT>0){bt.stunT-=dt;f=0;}
     const fdt=dt*f;
     if(fdt>0&&(bt.vy||bt.yOff>0)){bt.vy=(bt.vy||0)-12.5*fdt;bt.yOff=(bt.yOff||0)+bt.vy*fdt;if(bt.yOff<=0){bt.yOff=0;bt.vy=0;}}
@@ -2563,7 +2570,7 @@ function stepBots(dt){
     bt.mix.update(fdt);if(bt.shadowRig&&bt.shadowRig!==bt.visRig)bt.shadowRig.mix.update(fdt);
     if(bt.see&&fdt>0){
       botAimPose(bt);
-      const _pen=domState!==0&&bt.id!==domCasterBody&&(gTime-domCastClock>1.5)&&((p.x-domCX)*(p.x-domCX)+(p.z-domCZ)*(p.z-domCZ)<domR*domR);
+      const _pen=domState!==0&&bt.id!==domCasterBody&&(gTime-domCastClock>1.5)&&!((bt.sdT||0)>0)&&gTime>(bt.clashGraceUntil||0)&&((p.x-domCX)*(p.x-domCX)+(p.z-domCZ)*(p.z-domCZ)<domR*domR);
       bt.fireT=(bt.fireT==null?0.4+Math.random()*0.6:bt.fireT)-fdt;
       if(_pen)bt.fireT=Math.max(bt.fireT,0.2);
       if(bt.fireT<=0&&!_pen){
@@ -2764,6 +2771,7 @@ function recSnapshot(){
 
 // ---------- 蓝量（法力） + 领域对拼 ----------
 let MP=100, mpLastInt=-1, domCastClock=-9, domSuppressMelt=false, clashOpenAfter=false;
+let clashBotOpenId=null, botClashPend=null;
 let domSerial=0, domHit={}, voidSeqOwner=null;
 let domDurMul=1, domUpset=false, upsetNext=false;
 function cdLen(){return (domState!==0&&domDurMul===2)?30:15;}
@@ -2780,6 +2788,36 @@ function startVoidSeq(){
   voidSeqOwner=curBodyId;voidSeq=1;voidSeqT=st.t;voidFlashDur=st.dur;recSnap=recSnapshot();
   voidFxC.width=innerWidth;voidFxC.height=innerHeight;voidFxC.style.display='block';voidFxC.style.opacity='1';
 }
+function armBotClash(){
+  botClashPend=null;
+  if(!BOT_DOM)return;
+  if(Math.random()>=0.18)return;
+  let best=null,bestKey=-1;
+  for(const bt of bots){
+    if(bt.id===curBodyId||bt.dead||(bt.meltT||0)>0||(bt.stunT||0)>0)continue;
+    const mp=(bt.mp==null?mpMax():bt.mp); if(mp<50)continue;
+    const p=bt.grp?bt.grp.position:null; if(!p)continue;
+    const d=Math.hypot(p.x-domCX,p.z-domCZ); if(d>=DOM_RMAX)continue;
+    const key=mp*1000-d; if(key>bestKey){bestKey=key;best=bt;}
+  }
+  if(best)botClashPend={id:best.id,at:gTime+0.3+Math.random()*0.9};
+}
+function startBotClash(bt){
+  if(clashFx||domState===0||domCasterBody!==curBodyId)return;
+  const foe=identStats(domCasterBody);
+  const mhp=bt.hp, mmp=(bt.mp==null?mpMax():bt.mp);
+  let res=0;
+  if(mmp!==foe.mp)res=mmp>foe.mp?1:-1;
+  else if(mhp!==foe.hp)res=mhp>foe.hp?1:-1;
+  let upset=false;
+  if(res===-1&&mmp<foe.mp&&mhp<foe.hp&&Math.random()<0.05){res=1;upset=true;}
+  clashFx={t:0,dur:2.6,res:res,foeId:domCasterBody,upset:upset,sndT:0,byBot:bt.id,chId:bt.id};
+  ensureClashFx();
+  if(clashGrp)clashGrp.visible=true;
+  if(clashGrp2)clashGrp2.visible=true;
+  pop('人机同时展开领域——对拼！');
+  if(aOK()){const t=AC.currentTime;tn(t,0.4,140,900,0.12,'sawtooth');}
+}
 function doClash(){
   if(clashFx)return;
   if(MP<50){pop('蓝量不足，无法对拼');return;}
@@ -2789,7 +2827,7 @@ function doClash(){
   else if(HP!==foe.hp)res=HP>foe.hp?1:-1;
   let upset=false;
   if(res===-1&&MP<foe.mp&&HP<foe.hp&&Math.random()<0.05){res=1;upset=true;}
-  clashFx={t:0,dur:2.6,res:res,foeId:foeId,upset:upset,sndT:0};
+  clashFx={t:0,dur:2.6,res:res,foeId:foeId,upset:upset,sndT:0,chId:curBodyId};
   ensureClashFx();
   if(clashGrp)clashGrp.visible=true;
   if(clashGrp2)clashGrp2.visible=true;
@@ -2821,11 +2859,17 @@ function ensureClashFx(){
   clashSeam=new THREE.Mesh(new THREE.RingGeometry(0.93,1.0,128),new THREE.MeshBasicMaterial({color:0xb9a8ff,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}));
   clashSeam.visible=false; clashSeam.renderOrder=8; scene.add(clashSeam);
 }
+function clashChPos(src){
+  const id=src&&(src.chId||src.byBot);
+  if(id&&id!==curBodyId){const b=bots.find(x=>x.id===id);if(b&&b.grp)return{x:b.grp.position.x,z:b.grp.position.z};}
+  if(pb){const t=pb.translation();return{x:t.x,z:t.z};}
+  return{x:domCX,z:domCZ};
+}
 function stepClash(dt){
   if(clashFx){
     clashFx.t+=dt;
     const t=clashFx.t, dur=clashFx.dur;
-    const t0=pb?pb.translation():{x:domCX,z:domCZ};
+    const t0=clashChPos(clashFx);
     const d=Math.hypot(t0.x-domCX,t0.z-domCZ);
     const rTarget=Math.max(18,Math.min(DOM_RMAX+15,domR-d+12));
     const e=Math.min(1,t/dur), es=e*e*(3-2*e);
@@ -2838,7 +2882,7 @@ function stepClash(dt){
   }
   if(clashCover){
     const cv=clashCover; cv.t+=dt;
-    const t0=pb?pb.translation():{x:cv.x,z:cv.z}; cv.x=t0.x; cv.z=t0.z;
+    const t0=clashChPos(cv); cv.x=t0.x; cv.z=t0.z;
     const d=Math.hypot(t0.x-domCX,t0.z-domCZ);
     const e=Math.min(1,cv.t/cv.dur), es=e*e*(3-2*e);
     if(cv.mode==='win'){clashR2=cv.r0+(DOM_RMAX-cv.r0)*es; if(domState===1&&domR>=55)cv.t=cv.dur;}
@@ -2885,12 +2929,29 @@ function clashShowFrame(dt,t0,d,fade){
 function clashHideAll(){if(clashGrp)clashGrp.visible=false;if(clashGrp2)clashGrp2.visible=false;if(clashBall)clashBall.visible=false;if(clashSeam)clashSeam.visible=false;}
 
 function finishClash(){
-  const res=clashFx.res, foeId=clashFx.foeId, upset=clashFx.upset;
-  clashFx=null; clashCover={t:0,dur:res===1?1.6:0.9,mode:res===1?'win':(res===-1?'lose':'draw'),r0:clashR2,x:pb?pb.translation().x:0,z:pb?pb.translation().z:0};
-  if(res===1){
+  const res=clashFx.res, foeId=clashFx.foeId, upset=clashFx.upset, byBot=clashFx.byBot, chId=clashFx.chId;
+  clashFx=null; clashCover={t:0,dur:res===1?1.6:0.9,mode:res===1?'win':(res===-1?'lose':'draw'),r0:clashR2,x:pb?pb.translation().x:0,z:pb?pb.translation().z:0,chId:chId,byBot:byBot};
+  if(byBot){
+    const bt=bots.find(b=>b.id===byBot);
+    if(res===1){
+      if(bt)bt.mp=Math.max(0,(bt.mp==null?mpMax():bt.mp)-50);
+      domSuppressMelt=true;clashBotOpenId=byBot;domState=3;
+      const pb0=bots.find(b=>b.id===curBodyId);if(pb0)pb0.lameT=Math.max(pb0.lameT||0,2);
+      if(upset){upsetNext=true;pop('领域对拼：人机以弱胜强，你的领域被覆盖！');}
+      else pop('领域对拼：人机获胜，你的领域被覆盖！');
+      if(aOK()){const t=AC.currentTime;tn(t,0.5,720,120,0.14,'sawtooth');}
+    }else if(res===-1){
+      if(bt){bt.clashGraceUntil=gTime+1.5;if((bt.sdCD||0)<=0&&Math.random()<0.6)bt.sdPend=5;}
+      pop('领域对拼：人机失败，你的领域继续展开');
+      if(aOK()){const t=AC.currentTime;tn(t,0.5,180,720,0.14,'sawtooth');}
+    }else{
+      domSuppressMelt=true;domState=3;
+      pop('领域对拼平局，两个领域同时消散');
+    }
+  }else if(res===1){
     MP=Math.max(0,MP-50);mpLastInt=-1;updMPBar();
     domSuppressMelt=true;clashOpenAfter=true;domState=3;
-    stunIdentity(foeId,2);
+    stunIdentity(foeId,2);{const _fb=bots.find(b=>b.id===foeId);if(_fb&&(_fb.sdCD||0)<=0&&Math.random()<0.6)_fb.sdPend=6;}
     if(upset){upsetNext=true;pop('领域对拼：以弱胜强！代价沉重——领域时长与技能冷却翻倍');}
     else pop('领域对拼胜利！对方领域正在崩溃');
     if(aOK()){const t=AC.currentTime;tn(t,0.5,180,720,0.14,'sawtooth');}
@@ -3383,7 +3444,7 @@ let lastHitBy=null;
 function dmgHP(n,src){if(dead||n<=0||teState===2||gTime<spawnProtUntil)return;if(voidSeq===1&&!(src&&src.bot))return;if(gTime<epiDeathUntil&&src&&src.bot)n=Math.min(n,Math.max(0,HP-1));HP=Math.max(0,HP-n);lastDmgT=gTime;dmgVinA=Math.min(0.85,0.3+n/55);if(src)lastHitBy={who:src.who||'',how:src.how||'',t:gTime};updHPBar();if(HP<=0)startDeath();}
 function startDeath(){if(dead)return;dead=true;deadT=0;firing=false;
 if(voidSeq===1){const ost=domHit[curBodyId];if(ost&&ost.serial===domSerial){ost.t=voidSeqT;if(voidSeqT>=3.0+voidFlashDur+1.6)ost.done=true;}voidSeq=0;voidFxC.style.display='none';voidFxC.style.opacity='1';}
-if(clashFx||clashCover){clashFx=null;clashCover=null;clashHideAll();}
+if(clashFx||clashCover){clashFx=null;clashCover=null;clashHideAll();}botClashPend=null;clashBotOpenId=null;
 if(teState!==0)teEnd();
 epiCancel();$('bepi').classList.remove('on');$('bepi').textContent='墓志铭';epiBtnSec=-1;
 kfxList.length=0;kfxQueue.length=0;$('killFx').style.display='none';if(lastHitBy&&gTime-lastHitBy.t<8)showKillInfo(lastHitBy.who?('被 '+lastHitBy.who+' 击杀'):'被击败','死因：'+(lastHitBy.how||'未知'));else showKillInfo('被击败','');if(Math.random()<0.5)playIsoVoice();}
