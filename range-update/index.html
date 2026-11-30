@@ -87,7 +87,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.63</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.64</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -170,7 +170,7 @@ body.touch #bheal{display:flex}
 <h3 style="margin-top:14px">靶场设置</h3>
 <label>靶子回正时间<select id="trt"><option value="1">1 秒</option><option value="2">2 秒</option><option value="3">3 秒（默认）</option><option value="5">5 秒</option><option value="8">8 秒</option><option value="12">12 秒</option><option value="20">20 秒</option><option value="30">30 秒</option><option value="60">60 秒</option></select></label>
 <label>靶子移动<select id="tmv"><option value="0">关</option><option value="1">左右平移</option><option value="2">上下平移</option></select></label>
-<label>靶子移动速度<input id="tsp" type="range" min="0.2" max="3" step="0.1" value="1"></label> <label>靶子总开关<select id="tgtoff"><option value="0">开</option><option value="1">关</option></select></label> <label>人机数量<input id="botn" type="number" min="0" max="8" step="1" value="3"></label> <label>人机血量<input id="bothp" type="number" min="1" max="999" step="10" value="100"></label> <label>人机移动<select id="botmv"><option value="0">静止</option><option value="1">走路</option><option value="2">奔跑</option></select></label> <label>人机速度<input id="botsp" type="range" min="0.5" max="2" step="0.1" value="1"></label> <label>人机开火<select id="botgun"><option value="0">关</option><option value="1">开</option></select></label> <label>人机识别距离<input id="botrng" type="number" min="10" max="300" step="10" value="120"></label> <label>人机枪法<input id="botacc" type="range" min="0" max="100" step="5" value="60"></label> <label>人机单发伤害<input id="botdmg" type="number" min="1" max="50" step="1" value="10"></label> <label>人机开领域<select id="botdom"><option value="0">关</option><option value="1">开</option></select></label> <label>蓝量上限<input id="mpmax" type="number" min="1" max="999" step="1"></label> <label>蓝量回复/秒<input id="mpreg" type="number" min="0" max="50" step="1"></label>
+<label>靶子移动速度<input id="tsp" type="range" min="0.2" max="3" step="0.1" value="1"></label> <label>靶子总开关<select id="tgtoff"><option value="0">开</option><option value="1">关</option></select></label> <label>人机数量<input id="botn" type="number" min="0" max="8" step="1" value="3"></label> <label>人机血量<input id="bothp" type="number" min="1" max="999" step="10" value="100"></label> <label>人机移动<select id="botmv"><option value="0">静止</option><option value="1">走路</option><option value="2">奔跑</option></select></label> <label>人机速度<input id="botsp" type="range" min="0.5" max="2" step="0.1" value="1"></label> <label>人机开火<select id="botgun"><option value="0">关</option><option value="1">开</option></select></label> <label>人机识别距离<input id="botrng" type="number" min="10" max="300" step="10" value="120"></label> <label>人机枪法<input id="botacc" type="range" min="0" max="100" step="5" value="60"></label> <label>人机单发伤害<input id="botdmg" type="number" min="1" max="50" step="1" value="10"></label> <label>人机开领域<select id="botdom"><option value="0">关</option><option value="1">开</option></select></label> <label>蓝量上限<input id="mpmax" type="number" min="1" max="999" step="1"></label> <label>蓝量回复/秒<input id="mpreg" type="number" min="0" max="50" step="1"></label> <label>调试血量<button type="button" id="dbgHpM">-10</button><button type="button" id="dbgHpP">+10</button><button type="button" id="dbgHpFull">回满</button><button type="button" id="dbgHpOne">剩1</button></label>
 <label>开火自瞄<select id="absw"><option value="1">开</option><option value="0">关</option></select></label> <label>辅助瞄准<select id="aasw"><option value="1">开</option><option value="0">关</option></select></label>
 <label>自瞄速度<input type="range" id="absp" min="8" max="80" step="1"><b id="abspv"></b></label>
 <label>锁定范围（度）<input type="range" id="abfv" min="15" max="180" step="5"><b id="abfvv"></b></label>
@@ -1459,7 +1459,7 @@ function meltDrawVeins(){
 
 function endMeltdown(){
   if(!meltOn)return;
-  meltOn=false;if(meltInst)meltInst.bleed=meltBleed;meltBleed=false;meltBtnSec=-1;epiBtnSec=-1;teBtnSec=-1;
+  meltOn=false;meltUntil=0;if(meltInst)meltInst.bleed=meltBleed;meltBleed=false;meltBtnSec=-1;epiBtnSec=-1;teBtnSec=-1;
   meltFV0=parseFloat($('meltV').style.opacity)||0;
   meltFF0=parseFloat($('meltFx').style.opacity)||0;
   meltFB0=parseFloat($('meltBlood').style.opacity)||0;
@@ -2087,7 +2087,7 @@ let _isoBufs=null,_isoBusy=false,_isoLast=-1;
 function playIsoVoice(){if(typeof AC==='undefined'||!AC||!ISO_VOICE64.length)return;const go=()=>{if(!_isoBufs||!_isoBufs.length)return;const n=_isoBufs.length;let ix=Math.floor(Math.random()*n);if(n>1&&ix===_isoLast)ix=(ix+1)%n;_isoLast=ix;try{const src=AC.createBufferSource();src.buffer=_isoBufs[ix];const g=AC.createGain();g.gain.value=.95;src.connect(g);g.connect(AC.destination);src.start(AC.currentTime+.25);}catch(e){}};if(_isoBufs){go();return;}if(_isoBusy)return;_isoBusy=true;let pending=ISO_VOICE64.length;_isoBufs=[];ISO_VOICE64.forEach((b64,i)=>{try{const bin=atob(b64);const by=new Uint8Array(bin.length);for(let j=0;j<bin.length;j++)by[j]=bin.charCodeAt(j);AC.decodeAudioData(by.buffer.slice(0),buf=>{_isoBufs[i]=buf;if(--pending===0){_isoBufs=_isoBufs.filter(Boolean);go();}},()=>{if(--pending===0){_isoBufs=_isoBufs.filter(Boolean);go();}});}catch(e){if(--pending===0){_isoBufs=_isoBufs.filter(Boolean);go();}}});}
 function lameMF(){const b=bots.find(x=>x.id===curBodyId);return(b&&(b.lameT||0)>0)?0.45:1;}
 function lameLF(){const b=bots.find(x=>x.id===curBodyId);return(b&&(b.lameT||0)>0)?0.4:1;}
-function applyDomainLame(){for(const bt of bots){if(bt.id===domCasterBody)continue;const p=bt.grp?bt.grp.position:null;if(!p)continue;if(Math.hypot(p.x-domCX,p.z-domCZ)<=domR)bt.lameT=5;}}
+function applyDomainLame(){const openT=Math.max(0,gTime-domCastClock);const dur=Math.max(2,Math.min(10,openT*2));for(const bt of bots){if(bt.id===domCasterBody)continue;const dh=domHit[bt.id];if(dh&&dh.done&&dh.serial===domSerial)continue;const p=bt.grp?bt.grp.position:null;if(!p)continue;if(Math.hypot(p.x-domCX,p.z-domCZ)<=domR)bt.lameT=dur;}}
 function domRetractTarget(){if(domCasterBody===curBodyId)return{x:cam.position.x,z:cam.position.z};const b=bots.find(x=>x.id===domCasterBody);if(b&&b.grp)return{x:b.grp.position.x,z:b.grp.position.z};return{x:cam.position.x,z:cam.position.z};}
 function buildDomRestoreQ(){domRestoreQ=[];const D2=(x,z)=>Math.hypot(x-domCloseCX,z-domCloseCZ);
 if(DOM_SUNK)for(const sk of DOM_SUNK){const _sk=sk;domRestoreQ.push({d:D2(_sk.t.x,_sk.t.z),f:()=>{_sk.b.setTranslation(_sk.t);if(_sk.r)_sk.b.setRotation(_sk.r);try{_sk.b.setLinvel({x:0,y:0,z:0});_sk.b.setAngvel({x:0,y:0,z:0});}catch(e){}}});}
@@ -2096,7 +2096,7 @@ for(const c of DOM_CRATES){const _c=c;domRestoreQ.push({d:D2(_c[0].position.x,_c
 for(const m of TM){const _m=m;domRestoreQ.push({d:D2(_m.w.position.x,_m.w.position.z),f:()=>{_m.w.visible=true;_m.l.visible=true;}});}
 domRestoreQ.push({d:8,f:()=>{try{peb.visible=true;}catch(e){}}});
 domRestoreQ.sort((a,b)=>b.d-a.d);}
-function startDomainClose(inc){if(inc)applyDomainLame();domIncomplete=inc;domState=3;domBotCast=false;sndDomain(false);$('bdm').textContent='领域';domBtnSec=-1;try{domFlash.animate([{opacity:0},{opacity:.35,offset:.2},{opacity:0}],{duration:600,easing:'ease-in'});}catch(e){}}
+function startDomainClose(inc,lame){if(lame)applyDomainLame();domIncomplete=inc;domState=3;domBotCast=false;sndDomain(false);$('bdm').textContent='领域';domBtnSec=-1;try{domFlash.animate([{opacity:0},{opacity:.35,offset:.2},{opacity:0}],{duration:600,easing:'ease-in'});}catch(e){}}
 function openDomainNow(){openDomainNowAt(cam.position.x,cam.position.z,curBodyId,0,0,true);}
 function openDomainNowAt(cx,cz,casterId,bdx,bdz,fromCam){
 domCX=cx;domCZ=cz;
@@ -2123,8 +2123,8 @@ if((domState===1||domState===2)&&curBodyId!==domCasterBody&&gTime-domCastClock<=
 if(domBotCast&&curBodyId!==domCasterBody&&(domState===1||domState===2)){pop('这是敌人的领域');return;}
 if(voidPen)return;
 if(meltOn&&domState===0){pop('术士熔断中，无法展开领域');meltShake=Math.max(meltShake,0.6);return;}
-if(domState===1&&curBodyId===domCasterBody){startDomainClose(true);return;}
-if(domState===2){startDomainClose(false);return;}
+if(domState===1&&curBodyId===domCasterBody){startDomainClose(true,true);return;}
+if(domState===2){startDomainClose(false,true);return;}
 if(domState!==0)return;
 if(MP<50){pop('蓝量不足，无法展开领域');return;}MP-=50;updMPBar();
 openDomainNow();
@@ -2464,7 +2464,7 @@ function stepBots(dt){
   for(const bt of bots){
     const p=bt.grp.position;
     bt.x=p.x;bt.z=p.z;bt.s=bt.dead?1:0;
-    bt.mp=Math.min(mpMax(),(bt.mp==null?mpMax():bt.mp)+mpReg()*dt);
+    if((domState===1||domState===2)&&domCasterBody===bt.id&&bt.id!==curBodyId){bt.mp=Math.max(0,(bt.mp==null?mpMax():bt.mp)-1*dt);}else bt.mp=Math.min(mpMax(),(bt.mp==null?mpMax():bt.mp)+mpReg()*dt);
     if(bt.meltT>0&&!bt.dead){bt.meltT-=dt;bt.hp-=2*dt;if(bt.hp<=0){bt.hp=0;bt.dead=true;bt.deadT=0;botSetAct(bt,'idle',1);if(bt.body)bt.body.setTranslation({x:p.x,y:-60,z:p.z},true);drawBotBar(bt);}else{if((bt._mb|0)!==(bt.hp|0)){bt._mb=bt.hp;drawBotBar(bt);}
       if(bt.meltT<25){bt.healT=(bt.healT||0)-dt;if(bt.healT<=0){bt.healT=1;if(Math.random()<0.15){if(Math.random()<0.4){bt.meltT=0;}else{bt.hp=0;bt.dead=true;bt.deadT=0;botSetAct(bt,'idle',1);if(bt.body)bt.body.setTranslation({x:p.x,y:-60,z:p.z},true);drawBotBar(bt);}}}}}}
     bt.domT=(bt.domT||0)-dt;
@@ -2770,7 +2770,7 @@ function cdLen(){return (domState!==0&&domDurMul===2)?30:15;}
 function mpMax(){return S.mpmax==null?100:Math.max(1,+S.mpmax);}
 function mpReg(){return S.mpreg==null?4:+S.mpreg;}
 function updMPBar(){const f=document.getElementById('mpFill'),n=document.getElementById('mpNum');if(!f||!n)return;const mx=mpMax();f.style.width=Math.max(0,Math.min(100,MP/mx*100))+'%';n.textContent=Math.floor(MP);}
-function stepMP(dt){const mx=mpMax();if(MP<mx)MP=Math.min(mx,MP+mpReg()*dt);const ii=Math.floor(MP);if(ii!==mpLastInt){mpLastInt=ii;updMPBar();}}
+function stepMP(dt){const mx=mpMax();const draining=(domState===1||domState===2)&&domCasterBody===curBodyId;if(draining){MP=Math.max(0,MP-1*dt);}else if(MP<mx)MP=Math.min(mx,MP+mpReg()*dt);const ii=Math.floor(MP);if(ii!==mpLastInt){mpLastInt=ii;updMPBar();}}
 function identStats(id){if(id===curBodyId)return{hp:HP,mp:MP};const b=bots.find(b=>b.id===id);if(b)return{hp:b.hp,mp:(b.mp==null?mpMax():b.mp)};return{hp:100,mp:0};}
 function stunIdentity(id,sec){const b=bots.find(b=>b.id===id);if(b)b.stunT=Math.max(b.stunT||0,sec);}
 function startVoidSeq(){
@@ -2906,6 +2906,7 @@ function finishClash(){
   }
 }
 {const e1=$('mpmax'),e2=$('mpreg');if(e1){e1.value=mpMax();e1.addEventListener('change',()=>{S.mpmax=Math.max(1,+e1.value||100);save();});}if(e2){e2.value=mpReg();e2.addEventListener('change',()=>{S.mpreg=Math.max(0,+e2.value||0);save();});}}
+{const adjHP=(v)=>{if(dead)return;HP=Math.max(1,Math.min(100,v));updHPBar();pop('调试血量：'+Math.ceil(HP));};const d1=$('dbgHpM'),d2=$('dbgHpP'),d3=$('dbgHpFull'),d4=$('dbgHpOne');if(d1)d1.addEventListener('click',()=>adjHP(HP-10));if(d2)d2.addEventListener('click',()=>adjHP(HP+10));if(d3)d3.addEventListener('click',()=>adjHP(100));if(d4)d4.addEventListener('click',()=>adjHP(1));}
 
 let TGT_RESET=(S.trt==null?3:+S.trt);
 let TGT_MOVE=(S.tmv==null?0:+S.tmv),TGT_SPD=(S.tsp==null?1:+S.tsp);
