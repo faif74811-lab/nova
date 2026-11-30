@@ -101,7 +101,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.82</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.83</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -284,7 +284,7 @@ S.bk=Object.assign({},BKD,S.bk||{});S.ui=Object.assign(JSON.parse(JSON.stringify
 const BK=S.bk,U=S.ui;
 const save=()=>{try{localStorage.setItem('fps3d_set',JSON.stringify(S));}catch(e){}};
 const lv=()=>LV[S.q]||LV[2];
-let Q=0,composer=null,bloom=null,finalPass=null,rays=null,EXPO=0.42,resA=1;
+let Q=0,composer=null,bloom=null,finalPass=null,rays=null,bhRays=null,EXPO=0.42,resA=1;
 S.fx=Object.assign({ao:1,gi:1,fog:1,dof:1,rt:1,rays:1,dust:1,taa:1,fogd:.4,dofa:.4,sharp:.35},S.fx||{});if(S.v2!==1){S.v2=1;S.fx.fogd=.4;S.fx.dofa=.4;}if(S.v3!==1){S.v3=1;S.fx.sharp=.35;S.fx.taa=1;}if(S.v4!==1){S.v4=1;S.fx.dof=0;}if(S.v5!==1){S.v5=1;S.fx.sharp=.5;}
 const QV='varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
 const Final={uniforms:{tDiffuse:{value:null},ex:{value:0.42},vig:{value:0},uInv:{value:new T.Vector2(0.001,0.001)},uSh:{value:.35},uAA:{value:0}},vertexShader:QV,
@@ -414,8 +414,24 @@ render(renderer,writeBuffer,readBuffer){const kk=this.uniforms.k.value;this.addM
 if(kk>0.001){this.qm.material=this.glowMat;renderer.setRenderTarget(this.rtG);renderer.render(this.qm,this.qc);}
 this.addMat.uniforms.tDiffuse.value=readBuffer.texture;this.addMat.uniforms.tGlow.value=this.rtG.texture;
 this.qm.material=this.addMat;renderer.setRenderTarget(this.renderToScreen?null:writeBuffer);renderer.render(this.qm,this.qc);}}:null;
+const BHRaysHalf=hasPost?class extends T.Pass{
+constructor(w,h){super();this.needsSwap=true;this.uniforms={tSrc:{value:null},sp:{value:new T.Vector2(.5,.5)},k:{value:0}};
+this.glowMat=new T.ShaderMaterial({uniforms:{tSrc:this.uniforms.tSrc,sp:this.uniforms.sp,k:this.uniforms.k},vertexShader:QV,fragmentShader:`uniform sampler2D tSrc;uniform vec2 sp;uniform float k;varying vec2 vUv;
+void main(){vec2 d=(sp-vUv)/26.*.94,u=vUv;float a=0.,w=1.;
+for(int i=0;i<26;i++){u+=d;vec3 c=texture2D(tSrc,u).rgb;float b=max(dot(c,vec3(.299,.587,.114))-.55,0.);a+=b*w;w*=.90;}
+float dd=length((vUv-sp)*vec2(1.35,1.));float fall=exp(-dd*1.35);
+gl_FragColor=vec4(vec3(.78,.86,1.)*(a*.055)*fall*k,1.);}`});
+this.addMat=new T.ShaderMaterial({uniforms:{tDiffuse:{value:null},tGlow:{value:null},uAmp:{value:1}},vertexShader:QV,fragmentShader:`uniform sampler2D tDiffuse;uniform sampler2D tGlow;uniform float uAmp;varying vec2 vUv;
+void main(){vec4 c=texture2D(tDiffuse,vUv);gl_FragColor=vec4(c.rgb+texture2D(tGlow,vUv).rgb*uAmp,c.a);}`});
+this.qc=new T.OrthographicCamera(-1,1,1,-1,0,1);this.qm=new T.Mesh(new T.PlaneGeometry(2,2),this.glowMat);this.rtG=null;this.setSize(w,h);}
+setSize(w,h){this.lw=Math.max(1,w>>1);this.lh=Math.max(1,h>>1);if(this.rtG)this.rtG.dispose();this.rtG=new T.WebGLRenderTarget(this.lw,this.lh,{type:T.HalfFloatType,format:T.RGBAFormat,minFilter:T.LinearFilter,magFilter:T.LinearFilter,depthBuffer:false});}
+render(renderer,writeBuffer,readBuffer){const kk=this.uniforms.k.value;this.uniforms.tSrc.value=readBuffer.texture;this.addMat.uniforms.uAmp.value=kk>0.001?1:0;
+if(kk>0.001){this.qm.material=this.glowMat;renderer.setRenderTarget(this.rtG);renderer.render(this.qm,this.qc);}
+this.addMat.uniforms.tDiffuse.value=readBuffer.texture;this.addMat.uniforms.tGlow.value=this.rtG.texture;
+this.qm.material=this.addMat;renderer.setRenderTarget(this.renderToScreen?null:writeBuffer);renderer.render(this.qm,this.qc);}}:null;
+let bhK=0
 let fxPass=null,dofPass=null,postOK=true,fxFail='',fxN=0,focusS=60;
-function failFX(msg){postOK=false;fxFail=msg;shErr=msg;composer=null;bloom=null;rays=null;finalPass=null;fxPass=null;dofPass=null;applyQ();try{pop('高级光影特效在此设备上无法运行，已自动改用标准渲染');}catch(e){}}
+function failFX(msg){postOK=false;fxFail=msg;shErr=msg;composer=null;bloom=null;rays=null;bhRays=null;finalPass=null;fxPass=null;dofPass=null;applyQ();try{pop('高级光影特效在此设备上无法运行，已自动改用标准渲染');}catch(e){}}
 const sdir=new T.Vector3(),sv2=new T.Vector3(),fvv=new T.Vector3();
 function prOf(){return Math.max(0.5,Math.min(window.devicePixelRatio||1,lv().pr)*S.res/100*resA);}
 function fit(){const w=innerWidth,h=innerHeight,pr=prOf();renderer.setPixelRatio(pr);renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=S.fov+(w<h?10:0);cam.updateProjectionMatrix();
@@ -428,7 +444,7 @@ const rt=new T.WebGLRenderTarget(W2,H2,{format:T.RGBAFormat,type:T.HalfFloatType
 composer=new T.EffectComposer(renderer,rt);fxPass=new FXPass(W2,H2);composer.addPass(fxPass);
 dofPass=new T.ShaderPass(DOFS);dofPass.uniforms.uRes.value.set(W2,H2);composer.addPass(dofPass);
 bloom=new T.UnrealBloomPass(new T.Vector2(W2>>1,H2>>1),0.25,0.5,1.0);composer.addPass(bloom);
-rays=new RaysHalf(W2,H2);composer.addPass(rays);finalPass=new T.ShaderPass(Final);composer.addPass(finalPass);finalPass.uniforms.uInv.value.set(1/W2,1/H2);}catch(e){composer=null;fxPass=null;dofPass=null;bloom=null;rays=null;finalPass=null;postOK=false;fxFail=String(e&&e.message);shErr='特效初始化失败：'+fxFail;}}
+rays=new RaysHalf(W2,H2);composer.addPass(rays);bhRays=new BHRaysHalf(W2,H2);composer.addPass(bhRays);finalPass=new T.ShaderPass(Final);composer.addPass(finalPass);finalPass.uniforms.uInv.value.set(1/W2,1/H2);}catch(e){composer=null;fxPass=null;dofPass=null;bloom=null;rays=null;bhRays=null;finalPass=null;postOK=false;fxFail=String(e&&e.message);shErr='特效初始化失败：'+fxFail;}}
 function applyQ(){Q=(hasPost&&postOK&&lv().post)?1:0;if(Q)ensureComposer();if(Q&&!composer)Q=0;if(fxPass){const hi=S.q>=4;fxPass.mat.defines.AO_N=hi?8:6;fxPass.mat.defines.FOG_N=hi?8:6;fxPass.mat.defines.RT_N=hi?10:8;fxPass.mat.defines.SSR_N=hi?8:6;fxPass.mat.needsUpdate=true;}scene.fog.density=PRE[tp].fd*(Q?0.35:1);if(bloom)bloom.strength=lv().bl;if(finalPass)finalPass.uniforms.vig.value=lv().vig;renderer.shadowMap.enabled=!!S.shadow;sun.castShadow=!!S.shadow;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;GL.forEach((g,i)=>{g.count=GC[i][S.q]||0;g.visible=g.count>0;});TM.forEach(m=>{m.w.count=m.l.count=Math.ceil(m.n*[0.15,0.3,0.45,0.6,0.8][S.q]);m.l.castShadow=S.q>=3;});
 renderer.toneMapping=Q?T.NoToneMapping:T.ACESFilmicToneMapping;renderer.outputEncoding=Q?T.LinearEncoding:T.sRGBEncoding;renderer.toneMappingExposure=EXPO;
 const s=lv().sh;sun.shadow.mapSize.set(s,s);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}
@@ -2254,7 +2270,7 @@ domBHU.uT.value=now;domBHU.uA.value=Math.min(1,P*2.2);
 domBH2.position.copy(domBH.position);domBH2.quaternion.copy(cam.quaternion);domBH2.scale.copy(domBH.scale);
 domBH2U.uT.value=now;domBH2U.uA.value=Math.min(1,P*2.2);
 domMoteU.uT.value=now;domMoteU.uA.value=Math.min(0.3,P*1.2);
-{const _te2=teState===2?0:1;domLightA.position.copy(domBH.position);domLightA.intensity=2.6*P*_te2;domLightB.position.set(domCX,7,domCZ);domLightB.intensity=0.85*P*_te2;domRays.visible=P>0.02&&teState!==2;if(domRays.visible){domRays.position.copy(domBH.position);domRays.quaternion.copy(cam.quaternion);domRays.scale.copy(domBH.scale);domRaysU.uT.value=now;domRaysU.uA.value=0.34*P;}}
+{const _te2=teState===2?0:1;domLightA.position.copy(domBH.position);domLightA.intensity=2.6*P*_te2;domLightB.position.set(domCX,7,domCZ);domLightB.intensity=0.85*P*_te2;domRays.visible=false;}
 let _fi=.3,_fs=.5;
 if(domState===1){_fi=1;_fs=1.15;}
 else if(domState===2){const ft=domFloodT;_fi=ft<4?1:Math.max(0,1-(ft-4)/1.5);_fs=ft<4?1:Math.max(.55,1-(ft-4)*.3);if(ft>6)domFlow.visible=false;}
@@ -3735,6 +3751,10 @@ if(wxI===1){lightT-=dt;if(lightT<=0){lightT=5+rnd()*14;lflash=1;sndThunder(.3+rn
 if(finalPass)finalPass.uniforms.ex.value=EXPO*domExMul;if(rainG){rainG.gain.value+=((wxI===1?.22:wxI===2?.03:0)-rainG.gain.value)*.03;windG.gain.value+=((wxI?(wxI===2?.16:.1):.05)-windG.gain.value)*.03;}
 gUni.sv.value.copy(sunVec).transformDirection(cam.matrixWorldInverse);gUni.sc.value.set(sun.color.r*sun.intensity,sun.color.g*sun.intensity,sun.color.b*sun.intensity);cloudU.sd.value.set(sunVec.x,-sunVec.z).normalize();cloudU.sc.value.set(sun.color.r*1.4,sun.color.g*1.4,sun.color.b*1.4);
 if(hzN<120){dts.push(dt);if(++hzN===120){dts.sort((a,b)=>a-b);const m=1/dts[6];hzEst=[60,72,90,120,144,165].reduce((p,c)=>Math.abs(c-m)<Math.abs(p-m)?c:p);}}
+if(bhRays){const _bon=domState!==0&&domBH.visible&&teState!==2;bhK+=((_bon?1:0)-bhK)*Math.min(1,dt*3.2);bhRays.enabled=!!Q&&S.q>=3&&bhK>0.01;
+if(bhRays.enabled){cam.getWorldDirection(fvv);sv2.copy(domBH.position).sub(cam.position);const _bd=fvv.dot(sv2);sv2.copy(domBH.position).project(cam);bhRays.uniforms.sp.value.set(sv2.x*.5+.5,sv2.y*.5+.5);
+const _eg=Math.min(sv2.x*.5+.5,1-(sv2.x*.5+.5),sv2.y*.5+.5,1-(sv2.y*.5+.5));
+bhRays.uniforms.k.value=bhK*(_bd>0?1:0)*(.25+.75*Math.max(0,Math.min(1,(_eg+.15)/.2)));}}
 if(rays){rays.enabled=!!Q&&S.q>=3&&!!S.fx.rays&&!wxI&&(cam.getWorldDirection(fvv),fvv.dot(sunVec)>0.02);if(rays.enabled){rays.uniforms.tDepth.value=fxPass.rt.depthTexture;cam.updateMatrixWorld();cam.matrixWorldInverse.copy(cam.matrixWorld).invert();sdir.copy(sunVec).multiplyScalar(900).add(cam.position);sv2.copy(sdir).project(cam);cam.getWorldDirection(fvv);
 rays.uniforms.sp.value.set(sv2.x*.5+.5,sv2.y*.5+.5);rays.uniforms.k.value=(S.q>=4?0.6:0.4)*Math.min(1,Math.max(0,fvv.dot(sunVec))*3);}}if(((fc++)%(S.q<3?3:2))===0)renderer.shadowMap.needsUpdate=true;
 fAcc+=dt;fCnt++;if(fCnt>=110){const avg=fAcc/fCnt;fAcc=0;fCnt=0;if(S.tf&&domState===0){const tg=1/(S.tf>0?S.tf:hzEst);let nr=resA;if(avg>tg*1.18&&resA>0.8)nr=Math.max(0.8,resA-0.05);else if(avg<tg*0.82&&resA<1)nr=Math.min(1,resA+0.04);if(Math.abs(nr-resA)>0.001){resA=nr;fit();}}}
