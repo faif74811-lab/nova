@@ -84,7 +84,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.58</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.59</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -1345,15 +1345,30 @@ function teBuildVoid(){
   stars.frustumCulled=false;teVoid.add(stars);
   teVoid.visible=false;scene.add(teVoid);
 }
+let teObsOff=false;const teSunk=[];
+function teObsSet(off){
+  if(off===teObsOff)return;teObsOff=off;
+  if(off){
+    for(const e of DOM_PROPS){if(e.m)e.m.visible=false;if(e.b){const t=e.b.translation();teSunk.push({b:e.b,t:t});e.b.setTranslation({x:t.x,y:t.y-600,z:t.z},true);}}
+    for(const tm of TM){tm.w.visible=false;tm.l.visible=false;}
+    for(const tk of TRUNKS){if(tk.b){const t=tk.b.translation();teSunk.push({b:tk.b,t:t});tk.b.setTranslation({x:t.x,y:t.y-600,z:t.z},true);}}
+  }else{
+    for(const e of DOM_PROPS)if(e.m)e.m.visible=true;
+    for(const tm of TM){tm.w.visible=true;tm.l.visible=true;}
+    for(const sk of teSunk)sk.b.setTranslation(sk.t,true);
+    teSunk.length=0;
+  }
+}
 function teVoidStep(){
   if(teState===2){
     if(!teVoid)teBuildVoid();
     teVoid.visible=true;teVoid.position.copy(cam.position);
-    if(domState===0){ gm.visible=false; peb.visible=false; for(const r of GL)r.visible=false; }
+    if(domState===0){ gm.visible=false; peb.visible=false; for(const r of GL)r.visible=false; teObsSet(true); }
   } else if(teVoid&&teVoid.visible){
     teVoid.visible=false;
-    if(domState===0){ gm.visible=true; peb.visible=true; for(const r of GL)r.visible=true; }
+    if(domState===0){ gm.visible=true; peb.visible=true; for(const r of GL)r.visible=true; teObsSet(false); }
   }
+  if(teState!==2&&teObsOff&&domState===0)teObsSet(false);
 }
 let meltInst=null;
 function startMeltdown(){
@@ -2435,7 +2450,7 @@ function stepBots(dt){
       if(bt.losT<=0){bt.losT=0.15;
         const _ldx=cam.position.x-p.x,_ldz=cam.position.z-p.z,_ldy=(cam.position.y-0.15)-(p.y+1.52);
         const _ldd=Math.sqrt(_ldx*_ldx+_ldy*_ldy+_ldz*_ldz);
-        bt.see=!dead&&_ldd<BOT_RNG&&botLOS(bt,_ldd);
+        bt.see=teState===0&&!dead&&_ldd<BOT_RNG&&botLOS(bt,_ldd);
       }
     }else bt.see=false;
     if(bt.gun)bt.gun.visible=BOT_GUN>0;
@@ -2847,7 +2862,7 @@ if(world){if(!_rayB)_rayB=new RAPIER.Ray({x:0,y:0,z:0},{x:0,y:0,z:-1});_rayB.ori
 if(hit){const hp=b.p.clone().addScaledVector(dir,hit.toi);onHit(hit,hp,dir,sp,b.bm);scene.remove(b.m);bullets.splice(i,1);continue;}
 b.p.addScaledVector(dir,len);b.life-=dt;if(b.life<=0||b.p.y<-5){scene.remove(b.m);bullets.splice(i,1);continue;}
 b.m.position.copy(b.p).addScaledVector(dir,-0.5);b.m.lookAt(b.p.x+dir.x,b.p.y+dir.y,b.p.z+dir.z);}}
-function tryFire(){if(!world){if(!warned){warned=true;pop('物理引擎未加载，无法射击');}return false;}if(CW.knife)return meleeSwing();if(reloadT>0||fireT>0)return false;if(ammo<=0){reload();return false;}
+function tryFire(){if(!world){if(!warned){warned=true;pop('物理引擎未加载，无法射击');}return false;}if(CW.knife)return meleeSwing();if(teState!==0)return false;if(reloadT>0||fireT>0)return false;if(ammo<=0){reload();return false;}
 ammo--;fireT=CW.rate;fireBullet();eject();startCyc();sndShot(CW.snd,wSup());sndCasing();kick=1;flashT=wSup()?0:0.05;rk+=CW.rec*S.rec;yaw+=(rnd()-.5)*0.004*S.rec;updHud();return true;}
 function reload(){if(CW.knife){if(!kAnim)startKnifeAnim('draw',Math.random()<0.5?0:1);return;}if(reloadT>0||ammo>=CW.mag)return;reloadT=CW.rl;updHud();sndReload();}
 function setWeapon(i){if(i===WI||!W[i])return;AM[WI]=ammo;WI=i;CW=effW(i);S.w=i;save();ammo=AM[i]!==undefined?AM[i]:CW.mag;reloadT=0;burstN=0;cycT=0;cycLock=false;lockBack=false;buildW();{const bz0=CW.bz;CW=effW(WI);CW.bz=bz0;if(AM[i]===undefined)ammo=CW.mag;}updHud();sndSwap();syncW();if(CW.knife)lastKnife=WI;else lastGun=WI;updWbar();if(CW.knife){kStage=0;kBuf=false;spinT=-1;startKnifeAnim('draw',Math.random()<0.5?0:1);}else{kAnim=null;spinT=(WI===4&&Math.random()<0.3)?0:-1;if(spinT===0)spinKind=Math.random()<0.5?0:1;spinHandOn=false;}}
@@ -3027,7 +3042,7 @@ let aimHold=0,lookActT=-9,_rayA=null,aimLock=null,aimLockOcc=0,aimLockOn=false;
 let AAS_ON=(S.aas==null?true:+S.aas!==0);
 {const el=$('aasw');if(el){el.value=AAS_ON?'1':'0';el.addEventListener('change',()=>{AAS_ON=el.value!=='0';S.aas=AAS_ON?1:0;save();});}}
 function stepAimAssist(dt){
-  if(!AAS_ON||aimLockOn||CW.knife||dead||voidPen)return;
+  if(!AAS_ON||aimLockOn||CW.knife||dead||voidPen||teState!==0)return;
   if(!(firing||adsT>0.3))return;
   const fx=-Math.sin(yaw)*Math.cos(pitch),fy=Math.sin(pitch),fz=-Math.cos(yaw)*Math.cos(pitch);
   let bo=null,bang=0.175,bdx=0,bdy=0,bdz=0,bdl=0;
@@ -3301,7 +3316,8 @@ function updESP(){
 }
 function hackAimbot(dt) {
     if (!AIM_ON) { espTgt=null; aimLockOn=false; updESP(); return; } // 自瞄没开就不锁
-    if (CW.knife) { espTgt=null; aimLockOn=false; updESP(); return; } // 拿刀时不锁定、也不出遮挡框
+    if (CW.knife) { espTgt=null; aimLockOn=false; updESP(); return; }
+    if (teState!==0) { espTgt=null; aimLockOn=false; updESP(); return; } // 拿刀时不锁定、也不出遮挡框
     if (firing) aimHold=0.35; else aimHold-=(dt||0.016);
     const active=firing||aimHold>0;if(!active&&(fc%2===1)){if(espTgt&&espTgt.o.s)espTgt=null;aimLockOn=false;updESP();return;} // 开火/停火保持期内才真正转视角锁定；遮挡追踪框只要自瞄开着就常驻检测
     // 选靶：不按距离选，按离准星的角度选（角度最小的），不会甩到身后的靶子
