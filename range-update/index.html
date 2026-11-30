@@ -101,7 +101,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.79</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.80</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -272,7 +272,7 @@ let seed=777;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483
 const cv0=document.createElement('canvas'),gl0=cv0.getContext('webgl2',{antialias:true,alpha:false,stencil:false,powerPreference:'high-performance',desynchronized:true});
 const renderer=new T.WebGLRenderer(gl0?{canvas:cv0,context:gl0}:{antialias:true,powerPreference:'high-performance'});
 document.body.prepend(renderer.domElement);
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+renderer.shadowMap.enabled=true;renderer.localClippingEnabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(75,1,0.025,2500);scene.add(cam);
 scene.fog=new T.FogExp2(0xbcd4ea,0.006);
 const LV=[{n:'低',pr:1,sh:1024,post:0,vig:0,bl:0},{n:'标准',pr:1.25,sh:1024,post:0,vig:0,bl:0},{n:'高',pr:1.35,sh:2048,post:0,vig:0,bl:0},{n:'超高',pr:2.0,sh:2048,post:1,vig:0,bl:0.25},{n:'极致',pr:2.6,sh:3072,post:1,vig:0.45,bl:0.35}];
@@ -2322,7 +2322,7 @@ function refreshBotLods(){
   for(const bt of bots){if(!bt.grp)continue;const oldVis=bt.visRig;buildBotRigs(bt);if(oldVis){syncActsTo(oldVis,bt.visRig);if(bt.shadowRig&&bt.shadowRig!==bt.visRig)syncActsTo(oldVis,bt.shadowRig);}}
 }
 
-let pProxy=null,pProxyWait=0;
+let pProxy=null,pProxyWait=0,pClipMat=null,pClipPlane=null;const _clipV=new T.Vector3();
 function buildPlayerProxy(){
   if(pProxy||!charSrcScene||!charClips||!charMix)return;
   try{
@@ -2340,12 +2340,28 @@ function buildPlayerProxy(){
   }catch(e){pProxy=null;}
 }
 function pProxyStep(dt,slideT){
+  // Near-clip for the player's own body: her material is cloned once and
+  // given a clipping plane 0.35 m in front of the camera, so the head,
+  // chin and back hair can never fill or slice through the view at any
+  // angle or speed. The look-down view (legs ~0.8 m away) is untouched.
+  if(charMeshEl){
+    charMeshEl.castShadow=false;
+    if(!pClipMat){
+      try{
+        pClipMat=charMeshEl.material.clone();
+        pClipPlane=new T.Plane(new T.Vector3(0,0,-1),0);
+        pClipMat.clippingPlanes=[pClipPlane];pClipMat.clipShadows=false;
+        renderer.localClippingEnabled=true;
+      }catch(e){pClipMat=null;pClipPlane=null;}
+    }
+    if(pClipMat&&charMeshEl.material!==pClipMat)charMeshEl.material=pClipMat;
+    if(pClipPlane){cam.getWorldDirection(_clipV);pClipPlane.normal.copy(_clipV);pClipPlane.constant=-_clipV.dot(cam.position)-0.35;}
+  }
   if(!pProxy){
     if(lodSrc[2]||lodSrc[1]||lodSrc[0])buildPlayerProxy();
     else{if(!pProxyWait)pProxyWait=performance.now();else if(performance.now()-pProxyWait>3000)buildPlayerProxy();}
     if(!pProxy)return;
   }
-  if(charMeshEl)charMeshEl.castShadow=false;
   const broot=charMix.getRoot();
   if(broot)broot.visible=pitch<0.12||slideT>0||dead;
   pProxy.wrap.visible=lodShadowsOn();
