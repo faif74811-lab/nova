@@ -100,7 +100,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.70</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.71</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -1822,8 +1822,7 @@ col+=vec3(.030,.030,.035)*band;
 
 
 col+=vec3(.10,.09,.20)*exp(-r*.07)*.05;
-float rim=exp(-abs(r-uR)*.55);
-float alpha=smoothstep(uR+2.5,uR+.5,r)*mix(.16,.30,rim);col=mix(col,vec3(.004,.005,.012),smoothstep(uR*.45,uR,r)*.85);alpha*=1.-smoothstep(uR*.45,uR,r)*.8;
+float alpha=smoothstep(uR+2.5,uR+.5,r)*.20;col=mix(col,vec3(.004,.005,.012),smoothstep(uR*.45,uR,r)*.85);alpha*=1.-smoothstep(uR*.45,uR,r)*.8;
 gl_FragColor=vec4(col,alpha);}`}));
 domFloor.rotation.x=-Math.PI/2;domFloor.visible=false;scene.add(domFloor);
 const domSkyU={uT:{value:0},uA:{value:0}};
@@ -1864,17 +1863,17 @@ float flow2=dnoise(vec2(ang*5.-rd*12.+uT*1.8,rd*20.));
 float band=0.;
 float dop=1.+.55*(-p.x);
 vec3 dcol=mix(vec3(1.,.98,.94),vec3(1.,.62,.28),smoothstep(.4,1.,rd));
-float disk=0.;
+float coreM=1.-smoothstep(.585,.605,r);
+float dside=mix(1.,1.-coreM,smoothstep(-.03,.03,p.y));
+float disk=exp(-abs(de.y)*3.0)*smoothstep(1.2,.45,rd)*(.5+.7*flow+.3*flow2)*dop*dside;
 float arc=0.;
 float angP=atan(p.y,p.x);
-float arcF=.72+.5*dnoise(vec2(angP*2.6-uT*1.5,r*9.));
-float dop2=.82+.4*sin(angP-uT*.4);
+float arcF=.85+.3*dnoise(vec2(angP*2.6-uT*1.5,r*9.));
+float dop2=.88+.25*sin(angP-uT*.4);
 float pr=exp(-abs(r-.62)*40.)*2.6*arcF*dop2;
 float pr2=exp(-abs(r-.575)*45.)*.9*(.6+.4*sin(angP*2.+uT*1.1));
 float core=1.-smoothstep(.585,.605,r);
 float glow=(exp(-max(r-.62,0.)*3.0)*.50+exp(-r*5.)*.12)*smoothstep(.56,.74,r)*(.88+.12*sin(uT*.7-r*3.))*smoothstep(1.,.78,r);
-float arcT=exp(-abs(r-.68)*30.)*smoothstep(.05,.5,p.y)*.30;
-col+=vec3(.9,.95,1.)*arcT;
 col+=dcol*disk*1.6;
 col+=vec3(1.,.99,.97)*arc*1.1;
 col+=vec3(1.)*pr;
@@ -1906,7 +1905,7 @@ col=mix(col,vec3(.018,.075,.105),smoothstep(.55,.95,nb2)*.22);
 float mw=pow(smoothstep(.42,.0,abs(dot(d,normalize(vec3(.38,.78,.49))))),2.5);
 col+=vec3(.045,.048,.055)*mw;
 col+=vec3(.02,.018,.04)*mw*nb2;
-col+=vec3(.16,.18,.30)*pow(1.-abs(d.y),3.)*.018;
+col+=vec3(.16,.18,.30)*pow(1.-sqrt(d.y*d.y+.0025),3.)*.018;
 vec3 vd2=normalize(cameraPosition-vW);
 float fr=pow(1.-abs(dot(normalize(vD),vd2)),3.);
 col+=vec3(.30,.36,.70)*fr*.07;
