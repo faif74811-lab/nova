@@ -87,7 +87,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.61</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.62</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -230,7 +230,7 @@ vec3 aces(vec3 x){return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0.,1.);}
 float lu(vec3 c){return dot(c,vec3(.299,.587,.114));}
 void main(){vec2 q=vUv-.5;vec3 c=texture2D(tDiffuse,vUv).rgb;
 vec3 av=(texture2D(tDiffuse,vUv+vec2(uInv.x,0.)).rgb+texture2D(tDiffuse,vUv-vec2(uInv.x,0.)).rgb+texture2D(tDiffuse,vUv+vec2(0.,uInv.y)).rgb+texture2D(tDiffuse,vUv-vec2(0.,uInv.y)).rgb)*.25;
-float cr=abs(lu(c)-lu(av))/(1.+lu(c));c=max(c+(c-av)*uSh,vec3(0.));c=mix(c,av,uAA*smoothstep(.1,.45,cr)*.35);
+float cr=abs(lu(c)-lu(av))/(1.+lu(c));c=max(c+(c-av)*uSh,vec3(0.));c=mix(c,av,uAA*smoothstep(.06,.40,cr)*.55);
 c*=1.-vig*dot(q,q)*2.2;vec3 m=aces(c*ex);m=mix(vec3(dot(m,vec3(.299,.587,.114))),m,1.1);m=m*m*(3.-2.*m)*.35+m*.65;
 gl_FragColor=vec4(pow(clamp(m,0.,1.),vec3(1./2.2)),1.);}`};
 const Rays={uniforms:{tDiffuse:{value:null},tDepth:{value:null},sp:{value:new T.Vector2(.5,.5)},k:{value:0}},vertexShader:QV,
@@ -357,6 +357,7 @@ const sdir=new T.Vector3(),sv2=new T.Vector3(),fvv=new T.Vector3();
 function prOf(){return Math.max(0.5,Math.min(window.devicePixelRatio||1,lv().pr)*S.res/100*resA);}
 function fit(){const w=innerWidth,h=innerHeight,pr=prOf();renderer.setPixelRatio(pr);renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=S.fov+(w<h?10:0);cam.updateProjectionMatrix();
 {const W2=Math.floor(w*pr),H2=Math.floor(h*pr);if(Q&&composer)composer.setSize(W2,H2);if(finalPass)finalPass.uniforms.uInv.value.set(1/W2,1/H2);}}
+function fxResize(){if(!composer)return;const w=innerWidth,h=innerHeight,pr=renderer.getPixelRatio(),W2=Math.floor(w*pr),H2=Math.floor(h*pr);composer.setSize(W2,H2);if(dofPass)dofPass.uniforms.uRes.value.set(W2,H2);if(finalPass)finalPass.uniforms.uInv.value.set(1/W2,1/H2);}
 function ensureComposer(){if(composer||!hasPost||!postOK)return;try{const w=innerWidth,h=innerHeight,pr=prOf(),W2=Math.floor(w*pr),H2=Math.floor(h*pr);
 const rt=new T.WebGLRenderTarget(W2,H2,{format:T.RGBAFormat,type:T.HalfFloatType});
 composer=new T.EffectComposer(renderer,rt);fxPass=new FXPass(W2,H2);composer.addPass(fxPass);
@@ -1761,8 +1762,8 @@ col=mix(col,vec3(.004,.012,.020),smoothstep(.55,.85,nb2)*.35);
 float ang=atan(c.y,c.x);
 float band=pow(max(0.,1.-abs(sin(ang+.7))),6.)*smoothstep(90.,12.,r);
 col+=vec3(.030,.030,.035)*band;
-col+=dstars(pp,.55,uT,.10)*1.15;
-col+=dstars(pp*.5+31.,1.7,uT*1.3,.16)*.85;
+
+
 col+=vec3(.10,.09,.20)*exp(-r*.07)*.05;
 float rim=exp(-abs(r-uR)*.55);
 float alpha=smoothstep(uR+2.5,uR+.5,r)*mix(.16,.30,rim);col=mix(col,vec3(.004,.005,.012),smoothstep(uR*.45,uR,r)*.85);alpha*=1.-smoothstep(uR*.45,uR,r)*.8;
@@ -2112,7 +2113,7 @@ domFogD=scene.fog.density;domFogC.copy(scene.fog.color);domSunI=sun.intensity;
 domCastT=0;domCastStage=0;domGenInk();
 try{domClearProps();}catch(e){pop('清空出错:'+e.message);}
 domBH.visible=domBH2.visible=domBall.visible=domMotes.visible=domFlow.visible=true;domFloor.visible=true;GL.forEach(g=>{g.visible=false;});try{peb.visible=false;}catch(e){}
-domCasterBody=casterId;domBotCast=(casterId!==curBodyId);domCastClock=gTime;domSerial++;domHit={};domCloseInit=false;domIncomplete=false;domRestoreQ=null;domDurMul=upsetNext?2:1;domUpset=upsetNext;upsetNext=false;domState=1;try{renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,3));}catch(e){}playDomSfx();playDomVoice();if(ISO_VOICE64.length&&Math.random()<0.45){setTimeout(()=>{if(domState===1||domState===2)playIsoVoice();},((_domVoiceLastDur||2.4)+0.35)*1000);}
+domCasterBody=casterId;domBotCast=(casterId!==curBodyId);domCastClock=gTime;domSerial++;domHit={};domCloseInit=false;domIncomplete=false;domRestoreQ=null;domDurMul=upsetNext?2:1;domUpset=upsetNext;upsetNext=false;domState=1;try{renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,3));}catch(e){}fxResize();playDomSfx();playDomVoice();if(ISO_VOICE64.length&&Math.random()<0.45){setTimeout(()=>{if(domState===1||domState===2)playIsoVoice();},((_domVoiceLastDur||2.4)+0.35)*1000);}
 if(casterId===curBodyId){$('bdm').classList.add('on');$('bdm').textContent='展开中';}
 }
 function toggleDomain(){
@@ -2148,7 +2149,7 @@ if(domOpenT>=DOM_DUR*domDurMul){startDomainClose(false);}}
 else if(domState===3){if(!domCloseInit){domCloseInit=true;domCloseT=0;domCloseFrom=domR;domCloseCX=domCX;domCloseCZ=domCZ;buildDomRestoreQ();}
 domCloseT+=dt;const _cu=domCloseFrom<=0?1:Math.min(1,domCloseT/0.9),_ce=_cu*_cu*(3-2*_cu);domR=domCloseFrom*(1-_ce);const _rt=domRetractTarget();domCX=domCloseCX+(_rt.x-domCloseCX)*_ce;domCZ=domCloseCZ+(_rt.z-domCloseCZ)*_ce;domBall.position.set(domCX,0,domCZ);domFloor.position.set(domCX,0.03,domCZ);domFloorU.uC.value.set(domCX,domCZ);domMotes.position.set(domCX,0,domCZ);gUni.domC.value.set(domCX,domCZ);while(domRestoreQ&&domRestoreQ.length&&domRestoreQ[0].d>domR){const _it=domRestoreQ.shift();try{_it.f();}catch(e){}}
 if(_cu>=1){domR=0;domState=0;domBotCast=false;if(domSuppressMelt){domSuppressMelt=false;}else if(domUpset){domUpset=false;}else if(domIncomplete){domIncomplete=false;}else startMeltdown();domExMul=1;renderer.toneMappingExposure=EXPO;
-try{renderer.setPixelRatio(prOf());}catch(e){}gUni.dom.value=-10;scene.fog.density=domFogD;scene.fog.color.copy(domFogC);sun.intensity=domSunI;
+try{renderer.setPixelRatio(prOf());}catch(e){}fxResize();gUni.dom.value=-10;scene.fog.density=domFogD;scene.fog.color.copy(domFogC);sun.intensity=domSunI;
 domFloor.visible=false;cloud.visible=true;cirrus.visible=!wxI;
 domBH.visible=domBH2.visible=domBall.visible=domMotes.visible=domFlow.visible=false;domCaseLock.clear();try{domRestoreProps();}catch(e){pop('恢复出错:'+e.message);}
 domFx.animate([{opacity:1},{opacity:0}],{duration:450,easing:'ease-out',fill:'forwards'});
@@ -3499,7 +3500,7 @@ if(rays){rays.enabled=!!Q&&S.q>=3&&!!S.fx.rays&&!wxI;if(rays.enabled){rays.unifo
 rays.uniforms.sp.value.set(sv2.x*.5+.5,sv2.y*.5+.5);rays.uniforms.k.value=(S.q>=4?0.6:0.4)*Math.min(1,Math.max(0,fvv.dot(sunVec))*3);}}if(((fc++)%(S.q<3?3:2))===0)renderer.shadowMap.needsUpdate=true;
 fAcc+=dt;fCnt++;if(fCnt>=110){const avg=fAcc/fCnt;fAcc=0;fCnt=0;if(S.tf&&domState===0){const tg=1/(S.tf>0?S.tf:hzEst);let nr=resA;if(avg>tg*1.18&&resA>0.8)nr=Math.max(0.8,resA-0.05);else if(avg<tg*0.82&&resA<1)nr=Math.min(1,resA+0.04);if(Math.abs(nr-resA)>0.001){resA=nr;fit();}}}
 if(Q&&composer){try{
-if(finalPass){finalPass.uniforms.uSh.value=S.fx.sharp;finalPass.uniforms.uAA.value=S.fx.taa?0:1;}if(dofPass){dofPass.enabled=!!S.fx.dof;dofPass.uniforms.tDepth.value=fxPass.rt.depthTexture;dofPass.uniforms.uAp.value=0.55*S.fx.dofa;
+if(finalPass){finalPass.uniforms.uSh.value=S.fx.sharp;finalPass.uniforms.uAA.value=1;}if(dofPass){dofPass.enabled=!!S.fx.dof;dofPass.uniforms.tDepth.value=fxPass.rt.depthTexture;dofPass.uniforms.uAp.value=0.55*S.fx.dofa;
 let fd2=focusS;if(world&&pb&&(fc%3===0)){fd2=60;try{cam.getWorldDirection(fvv);const o=cam.position;if(!_rayD)_rayD=new RAPIER.Ray({x:0,y:0,z:0},{x:0,y:0,z:-1});_rayD.origin.x=o.x+fvv.x*.5;_rayD.origin.y=o.y+fvv.y*.5;_rayD.origin.z=o.z+fvv.z*.5;_rayD.dir.x=fvv.x;_rayD.dir.y=fvv.y;_rayD.dir.z=fvv.z;const hh=world.castRay(_rayD,300,true);if(hh&&hh.collider.parent()!==pb)fd2=Math.max(4,Math.min(150,hh.toi+.5));}catch(e){}}
 focusS+=(fd2-focusS)*Math.min(1,dt*5);dofPass.uniforms.uFocus.value=focusS;}
 composer.render();if(shErr&&fxN++<40)failFX(shErr);}catch(err){failFX('渲染异常：'+(err&&err.message));}}else{renderer.render(scene,cam);if(wxI){const sz=renderer.getDrawingBufferSize(new T.Vector2());renderWx(0,null,sz.x,sz.y);}}
