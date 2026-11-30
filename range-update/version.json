@@ -1,5 +1,5 @@
 {
- "code": 149,
- "name": "v6.84",
- "notes": "Mark 23 grip rework (fingers/thumb measured) + no ADS while sliding"
+ "code": 150,
+ "name": "v6.85",
+ "notes": "hitch fixes WITHOUT quality cut: dual pre-built post chains (domain chain stays at ratio 3.0, swapped instantly at cast/close, no RT realloc), adaptive res deferred to masked moments, scatter passes pre-compiled in both chains; grip reverted to v6.83 pose; slide cancels ADS"
 }
