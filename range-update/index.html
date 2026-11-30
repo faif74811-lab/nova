@@ -74,6 +74,14 @@ body.touch #bheal{display:flex}
 #set .sgT{font-size:13px;font-weight:600;letter-spacing:.18em;color:#9fd0ff;margin:0 0 2px}
 #set input[type=number]{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:6px 10px;font:inherit;width:96px;text-align:right}
 #set label button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:5px 10px;font:inherit}
+#kfeed{position:fixed;right:14px;top:calc(env(safe-area-inset-top,0px) + 64px);z-index:44;display:flex;flex-direction:column;gap:6px;align-items:flex-end;pointer-events:none}
+.kfItem{background:rgba(8,14,26,.72);border:1px solid rgba(255,255,255,.16);border-right:3px solid #7fd0ff;border-radius:9px;padding:6px 11px;font-size:13px;color:#e8f2ff;letter-spacing:.04em;white-space:nowrap}
+.kfItem b{color:#ffd97a;font-weight:600}
+.kfItem.bad{border-right-color:#ff7a6b}
+.kfItem.bad b{color:#ff9a8a}
+#sbar{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:44;background:rgba(8,14,26,.66);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 18px;font-size:14px;color:#e8f2ff;letter-spacing:.12em;pointer-events:none;white-space:nowrap}
+#sbar b{color:#ffd97a;font-variant-numeric:tabular-nums}
+#sbar .sbDot{opacity:.5;margin:0 8px}
 #rot{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);width:max-content;max-width:86vw;background:var(--panel);display:none;padding:12px 18px;border-radius:12px;z-index:30;font-size:15px;text-align:center;line-height:1.6;pointer-events:none}
 @media (orientation: portrait){body.touch #rot{display:flex}}
 .sel{outline:2px dashed #5fd4ff;outline-offset:3px}
@@ -91,7 +99,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.67</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.68</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -115,6 +123,8 @@ body.touch #bheal{display:flex}
 <div id="load">正在加载光影与物理引擎…</div>
 <div id="rot">横屏体验更好<br>若应用内无法旋转，请用 Chrome 直接打开</div>
 <div id="eb" style="position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:45;display:none;gap:8px;align-items:center;background:rgba(10,18,32,.92);padding:8px 12px;border-radius:12px;font-size:13px">拖动控件到想要的位置<button id="esm">－</button><button id="epl">＋</button><button id="edone">完成</button></div>
+<div id="sbar">击杀 <b id="sbKills">0</b><span class="sbDot">·</span>得分 <b id="sbScore">0</b></div>
+<div id="kfeed"></div>
 <div id="hp"><h3>界面显示</h3>
 <label>帧率 FPS<select id="hfps"><option value="1">显示</option><option value="0">隐藏</option></select></label>
 <label>物理状态<select id="hph"><option value="1">显示</option><option value="0">隐藏</option></select></label>
@@ -122,6 +132,12 @@ body.touch #bheal{display:flex}
 <label>得分<select id="hsc"><option value="1">显示</option><option value="0">隐藏</option></select></label>
 <label>画质 / 时间按钮<select id="hqt"><option value="1">显示</option><option value="0">隐藏</option></select></label>
 <label>武器弹药框<select id="hwb"><option value="1">显示</option><option value="0">隐藏</option></select></label><label>武器栏<select id="hbar"><option value="1">显示</option><option value="0">隐藏</option></select></label><label>武器栏大小<input type="range" id="hbsz" min="0.5" max="2" step="0.05"></label><label>武器栏透明度<input type="range" id="hbop" min="0.2" max="1" step="0.05"></label>
+<label>淘汰推送<select id="hkf"><option value="1">显示</option><option value="0">隐藏</option></select></label>
+<label>推送大小<input type="range" id="hkfs" min="0.6" max="1.6" step="0.05"></label>
+<label>推送透明度<input type="range" id="hkfo" min="0.2" max="1" step="0.05"></label>
+<label>顶部比分<select id="hsb"><option value="1">显示</option><option value="0">隐藏</option></select></label>
+<label>比分大小<input type="range" id="hsbz" min="0.6" max="1.6" step="0.05"></label>
+<label>比分透明度<input type="range" id="hsbo" min="0.2" max="1" step="0.05"></label>
 <label>界面透明度<input type="range" id="hop" min="0.2" max="1" step="0.05"></label>
 <label>界面大小<input type="range" id="hsz" min="0.7" max="1.5" step="0.05"></label>
 <div class="row"><button class="b" id="hnw">切换下一把枪</button><button class="b" id="hall">全部显示</button><button class="b" id="hnone">全部隐藏</button><button class="b" id="hx">完成</button></div></div>
@@ -1645,8 +1661,8 @@ $('q').addEventListener('click',()=>{S.q=(S.q+1)%LV.length;save();applyQ();});
 $('tm').addEventListener('click',()=>{tp=(tp+1)%PRE.length;setTime(tp);$('wth').value=tp;});
 
 // ---------- 射击 ----------
-let ammo=CW.mag,reserve=Infinity,reloadT=0,fireT=0,firing=false,fireId=null,score=0,kick=0,flashT=0,rk=0,warned=false;
-const updHud=()=>{$('am').textContent=CW.knife?'冷兵器':(reloadT>0?'装弹中…':'弹药 '+ammo);$('a1').textContent=CW.knife?'---':String(ammo).padStart(3,'0');$('a2').textContent=reloadT>0?' 装弹中…':' / ∞';$('wn').textContent=CW.knife?W[lastGun].name:CW.name;$('wm').textContent=CW.knife?'':({auto:'全自动',semi:'半自动',burst:'三连发'})[CS.mode]+' · '+({dot:'红点',holo:'全息',scope:'4倍镜',scope8:'8倍镜',mini:'微型红点',iron:'机瞄'})[CS.sight];$('sc').textContent='得分 '+score;};
+let ammo=CW.mag,reserve=Infinity,reloadT=0,fireT=0,firing=false,fireId=null,score=0,kills=0,kick=0,flashT=0,rk=0,warned=false;
+const updHud=()=>{updSbar();$('am').textContent=CW.knife?'冷兵器':(reloadT>0?'装弹中…':'弹药 '+ammo);$('a1').textContent=CW.knife?'---':String(ammo).padStart(3,'0');$('a2').textContent=reloadT>0?' 装弹中…':' / ∞';$('wn').textContent=CW.knife?W[lastGun].name:CW.name;$('wm').textContent=CW.knife?'':({auto:'全自动',semi:'半自动',burst:'三连发'})[CS.mode]+' · '+({dot:'红点',holo:'全息',scope:'4倍镜',scope8:'8倍镜',mini:'微型红点',iron:'机瞄'})[CS.sight];$('sc').textContent='得分 '+score;};
 const pop=t=>{const h=$('hint');h.textContent=t;h.style.opacity=1;clearTimeout(pop.tm);pop.tm=setTimeout(()=>{h.style.opacity=0;},900);};
 // 火花 / 尘土粒子
 const NP=240,pPos=new Float32Array(NP*3),pCol=new Float32Array(NP*3),pVel=new Float32Array(NP*3),pBase=new Float32Array(NP*3),pLife=new Float32Array(NP);let pI=0;
@@ -2368,13 +2384,16 @@ function applyBots(){
   while(bots.length>BOT_N){let ri=bots.length-1;while(ri>0&&bots[ri].origin)ri--;removeBot(bots[ri]);}
   while(bots.length<BOT_N)spawnBot();
 }
+function updSbar(){const a=$('sbKills'),b=$('sbScore');if(a)a.textContent=kills;if(b)b.textContent=score;}
+function feedPush(killer,victim,bad){if(S.hud&&S.hud.kf===0)return;const box=$('kfeed');if(!box)return;const d=document.createElement('div');d.className='kfItem'+(bad?' bad':'');d.innerHTML='<b></b> 淘汰了 <b></b>';d.children[0].textContent=killer;d.children[1].textContent=victim;box.appendChild(d);while(box.children.length>5)box.removeChild(box.firstChild);try{d.animate([{opacity:0,transform:'translateX(16px)'},{opacity:1,transform:'translateX(0)'}],{duration:180,easing:'ease-out'});}catch(e){}
+setTimeout(()=>{try{const a=d.animate([{opacity:1},{opacity:0}],{duration:350,easing:'ease-in',fill:'forwards'});a.onfinish=()=>d.remove();}catch(e){d.remove();}},3800);}
 function hitBot(bt,pos,dmg){
   if(!bt||bt.dead)return;
   bt.hp-=dmg;hitMark();
   if(bt.hp<=0){
     bt.hp=0;bt.dead=true;bt.deadT=0;botSetAct(bt,'idle',1);
     if(bt.body)bt.body.setTranslation({x:bt.grp.position.x,y:-60,z:bt.grp.position.z},true);
-    spawnKillFX({g:bt.grp},pos);spawnKillMark(pos);killConfirm(10);spawnKillEmblem(pos);
+    kills++;feedPush('你','人机 '+bt.id+' 号',false);spawnKillFX({g:bt.grp},pos);spawnKillMark(pos);killConfirm(10);spawnKillEmblem(pos);
   }
   drawBotBar(bt);
 }
@@ -3163,16 +3182,20 @@ function pnr(p){const n=AC.createPanner();n.panningModel='equalpower';n.distance
 if(n.positionX){n.positionX.value=p.x;n.positionY.value=p.y;n.positionZ.value=p.z;}else n.setPosition(p.x,p.y,p.z);n.connect(mG);return n;}
 function audListen(x,y,z,yw,pt){if(!AC)return;const L=AC.listener,fx=-Math.sin(yw)*Math.cos(pt),fy=Math.sin(pt),fz=-Math.cos(yw)*Math.cos(pt);
 if(L.positionX){L.positionX.value=x;L.positionY.value=y;L.positionZ.value=z;L.forwardX.value=fx;L.forwardY.value=fy;L.forwardZ.value=fz;L.upX.value=0;L.upY.value=1;L.upZ.value=0;}else{L.setPosition(x,y,z);L.setOrientation(fx,fy,fz,0,1,0);}}
-function sndShot(k,sup){if(!aOK())return;k=k||0;const grp=(k===4||k===8)?'pistol':(k===1||k===9)?'smg':'rifle';const sbuf=SFX[grp]||SFX.pistol;if(sbuf){let srate=0.94+Math.random()*0.12;if(k===3)srate*=0.6;else if(k===6)srate*=0.8;else if(k===8)srate*=0.84;if(ply(sbuf,(sup?0.3:1)*(k===3?1.2:1),srate,sup?0.05:(k===6?0.5:0.28))){if(k===3){nz(AC.currentTime+0.004,0.34,220,60,'lowpass',0.7,0.95);nz(AC.currentTime+0.002,0.1,2600,700,'bandpass',0.9,0.3);}else if(k===6){nz(AC.currentTime+0.003,0.16,3400,900,'bandpass',0.8,0.32);nz(AC.currentTime+0.01,0.42,240,70,'lowpass',0.6,0.5);}return;}}const t=AC.currentTime+0.005,bus=AC.createGain();bus.gain.value=sup?0.3:1;bus.connect(mG);bus.connect(revIn);
+function sndShot(k,sup){if(!aOK())return;k=k||0;const grp=(k===4||k===8)?'pistol':(k===1||k===9)?'smg':'rifle';const sbuf=SFX[grp]||SFX.pistol;if(sbuf){let srate=0.94+Math.random()*0.12;if(k===3)srate*=0.6;else if(k===6)srate*=0.8;else if(k===8)srate*=0.84;if(ply(sbuf,(sup?0.3:1)*(k===3?1.2:1),srate,sup?0.05:(k===6?0.5:0.28))){if(!sup){const _t=AC.currentTime;tn(_t+0.002,0.13,150,46,k===3?0.35:0.5,'sine');nz(_t,0.03,4200,1800,'highpass',0.7,0.3);}if(k===3){nz(AC.currentTime+0.004,0.34,220,60,'lowpass',0.7,0.95);nz(AC.currentTime+0.002,0.1,2600,700,'bandpass',0.9,0.3);}else if(k===6){nz(AC.currentTime+0.003,0.16,3400,900,'bandpass',0.8,0.32);nz(AC.currentTime+0.01,0.42,240,70,'lowpass',0.6,0.5);}return;}}const t=AC.currentTime+0.005,bus=AC.createGain();bus.gain.value=sup?0.3:1;bus.connect(mG);bus.connect(revIn);
 const Pm=[[2600,0.22,150,0.14,1.1],[3200,0.14,190,0.09,0.9],[1800,0.34,110,0.2,1.3],[1400,0.4,90,0.26,1.4],[3600,0.12,200,0.08,0.9],[2200,0.24,130,0.16,1.2],[1500,0.5,80,0.3,1.5],[2000,0.24,120,0.16,1.2],[1600,0.36,95,0.22,1.4],[3400,0.1,190,0.07,0.9]][k];
 nz(t,Pm[1],Pm[0],500,'bandpass',0.7,Pm[4]*(sup?0.5:1),bus);if(!sup)nz(t,0.035,7000,3000,'highpass',0.5,0.8,bus);tn(t,Pm[3],Pm[2],42,Pm[4]*0.9,'sine',bus);nz(t+0.02,0.5+k*0.1,900,200,'lowpass',0.5,0.35,bus);nz(t+0.06,0.9,1400,300,'bandpass',0.4,sup?0.05:0.12,revIn);}
 function sndSwap(){if(!aOK())return;if(SFX.swap&&ply(SFX.swap,0.7,0.95+Math.random()*0.1,0))return;const t=AC.currentTime+0.003;nz(t,0.05,3000,1200,'bandpass',2,0.4);tn(t+0.05,0.06,200,100,0.35,'square');}
 function sndCasing(){if(!aOK())return;if(SFX.case&&ply(SFX.case,0.5,0.95+Math.random()*0.1,0,0.28))return;const t=AC.currentTime+0.28,f=4200+Math.random()*1500;tn(t,0.12,f,f*0.9,0.1,'sine');tn(t+0.06,0.1,f*1.25,f*1.15,0.05,'sine');}
-function sndReload(){if(!aOK())return;const rbuf=(CW&&(CW.snd===1||CW.snd===9))?SFX.relsmg:(CW&&(CW.snd===4||CW.snd===8))?SFX.rel:(SFX.relrifle||SFX.rel);if(rbuf&&CW){const rrate=Math.max(0.85,Math.min(1.25,rbuf.duration/Math.max(0.8,CW.rl)));if(ply(rbuf,0.9,rrate,0.06))return;}const t=AC.currentTime;
-nz(t+0.42,0.05,2500,900,'bandpass',2,0.5);tn(t+0.42,0.05,300,150,0.4,'square');
-nz(t+1.05,0.06,2200,800,'bandpass',2,0.55);tn(t+1.05,0.07,220,110,0.45,'square');
-nz(t+1.5,0.04,3500,1200,'bandpass',2,0.6);tn(t+1.5,0.09,180,80,0.5,'square');}
-function sndStep(run){if(!aOK())return;const stb=SFX['step'+Math.floor(Math.random()*6)];if(stb&&ply(stb,run?0.9:0.6,0.92+Math.random()*0.16,0))return;const t=AC.currentTime+0.003,v=run?0.55:0.32;nz(t,0.07,700+Math.random()*300,250,'lowpass',0.8,v);nz(t,0.05,3500,1500,'bandpass',1,v*0.25);}
+function relClicks(g){if(!CW)return;const t=AC.currentTime,rl=Math.max(0.5,CW.rl);nz(t+rl*0.18,0.04,2600,1000,'bandpass',2,0.3*g);tn(t+rl*0.18,0.04,300,140,0.2*g,'square');nz(t+rl*0.52,0.05,2100,800,'bandpass',2,0.36*g);tn(t+rl*0.52,0.05,210,100,0.26*g,'square');nz(t+rl*0.78,0.035,3600,1400,'bandpass',2,0.4*g);tn(t+rl*0.78,0.08,170,75,0.3*g,'square');}
+function sndReload(){if(!aOK())return;const rbuf=(CW&&(CW.snd===1||CW.snd===9))?SFX.relsmg:(CW&&(CW.snd===4||CW.snd===8))?SFX.rel:(SFX.relrifle||SFX.rel);if(rbuf&&CW){const rrate=Math.max(0.85,Math.min(1.25,rbuf.duration/Math.max(0.8,CW.rl)));if(ply(rbuf,0.9,rrate,0.06)){relClicks(0.8);return;}}const t=AC.currentTime,rl2=Math.max(0.5,CW?CW.rl:1.9);
+nz(t+rl2*0.22,0.05,2500,900,'bandpass',2,0.5);tn(t+rl2*0.22,0.05,300,150,0.4,'square');
+nz(t+rl2*0.55,0.06,2200,800,'bandpass',2,0.55);tn(t+rl2*0.55,0.07,220,110,0.45,'square');
+nz(t+rl2*0.8,0.04,3500,1200,'bandpass',2,0.6);tn(t+rl2*0.8,0.09,180,80,0.5,'square');}
+let stepAlt=false;
+function sndStep(run){if(!aOK())return;
+if(domState!==0){const _dx=cam.position.x-domCX,_dz=cam.position.z-domCZ;if(_dx*_dx+_dz*_dz<domR*domR){const t=AC.currentTime+0.003,v=run?0.9:0.6,f=2500+Math.random()*600+(stepAlt?330:0);stepAlt=!stepAlt;const bus=AC.createGain();bus.connect(mG);bus.connect(revIn);nz(t,0.03,7500,4800,'highpass',1,v*0.45);nz(t+0.014,0.022,8200,5600,'highpass',1,v*0.28);tn(t,0.3,f,f*0.93,v*0.34,'sine',bus);tn(t,0.2,f*1.5,f*1.44,v*0.12,'sine',bus);tn(t,0.09,170,65,v*0.4,'sine');return;}}
+const stb=SFX['step'+Math.floor(Math.random()*6)];if(stb&&ply(stb,run?0.9:0.6,0.92+Math.random()*0.16,0))return;const t=AC.currentTime+0.003,v=run?0.55:0.32;nz(t,0.07,700+Math.random()*300,250,'lowpass',0.8,v);nz(t,0.05,3500,1500,'bandpass',1,v*0.25);}
 function sndLand(sl){if(!aOK())return;const t=AC.currentTime+0.003;nz(t,0.14,430,110,'lowpass',0.7,0.85);tn(t,0.12,100,44,0.5,'sine');if(sl){nz(t+0.015,0.26,2400,420,'bandpass',0.8,0.30);nz(t+0.05,0.18,1200,300,'bandpass',0.8,0.16);}}
 function sndJump(){if(!aOK())return;nz(AC.currentTime+0.003,0.08,1500,600,'bandpass',0.8,0.16);}
 function sndSlide(){if(!aOK())return;const t=AC.currentTime+0.003;nz(t,0.9,2200,500,'bandpass',0.5,0.33);nz(t,0.5,600,200,'lowpass',0.6,0.3);}
@@ -3221,14 +3244,16 @@ FXK.forEach(a=>on(a[0],'change',()=>{S.fx[a[1]]=+$(a[0]).value;save();}));
 on('fxfd','input',()=>{S.fx.fogd=+$('fxfd').value;save();syncFX();});on('fxsh','input',()=>{S.fx.sharp=+$('fxsh').value;save();syncFX();});on('fxda','input',()=>{S.fx.dofa=+$('fxda').value;save();syncFX();});
 
 // ---------- 界面显示设置 ----------
-S.hud=Object.assign({fps:0,ph:0,am:0,sc:0,qt:0,wb:0,op:1,sz:1},S.hud||{});
+S.hud=Object.assign({fps:0,ph:0,am:0,sc:0,qt:0,wb:0,op:1,sz:1,kf:1,kfs:1,kfo:1,sb:1,sbs:1,sbo:1},S.hud||{});
 const HM=[['hfps','fps','fps'],['hph','ph','ph'],['ham','am','am'],['hsc','sc','sc'],['hqt','qt',''],['hwb','wb',''],['hbar','bar','']];
 function applyHUD(){const H=S.hud;['fps','ph','am','sc'].forEach(k=>$(k).classList.toggle('hh',!H[k]));$('q').classList.toggle('hh',!H.qt);$('tm').classList.toggle('hh',!H.qt);$('wbox').classList.toggle('hh',!H.wb);$('wbar').classList.toggle('hh',H.bar===0);
-$('hud').style.opacity=H.op;$('wbox').style.opacity=H.op;$('hud').style.fontSize=(13*H.sz)+'px';$('wbox').style.transform='translateX(-50%) scale('+H.sz+')';$('wbox').style.transformOrigin='50% 100%';$('wbar').style.opacity=H.bop==null?1:H.bop;const hbs=H.bsz==null?1:H.bsz;$('wbar').style.transform='translateX(-50%) scale('+hbs+')';$('wbar').style.transformOrigin='50% 100%';}
-function syncHUD(){HM.forEach(a=>{$(a[0]).value=S.hud[a[1]];});$('hop').value=S.hud.op;$('hsz').value=S.hud.sz;$('hbar').value=S.hud.bar==null?1:S.hud.bar;$('hbop').value=S.hud.bop==null?1:S.hud.bop;$('hbsz').value=S.hud.bsz==null?1:S.hud.bsz;}
+$('hud').style.opacity=H.op;$('wbox').style.opacity=H.op;$('hud').style.fontSize=(13*H.sz)+'px';$('wbox').style.transform='translateX(-50%) scale('+H.sz+')';$('wbox').style.transformOrigin='50% 100%';$('wbar').style.opacity=H.bop==null?1:H.bop;const hbs=H.bsz==null?1:H.bsz;$('wbar').style.transform='translateX(-50%) scale('+hbs+')';$('wbar').style.transformOrigin='50% 100%';$('kfeed').classList.toggle('hh',!H.kf);$('kfeed').style.opacity=H.kfo==null?1:H.kfo;$('kfeed').style.transform='scale('+(H.kfs==null?1:H.kfs)+')';$('kfeed').style.transformOrigin='100% 0';$('sbar').classList.toggle('hh',!H.sb);$('sbar').style.opacity=H.sbo==null?1:H.sbo;$('sbar').style.transform='translateX(-50%) scale('+(H.sbs==null?1:H.sbs)+')';$('sbar').style.transformOrigin='50% 0';}
+function syncHUD(){HM.forEach(a=>{$(a[0]).value=S.hud[a[1]];});$('hop').value=S.hud.op;$('hsz').value=S.hud.sz;$('hbar').value=S.hud.bar==null?1:S.hud.bar;$('hbop').value=S.hud.bop==null?1:S.hud.bop;$('hbsz').value=S.hud.bsz==null?1:S.hud.bsz;$('hkf').value=S.hud.kf;$('hkfs').value=S.hud.kfs==null?1:S.hud.kfs;$('hkfo').value=S.hud.kfo==null?1:S.hud.kfo;$('hsb').value=S.hud.sb;$('hsbz').value=S.hud.sbs==null?1:S.hud.sbs;$('hsbo').value=S.hud.sbo==null?1:S.hud.sbo;}
 HM.forEach(a=>on(a[0],'change',()=>{S.hud[a[1]]=+$(a[0]).value;save();applyHUD();}));
 on('hop','input',()=>{S.hud.op=+$('hop').value;save();applyHUD();});on('hsz','input',()=>{S.hud.sz=+$('hsz').value;save();applyHUD();});on('hbop','input',()=>{S.hud.bop=+$('hbop').value;save();applyHUD();});on('hbsz','input',()=>{S.hud.bsz=+$('hbsz').value;save();applyHUD();});
-on('hall','click',()=>{HM.forEach(a=>{S.hud[a[1]]=1;});save();applyHUD();syncHUD();});on('hnone','click',()=>{HM.forEach(a=>{S.hud[a[1]]=0;});save();applyHUD();syncHUD();});
+on('hkf','change',()=>{S.hud.kf=+$('hkf').value;save();applyHUD();});on('hsb','change',()=>{S.hud.sb=+$('hsb').value;save();applyHUD();});
+on('hkfs','input',()=>{S.hud.kfs=+$('hkfs').value;save();applyHUD();});on('hkfo','input',()=>{S.hud.kfo=+$('hkfo').value;save();applyHUD();});on('hsbz','input',()=>{S.hud.sbs=+$('hsbz').value;save();applyHUD();});on('hsbo','input',()=>{S.hud.sbo=+$('hsbo').value;save();applyHUD();});
+on('hall','click',()=>{HM.forEach(a=>{S.hud[a[1]]=1;});S.hud.kf=1;S.hud.sb=1;save();applyHUD();syncHUD();});on('hnone','click',()=>{HM.forEach(a=>{S.hud[a[1]]=0;});S.hud.kf=0;S.hud.sb=0;save();applyHUD();syncHUD();});
 on('hnw','click',()=>setWeapon((WI+1)%W.length));on('hx','click',()=>{$('hp').style.display='none';});
 on('hs','click',()=>{$('set').style.display='none';$('hp').style.display=$('hp').style.display==='block'?'none':'block';syncHUD();});
 
@@ -3487,7 +3512,7 @@ if(voidSeq===1){const ost=domHit[curBodyId];if(ost&&ost.serial===domSerial){ost.
 if(clashFx||clashCover){clashFx=null;clashCover=null;clashHideAll();}botClashPend=null;clashBotOpenId=null;
 if(teState!==0)teEnd();
 epiCancel();$('bepi').classList.remove('on');$('bepi').textContent='墓志铭';epiBtnSec=-1;
-kfxList.length=0;kfxQueue.length=0;$('killFx').style.display='none';if(lastHitBy&&gTime-lastHitBy.t<8)showKillInfo(lastHitBy.who?('被 '+lastHitBy.who+' 击杀'):'被击败','死因：'+(lastHitBy.how||'未知'));else showKillInfo('被击败','');if(Math.random()<0.5)playIsoVoice();}
+kfxList.length=0;kfxQueue.length=0;$('killFx').style.display='none';if(lastHitBy&&gTime-lastHitBy.t<8)showKillInfo(lastHitBy.who?('被 '+lastHitBy.who+' 击杀'):'被击败','死因：'+(lastHitBy.how||'未知'));else showKillInfo('被击败','');if(lastHitBy&&gTime-lastHitBy.t<8&&lastHitBy.who)feedPush(lastHitBy.who,'你',true);if(Math.random()<0.5)playIsoVoice();}
 function respawnP(){if(typeof world!=='undefined'&&world&&typeof pb!=='undefined'&&pb){try{pb.setTranslation({x:START.x,y:START.y,z:START.z},true);pb.setLinvel({x:0,y:0,z:0},true);}catch(e){}}if(typeof FB!=='undefined'){FB.x=START.x;FB.z=START.z;FB.y=0.8;FB.vy=0;}lastHitBy=null;hideKillInfo();HP=hpMax();HPG=hpMax();fallV=0;dead=false;spawnProtUntil=gTime+3;updHPBar();pop('复活！3 秒内无敌');}
 function stepHP(dt){gTime+=dt;
 if(!dead&&voidSeq!==1&&!voidPen&&gTime-lastDmgT>5&&HP<hpMax()){HP=Math.min(hpMax(),HP+9*dt);updHPBar();}
