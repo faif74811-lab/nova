@@ -101,7 +101,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.81</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.82</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -1889,11 +1889,11 @@ vec3 dcol=mix(vec3(1.,.98,.94),vec3(1.,.62,.28),smoothstep(.4,1.,rd));
 float disk=0.;
 float arc=0.;
 float angP=atan(p.y,p.x);
-float arcF=.85+.3*dnoise(vec2(angP*2.6-uT*1.5,r*9.));
+float arcF=.88+.22*dnoise(vec2(cos(angP)*2.2+uT*.3,sin(angP)*2.2+r*4.));
 float dop2=.88+.25*sin(angP-uT*.4);
-float pr=exp(-abs(r-.62)*40.)*2.6*arcF*dop2;
+float pr=exp(-abs(r-.62)*30.)*2.2*arcF*dop2;
 float pr2=exp(-abs(r-.575)*45.)*.9*(.6+.4*sin(angP*2.+uT*1.1));
-float core=1.-smoothstep(.585,.605,r);
+float core=1.-smoothstep(.575,.615,r);
 float glow=(exp(-max(r-.62,0.)*3.0)*.50+exp(-r*5.)*.12)*smoothstep(.56,.74,r)*(.88+.12*sin(uT*.7-r*3.))*smoothstep(1.,.78,r);
 col+=dcol*disk*1.6;
 col+=vec3(1.,.99,.97)*arc*1.1;
@@ -1982,7 +1982,7 @@ domMoteGeo.setAttribute('position',new T.BufferAttribute(pa,3));
 domMoteGeo.setAttribute('aPh',new T.BufferAttribute(ph,1));}
 const domMoteU={uT:{value:0},uA:{value:0}};
 const domLightA=new T.PointLight(0x8fb7ff,0,130,1.4);scene.add(domLightA);const domLightB=new T.PointLight(0x6a4dff,0,70,1.4);scene.add(domLightB);
-const domRaysU={uT:{value:0},uA:{value:0}};const domRays=new T.Mesh(new T.PlaneGeometry(220,220),new T.ShaderMaterial({uniforms:domRaysU,vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform float uT;uniform float uA;varying vec2 vUv;float shHash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float shNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(shHash(i),shHash(i+vec2(1,0)),f.x),mix(shHash(i+vec2(0,1)),shHash(i+vec2(1,1)),f.x),f.y);}void main(){vec2 p=vUv-0.5;float r=length(p)*2.;float ang=atan(p.y,p.x)+uT*0.01;float rays=shNoise(vec2(ang*2.2,0.5))*0.6+shNoise(vec2(ang*5.5+7.,r*1.5-uT*0.03))*0.4;rays=pow(max(rays,0.),1.6)*1.7;float fade=smoothstep(1.02,0.55,r)*smoothstep(0.28,0.42,r);float a=uA*rays*fade;gl_FragColor=vec4(vec3(0.72,0.80,1.0),a);}`,transparent:true,depthWrite:false,blending:T.AdditiveBlending,fog:false}));domRays.renderOrder=3;domRays.frustumCulled=false;domRays.visible=false;scene.add(domRays);
+const domRaysU={uT:{value:0},uA:{value:0}};const domRays=new T.Mesh(new T.PlaneGeometry(220,220),new T.ShaderMaterial({uniforms:domRaysU,vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform float uT;uniform float uA;varying vec2 vUv;float shHash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float shNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(shHash(i),shHash(i+vec2(1,0)),f.x),mix(shHash(i+vec2(0,1)),shHash(i+vec2(1,1)),f.x),f.y);}void main(){vec2 p=vUv-0.5;float r=length(p)*2.;vec2 dir=p/max(length(p),1e-4);float ca=cos(uT*0.008),sa=sin(uT*0.008);dir=mat2(ca,-sa,sa,ca)*dir;float n1=shNoise(dir*1.7+vec2(3.1,7.7));float n2=shNoise(dir*3.6+vec2(9.2,1.3));float n3=shNoise(dir*7.3+vec2(5.5,4.4));float rays=n1*0.55+n2*0.30+n3*0.15;rays=pow(clamp(rays,0.,1.),2.4);float shimmer=0.82+0.18*shNoise(vec2(r*2.2-uT*0.05,dir.y*1.7+dir.x*0.6));float fade=smoothstep(1.0,0.42,r)*smoothstep(0.25,0.40,r);float a=uA*rays*shimmer*fade;gl_FragColor=vec4(vec3(0.72,0.80,1.0),a);}`,transparent:true,depthWrite:false,blending:T.AdditiveBlending,fog:false}));domRays.renderOrder=3;domRays.frustumCulled=false;domRays.visible=false;scene.add(domRays);
 const domMotes=new T.Points(domMoteGeo,new T.ShaderMaterial({uniforms:domMoteU,transparent:true,depthWrite:false,blending:T.AdditiveBlending,fog:false,
 vertexShader:`attribute float aPh;uniform float uT;varying float vA;
 void main(){vec3 p=position;
@@ -2058,10 +2058,11 @@ uniform float uT;uniform float uA;uniform vec3 uC;uniform vec2 uFd;varying vec2 
 void main(){
 vec2 p=vUv*2.-1.;float r=length(p);
 float ca=cos(uT*.09),sa=sin(uT*.09);p=mat2(ca,-sa,sa,ca)*p;
-float sm=dfbm(p*2.6+vec2(uT*.03,0.));
-float band=smoothstep(.36,.50,r)*(1.-smoothstep(.66,.85,r));
-float a=band*smoothstep(.45,.85,sm)*.5;
-vec3 col=mix(vec3(.62,.72,1.),vec3(1.,.9,.7),smoothstep(.6,.95,sm));
+vec2 wp=vec2(dfbm(p*1.7+vec2(uT*.02,0.)),dfbm(p*1.7+vec2(5.2,1.3)-vec2(0.,uT*.016)));
+float sm=dfbm(p*2.6+wp*1.35+vec2(uT*.03,0.));
+float band=smoothstep(.34,.52,r)*(1.-smoothstep(.62,.88,r));
+float a=band*pow(clamp(sm,0.,1.),1.7)*.5;
+vec3 col=mix(vec3(.62,.72,1.),vec3(1.,.9,.7),smoothstep(.55,.95,sm));
 float bfade=1.;
 gl_FragColor=vec4(col*a*uA*bfade,a*uA*bfade);}`}));
 domBH2.visible=false;domBH2.renderOrder=4;scene.add(domBH2);
