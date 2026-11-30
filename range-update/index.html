@@ -91,7 +91,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.66</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.67</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -397,7 +397,7 @@ function fit(){const w=innerWidth,h=innerHeight,pr=prOf();renderer.setPixelRatio
 {const W2=Math.floor(w*pr),H2=Math.floor(h*pr);if(Q&&composer)composer.setSize(W2,H2);if(finalPass)finalPass.uniforms.uInv.value.set(1/W2,1/H2);}}
 function fxResize(){if(!composer)return;const w=innerWidth,h=innerHeight,pr=renderer.getPixelRatio(),W2=Math.floor(w*pr),H2=Math.floor(h*pr);composer.setSize(W2,H2);if(dofPass)dofPass.uniforms.uRes.value.set(W2,H2);if(finalPass)finalPass.uniforms.uInv.value.set(1/W2,1/H2);}
 let fxRampTok=0;
-function fxRamp(target){const tok=++fxRampTok,start=renderer.getPixelRatio();if(Math.abs(start-target)<0.01){fxResize();return;}const mid=start+(target-start)*0.55;setTimeout(()=>{if(tok!==fxRampTok)return;try{renderer.setPixelRatio(mid);}catch(e){}fxResize();setTimeout(()=>{if(tok!==fxRampTok)return;try{renderer.setPixelRatio(target);}catch(e){}fxResize();},110);},40);}
+function fxRamp(target){const tok=++fxRampTok,start=renderer.getPixelRatio();if(Math.abs(start-target)<0.01){fxResize();return;}const mid=start+(target-start)*0.55;setTimeout(()=>{if(tok!==fxRampTok)return;try{renderer.setPixelRatio(mid);}catch(e){}fxResize();setTimeout(()=>{if(tok!==fxRampTok)return;try{renderer.setPixelRatio(target);}catch(e){}fxResize();},85);},25);}
 function ensureComposer(){if(composer||!hasPost||!postOK)return;try{const w=innerWidth,h=innerHeight,pr=prOf(),W2=Math.floor(w*pr),H2=Math.floor(h*pr);
 const rt=new T.WebGLRenderTarget(W2,H2,{format:T.RGBAFormat,type:T.HalfFloatType});
 composer=new T.EffectComposer(renderer,rt);fxPass=new FXPass(W2,H2);composer.addPass(fxPass);
@@ -468,7 +468,7 @@ const wall=(w,h,d,x,y,z,mat,q)=>mk(new T.Mesh(new T.BoxGeometry(w,h,d),mat||conc
 
 // 地面
 const GLSLN='float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*vn(p);p*=2.03;a*=.5;}return s;}\n';
-grassM.onBeforeCompile=sh=>{sh.uniforms.uSnow=gUni.snow;sh.uniforms.uWet=gUni.wet;sh.uniforms.uDom=gUni.dom;sh.uniforms.uDomC=gUni.domC;sh.fragmentShader=sh.fragmentShader.replace('void main() {',GLSLN+'uniform float uSnow;uniform float uWet;uniform float uDom;uniform vec2 uDomC;void main() {vec2 dw2=(vUv/220.-.5)*400.;if(uDom>0.&&length(dw2-uDomC)<uDom+2.)discard;').replace('#include <map_fragment>','#include <map_fragment>\nvec2 wp=(vUv/220.-.5)*400.;float n1=fbm(wp*.045),n2=fbm(wp*.31+7.);vec3 mac=texture2D(map,vUv*.071).rgb;diffuseColor.rgb*=mix(vec3(1.),mac*1.7,.55);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.31,.2)*(.7+n2*.6),smoothstep(.56,.72,n1)*.8);diffuseColor.rgb*=.8+.4*n2;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.88,.91,.96)*(.85+.15*n2),uSnow*.95);diffuseColor.rgb*=1.-uWet*.35;').replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nfloat hb=fbm(wp*6.)*.7+fbm(wp*14.)*.3;normal=normalize(normal-vec3(dFdx(hb),dFdy(hb),0.)*1.5);');};
+grassM.onBeforeCompile=sh=>{sh.uniforms.uSnow=gUni.snow;sh.uniforms.uWet=gUni.wet;sh.uniforms.uDom=gUni.dom;sh.uniforms.uDomC=gUni.domC;sh.fragmentShader=sh.fragmentShader.replace('void main() {',GLSLN+'uniform float uSnow;uniform float uWet;uniform float uDom;uniform vec2 uDomC;void main() {vec2 dw2=(vUv/220.-.5)*400.;if(uDom>0.&&length(dw2-uDomC)<uDom+0.5)discard;').replace('#include <map_fragment>','#include <map_fragment>\nvec2 wp=(vUv/220.-.5)*400.;float n1=fbm(wp*.045),n2=fbm(wp*.31+7.);vec3 mac=texture2D(map,vUv*.071).rgb;diffuseColor.rgb*=mix(vec3(1.),mac*1.7,.55);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.31,.2)*(.7+n2*.6),smoothstep(.56,.72,n1)*.8);diffuseColor.rgb*=.8+.4*n2;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.88,.91,.96)*(.85+.15*n2),uSnow*.95);diffuseColor.rgb*=1.-uWet*.35;').replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nfloat hb=fbm(wp*6.)*.7+fbm(wp*14.)*.3;normal=normalize(normal-vec3(dFdx(hb),dFdy(hb),0.)*1.5);');};
 const gm=new T.Mesh(new T.PlaneGeometry(400,400),grassM);gm.rotation.x=-Math.PI/2;gm.receiveShadow=true;scene.add(gm);
 mk(null,false,world&&CD().cuboid(200,0.5,200).setFriction(0.9),0,-0.5,0);
 
@@ -556,7 +556,7 @@ gMat.onBeforeCompile=sh=>{sh.uniforms.uT=gUni.t;sh.uniforms.uP=gUni.p;sh.uniform
 sh.vertexShader='uniform float uT;uniform vec2 uP;uniform float uR;uniform vec4 uF;uniform float uDom;uniform vec2 uDomC;\n'+sh.vertexShader
 .replace('#include <begin_vertex>',`#include <begin_vertex>
 mat4 gim=instanceMatrix;vec2 gw=mod(instanceMatrix[3].xz-uP+uR*.5,uR)-uR*.5+uP;gim[3].xz=gw;gim[3].y=0.;
-float gd=length(gw-uP);transformed.y*=smoothstep(uF.x,uF.y,gd)*(1.-smoothstep(uF.z,uF.w,gd))*smoothstep(uDom+1.2,uDom+2.2,length(gw-uDomC));
+float gd=length(gw-uP);transformed.y*=smoothstep(uF.x,uF.y,gd)*(1.-smoothstep(uF.z,uF.w,gd))*smoothstep(uDom+0.2,uDom+1.0,length(gw-uDomC));
 float gph=gw.x*.7+gw.y*.5,gb=position.y*position.y;
 transformed.x+=(sin(uT*1.7+gph)*.2+sin(uT*3.1+gph*2.)*.05)*gb;transformed.z+=cos(uT*1.3+gph)*.12*gb;`)
 .replace('#include <project_vertex>',`vec4 mvPosition=modelViewMatrix*(gim*vec4(transformed,1.0));gl_Position=projectionMatrix*mvPosition;
@@ -2175,12 +2175,12 @@ const now=performance.now()/1000;
 domFloorU.uT.value=now;domFloorU.uR.value=domR;
 if(domState===1){
 domCastT+=dt;const t=domCastT;
-if(t<0.32){const ctx=domFxC,w=domFx.width,h=domFx.height;ctx.clearRect(0,0,w,h);
-const a=(1-t/0.32)*0.9;const g=ctx.createRadialGradient(w/2,h*.55,Math.min(w,h)*.16,w/2,h*.55,Math.max(w,h)*.72);
+if(t<0.2){const ctx=domFxC,w=domFx.width,h=domFx.height;ctx.clearRect(0,0,w,h);
+const a=(1-t/0.2)*0.55;const g=ctx.createRadialGradient(w/2,h*.55,Math.min(w,h)*.16,w/2,h*.55,Math.max(w,h)*.72);
 g.addColorStop(0,'rgba(255,255,255,'+(a*.18)+')');g.addColorStop(.55,'rgba(255,255,255,'+(a*.55)+')');g.addColorStop(1,'rgba(255,255,255,'+a+')');
 ctx.fillStyle=g;ctx.fillRect(0,0,w,h);}
 else if(domCastStage<1){domCastStage=1;domFxC.clearRect(0,0,domFx.width,domFx.height);}
-const bx=Math.min(1,t/0.9);domR=DOM_RMAX*bx*bx*bx*(bx*(bx*6-15)+10);domSpreadClear();
+const bx=Math.min(1,t/0.9);const _e=(1-Math.pow(1-bx,2))*0.72+(bx*bx*bx*(bx*(bx*6-15)+10))*0.28;domR=DOM_RMAX*_e;domSpreadClear();
 if(t>=0.9){domR=DOM_RMAX;domState=2;domOpenT=0;domFloodT=0;domNextFlash=0;domBtnSec=-1;domFinishClear();}
 }
 else if(domState===2){domOpenT+=dt;domFloodT+=dt;const left=Math.ceil(DOM_DUR*domDurMul-domOpenT);
@@ -3586,6 +3586,7 @@ try{renderer.compile(scene,cam);}catch(e){}
 function frame(now){
 requestAnimationFrame(frame);
 const dt=Math.min(0.05,(now-last)/1000);last=now;fN++;fT+=dt;if(fT>=0.5){$('fps').textContent='FPS '+Math.round(fN/fT);fN=0;fT=0;}
+if($('set').style.display==='block'||editUI){if(Q&&composer){try{composer.render();}catch(e){}}else{try{renderer.render(scene,cam);}catch(e){}}return;}
 let ix=0,iy=0;
 if(keys[BK.fwd]||keys.arrowup)iy++;if(keys[BK.back]||keys.arrowdown)iy--;if(keys[BK.left]||keys.arrowleft)ix--;if(keys[BK.right]||keys.arrowright)ix++;
 ix+=joy.x;iy-=joy.y;if(dead){ix=0;iy=0;firing=false;jumpBuf=0;}
