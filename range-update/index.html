@@ -87,7 +87,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.60</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.61</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -1783,7 +1783,7 @@ float nb=dfbm(sp1*1.4+4.7);
 col=mix(col,vec3(.070,.045,.140),smoothstep(.5,.9,nb)*.8);
 col=mix(col,vec3(.030,.110,.150),smoothstep(.6,.95,dfbm(sp2*1.1+9.))*.5);
 float mw=pow(smoothstep(.42,.0,abs(dot(d,normalize(vec3(.38,.78,.49))))),2.5);
-col+=vec3(.10,.105,.12)*mw;
+col+=vec3(.045,.048,.055)*mw;
 vec3 st=dstars(sp1,7.,uT,.14)+dstars(sp1*1.31+13.,13.,uT*1.2,.20);
 st+=dstars(sp2,9.,uT,.12);
 col+=st*(1.1+mw*1.6);
@@ -1843,16 +1843,16 @@ float ca=cos(uT*.004),sa=sin(uT*.004);d.xz=mat2(ca,-sa,sa,ca)*d.xz;
 float nb1=fbm3(d*2.3);
 float nb2=fbm3(d*5.2+7.);
 vec3 col=mix(vec3(.002,.003,.010),vec3(.007,.011,.028),nb1);
-col=mix(col,vec3(.050,.030,.105),smoothstep(.48,.92,nb1)*.9);
-col=mix(col,vec3(.018,.075,.105),smoothstep(.55,.95,nb2)*.6);
+col=mix(col,vec3(.050,.030,.105),smoothstep(.48,.92,nb1)*.30);
+col=mix(col,vec3(.018,.075,.105),smoothstep(.55,.95,nb2)*.22);
 float mw=pow(smoothstep(.42,.0,abs(dot(d,normalize(vec3(.38,.78,.49))))),2.5);
-col+=vec3(.10,.105,.12)*mw;
-col+=vec3(.05,.045,.09)*mw*nb2;
-col+=vec3(.16,.18,.30)*pow(1.-abs(d.y),3.)*.05;
+col+=vec3(.045,.048,.055)*mw;
+col+=vec3(.02,.018,.04)*mw*nb2;
+col+=vec3(.16,.18,.30)*pow(1.-abs(d.y),3.)*.018;
 vec3 vd2=normalize(cameraPosition-vW);
 float fr=pow(1.-abs(dot(normalize(vD),vd2)),3.);
-col+=vec3(.30,.36,.70)*fr*.25;
-col+=(dhash(gl_FragCoord.xy)-.5)*.012;
+col+=vec3(.30,.36,.70)*fr*.07;
+col+=(dhash(gl_FragCoord.xy)-.5)*.004;
 gl_FragColor=vec4(col,1.);}`}));
 domBall.visible=false;scene.add(domBall);
 const domRim=new T.Mesh(new T.RingGeometry(0.985,1.0,96),new T.MeshBasicMaterial({color:0xdfe6ff,transparent:true,opacity:0,side:T.DoubleSide,depthWrite:false,blending:T.AdditiveBlending,fog:false}));
@@ -1862,11 +1862,11 @@ domRim2.rotation.x=-Math.PI/2;domRim2.visible=false;domRim2.renderOrder=6;scene.
 const domBallOut=new T.Mesh(new T.SphereGeometry(1,48,32),new T.MeshBasicMaterial({color:0x040409,fog:false}));
 domBallOut.visible=false;scene.add(domBallOut);
 const domStarU={uT:{value:0}};
-{const N=12000,_p=new Float32Array(N*3),_s=new Float32Array(N),_c=new Float32Array(N*3),_ph=new Float32Array(N);
+{const N=5500,_p=new Float32Array(N*3),_s=new Float32Array(N),_c=new Float32Array(N*3),_ph=new Float32Array(N);
 const GA=Math.PI*(3-Math.sqrt(5));
 for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(Math.max(0,1-y*y)),th=GA*i;
 _p[i*3]=Math.cos(th)*r*.985;_p[i*3+1]=y*.985;_p[i*3+2]=Math.sin(th)*r*.985;
-const q=Math.random();_s[i]=q<.82?.55+Math.random()*.8:1.4+Math.random()*1.1;
+const q=Math.random();_s[i]=q<.82?.5+Math.random()*.6:1.2+Math.random()*.8;
 const t=Math.random();let cr=1,cg=1,cb=1;if(t<.18){cr=.62;cg=.74;cb=1;}else if(t<.30){cr=1;cg=.85;cb=.66;}
 const b=.55+Math.random()*.45;_c[i*3]=cr*b;_c[i*3+1]=cg*b;_c[i*3+2]=cb*b;_ph[i]=Math.random();}
 const _g=new T.BufferGeometry();
@@ -1876,12 +1876,12 @@ _g.setAttribute('aC',new T.BufferAttribute(_c,3));
 _g.setAttribute('aP',new T.BufferAttribute(_ph,1));
 const _m=new T.ShaderMaterial({uniforms:domStarU,transparent:true,depthWrite:false,blending:T.AdditiveBlending,fog:false,
 vertexShader:`attribute float aS;attribute vec3 aC;attribute float aP;uniform float uT;varying vec3 vC;varying float vA;
-void main(){float tw=.72+.28*sin(uT*(1.1+aP*2.3)+aP*39.);vC=aC;
+void main(){float tw=.84+.16*sin(uT*(1.1+aP*2.3)+aP*39.);vC=aC;
 vec4 mv=modelViewMatrix*vec4(position,1.);float dz=-mv.z;
 vA=tw*smoothstep(2.,13.,dz);
 gl_PointSize=min(aS*tw*(150./dz),6.5);gl_Position=projectionMatrix*mv;}`,
 fragmentShader:`varying vec3 vC;varying float vA;
-void main(){vec2 q=gl_PointCoord-.5;float m=smoothstep(.5,.06,length(q));gl_FragColor=vec4(vC*1.7,m*vA);}`});
+void main(){vec2 q=gl_PointCoord-.5;float m=smoothstep(.5,.06,length(q));gl_FragColor=vec4(vC*1.25,m*vA);}`});
 const domStars=new T.Points(_g,_m);domStars.frustumCulled=false;domBall.add(domStars);}
 const domWallU={uT:{value:0},uA:{value:0}};
 const domWall=new T.Mesh(new T.CylinderGeometry(1,1,1,72,1,true),new T.ShaderMaterial({uniforms:domWallU,transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,fog:false,
@@ -2156,9 +2156,9 @@ setTimeout(()=>{domFxC.clearRect(0,0,domFx.width,domFx.height);domFx.getAnimatio
 $('bdm').classList.remove('on');$('bdm').textContent='领域';domBtnSec=-1;return;}}
 for(const b of casings){const t=b.translation(),sc=domFrz(t.x,t.z);if(sc<=0.02){let lk=domCaseLock.get(b);if(!lk){lk={p:{x:t.x,y:t.y,z:t.z},r:{...b.rotation()}};domCaseLock.set(b,lk);}b.setTranslation(lk.p,true);b.setRotation(lk.r);b.setLinvel({x:0,y:0,z:0},true);b.setAngvel({x:0,y:0,z:0},true);const pr=dynList.find(a=>a[1]===b);if(pr){pr[0].position.set(lk.p.x,lk.p.y,lk.p.z);pr[0].quaternion.set(lk.r.x,lk.r.y,lk.r.z,lk.r.w);}}else if(sc<1){const lv=b.linvel();b.setLinvel({x:lv.x*sc,y:lv.y*sc,z:lv.z*sc},true);const av=b.angvel();b.setAngvel({x:av.x*sc,y:av.y*sc,z:av.z*sc},true);if(domCaseLock.has(b))domCaseLock.delete(b);}else if(domCaseLock.has(b))domCaseLock.delete(b);}
 const P=domR/DOM_RMAX;const _cdx=cam.position.x-domCX,_cdz=cam.position.z-domCZ;domCamK=Math.max(0,Math.min(1,domCamK+(((_cdx*_cdx+_cdz*_cdz<domR*domR)?1:0)-domCamK)*Math.min(1,dt*3)));const dim=P*P*(3-2*P)*domCamK;
-domExMul=1-.25*dim;
+domExMul=1-.08*dim;
 renderer.toneMappingExposure=EXPO*domExMul;
-scene.fog.density=domFogD+.004*dim;
+scene.fog.density=domFogD+.001*dim;
 _domFC.copy(domFogC).lerp(DOM_VOIDC,dim);scene.fog.color.copy(_domFC);
 sun.intensity=domSunI*(1-.5*dim);
 gUni.dom.value=domR;
@@ -2171,7 +2171,7 @@ domBH.scale.setScalar(Math.max(0.02,Math.min(1,(domR-15)/33))*(1+.02*Math.sin(no
 domBHU.uT.value=now;domBHU.uA.value=Math.min(1,P*2.2);
 domBH2.position.copy(domBH.position);domBH2.quaternion.copy(cam.quaternion);domBH2.scale.copy(domBH.scale);
 domBH2U.uT.value=now;domBH2U.uA.value=Math.min(1,P*2.2);
-domMoteU.uT.value=now;domMoteU.uA.value=Math.min(1,P*1.8);
+domMoteU.uT.value=now;domMoteU.uA.value=0;
 let _fi=.3,_fs=.5;
 if(domState===1){_fi=1;_fs=1.15;}
 else if(domState===2){const ft=domFloodT;_fi=ft<4?1:Math.max(0,1-(ft-4)/1.5);_fs=ft<4?1:Math.max(.55,1-(ft-4)*.3);if(ft>6)domFlow.visible=false;}
