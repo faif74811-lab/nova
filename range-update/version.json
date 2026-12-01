@@ -1,5 +1,5 @@
 {
- "code": 152,
- "name": "v6.87",
- "notes": "domain expansion now tracks the caster's feet every frame while expanding (spreads from under your feet even while moving), clearing re-measures from the live centre so the ground is swept in one pass; expansion curve starts softer at the feet and sweeps harder; multi-source update channel from v6.86 included"
+ "code": 153,
+ "name": "v6.88",
+ "notes": "smoother character motion: idle/walk/run are now continuously blended by speed (no clip pops or phase resets), walk and run stay phase-synced while blended, air time slows the gait instead of pedalling, slide eases into its pose instead of freezing instantly; bots use the same blending"
 }

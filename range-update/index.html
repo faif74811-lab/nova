@@ -101,7 +101,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.87</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.88</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -1207,12 +1207,27 @@ return root;}
 const pBody=new T.Group(),pRoot=new T.Group(),pHip=new T.Group();pHip.position.y=0.93;pBody.position.y=-0.93;pHip.add(pBody);pRoot.add(pHip);scene.add(pRoot);
 const ghostBody=buildFigure(true);pBody.add(ghostBody);pBody.userData.legL=ghostBody.userData.legL;pBody.userData.legR=ghostBody.userData.legR;pBody.userData.kneeL=ghostBody.userData.kneeL;pBody.userData.kneeR=ghostBody.userData.kneeR;
 let charOK=false,charGeoOrig=null,charMix=null,charActs={},charCur='',charRig=false,charBones=null,charHeadBone=null,charArmLen=null,charClips=null,charSrcScene=null;
-function charSetAct(n,ts){if(!charMix||charCur===n)return;const nx=charActs[n];if(!nx)return;if(charCur&&charActs[charCur])charActs[charCur].fadeOut(0.22);nx.reset();nx.setEffectiveTimeScale(ts||1);nx.fadeIn(0.22);nx.play();charCur=n;}
-function stepChar(dt,hs,grounded,slideT){if(!charRig||!charMix)return;pProxyStep(dt,slideT);
-if(dead){if(charCur!=='idle')charSetAct('idle',1);const ia=charActs[charCur];if(ia)ia.paused=false;charMix.update(dt);charHandsIK(dt);return;}
-if(slideT>0){if(charCur!=='walk')charSetAct('walk',1);const wa=charActs.walk;if(wa){wa.time=0.02;wa.paused=true;}const ca=charActs[charCur];if(ca&&ca!==wa)ca.paused=false;}
-else{let n='idle',ts=1;if(!grounded){n=charCur||'walk';}else if(hs>6){n='run';ts=Math.min(1.6,Math.max(0.7,hs/6));}else if(hs>0.35){n='walk';ts=Math.min(1.8,Math.max(0.5,hs/2.4));}if(charCur&&charActs[charCur])charActs[charCur].paused=false;if(n!==charCur)charSetAct(n,ts);else if(charActs[n])charActs[n].setEffectiveTimeScale(ts);}
-charMix.update(dt);charHandsIK(dt);}
+let charW={idle:1,walk:0,run:0},charAirF=1;
+function charSetAct(n,ts){if(!charMix)return;charW={idle:0,walk:0,run:0};if(n in charW)charW[n]=1;for(const k in charActs){const a=charActs[k];if(!a)continue;if(!a.isRunning())a.play();a.paused=false;a.setEffectiveWeight(charW[k]||0);if(k===n)a.setEffectiveTimeScale(ts||1);}charCur=n;}
+function charBlendStep(dt,hs,grounded,slideT){
+  let tI=0,tW=0,tR=0;
+  if(dead)tI=1;
+  else if(slideT>0)tW=1;
+  else{const ss=(a,b,x)=>{const u=Math.min(1,Math.max(0,(x-a)/(b-a)));return u*u*(3-2*u);};tI=1-ss(0.25,0.9,hs);tR=ss(4.6,6.2,hs);tW=Math.max(0,1-tI-tR);}
+  const k=Math.min(1,dt*11);
+  charW.idle+=(tI-charW.idle)*k;charW.walk+=(tW-charW.walk)*k;charW.run+=(tR-charW.run)*k;
+  const sm=charW.idle+charW.walk+charW.run||1;charW.idle/=sm;charW.walk/=sm;charW.run/=sm;
+  charAirF+=((grounded?1:0.35)-charAirF)*Math.min(1,dt*6);
+  const wa=charActs.walk,ra=charActs.run,ia=charActs.idle;
+  if(wa&&ra&&charW.walk>0.02&&charW.run>0.02){const wd=wa.getClip().duration||1,rd=ra.getClip().duration||1;const f=((wa.time%wd)+wd)%wd/wd;ra.time=f*rd;}
+  if(ia){if(!ia.isRunning())ia.play();ia.paused=false;ia.setEffectiveWeight(charW.idle);ia.setEffectiveTimeScale(1);}
+  if(wa){if(!wa.isRunning())wa.play();wa.paused=false;wa.setEffectiveWeight(charW.walk);
+    if(slideT>0&&!dead){wa.setEffectiveTimeScale(0);const wd=wa.getClip().duration||1;const dl=((0.02-wa.time)%wd+wd*1.5)%wd-wd/2;wa.time+=dl*Math.min(1,dt*9);}
+    else wa.setEffectiveTimeScale(Math.min(1.8,Math.max(0.5,hs/2.4))*charAirF);}
+  if(ra){if(!ra.isRunning())ra.play();ra.paused=false;ra.setEffectiveWeight(charW.run);ra.setEffectiveTimeScale(Math.min(1.6,Math.max(0.7,hs/6))*charAirF);}
+  charCur=charW.run>=charW.walk&&charW.run>=charW.idle?'run':(charW.walk>=charW.idle?'walk':'idle');
+}
+function stepChar(dt,hs,grounded,slideT){if(!charRig||!charMix)return;pProxyStep(dt,slideT);charBlendStep(dt,hs,grounded,slideT);charMix.update(dt);charHandsIK(dt);}
 function charAimBone(bn,childBn,tp){
 bn.updateWorldMatrix(true,false);
 bn.getWorldPosition(_ikB1);childBn.getWorldPosition(_ikB2);
@@ -2329,21 +2344,26 @@ function drawBotBar(bt){
   bt.barTex.needsUpdate=true;
 }
 function botSetAct(bt,n,ts){
+  const now=performance.now()/1000;const bdt=Math.min(0.05,Math.max(0.001,now-(bt.animT||now)));bt.animT=now;
+  if(!bt.animW)bt.animW={idle:1,walk:0,run:0};
+  const W=bt.animW;
+  if(bt.dead){W.idle=1;W.walk=0;W.run=0;}
+  else{const k=Math.min(1,bdt*11);for(const key in W){const tg=key===n?1:0;W[key]+=(tg-W[key])*k;}
+  const sm=W.idle+W.walk+W.run||1;W.idle/=sm;W.walk/=sm;W.run/=sm;}
+  const apply=(acts)=>{
+    for(const key in W){const a=acts[key];if(!a)continue;if(!a.isRunning())a.play();a.paused=false;a.setEffectiveWeight(W[key]);if(key===n)a.setEffectiveTimeScale(ts||1);}
+    const wa=acts.walk,ra=acts.run;
+    if(wa&&ra&&W.walk>0.02&&W.run>0.02){const wd=wa.getClip().duration||1,rd=ra.getClip().duration||1;const f=((wa.time%wd)+wd)%wd/wd;ra.time=f*rd;}
+  };
   if(bt.rigs&&bt.visRig){
-    let any=false;
     const list=(bt.shadowRig&&bt.shadowRig!==bt.visRig)?[bt.visRig,bt.shadowRig]:[bt.visRig];
-    for(const r of list){const nx=r.acts[n];if(!nx)continue;any=true;
-      if(bt.cur===n){nx.setEffectiveTimeScale(ts||1);continue;}
-      if(bt.cur&&r.acts[bt.cur])r.acts[bt.cur].fadeOut(0.22);
-      nx.reset();nx.setEffectiveTimeScale(ts||1);nx.setEffectiveWeight(1);nx.fadeIn(0.22);nx.play();}
+    let any=false;
+    for(const r of list){if(r.acts[n])any=true;apply(r.acts);}
     if(any)bt.cur=n;
     bt.acts=bt.visRig.acts;bt.mix=bt.visRig.mix;
     return;
   }
-  const nx=bt.acts[n];if(!nx)return;
-  if(bt.cur===n){nx.setEffectiveTimeScale(ts||1);return;}
-  if(bt.cur&&bt.acts[bt.cur])bt.acts[bt.cur].fadeOut(0.22);
-  nx.reset();nx.setEffectiveTimeScale(ts||1);nx.setEffectiveWeight(1);nx.fadeIn(0.22);nx.play();bt.cur=n;
+  if(bt.acts&&bt.acts[n]){apply(bt.acts);bt.cur=n;}
 }
 
 // ---------- 人机 LOD：按距离切换模型档位，阴影用低一档 ----------
