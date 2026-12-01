@@ -1,5 +1,5 @@
 {
- "code": 158,
- "name": "v6.93",
- "notes": "tactical sprint carry: gun rides high and diagonal across the body while sprinting (muzzle up-left, rolled), with gait-locked swing; domain now stays centred on the caster: it spreads from under your feet, keeps following you while open and clears props it rolls over, and the expansion eases in/out smoothly (1.15s) instead of slamming to a stop; leg fix: walk/run clip playback now matches real stride length (measured from the clips), so feet stop skating at sprint speed"
+ "code": 159,
+ "name": "v6.94",
+ "notes": "sprint carry corrected per user feedback: the gun is now RAISED UP Warzone-style (muzzle pointing steeply up, weapon lifted high on the right side, almost no sideways tilt or roll) instead of the diagonal across-the-body carry in v6.93; domain follow + smooth spread and the leg stride fix from v6.93 are unchanged"
 }
