@@ -1,5 +1,1 @@
-{
- "code": 161,
- "name": "v6.96",
- "notes": "sprint left hand reworked for visibility: while sprinting the left hand now slides off the handguard down into the middle of your view and pumps fore-aft about 8.5cm locked to your steps (plus a small vertical rise), like a runner's free arm - it stays in frame no matter where you look; v6.95 swung around the gun's axis where the raised gun hid it"
-}
+{"code":162,"name":"v6.97","notes":"左臂跑动泵动+腿收紧+枪摆平滑+新装崩溃修复"}
