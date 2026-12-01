@@ -1,5 +1,5 @@
 {
- "code": 150,
- "name": "v6.85",
- "notes": "hitch fixes WITHOUT quality cut: dual pre-built post chains (domain chain stays at ratio 3.0, swapped instantly at cast/close, no RT realloc), adaptive res deferred to masked moments, scatter passes pre-compiled in both chains; grip reverted to v6.83 pose; slide cancels ADS"
+ "code": 152,
+ "name": "v6.87",
+ "notes": "domain expansion now tracks the caster's feet every frame while expanding (spreads from under your feet even while moving), clearing re-measures from the live centre so the ground is swept in one pass; expansion curve starts softer at the feet and sweeps harder; multi-source update channel from v6.86 included"
 }
