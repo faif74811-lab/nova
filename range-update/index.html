@@ -101,7 +101,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.107</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.108</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -169,7 +169,8 @@ body.touch #bheal{display:flex}
 <label>探头方式<select id="lnmd"><option value="0">常按（按住探头）</option><option value="1">点击切换（点一下保持）</option></select></label><label>双枪<select id="sdw"><option value="0">关</option><option value="1">开（左手镜像一把枪）</option></select></label><label>双枪开镜倾角<input type="range" id="sdc" min="0" max="30" step="1"><b id="sdcv"></b></label>
 </div>
 <div class="sgroup"><div class="sgT">梵高主题</div><label>主题开关<select id="sthm"><option value="1">梵高麦田</option><option value="0">原版</option></select></label><label>麦田密度<input type="range" id="vgden" min="0.3" max="1" step="0.05"><b id="vgdenv"></b></label><label>乌鸦<select id="vgcrw"><option value="1">有</option><option value="0">无</option></select></label></div>
-<div class="sgroup"><div class="sgT">排查黑球（逐个关，关掉哪个球消失就是哪个）</div><label>后期处理<select id="dbgpost"><option value="1">开</option><option value="0">关</option></select></label><label>第一人称身体<select id="dbgbody"><option value="1">显示</option><option value="0">隐藏</option></select></label><label>天空球<select id="dbgdome"><option value="1">显示</option><option value="0">隐藏</option></select></label><label>枪械<select id="dbggun"><option value="1">显示</option><option value="0">隐藏</option></select></label></div>
+<div class="sgroup"><div class="sgT">排查黑球（逐个关，关掉哪个球消失就是哪个）</div><label>后期处理<select id="dbgpost"><option value="1">开</option><option value="0">关</option></select></label><label>第一人称身体<select id="dbgbody"><option value="1">显示</option><option value="0">隐藏</option></select></label><label>天空球<select id="dbgdome"><option value="1">显示</option><option value="0">隐藏</option></select></label><label>枪械<select id="dbggun"><option value="1">显示</option><option value="0">隐藏</option></select></label><label>状态读数<select id="dbghud"><option value="1">开</option><option value="0">关</option></select></label></div>
+<div id="dbgHud" style="position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:99;font:11px monospace;color:#8ff;background:rgba(0,0,0,.4);padding:2px 8px;border-radius:6px;display:none;pointer-events:none"></div>
 <div class="sgroup"><div class="sgT">画面特效（超高 / 极致档生效）</div>
 <label>环境光遮蔽 AO<select id="fxao"><option value="1">开</option><option value="0">关</option></select></label>
 <label>屏幕空间全局光照<select id="fxgi"><option value="1">开</option><option value="0">关</option></select></label>
@@ -782,7 +783,7 @@ const W=[
 {id:11,name:'紫电爪刀',knife:'kara',mag:0,rate:0.32,muz:0,bm:0,spr:0,rec:0,rl:0,pel:1,modes:['semi'],sight:'iron',mz:'none',snd:0,vs:1.1},
 {id:12,name:'金环苦无',knife:'kunai',mag:0,rate:0.3,muz:0,bm:0,spr:0,rec:0,rl:0,pel:1,modes:['semi'],sight:'iron',mz:'none',snd:0,vs:1.1}];
 if(S.w===undefined)S.w=0;S.wc=S.wc||{};
-if(S.rec===undefined)S.rec=1;if(S.vx===undefined)S.vx=0;if(S.vy===undefined)S.vy=0;if(S.ax===undefined)S.ax=0;if(S.ay===undefined)S.ay=0;if(S.vz===undefined)S.vz=0;if(S.vs===undefined)S.vs=1;if(S.dcant===undefined)S.dcant=10;if(S.dbgPost===undefined)S.dbgPost=1;if(S.dbgBody===undefined)S.dbgBody=1;if(S.dbgDome===undefined)S.dbgDome=1;if(S.dbgGun===undefined)S.dbgGun=1;if(S.vg===undefined)S.vg=1;if(S.vgden===undefined)S.vgden=1;if(S.vgcrw===undefined)S.vgcrw=1;
+if(S.rec===undefined)S.rec=1;if(S.vx===undefined)S.vx=0;if(S.vy===undefined)S.vy=0;if(S.ax===undefined)S.ax=0;if(S.ay===undefined)S.ay=0;if(S.vz===undefined)S.vz=0;if(S.vs===undefined)S.vs=1;if(S.dcant===undefined)S.dcant=10;if(S.dbgPost===undefined)S.dbgPost=1;if(S.dbgHud===undefined)S.dbgHud=1;if(S.dbgBody===undefined)S.dbgBody=1;if(S.dbgDome===undefined)S.dbgDome=1;if(S.dbgGun===undefined)S.dbgGun=1;if(S.vg===undefined)S.vg=1;if(S.vgden===undefined)S.vgden=1;if(S.vgcrw===undefined)S.vgcrw=1;
 if(S.wo===undefined)S.wo={};
 function effW(i){const o=S.wo[i]||{},b=W[i],u=S.wc[i]||{},m={rec:1,spr:1,mag:1,rl:1,muz:1,bm:1};
 const A={comp:()=>{m.rec*=.8;},supp:()=>{m.muz*=.95;m.bm*=.95;},vert:()=>{m.rec*=.88;m.spr*=.92;},ang:()=>{m.rec*=.92;},laser:()=>{m.spr*=.9;},bipod:()=>{m.rec*=.85;},ext:()=>{m.mag*=1.5;m.rl*=1.2;},fast:()=>{m.rl*=.75;}};
@@ -3448,6 +3449,7 @@ on('wth','change',()=>{tp=+$('wth').value;setTime(tp);});
 {const el=$('dbgbody');if(el){el.value=S.dbgBody?'1':'0';el.addEventListener('change',()=>{S.dbgBody=+el.value;save();});}}
 {const el=$('dbgdome');if(el){el.value=S.dbgDome?'1':'0';el.addEventListener('change',()=>{S.dbgDome=+el.value;save();applyTheme();});}}
 {const el=$('dbggun');if(el){el.value=S.dbgGun?'1':'0';el.addEventListener('change',()=>{S.dbgGun=+el.value;save();});}}
+{const el=$('dbghud');if(el){el.value=S.dbgHud?'1':'0';el.addEventListener('change',()=>{S.dbgHud=+el.value;save();});}}
 
 // ---------- 自瞄（开火时平滑锁定准星最近的靶子，设置里可开关） ----------
 let AIM_ON=(S.ab==null?true:+S.ab!==0);
@@ -3867,6 +3869,8 @@ if(wxI===1){lightT-=dt;if(lightT<=0){lightT=5+rnd()*14;lflash=1;sndThunder(.3+rn
 if(finalPass)finalPass.uniforms.ex.value=EXPO*domExMul;if(rainG){rainG.gain.value+=((wxI===1?.22:wxI===2?.03:0)-rainG.gain.value)*.03;windG.gain.value+=((wxI?(wxI===2?.16:.1):.05)-windG.gain.value)*.03;}
 gUni.sv.value.copy(sunVec).transformDirection(cam.matrixWorldInverse);gUni.sc.value.set(sun.color.r*sun.intensity,sun.color.g*sun.intensity,sun.color.b*sun.intensity);cloudU.sd.value.set(sunVec.x,-sunVec.z).normalize();cloudU.sc.value.set(sun.color.r*1.4,sun.color.g*1.4,sun.color.b*1.4);
 if(hzN<120){dts.push(dt);if(++hzN===120){dts.sort((a,b)=>a-b);const m=1/dts[6];hzEst=[60,72,90,120,144,165].reduce((p,c)=>Math.abs(c-m)<Math.abs(p-m)?c:p);}}
+try{if(domState===0){domBH.visible=domBH2.visible=domBall.visible=domBallOut.visible=domSky.visible=domFloor.visible=domRim.visible=domRim2.visible=domMotes.visible=domFlow.visible=false;domLightA.intensity=0;domLightB.intensity=0;}if(teState!==2&&teVoid)teVoid.visible=false;if(typeof clashBall!=='undefined'&&clashBall&&!clashFx)clashBall.visible=false;}catch(e){}
+try{const _dh=$('dbgHud');if(_dh){if(S.dbgHud!==0){const _nw=performance.now();if(_nw-(window.__dhT||0)>250){window.__dhT=_nw;_dh.style.display='block';_dh.textContent='dom'+domState+' te'+teState+' BH'+(domBH.visible?1:0)+' 球'+(domBall.visible?1:0)+' 外'+(domBallOut.visible?1:0)+' 域天'+(domSky.visible?1:0)+' 虚空'+(teVoid&&teVoid.visible?1:0)+' 盾'+(sdMesh.visible?1:0)+' 后期'+Q;}}else _dh.style.display='none';}}catch(e){}
 if(bhRays){const _bon=domState!==0&&domBH.visible&&teState!==2;bhK+=((_bon?1:0)-bhK)*Math.min(1,dt*3.2);bhRays.enabled=!!Q&&S.q>=3&&bhK>0.01;
 if(bhRays.enabled){cam.getWorldDirection(fvv);sv2.copy(domBH.position).sub(cam.position);const _bd=fvv.dot(sv2);sv2.copy(domBH.position).project(cam);bhRays.uniforms.sp.value.set(sv2.x*.5+.5,sv2.y*.5+.5);
 const _eg=Math.min(sv2.x*.5+.5,1-(sv2.x*.5+.5),sv2.y*.5+.5,1-(sv2.y*.5+.5));
