@@ -1,5 +1,5 @@
 {
- "code": 159,
- "name": "v6.94",
- "notes": "sprint carry corrected per user feedback: the gun is now RAISED UP Warzone-style (muzzle pointing steeply up, weapon lifted high on the right side, almost no sideways tilt or roll) instead of the diagonal across-the-body carry in v6.93; domain follow + smooth spread and the leg stride fix from v6.93 are unchanged"
+ "code": 160,
+ "name": "v6.95",
+ "notes": "sprint: left hand now pumps like a running arm while sprinting - it swings fore-aft on the gait phase with an arc of about 10cm at the hand, on par with the gun's own swing, and fades out when you stop, aim or reload; the raised Warzone-style carry from v6.94, domain follow and leg stride fix are unchanged"
 }
