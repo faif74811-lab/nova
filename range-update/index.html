@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.122</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.123</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -914,19 +914,19 @@ if(CW.id===0){rifleP({uf:-.17,hgz:-.34,hgl:.32,hgr:.031,bl:.22,blz:-.56,gz:-.515
 else if(CW.id===1){rifleP({uf:-.14,hgz:-.23,hgl:.16,hgr:.027,bl:.14,blz:-.29,rl:.34,rz:-.07,te:-.2,mag:'straight',stock:'fold'});zEnd=-.35;zs=-.05;zr=.06;zf=-.335;lhz=-.23;lhr=.027;lhy=-.042;hz=-.23;hr=.027;mbot=-.27;mz0=-.048;}
 else if(CW.id===2){rifleP({uf:-.18,hgz:-.4,hgl:.42,hgr:.029,bl:.36,blz:-.62,gz:-.78,rl:.5,rz:-.14,te:-.36,mag:'box',stock:'long'});zEnd=-.8;zs=-.1;zf=-.78;lhz=-.4;lhr=.029;lhy=-.044;hz=-.4;hr=.029;mbot=-.172;mz0=-.048;}
 else if(CW.id===3){shotgunP();rt=.075;zEnd=-.76;r=.0145;zs=-.03;zr=.03;zf=-.74;lhz=-.36;lhy=-.058;hz=-.36;hr=.03;mbot=-.082;mz0=-.047;}
-else if(CW.id===4){pistolP();rt=.03;zEnd=-.21;r=.008;zs=-.03;zr=.06;zf=-.13;bz=0;two=false;}
+else if(CW.id===4){rt=.03;zEnd=-.21;r=.008;zs=-.03;zr=.06;zf=-.13;bz=0;two=false;}
 else if(CW.id===5){rifleP({uf:-.2,hgz:-.42,hgl:.4,hgr:.031,bl:.4,blz:-.7,gz:-.85,rl:.55,rz:-.15,te:-.42,mag:'drum',stock:'full'});zEnd=-.9;zs=-.1;zr=.07;zf=-.85;lhz=-.42;hz=-.42;mbot=-.215;mz0=-.05;}
 else if(CW.id===6){rifleP({uf:-.16,hgz:-.36,hgl:.36,hgr:.027,bl:.45,blz:-.72,rl:.4,rz:-.1,te:-.3,mag:'box',stock:'long'});A_('bolt',mS,new T.CylinderGeometry(.005,.005,.05,8).rotateZ(Math.PI/2),.04,.052,0);A_('bolt',mS,new T.SphereGeometry(.011,10,8),.07,.052,0);zEnd=-.95;zs=-.1;zf=-.9;lhz=-.36;lhr=.027;lhy=-.044;hz=-.36;hr=.027;mbot=-.172;mz0=-.048;}
 else if(CW.id===7){rifleP({uf:-.18,hgz:-.33,hgl:.3,hgr:.031,bl:.2,blz:-.55,gz:-.5,rl:.46,rz:-.12,te:-.3,mag:'ak',stock:'wood',hm:mW});A_('main',mB,cyg(.012,.28,10),0,.03,-.33);zEnd=-.65;zs=-.09;zr=.06;zf=-.5;mbot=-.23;mz0=-.13;}
 else if(CW.id===8){revolverP();rt=.036;zEnd=-.25;r=.01;zs=-.02;zr=.065;zf=-.24;bz=0;two=false;}
 else if(CW.knife){knifeP(CW.knife);two=false;bz=CW.knife==='fan'?0.045:(CW.knife==='kara'?0.095:0.055);}
 else{pistolP();A_('main',mP,bxg(.034,.1,.06),0,-.19,.088);A_('main',mB,cyg(.006,.2,8),.02,.02,.2);rt=.03;zEnd=-.17;r=.008;zs=-.03;zr=.06;zf=-.13;bz=0;two=false;}
-CS.sy=CW.knife?0.035:((CW.id===4&&CS.sight==='iron')?pistolSight():sightP(CS.sight,rt,zs,zr,zf));const end=muzzleP(CS.mz,zEnd,r);muz.position.z=end;flash.position.z=end-.115;attP(hz,hr,mbot,mz0,two);
-if(CW.knife){knifeHand(CW.knife);}else{const c=Math.cos(-.27),sn=Math.sin(-.27);const m23=CW.id===4;handYaw=m23?0.41:0.332;mkHand('rh',1,[new T3(0,c,sn),new T3(1,0,0),new T3(0,sn,-c)],new T3(.03,-.075,m23?.13:.135),m23?[[-.05,.32,.85],[0,1.2,1.1],[-.02,1.12,.96],[-.05,1.1,.9]]:[[.253,.021,.476],[.12,1.38,1.28],[.16,1.48,1.32],[.22,1.58,1.38]],new T3(.35,-.45,.82),.5,m23?[[.0254,-.01,-.0019],[.0377,-.036,.0124],[.0488,-.057,.0301],[.0577,-.06,.0546]]:null);handYaw=0;
-if(two)mkHand('lh',-1,[new T3(0,0,1),new T3(0,-1,0),new T3(1,0,0)],new T3(-2*lhr,lhy,lhz),[[.2,.9,.9],[.2,1.25,1.2],[.2,1.3,1.2],[.2,1.3,1.25]],new T3(-.45,-.35,.82),.5);else mkHand('lh',-1,[new T3(0.974,-0.148,-0.022),new T3(-0.15,-0.97,-0.1),new T3(0,0.149,-0.989)],new T3(-0.008,-0.148,0.13),[[.2,.9,.9],[.2,1.25,1.2],[.2,1.3,1.2],[.2,1.3,1.25]],new T3(-.45,-.35,.82),.5);}
+CS.sy=CW.knife?0.035:(CW.id===4?0.052:sightP(CS.sight,rt,zs,zr,zf));const end=muzzleP(CS.mz,zEnd,r);muz.position.z=end;flash.position.z=end-.115;if(CW.id!==4)attP(hz,hr,mbot,mz0,two);
+if(CW.knife){knifeHand(CW.knife);}else{const m23=CW.id===4;const c=Math.cos(m23?-0.20:-0.27),sn=Math.sin(m23?-0.20:-0.27);handYaw=m23?0.41:0.332;mkHand('rh',1,[new T3(0,c,sn),new T3(1,0,0),new T3(0,sn,-c)],new T3(.03,m23?-.025:-.075,m23?.02:.135),m23?[[-.05,.32,.85],[0,1.2,1.1],[-.02,1.12,.96],[-.05,1.1,.9]]:[[.253,.021,.476],[.12,1.38,1.28],[.16,1.48,1.32],[.22,1.58,1.38]],new T3(.35,-.45,.82),.5,m23?[[.0254,-.01,-.0019],[.0377,-.036,.0124],[.0488,-.057,.0301],[.0577,-.06,.0546]]:null);handYaw=0;
+if(two)mkHand('lh',-1,[new T3(0,0,1),new T3(0,-1,0),new T3(1,0,0)],new T3(-2*lhr,lhy,lhz),[[.2,.9,.9],[.2,1.25,1.2],[.2,1.3,1.2],[.2,1.3,1.25]],new T3(-.45,-.35,.82),.5);else mkHand('lh',-1,[new T3(0.974,-0.148,-0.022),new T3(-0.15,-0.97,-0.1),new T3(0,0.149,-0.989)],new T3(-0.008,CW.id===4?-0.098:-0.148,CW.id===4?0.02:0.13),[[.2,.9,.9],[.2,1.25,1.2],[.2,1.3,1.2],[.2,1.3,1.25]],new T3(-.45,-.35,.82),.5);}
 lhG.visible=two;lhTwo=two;bakeG(gun,GI.main);bakeG(magG,GI.mag);bakeG(boltG,GI.bolt);bakeG(rhG,GI.rh);bakeG(lhG,GI.lh);bakeG(brlG,GI.brl);boltG.position.z=bz;brlG.position.z=bz;CW.bz=bz;
 if(trgMesh){gun.remove(trgMesh);trgMesh.geometry.dispose();trgMesh=null;}
-if(CW.id===4){const tg=new T.Mesh(ext([[.004,-.036],[.011,-.036],[.004,-.06],[-.001,-.06]],.005),mS);tg.geometry.translate(0,0.036,-0.002);tg.position.set(0,-0.036,0.002);gun.add(tg);trgMesh=tg;}charCupL=!two&&!CW.knife;applyHeilun();try{renderer.compile(scene,cam);}catch(e){}}
+charCupL=!two&&!CW.knife;applyHeilun();try{renderer.compile(scene,cam);}catch(e){}}
 
 const skinTex=mkTex((x)=>{x.fillStyle='#c48a72';x.fillRect(0,0,256,256);for(let i=0;i<110;i++){const px=Math.random()*256,py=Math.random()*256,r=8+Math.random()*28,g=x.createRadialGradient(px,py,0,px,py,r);const lt=Math.random()<0.5;g.addColorStop(0,lt?'rgba(226,164,128,0.07)':'rgba(150,96,70,0.07)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,7);x.fill();}for(let i=0;i<17000;i++){const g=140+Math.random()*70|0;x.fillStyle='rgba('+(g+40)+','+(g-18)+','+(g-52)+','+(0.03+Math.random()*0.05)+')';x.fillRect(Math.random()*256,Math.random()*256,0.4,0.4);}for(let i=0;i<200;i++){x.strokeStyle='rgba(120,70,50,'+(0.02+Math.random()*0.04)+')';x.lineWidth=0.2+Math.random()*0.25;x.beginPath();const px=Math.random()*256,py=Math.random()*256;x.moveTo(px,py);x.lineTo(px+(Math.random()-0.5)*9,py+(Math.random()-0.5)*9);x.stroke();}},1,true,1024);
 const skinH=PBR({map:skinTex,normalMap:nmS(skinTex,0.8),roughness:0.5,metalness:0});skinH.envMapIntensity=0.85;skinH.normalScale=new T.Vector2(0.5,0.5);
@@ -1551,9 +1551,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = buildHeilu
 })(typeof window !== 'undefined' ? window : globalThis);
 
 const muz=new T.Object3D();muz.position.set(0,0,-.705);gun.add(muz);
-const heilun=buildHeilunGun(T,{metalness:0.8});heilun.position.set(0,-0.025,0.0477);heilun.visible=false;gun.add(heilun);
+const heilun=buildHeilunGun(T,{metalness:0.8});heilun.position.set(0,0.025,-0.062);heilun.visible=false;gun.add(heilun);
 function heilunOn(){return CW.id===4&&!CW.knife}
-function applyHeilun(){const on=heilunOn();heilun.visible=on;if(on){magG.visible=false;boltG.visible=false;brlG.visible=false;if(trgMesh)trgMesh.visible=false;muz.position.set(0,-0.0205,-0.1423);}else{magG.visible=true;boltG.visible=true;brlG.visible=true;if(trgMesh)trgMesh.visible=true;}}
+function applyHeilun(){const on=heilunOn();heilun.visible=on;if(on){magG.visible=false;boltG.visible=false;brlG.visible=false;if(trgMesh)trgMesh.visible=false;muz.position.set(0,0.0295,-0.252);}else{magG.visible=true;boltG.visible=true;brlG.visible=true;if(trgMesh)trgMesh.visible=true;}}
 const flash=new T.Mesh(new T.ConeGeometry(.06,.24,10,1,true),new T.MeshBasicMaterial({color:new T.Color(6,4,1.6),transparent:true,blending:T.AdditiveBlending,depthWrite:false,fog:false,side:T.DoubleSide}));
 flash.rotation.x=-Math.PI/2;flash.position.set(0,0,-.82);flash.visible=false;gun.add(flash);
 // ---------- 冷兵器：三把刀（按参考图拆解建模）+ 3 段连招 / 2 种切刀动画 ----------
@@ -1706,7 +1706,7 @@ else{const w=Math.min(1,t/0.5);P.spin=2*PI*(1-Math.pow(1-w,3));if(t>0.4){const q
 }
 }
 let spinT=-1,spinKind=0,spinHandOn=false;
-const SPINP=new T.Vector3(0.012,-0.045,0.005);
+const SPINP=new T.Vector3(0.012,-0.015,-0.094);
 const _sq=new T.Quaternion(),_se=new T.Euler(),_sd=new T.Vector3(),_sr=new T.Vector3();
 const _s01=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
 let trgMesh=null,trgPull=0,trgKick=0,tHand=0;const _qPull=new T.Quaternion(),_te=new T.Euler();
@@ -1716,11 +1716,11 @@ const gx=G===gun?0:G.position.x,gy=G===gun?0:G.position.y,gz=G===gun?0:G.positio
 _sd.set(SPINP.x-gx,SPINP.y-gy+dip,SPINP.z-gz);_sr.copy(_sd).applyQuaternion(Q);
 for(const c of G.children){if(!c.userData.baked)continue;c.quaternion.copy(Q);c.position.set(_sd.x-_sr.x,_sd.y-_sr.y,_sd.z-_sr.z);}
 }
-if(trgMesh){_sd.set(-SPINP.x,-0.036-SPINP.y-dip,0.002-SPINP.z).applyQuaternion(Q);trgMesh.position.set(SPINP.x+_sd.x,SPINP.y+dip+_sd.y,SPINP.z+_sd.z);trgMesh.quaternion.copy(Q).multiply(_qPull);}
+if(heilun.visible){_sd.set(-SPINP.x,0.025-SPINP.y-dip,-0.062-SPINP.z);_sr.copy(_sd).applyQuaternion(Q);heilun.quaternion.copy(Q);heilun.position.set(SPINP.x+_sr.x,SPINP.y+dip+_sr.y,SPINP.z+_sr.z);}if(trgMesh){_sd.set(-SPINP.x,-0.036-SPINP.y-dip,0.002-SPINP.z).applyQuaternion(Q);trgMesh.position.set(SPINP.x+_sd.x,SPINP.y+dip+_sd.y,SPINP.z+_sd.z);trgMesh.quaternion.copy(Q).multiply(_qPull);}
 }
 function spinReset(){
 for(const G of [gun,boltG,brlG,magG])for(const c of G.children){if(!c.userData.baked)continue;c.quaternion.identity();c.position.set(0,0,0);}
-rhG.position.set(0,0,0);rhG.rotation.set(0,0,0);
+rhG.position.set(0,0,0);rhG.rotation.set(0,0,0);if(heilun){heilun.quaternion.identity();heilun.position.set(0,0.025,-0.062);}
 if(trgMesh){trgMesh.position.set(0,-0.036,0.002);trgMesh.quaternion.copy(_qPull);}
 }
 function stepTrigger(dt){
