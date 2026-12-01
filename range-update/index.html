@@ -166,7 +166,7 @@ body.touch #bheal{display:flex}
 <label>陀螺仪灵敏度<input type="range" id="sg1" min="0.2" max="4" step="0.1"><b id="sg1v"></b></label>
 <label>陀螺仪左右反转<select id="sgx"><option value="0">否</option><option value="1">是</option></select></label>
 <label>上下反转<select id="si"><option value="0">否</option><option value="1">是</option></select></label>
-<label>探头方式<select id="lnmd"><option value="0">常按（按住探头）</option><option value="1">点击切换（点一下保持）</option></select></label>
+<label>探头方式<select id="lnmd"><option value="0">常按（按住探头）</option><option value="1">点击切换（点一下保持）</option></select></label><label>双枪<select id="sdw"><option value="0">关</option><option value="1">开（左手镜像一把枪）</option></select></label>
 </div>
 <div class="sgroup"><div class="sgT">画面特效（超高 / 极致档生效）</div>
 <label>环境光遮蔽 AO<select id="fxao"><option value="1">开</option><option value="0">关</option></select></label>
@@ -277,7 +277,7 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(75,1,0.025,2500);scene.add(cam);
 scene.fog=new T.FogExp2(0xbcd4ea,0.006);
 const LV=[{n:'低',pr:1,sh:1024,post:0,vig:0,bl:0},{n:'标准',pr:1.25,sh:1024,post:0,vig:0,bl:0},{n:'高',pr:1.35,sh:2048,post:0,vig:0,bl:0},{n:'超高',pr:2.0,sh:2048,post:1,vig:0,bl:0.25},{n:'极致',pr:2.6,sh:3072,post:1,vig:0.45,bl:0.35}];
-const S={q:2,res:100,fov:75,shadow:1,look:1,gyro:0,gs:1,inv:0,gx:0,tf:-1,leanTog:0};
+const S={q:2,res:100,fov:75,shadow:1,look:1,gyro:0,gs:1,inv:0,gx:0,tf:-1,leanTog:0,dual:0};
 try{Object.assign(S,JSON.parse(localStorage.getItem('fps3d_set')||'{}'));}catch(e){}
 if(S.v!==3){S.v=3;S.tf=-1;S.q=2;S.res=100;}
 const BKD={fwd:'w',back:'s',left:'a',right:'d',jump:' ',run:'shift',reload:'r',slide:'c',ads:'v',prone:'z'},UD={bj:{x:.9,y:.8,s:76,o:.85},bs:{x:.9,y:.58,s:76,o:.85},bsl:{x:.22,y:.42,s:76,o:.85},br:{x:.79,y:.82,s:64,o:.85},bl:{x:.7,y:.82,s:64,o:.85},bp:{x:.61,y:.82,s:64,o:.85},ba:{x:.79,y:.58,s:64,o:.85},bdm:{x:.08,y:.36,s:84,o:.95},bepi:{x:.08,y:.485,s:84,o:.95},bte:{x:.08,y:.63,s:84,o:.95},bheal:{x:.08,y:.775,s:84,o:.95},bsd:{x:.08,y:.75,s:84,o:.95},bswap:{x:.925,y:.485,s:84,o:.95},blnL:{x:.60,y:.58,s:64,o:.85},blnR:{x:.695,y:.58,s:64,o:.85},jk:{x:.14,y:.74,s:120,o:.8},hpw:{x:.051,y:.894,s:208,o:1}};
@@ -692,7 +692,7 @@ const FB={x:START.x,y:0.8,z:START.z,vy:0};
 // ---------- 武器与手臂：挤出轮廓建模 + 烘焙合并（少量绘制调用）----------
 const T3=T.Vector3,M4=T.Matrix4,QQ=T.Quaternion,EU=T.Euler;
 const gun=new T.Group(),magG=new T.Group(),boltG=new T.Group(),rhG=new T.Group(),lhG=new T.Group(),brlG=new T.Group();
-let lhTwo=true;
+let lhTwo=true,gunL=null;const _lhV=new T.Vector3();function syncMirror(a,b){const ac=a.children,bc=b.children;for(let i=0;i<ac.length&&i<bc.length;i++){const x=ac[i],y=bc[i];y.position.copy(x.position);y.quaternion.copy(x.quaternion);y.scale.copy(x.scale);y.visible=x.visible;syncMirror(x,y);}}
 boltG.position.z=0.085;gun.add(magG,boltG,rhG,lhG,brlG);
 const texG=mkTex(g=>{g.fillStyle='#8c8c8c';g.fillRect(0,0,256,256);noise(g,2600,0,0,38,34,1);g.strokeStyle='rgba(255,255,255,.2)';for(let i=0;i<70;i++){g.lineWidth=.6;g.beginPath();const x=rnd()*256,y=rnd()*256;g.moveTo(x,y);g.lineTo(x+(rnd()-.5)*50,y+(rnd()-.5)*10);g.stroke();}},14);
 const gN=nm(texG,2.5),gNs=new T.Vector2(.9,.9);
@@ -3252,7 +3252,7 @@ on('ued','click',()=>{editUI=true;$('set').style.display='none';$('eb').style.di
 on('edone','click',()=>{editUI=false;$('eb').style.display='none';save();applyUI();applyHUD();});
 on('esm','click',()=>{const hu=HUDU[selUI];if(hu){S.hud[hu[0]]=Math.max(0.4,(S.hud[hu[0]]==null?1:S.hud[hu[0]])-0.06);save();applyHUD();syncU();return;}U[selUI].s=Math.max(selUI==='hpw'?120:40,U[selUI].s-6);save();applyUI();syncU();});
 on('epl','click',()=>{const hu=HUDU[selUI];if(hu){S.hud[hu[0]]=Math.min(1.8,(S.hud[hu[0]]==null?1:S.hud[hu[0]])+0.06);save();applyHUD();syncU();return;}U[selUI].s=Math.min(selUI==='hpw'?360:180,U[selUI].s+6);save();applyUI();syncU();});
-[['bj','bj'],['bs','bs'],['bsl','bsl'],['br','br'],['bl','bl'],['ba','ba'],['bdm','bdm'],['bepi','bepi'],['bte','bte'],['bheal','bheal'],['bsd','bsd'],['bswap','bswap'],['blnL','blnL'],['blnR','blnR'],['jb','jk']].forEach(a=>{const el=$(a[0]),key=a[1];
+[['bj','bj'],['bs','bs'],['bsl','bsl'],['br','br'],['bl','bl'],['bp','bp'],['ba','ba'],['bdm','bdm'],['bepi','bepi'],['bte','bte'],['bheal','bheal'],['bsd','bsd'],['bswap','bswap'],['blnL','blnL'],['blnR','blnR'],['jb','jk']].forEach(a=>{const el=$(a[0]),key=a[1];
 el.addEventListener('pointerdown',e=>{if(!editUI)return;e.preventDefault();e.stopPropagation();dragB=key;selUI=key;syncU();el.setPointerCapture(e.pointerId);});
 el.addEventListener('pointermove',e=>{if(dragB!==key)return;U[key].x=Math.min(.97,Math.max(.03,e.clientX/innerWidth));U[key].y=Math.min(.97,Math.max(.03,e.clientY/innerHeight));applyUI();});
 el.addEventListener('pointerup',()=>{if(dragB===key){dragB=null;save();}});});
@@ -3392,6 +3392,7 @@ on('hs','click',()=>{$('set').style.display='none';$('hp').style.display=$('hp')
 
 on('wth','change',()=>{tp=+$('wth').value;setTime(tp);});
 {const el=$('lnmd');if(el){el.value=S.leanTog?'1':'0';el.addEventListener('change',()=>{S.leanTog=+el.value;leanBtnL=leanBtnR=false;$('blnL').classList.remove('on');$('blnR').classList.remove('on');save();});}}
+{const el=$('sdw');if(el){el.value=S.dual?'1':'0';el.addEventListener('change',()=>{S.dual=+el.value;save();});}}
 
 // ---------- 自瞄（开火时平滑锁定准星最近的靶子，设置里可开关） ----------
 let AIM_ON=(S.ab==null?true:+S.ab!==0);
@@ -3786,7 +3787,7 @@ const adsGo=(reloadT<=0&&(adsHold||adsTog||keys[BK.ads]))?1:0;adsT+=(adsGo-adsT)
 {const bf=S.fov+(innerWidth<innerHeight?10:0),nf=bf/(1+(CS.zoom-1)*adsT);if(Math.abs(nf-lastFov)>0.01){cam.fov=nf;cam.updateProjectionMatrix();lastFov=nf;}}
 {const co=1-adsT;if(Math.abs(co-_lastCO)>0.002){_lastCO=co;}const scp=(CS.sight==='scope'||CS.sight==='scope8')?Math.pow(adsT,3):0;if(Math.abs(scp-_lastSO)>0.002){_lastSO=scp;$('scope').style.opacity=scp;}gun.visible=scp<0.6;}
 const bk2=0.23+0.14*Math.max(0,-pitch)/1.5-Math.max(0,pitch)*0.55;pRoot.position.set(ex+Math.sin(yaw)*bk2,ey-0.8-Math.max(0,pitch)*0.18-Math.max(0,eyeLow-0.5)*0.95,ez+Math.cos(yaw)*bk2);pRoot.rotation.y=yaw+Math.PI;
-const sl=slideT>0,kk=Math.min(1,dt*14);tilt+=((sl?-0.85:stance===2?-1.42:stance===1?0.18:(hs>6.5&&grounded?0.22:0))-tilt)*Math.min(1,dt*10);pHip.rotation.x=tilt;pHip.position.y+=((sl?0.42:0.93)-pHip.position.y)*Math.min(1,dt*12);
+const sl=slideT>0,kk=Math.min(1,dt*14);tilt+=((sl?-0.85:stance===2?1.42:stance===1?0.18:(hs>6.5&&grounded?0.22:0))-tilt)*Math.min(1,dt*10);pHip.rotation.x=tilt;pHip.position.y+=((sl?0.42:0.93)-pHip.position.y)*Math.min(1,dt*12);
 const amp2=grounded?Math.min(1,hs/5)*(hs>6.5?1:0.7):0.2,sw2=Math.sin(phase)*amp2,ud=pBody.userData;
 ud.legL.rotation.x+=((sl?-0.75:(grounded?sw2:-0.55))-ud.legL.rotation.x)*kk;ud.legR.rotation.x+=((sl?-0.5:(grounded?-sw2:0.35))-ud.legR.rotation.x)*kk;
 ud.kneeL.rotation.x+=((sl?0.25:(grounded?Math.max(0,-sw2)*1.2:0.8))-ud.kneeL.rotation.x)*kk;ud.kneeR.rotation.x+=((sl?0.45:(grounded?Math.max(0,sw2)*1.2:0.3))-ud.kneeR.rotation.x)*kk;
@@ -3799,7 +3800,9 @@ sprT+=(((hs>6.5&&grounded&&adsT<0.1&&slideT<=0&&reloadT<=0)?1:0)-sprT)*Math.min(
 const vsc=S.vs*CW.vs*1.15;gun.scale.setScalar(vsc);{let dyv=yaw-prevYaw;if(dyv>3)dyv-=6.283;else if(dyv<-3)dyv+=6.283;const dpv=pitch-prevPitch;prevYaw=yaw;prevPitch=pitch;swayX+=((-dyv*1.4)-swayX)*Math.min(1,dt*10);swayY+=((-dpv*1.1)-swayY)*Math.min(1,dt*10);swayX=Math.max(-0.05,Math.min(0.05,swayX));swayY=Math.max(-0.04,Math.min(0.04,swayY));}gunSlideZ+=((slideT>0?0.3:0)-gunSlideZ)*Math.min(1,dt*9);const swF=1-adsT*0.75;gun.position.set((0.19+S.vx)*(1-adsT)-0.03*sprT+swayX*swF,(-0.2+S.vy)*(1-adsT)-CS.sy*vsc*adsT+bob*0.5*(1-adsT)-rl*0.2+0.07*sprT+swayY*swF,-0.36+S.vz+0.04*sprT+kick*0.06*(1-0.5*adsT));
 gun.rotation.set(kick*0.4*(1-0.6*adsT)+rl*0.6+1.02*sprT+swayY*1.6*swF,0.22*sprT+swayX*1.8*swF,-rl*0.5+gunSlideZ+0.08*sprT+swayX*0.9*swF);if(sprT>0.01){const _gk=1-Math.exp(-10*dt);_gsxS+=(Math.sin(phase)-_gsxS)*_gk;_gsyS+=(Math.sin(phase*2)-_gsyS)*_gk;const _swp=_gsxS;gun.position.x+=_swp*0.016*sprT;gun.position.y-=Math.abs(_swp)*0.016*sprT;gun.rotation.z+=_swp*0.035*sprT;gun.rotation.x+=_gsyS*0.022*sprT;gun.rotation.y+=_swp*0.012*sprT;}gun.rotation.z+=leanCur*0.06*(1-adsT);gun.position.x-=leanCur*0.025*(1-adsT);stepKnife(dt);stepSpin(dt);stepHands(dt);stepTrigger(dt);
 const mo=rp<0.25?-rp/0.25*0.2:rp<0.5?-0.2:rp<0.7?-0.2+(rp-0.5)/0.2*0.2:0;magG.position.y=reloadT>0?mo:0;magG.visible=!(reloadT>0&&rp>0.3&&rp<0.45);
-const lw=reloadT>0?Math.sin(Math.min(1,rp/0.7)*Math.PI):0;const _lsw=Math.sin(phase)*sprT*(1-lw);lhG.position.set(-_lsw*0.01,-0.09*lw+_lsw*0.088-0.04*sprT*(1-lw),0.1*lw+_lsw*0.019+0.08*sprT*(1-lw));lhG.rotation.x=0;lhG.visible=lhTwo||sprT>0.3;if(!lhTwo&&sprT>0.3){lhG.position.y-=0.05*sprT;lhG.position.x-=0.06*sprT;}let cycOff=0;const cy2=CYC[WI];if(cy2){if(lockBack)cycOff=cy2.tr;else if(cycT>0){const ph=1-cycT/cy2.dur;cycOff=cy2.tr*(ph<.35?ph/.35:ph<.55?1:1-(ph-.55)/.45);}}boltG.position.z=CW.bz+kick*0.03+cycOff;brlG.position.z=CW.bz+cycOff*.32;brlG.position.y=CW.knife?brlG.position.y:(cy2?-.005*(cycOff/cy2.tr):0);
+const lw=reloadT>0?Math.sin(Math.min(1,rp/0.7)*Math.PI):0;const _lsw=Math.sin(phase)*sprT*(1-lw);lhG.position.set(-_lsw*0.01,-0.09*lw+_lsw*0.088-0.04*sprT*(1-lw),0.1*lw+_lsw*0.019+0.08*sprT*(1-lw));lhG.rotation.x=0;lhG.visible=lhTwo||sprT>0.3;
+if(sprT>0.3&&!S.dual){const _w=Math.min(1,(sprT-0.3)/0.6),_ph=Math.sin(phase);cam.updateMatrixWorld();gun.updateWorldMatrix(true,false);_lhV.set(-0.25+_ph*0.012,-0.30+_ph*0.028,-0.45+_ph*0.075);cam.localToWorld(_lhV);gun.worldToLocal(_lhV);lhG.position.lerp(_lhV,_w);lhG.rotation.x=-0.7*sprT*_w;}
+if(S.dual){if(!gunL||gunL.userData.wi!==WI){if(gunL){gunL.traverse(o=>{if(o.isMesh&&o.material&&o.material.dispose)o.material.dispose();});cam.remove(gunL);gunL=null;}gunL=gun.clone(true);gunL.userData.wi=WI;gunL.traverse(o=>{if(o.isMesh){o.material=o.material.clone();if(o.material.side!==undefined)o.material.side=2;o.castShadow=false;}});cam.add(gunL);}gunL.position.set(-gun.position.x,gun.position.y,gun.position.z);gunL.rotation.set(gun.rotation.x,-gun.rotation.y,-gun.rotation.z);gunL.scale.set(-gun.scale.x,gun.scale.y,gun.scale.z);gunL.visible=gun.visible&&adsT<0.5;syncMirror(gun,gunL);}else if(gunL)gunL.visible=false;let cycOff=0;const cy2=CYC[WI];if(cy2){if(lockBack)cycOff=cy2.tr;else if(cycT>0){const ph=1-cycT/cy2.dur;cycOff=cy2.tr*(ph<.35?ph/.35:ph<.55?1:1-(ph-.55)/.45);}}boltG.position.z=CW.bz+kick*0.03+cycOff;brlG.position.z=CW.bz+cycOff*.32;brlG.position.y=CW.knife?brlG.position.y:(cy2?-.005*(cycOff/cy2.tr):0);
 flash.visible=flashT>0;flashL.intensity=flashT>0?3:0;if(flashT>0)flash.scale.setScalar(0.7+rnd()*0.8);
 updAtt();stepBullets(dt);stepP(dt);stepT(dt);stepFX(dt);stepPendant(dt*domFrz(cam.position.x,cam.position.z));stepDomain(dt);stepChar(dt,hs,grounded,slideT);stepSkills(dt);stepBots(dt);stepHP(dt);stepKillUI(dt);for(const f of STAT)f.rotation.y+=dt*0.5;
 sun.position.set(ex+sunVec.x*90,ey+sunVec.y*90,ez+sunVec.z*90);sun.target.position.set(ex,0,ez);
