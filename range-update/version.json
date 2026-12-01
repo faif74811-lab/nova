@@ -1,5 +1,5 @@
 {
- "code": 155,
- "name": "v6.90",
- "notes": "realistic meltdown blood-veins: vessels now grow inward from the screen edges with continuous taper, organic branching and per-segment colour/alpha variation, dense at the periphery and clearing before the centre (no more uniform crack web or centre squiggles); includes v6.89 slide-ADS and v6.88 motion blending"
+ "code": 156,
+ "name": "v6.91",
+ "notes": "sprint gun swing (gait-synced sway/bob/roll scaled by sprint factor) for speed feel; left/right lean (peek) buttons - hold to lean, camera rolls and shifts, gun counter-tilts; buttons are fully adjustable in the layout editor and sit left of the aim/fire cluster by default"
 }

@@ -101,14 +101,14 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.90</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.91</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
 <div id="wbar"><div class="wslot" id="slotG"><small class="wtag">枪</small><span id="wgn"></span></div><div class="wslot" id="slotK"><small class="wtag">刀</small><span id="wkn"></span></div></div>
 <div id="scope"></div>
 <div id="jb"><div id="jk"></div></div>
-<div class="btn" id="bs">射</div><div class="btn" id="br">装弹</div><div class="btn" id="bl">滑</div><div class="btn" id="ba">瞄</div><div class="btn" id="bj">跳</div><div class="btn" id="bdm">领域</div>
+<div class="btn" id="bs">射</div><div class="btn" id="br">装弹</div><div class="btn" id="bl">滑</div><div class="btn" id="ba">瞄</div><div class="btn" id="blnL">左探</div><div class="btn" id="blnR">右探</div><div class="btn" id="bj">跳</div><div class="btn" id="bdm">领域</div>
 <div class="btn" id="bepi">墓志铭</div> <div id="epiLife">生</div> <div id="epiDie">死</div>
 <div class="btn" id="bte">时删</div> <div class="btn" id="bsd">简易</div> <div class="btn" id="bheal">治疗</div> <div class="btn" id="bswap">切换</div>
 <div id="epiV"></div>
@@ -238,7 +238,7 @@ body.touch #bheal{display:flex}
 <div class="row"><button class="b" id="kbr">恢复默认按键</button></div>
 </div>
 <div class="sgroup"><div class="sgT">触屏按键布局</div>
-<label>选择控件<select id="ubs"><option value="bj">跳跃键</option><option value="bs">射击键</option><option value="br">装弹键</option><option value="bl">滑铲键</option><option value="ba">瞄准键</option><option value="bdm">领域键</option><option value="bepi">墓志铭键</option><option value="bte">时删键</option><option value="bheal">治疗键</option><option value="bsd">简易领域键</option><option value="bswap">切换键</option><option value="jk">摇杆</option><option value="hpw">生命血条</option><option value="kfeed">淘汰推送</option><option value="sbar">顶部比分</option><option value="wbar">武器栏</option></select></label>
+<label>选择控件<select id="ubs"><option value="bj">跳跃键</option><option value="bs">射击键</option><option value="br">装弹键</option><option value="bl">滑铲键</option><option value="ba">瞄准键</option><option value="bdm">领域键</option><option value="bepi">墓志铭键</option><option value="bte">时删键</option><option value="bheal">治疗键</option><option value="bsd">简易领域键</option><option value="bswap">切换键</option><option value="blnL">左探头键</option><option value="blnR">右探头键</option><option value="jk">摇杆</option><option value="hpw">生命血条</option><option value="kfeed">淘汰推送</option><option value="sbar">顶部比分</option><option value="wbar">武器栏</option></select></label>
 <label>大小<input type="range" id="usz" min="40" max="180" step="2"><b id="uszv"></b></label>
 <label>透明度<input type="range" id="uop" min="0.2" max="1" step="0.05"><b id="uopv"></b></label>
 <label>摇杆模式<select id="ujm"><option value="0">浮动（触到哪就在哪）</option><option value="1">固定位置</option></select></label>
@@ -279,7 +279,7 @@ const LV=[{n:'低',pr:1,sh:1024,post:0,vig:0,bl:0},{n:'标准',pr:1.25,sh:1024,p
 const S={q:2,res:100,fov:75,shadow:1,look:1,gyro:0,gs:1,inv:0,gx:0,tf:-1};
 try{Object.assign(S,JSON.parse(localStorage.getItem('fps3d_set')||'{}'));}catch(e){}
 if(S.v!==3){S.v=3;S.tf=-1;S.q=2;S.res=100;}
-const BKD={fwd:'w',back:'s',left:'a',right:'d',jump:' ',run:'shift',reload:'r',slide:'c',ads:'v'},UD={bj:{x:.9,y:.8,s:76,o:.85},bs:{x:.9,y:.58,s:76,o:.85},br:{x:.79,y:.82,s:64,o:.85},bl:{x:.7,y:.82,s:64,o:.85},ba:{x:.79,y:.58,s:64,o:.85},bdm:{x:.08,y:.36,s:84,o:.95},bepi:{x:.08,y:.485,s:84,o:.95},bte:{x:.08,y:.63,s:84,o:.95},bheal:{x:.08,y:.775,s:84,o:.95},bsd:{x:.08,y:.75,s:84,o:.95},bswap:{x:.925,y:.485,s:84,o:.95},jk:{x:.14,y:.74,s:120,o:.8},hpw:{x:.051,y:.894,s:208,o:1}};
+const BKD={fwd:'w',back:'s',left:'a',right:'d',jump:' ',run:'shift',reload:'r',slide:'c',ads:'v'},UD={bj:{x:.9,y:.8,s:76,o:.85},bs:{x:.9,y:.58,s:76,o:.85},br:{x:.79,y:.82,s:64,o:.85},bl:{x:.7,y:.82,s:64,o:.85},ba:{x:.79,y:.58,s:64,o:.85},bdm:{x:.08,y:.36,s:84,o:.95},bepi:{x:.08,y:.485,s:84,o:.95},bte:{x:.08,y:.63,s:84,o:.95},bheal:{x:.08,y:.775,s:84,o:.95},bsd:{x:.08,y:.75,s:84,o:.95},bswap:{x:.925,y:.485,s:84,o:.95},blnL:{x:.60,y:.58,s:64,o:.85},blnR:{x:.695,y:.58,s:64,o:.85},jk:{x:.14,y:.74,s:120,o:.8},hpw:{x:.051,y:.894,s:208,o:1}};
 S.bk=Object.assign({},BKD,S.bk||{});S.ui=Object.assign(JSON.parse(JSON.stringify(UD)),S.ui||{});if(S.jm===undefined)S.jm=0;
 const BK=S.bk,U=S.ui;
 const save=()=>{try{localStorage.setItem('fps3d_set',JSON.stringify(S));}catch(e){}};
@@ -1479,7 +1479,9 @@ function stepSkills(dt){
 $('bepi').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;if(gTime<meltUntil){meltPenalty();return;}toggleEpitaph();});
 $('epiLife').addEventListener('pointerdown',e=>{e.stopPropagation();epiPick(true);});
 $('epiDie').addEventListener('pointerdown',e=>{e.stopPropagation();epiPick(false);});
-$('bsd').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;castSimpleDomain();});
+$('bsd').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;castSimpleDomain();});[['blnL',1],['blnR',0]].forEach(a=>{const el=$(a[0]),isL=a[1]===1;const set=v=>{if(isL)leanBtnL=v;else leanBtnR=v;el.classList.toggle('on',v);};
+el.addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;set(true);});
+['pointerup','pointercancel','pointerleave'].forEach(t=>el.addEventListener(t,()=>set(false)));});
 $('bte').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;if(gTime<meltUntil){meltPenalty();return;}toggleTimeErase();});
 // ---------- 术士熔断 + 时间删除·纯黑虚空 ----------
 let meltUntil=0,meltOn=false,meltT=0,meltBlinkT=3,meltBlinkP=-1,meltGhostT=5,meltPulseT=7,meltShake=0,meltCamX=0,meltCamZ=0,meltBtnSec=-1,meltBW=false,meltBleed=false,meltTickT=0,meltBaseFilter='',meltFading=false,meltFadeK=0,meltFV0=0,meltFF0=0,meltFB0=0,meltFCX=0,meltFCZ=0;
@@ -3222,7 +3224,7 @@ const kname=k=>k===' '?'空格':k==='shift'?'Shift':k.indexOf('arrow')===0?({arr
 function renderKB(){$('kb').innerHTML='';KA.forEach(a=>{const l=document.createElement('label'),b=document.createElement('button');l.textContent=a[1];b.className='b';b.textContent=bindFor===a[0]?'按下新按键…':kname(BK[a[0]]);b.onclick=()=>{bindFor=a[0];renderKB();};l.appendChild(b);$('kb').appendChild(l);});}
 on('kbr','click',()=>{Object.assign(BK,BKD);bindFor=null;save();renderKB();});
 function moveJoy(e){const R2=U.jk.s*0.42,dx=e.clientX-joyC.x,dy=e.clientY-joyC.y,len=Math.hypot(dx,dy)||1,r=Math.min(len,R2);joy.x=dx/len*r/R2;joy.y=dy/len*r/R2;jk.style.transform='translate('+(dx/len*r)+'px,'+(dy/len*r)+'px)';}
-function applyUI(){const W=innerWidth,H=innerHeight;['bj','bs','br','bl','ba','bdm','bepi','bte','bheal','bsd','bswap'].forEach(id=>{const u=U[id],el=$(id);const _act=(id==='bj'||id==='bs'||id==='br'||id==='bl'||id==='ba');const _gs=_act?(S.hud.bts||1):(S.hud.sks||1),_go=_act?(S.hud.bto==null?1:S.hud.bto):(S.hud.sko==null?1:S.hud.sko);const _ss=u.s*_gs;
+function applyUI(){const W=innerWidth,H=innerHeight;['bj','bs','br','bl','ba','bdm','bepi','bte','bheal','bsd','bswap','blnL','blnR'].forEach(id=>{const u=U[id],el=$(id);const _act=(id==='bj'||id==='bs'||id==='br'||id==='bl'||id==='ba'||id==='blnL'||id==='blnR');const _gs=_act?(S.hud.bts||1):(S.hud.sks||1),_go=_act?(S.hud.bto==null?1:S.hud.bto):(S.hud.sko==null?1:S.hud.sko);const _ss=u.s*_gs;
 Object.assign(el.style,{left:(u.x*W-_ss/2)+'px',top:(u.y*H-_ss/2)+'px',right:'auto',bottom:'auto',width:_ss+'px',height:_ss+'px',opacity:Math.min(1,u.o*_go),fontSize:Math.max(11,_ss*0.23)+'px'});
 el.style.display=(touch||editUI)?'flex':'none';el.classList.toggle('sel',editUI);});
 const j=U.jk;const _js=j.s*(S.hud.bts||1);Object.assign(jb.style,{width:_js+'px',height:_js+'px',opacity:Math.min(1,j.o*(S.hud.bto==null?1:S.hud.bto)),left:(j.x*W-_js/2)+'px',top:(j.y*H-_js/2)+'px'});
@@ -3239,7 +3241,7 @@ on('ued','click',()=>{editUI=true;$('set').style.display='none';$('eb').style.di
 on('edone','click',()=>{editUI=false;$('eb').style.display='none';save();applyUI();applyHUD();});
 on('esm','click',()=>{const hu=HUDU[selUI];if(hu){S.hud[hu[0]]=Math.max(0.4,(S.hud[hu[0]]==null?1:S.hud[hu[0]])-0.06);save();applyHUD();syncU();return;}U[selUI].s=Math.max(selUI==='hpw'?120:40,U[selUI].s-6);save();applyUI();syncU();});
 on('epl','click',()=>{const hu=HUDU[selUI];if(hu){S.hud[hu[0]]=Math.min(1.8,(S.hud[hu[0]]==null?1:S.hud[hu[0]])+0.06);save();applyHUD();syncU();return;}U[selUI].s=Math.min(selUI==='hpw'?360:180,U[selUI].s+6);save();applyUI();syncU();});
-[['bj','bj'],['bs','bs'],['br','br'],['bl','bl'],['ba','ba'],['bdm','bdm'],['bepi','bepi'],['bte','bte'],['bheal','bheal'],['bsd','bsd'],['bswap','bswap'],['jb','jk']].forEach(a=>{const el=$(a[0]),key=a[1];
+[['bj','bj'],['bs','bs'],['br','br'],['bl','bl'],['ba','ba'],['bdm','bdm'],['bepi','bepi'],['bte','bte'],['bheal','bheal'],['bsd','bsd'],['bswap','bswap'],['blnL','blnL'],['blnR','blnR'],['jb','jk']].forEach(a=>{const el=$(a[0]),key=a[1];
 el.addEventListener('pointerdown',e=>{if(!editUI)return;e.preventDefault();e.stopPropagation();dragB=key;selUI=key;syncU();el.setPointerCapture(e.pointerId);});
 el.addEventListener('pointermove',e=>{if(dragB!==key)return;U[key].x=Math.min(.97,Math.max(.03,e.clientX/innerWidth));U[key].y=Math.min(.97,Math.max(.03,e.clientY/innerHeight));applyUI();});
 el.addEventListener('pointerup',()=>{if(dragB===key){dragB=null;save();}});});
@@ -3727,6 +3729,8 @@ function hackAimbot(dt) {
 const _bd=new T.Vector3();let _rayG=null,_rayD=null,_rayB=null,_lastCO=-1,_lastSO=-1,_espR=0,_espTx='';
 // ---------- 主循环 ----------
 let acc=0,last=performance.now(),fN=0,fT=0,phase=0,hs=0,fc=0,fAcc=0,fCnt=0,hzEst=60,hzN=0,slideT=0,slideReq=false,sdx=0,sdz=0,slideSpd=9,adsT=0,adsHold=false,adsTog=false,swayX=0,swayY=0,prevYaw=0,prevPitch=0,gunSlideZ=0,eyeLow=0,tilt=0,lastFov=0,sprT=0,sRoll=0,jmx=0,jmz=0;const dts=[];
+let leanBtnL=false,leanBtnR=false,leanCur=0;
+function stepLean(dt){const tg=(typeof dead!=='undefined'&&dead)||voidPen?0:((leanBtnR?1:0)-(leanBtnL?1:0));leanCur+=(tg-leanCur)*Math.min(1,dt*(tg!==0?11:9));if(tg===0&&Math.abs(leanCur)<0.002)leanCur=0;}
 cam.rotation.order='YXZ';const _lv={x:0,y:0,z:0};
 try{renderer.compile(scene,cam);}catch(e){}
 let _pzF=0;
@@ -3765,7 +3769,7 @@ phase+=dt*hs*1.9;const bob=grounded?Math.sin(phase)*0.035*Math.min(1,hs/5)*(1-ey
 if(AC){const sn=Math.floor(phase/Math.PI);if(sn!==lastStep){lastStep=sn;if(grounded&&hs>0.25&&slideT<=0)sndStep(hs>6.5,hs);}
 if(grounded&&!wasG){sndLand(slideT>0);if(fallV<-9)dmgHP(Math.min(85,Math.round((-fallV-9)*6)),{how:'坠落'});fallV=0;}if(!grounded&&wasG)sndJump();wasG=grounded;const sl2=slideT>0;if(sl2&&!wasSl)sndSlide();wasSl=sl2;audListen(ex,ey+0.7,ez,yaw,pitch);}
 eyeLow+=((slideT>0?0.5:0)-eyeLow)*Math.min(1,dt*(slideT>0?12:5.5));sRoll+=((slideT>0?0.07:0)-sRoll)*Math.min(1,dt*(slideT>0?10:6));
-cam.position.set(ex,ey+0.7+bob-eyeLow,ez);cam.rotation.set(pitch+rk+meltCamX,yaw,sRoll+meltCamZ);hackAimbot(dt);stepAimAssist(dt);gUni.p.value.set(ex,ez);
+stepLean(dt);const _lx=Math.cos(yaw)*0.30*leanCur,_lz=-Math.sin(yaw)*0.30*leanCur;cam.position.set(ex+_lx,ey+0.7+bob-eyeLow-0.05*Math.abs(leanCur),ez+_lz);cam.rotation.set(pitch+rk+meltCamX,yaw,sRoll+meltCamZ-0.14*leanCur);hackAimbot(dt);stepAimAssist(dt);gUni.p.value.set(ex,ez);
 const adsGo=(reloadT<=0&&(adsHold||adsTog||keys[BK.ads]))?1:0;adsT+=(adsGo-adsT)*Math.min(1,dt*14);
 {const bf=S.fov+(innerWidth<innerHeight?10:0),nf=bf/(1+(CS.zoom-1)*adsT);if(Math.abs(nf-lastFov)>0.01){cam.fov=nf;cam.updateProjectionMatrix();lastFov=nf;}}
 {const co=1-adsT;if(Math.abs(co-_lastCO)>0.002){_lastCO=co;}const scp=(CS.sight==='scope'||CS.sight==='scope8')?Math.pow(adsT,3):0;if(Math.abs(scp-_lastSO)>0.002){_lastSO=scp;$('scope').style.opacity=scp;}gun.visible=scp<0.6;}
@@ -3781,7 +3785,7 @@ rk-=rk*Math.min(1,dt*7);kick=Math.max(0,kick-dt*9);if(cycT>0){const cy3=CYC[WI];
 const rp=reloadT>0?(CW.rl-reloadT)/CW.rl:0,rl=reloadT>0?Math.sin(rp*Math.PI):0;
 sprT+=(((hs>6.5&&grounded&&adsT<0.1&&slideT<=0&&reloadT<=0)?1:0)-sprT)*Math.min(1,dt*8);
 const vsc=S.vs*CW.vs*1.15;gun.scale.setScalar(vsc);{let dyv=yaw-prevYaw;if(dyv>3)dyv-=6.283;else if(dyv<-3)dyv+=6.283;const dpv=pitch-prevPitch;prevYaw=yaw;prevPitch=pitch;swayX+=((-dyv*1.4)-swayX)*Math.min(1,dt*10);swayY+=((-dpv*1.1)-swayY)*Math.min(1,dt*10);swayX=Math.max(-0.05,Math.min(0.05,swayX));swayY=Math.max(-0.04,Math.min(0.04,swayY));}gunSlideZ+=((slideT>0?0.3:0)-gunSlideZ)*Math.min(1,dt*9);const swF=1-adsT*0.75;gun.position.set((0.19+S.vx)*(1-adsT)-0.04*sprT+swayX*swF,(-0.2+S.vy)*(1-adsT)-CS.sy*vsc*adsT+bob*0.5*(1-adsT)-rl*0.2-0.06*sprT+swayY*swF,-0.36+S.vz+kick*0.06*(1-0.5*adsT));
-gun.rotation.set(kick*0.4*(1-0.6*adsT)+rl*0.6+0.25*sprT+swayY*1.6*swF,0.5*sprT+swayX*1.8*swF,-rl*0.5+gunSlideZ+swayX*0.9*swF);stepKnife(dt);stepSpin(dt);stepHands(dt);stepTrigger(dt);
+gun.rotation.set(kick*0.4*(1-0.6*adsT)+rl*0.6+0.25*sprT+swayY*1.6*swF,0.5*sprT+swayX*1.8*swF,-rl*0.5+gunSlideZ+swayX*0.9*swF);if(sprT>0.01){const _swp=Math.sin(phase);gun.position.x+=_swp*0.02*sprT;gun.position.y-=Math.abs(_swp)*0.012*sprT;gun.rotation.z+=_swp*0.05*sprT;gun.rotation.x+=Math.sin(phase*2)*0.018*sprT;}gun.rotation.z+=leanCur*0.06;gun.position.x-=leanCur*0.025;stepKnife(dt);stepSpin(dt);stepHands(dt);stepTrigger(dt);
 const mo=rp<0.25?-rp/0.25*0.2:rp<0.5?-0.2:rp<0.7?-0.2+(rp-0.5)/0.2*0.2:0;magG.position.y=reloadT>0?mo:0;magG.visible=!(reloadT>0&&rp>0.3&&rp<0.45);
 const lw=reloadT>0?Math.sin(Math.min(1,rp/0.7)*Math.PI):0;lhG.position.set(0,-0.09*lw,0.1*lw);let cycOff=0;const cy2=CYC[WI];if(cy2){if(lockBack)cycOff=cy2.tr;else if(cycT>0){const ph=1-cycT/cy2.dur;cycOff=cy2.tr*(ph<.35?ph/.35:ph<.55?1:1-(ph-.55)/.45);}}boltG.position.z=CW.bz+kick*0.03+cycOff;brlG.position.z=CW.bz+cycOff*.32;brlG.position.y=CW.knife?brlG.position.y:(cy2?-.005*(cycOff/cy2.tr):0);
 flash.visible=flashT>0;flashL.intensity=flashT>0?3:0;if(flashT>0)flash.scale.setScalar(0.7+rnd()*0.8);
