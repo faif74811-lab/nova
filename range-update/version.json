@@ -1,5 +1,5 @@
 {
- "code": 153,
- "name": "v6.88",
- "notes": "smoother character motion: idle/walk/run are now continuously blended by speed (no clip pops or phase resets), walk and run stay phase-synced while blended, air time slows the gait instead of pedalling, slide eases into its pose instead of freezing instantly; bots use the same blending"
+ "code": 154,
+ "name": "v6.89",
+ "notes": "ADS is now allowed while sliding (user reversed the v6.84 rule): slide start no longer cancels toggle-aim, the ADS gate no longer excludes sliding, aim-in uses the normal smooth rate"
 }
