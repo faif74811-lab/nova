@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.123</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.124</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -922,7 +922,7 @@ else if(CW.id===8){revolverP();rt=.036;zEnd=-.25;r=.01;zs=-.02;zr=.065;zf=-.24;b
 else if(CW.knife){knifeP(CW.knife);two=false;bz=CW.knife==='fan'?0.045:(CW.knife==='kara'?0.095:0.055);}
 else{pistolP();A_('main',mP,bxg(.034,.1,.06),0,-.19,.088);A_('main',mB,cyg(.006,.2,8),.02,.02,.2);rt=.03;zEnd=-.17;r=.008;zs=-.03;zr=.06;zf=-.13;bz=0;two=false;}
 CS.sy=CW.knife?0.035:(CW.id===4?0.052:sightP(CS.sight,rt,zs,zr,zf));const end=muzzleP(CS.mz,zEnd,r);muz.position.z=end;flash.position.z=end-.115;if(CW.id!==4)attP(hz,hr,mbot,mz0,two);
-if(CW.knife){knifeHand(CW.knife);}else{const m23=CW.id===4;const c=Math.cos(m23?-0.20:-0.27),sn=Math.sin(m23?-0.20:-0.27);handYaw=m23?0.41:0.332;mkHand('rh',1,[new T3(0,c,sn),new T3(1,0,0),new T3(0,sn,-c)],new T3(.03,m23?-.025:-.075,m23?.02:.135),m23?[[-.05,.32,.85],[0,1.2,1.1],[-.02,1.12,.96],[-.05,1.1,.9]]:[[.253,.021,.476],[.12,1.38,1.28],[.16,1.48,1.32],[.22,1.58,1.38]],new T3(.35,-.45,.82),.5,m23?[[.0254,-.01,-.0019],[.0377,-.036,.0124],[.0488,-.057,.0301],[.0577,-.06,.0546]]:null);handYaw=0;
+if(CW.knife){knifeHand(CW.knife);}else{const m23=CW.id===4;const c=Math.cos(m23?-0.20:-0.27),sn=Math.sin(m23?-0.20:-0.27);handYaw=m23?0.41:0.332;mkHand('rh',1,[new T3(0,c,sn),new T3(1,0,0),new T3(0,sn,-c)],new T3(.03,m23?-.029:-.075,m23?.022:.135),m23?[[-.05,.32,.85],[0,1.2,1.1],[-.02,1.12,.96],[-.05,1.1,.9]]:[[.253,.021,.476],[.12,1.38,1.28],[.16,1.48,1.32],[.22,1.58,1.38]],new T3(.35,-.45,.82),.5,m23?[[.0254,-.01,-.0019],[.0377,-.036,.0124],[.0488,-.057,.0301],[.0577,-.06,.0546]]:null);handYaw=0;
 if(two)mkHand('lh',-1,[new T3(0,0,1),new T3(0,-1,0),new T3(1,0,0)],new T3(-2*lhr,lhy,lhz),[[.2,.9,.9],[.2,1.25,1.2],[.2,1.3,1.2],[.2,1.3,1.25]],new T3(-.45,-.35,.82),.5);else mkHand('lh',-1,[new T3(0.974,-0.148,-0.022),new T3(-0.15,-0.97,-0.1),new T3(0,0.149,-0.989)],new T3(-0.008,CW.id===4?-0.098:-0.148,CW.id===4?0.02:0.13),[[.2,.9,.9],[.2,1.25,1.2],[.2,1.3,1.2],[.2,1.3,1.25]],new T3(-.45,-.35,.82),.5);}
 lhG.visible=two;lhTwo=two;bakeG(gun,GI.main);bakeG(magG,GI.mag);bakeG(boltG,GI.bolt);bakeG(rhG,GI.rh);bakeG(lhG,GI.lh);bakeG(brlG,GI.brl);boltG.position.z=bz;brlG.position.z=bz;CW.bz=bz;
 if(trgMesh){gun.remove(trgMesh);trgMesh.geometry.dispose();trgMesh=null;}
@@ -1743,8 +1743,8 @@ H.joints[f][j].rotation.x=v;
 }}}
 }
 function spinHand(on){
-if(on)handPose('rh',[new T3(0,0,1),new T3(1,0,0),new T3(0,1,0)],new T3(.012,-.142,-.0195),[[.06,.08,.06],[.25,1.15,1.1],[.3,1.25,1.15],[.35,1.2,1.1]],0.23,0);
-else{const c=Math.cos(-.27),sn=Math.sin(-.27);handPose('rh',[new T3(0,c,sn),new T3(1,0,0),new T3(0,sn,-c)],new T3(.03,-.075,.135),[[.253,.021,.476],[.12,1.38,1.28],[.16,1.48,1.32],[.22,1.58,1.38]],0.22,0.332);}
+if(on)handPose('rh',[new T3(0,0,1),new T3(1,0,0),new T3(0,1,0)],(CW.id===4&&!CW.knife)?new T3(.012,-.107,-.119):new T3(.012,-.142,-.0195),[[.06,.08,.06],[.25,1.15,1.1],[.3,1.25,1.15],[.35,1.2,1.1]],0.23,0);
+else{if(CW.id===4&&!CW.knife){const c=Math.cos(-0.20),sn=Math.sin(-0.20);handPose('rh',[new T3(0,c,sn),new T3(1,0,0),new T3(0,sn,-c)],new T3(.03,-.029,.022),[[-.05,.32,.85],[0,1.2,1.1],[-.02,1.12,.96],[-.05,1.1,.9]],0.22,0.41);}else{const c=Math.cos(-.27),sn=Math.sin(-.27);handPose('rh',[new T3(0,c,sn),new T3(1,0,0),new T3(0,sn,-c)],new T3(.03,-.075,.135),[[.253,.021,.476],[.12,1.38,1.28],[.16,1.48,1.32],[.22,1.58,1.38]],0.22,0.332);}}
 }
 function stepSpin(dt){
 if(spinT<0)return;
@@ -3932,7 +3932,7 @@ b.m.position.copy(b.p).addScaledVector(dir,-0.5);b.m.lookAt(b.p.x+dir.x,b.p.y+di
 function tryFire(){if(!world){if(!warned){warned=true;pop('物理引擎未加载，无法射击');}return false;}if(CW.knife)return meleeSwing();if(teState!==0)return false;if(reloadT>0||fireT>0)return false;if(ammo<=0){reload();return false;}
 if(heilunOn()&&!heilun.userData.fire())return false;ammo--;if(heilunOn()&&ammo<=0)heilun.userData.setSlideLock(true);fireT=CW.rate;fireBullet();if(!heilunOn())eject();startCyc();sndShot(CW.snd,wSup());sndCasing();kick=1;flashT=(wSup()||heilunOn())?0:0.05;rk+=CW.rec*S.rec;yaw+=(rnd()-.5)*0.004*S.rec;updHud();return true;}
 function reload(){if(CW.knife){if(!kAnim)startKnifeAnim('draw',Math.random()<0.5?0:1);return;}if(reloadT>0||ammo>=CW.mag)return;if(heilunOn()){const _m=CW.mag;if(heilun.userData.reload(()=>{AM[4]=_m;heilun.userData.setSlideLock(false);if(WI===4){ammo=_m;updHud();}}))reloadT=1.9;updHud();sndReload();return;}reloadT=CW.rl;updHud();sndReload();}
-function setWeapon(i){if(i===WI||!W[i])return;AM[WI]=ammo;WI=i;CW=effW(i);S.w=i;save();ammo=AM[i]!==undefined?AM[i]:CW.mag;reloadT=0;burstN=0;cycT=0;cycLock=false;lockBack=false;buildW();{const bz0=CW.bz;CW=effW(WI);CW.bz=bz0;if(AM[i]===undefined)ammo=CW.mag;}updHud();sndSwap();syncW();if(CW.knife)lastKnife=WI;else lastGun=WI;updWbar();if(CW.knife){kStage=0;kBuf=false;spinT=-1;startKnifeAnim('draw',Math.random()<0.5?0:1);}else{kAnim=null;spinT=(WI===4&&Math.random()<0.3)?0:-1;if(spinT===0)spinKind=Math.random()<0.5?0:1;spinHandOn=false;}}
+function setWeapon(i){if(i===WI||!W[i])return;AM[WI]=ammo;WI=i;CW=effW(i);S.w=i;save();ammo=AM[i]!==undefined?AM[i]:CW.mag;reloadT=0;burstN=0;cycT=0;cycLock=false;lockBack=false;if(spinHandOn){spinHandOn=false;spinHand(false);}spinReset();buildW();{const bz0=CW.bz;CW=effW(WI);CW.bz=bz0;if(AM[i]===undefined)ammo=CW.mag;}updHud();sndSwap();syncW();if(CW.knife)lastKnife=WI;else lastGun=WI;updWbar();if(CW.knife){kStage=0;kBuf=false;spinT=-1;startKnifeAnim('draw',Math.random()<0.5?0:1);}else{kAnim=null;spinT=(WI===4&&Math.random()<0.3)?0:-1;if(spinT===0)spinKind=Math.random()<0.5?0:1;spinHandOn=false;}}
 
 // ---------- 设置面板 / 全屏横屏 / 陀螺仪 ----------
 function syncUI(){$('sq').value=S.q;$('sr').value=S.res;$('srv').textContent=S.res+'%';$('sf').value=S.fov;$('sfv').textContent=S.fov+'°';$('ss').value=S.shadow;
@@ -4142,7 +4142,7 @@ cam.updateMatrixWorld();const d=new T.Vector3(),p=new T.Vector3();muz.getWorldDi
 const castL=(o,dir,dot,beam)=>{let hh=world.castRay(new RAPIER.Ray({x:o.x,y:o.y,z:o.z},{x:dir.x,y:dir.y,z:dir.z}),100,true);let dist=hh?hh.toi:100;if(hh&&hh.collider.parent()===pb){const h2=world.castRay(new RAPIER.Ray({x:o.x+dir.x*0.7,y:o.y+dir.y*0.7,z:o.z+dir.z*0.7},{x:dir.x,y:dir.y,z:dir.z}),99.3,true);dist=h2?0.7+h2.toi:100;}const e=new T.Vector3(o.x+dir.x*dist,o.y+dir.y*dist,o.z+dir.z*dist);dot.position.copy(e);dot.scale.setScalar((.5+dist*.012)*LZS);beam.position.set(o.x+dir.x*dist/2,o.y+dir.y*dist/2,o.z+dir.z*dist/2);beam.scale.set(LZS,LZS,dist);beam.lookAt(e);};
 if(lz&&world){castL(p,d,lzDot,lzBeam);if(dualL){const pm=cam.worldToLocal(p.clone());pm.x*=-1;const pL=cam.localToWorld(pm);const qc=cam.getWorldQuaternion(new T.Quaternion());const dc=d.clone().applyQuaternion(qc.clone().invert());dc.x*=-1;castL(pL,dc.applyQuaternion(qc),lzDotL,lzBeamL);}}
 if(fl){flS.position.copy(p);flS.intensity=4;flS.target.position.copy(p).addScaledVector(d,10);flS.target.updateMatrixWorld();}}
-function refreshW(){CW=effW(WI);if(ammo>CW.mag)ammo=CW.mag;buildW();{const bz0=CW.bz;CW=effW(WI);CW.bz=bz0;}if(ammo>CW.mag)ammo=CW.mag;updHud();syncW();}
+function refreshW(){CW=effW(WI);if(ammo>CW.mag)ammo=CW.mag;spinReset();buildW();{const bz0=CW.bz;CW=effW(WI);CW.bz=bz0;}if(ammo>CW.mag)ammo=CW.mag;updHud();syncW();}
 // ---------- 枪械设置 ----------
 function syncW(){$('wsel').value=WI;$('wsi').value=CS.sight;$('wmz').value=CS.mz;$('wmd').value=CS.mode;$('wgr').value=CS.grip||'none';$('wun').value=CS.under||'none';$('wmx').value=CS.magx||'std';for(const o of $('wmd').options)o.disabled=!CW.modes.includes(o.value);
 $('wrc').value=S.rec;$('wrcv').textContent=(+S.rec).toFixed(1);$('wvx').value=S.vx;$('wvy').value=S.vy;$('wax').value=S.ax||0;$('way').value=S.ay||0;$('wvz').value=S.vz;$('wvs').value=S.vs;$('wvsv').textContent=(+S.vs).toFixed(2);
