@@ -1,5 +1,5 @@
 {
- "code": 156,
- "name": "v6.91",
- "notes": "sprint gun swing (gait-synced sway/bob/roll scaled by sprint factor) for speed feel; left/right lean (peek) buttons - hold to lean, camera rolls and shifts, gun counter-tilts; buttons are fully adjustable in the layout editor and sit left of the aim/fire cluster by default"
+ "code": 157,
+ "name": "v6.92",
+ "notes": "lean mode setting (hold vs tap-to-toggle, in Settings > Controls); new left-side fire button (layout-adjustable); ADS now follows the lean exactly (gun counter-tilt fades out as you aim, so the sight stays centred and tilts with your head)"
 }
