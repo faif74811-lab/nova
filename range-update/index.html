@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.119</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.120</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -484,7 +484,7 @@ scene.add(sun,sun.target);
 const sky=hasSky?new T.Sky():null,pm=new T.PMREMGenerator(renderer),envScene=new T.Scene(),sunVec=new T.Vector3();let envRT=null;
 if(sky){sky.material.fragmentShader=sky.material.fragmentShader.replace('gl_FragColor = vec4( retColor, 1.0 );','gl_FragColor = vec4( retColor*0.5, 1.0 );').replace('19000.0','4500.0');sky.scale.setScalar(450000);scene.add(sky);}
 let vgDome=null;
-{const c=document.createElement('canvas');c.width=6144;c.height=3072;const g=c.getContext('2d');g.scale(3,3);
+setTimeout(()=>{const c=document.createElement('canvas');c.width=6144;c.height=3072;const g=c.getContext('2d');g.scale(3,3);
 const gr=g.createLinearGradient(0,0,0,1024);gr.addColorStop(0,'#081040');gr.addColorStop(.16,'#16307e');gr.addColorStop(.30,'#274fb4');gr.addColorStop(.40,'#5b8cc9');gr.addColorStop(.475,'#c3d6ec');gr.addColorStop(.5,'#ece1ba');gr.addColorStop(.53,'#d8b96a');gr.addColorStop(1,'#a87c28');g.fillStyle=gr;g.fillRect(0,0,2048,1024);
 const W3=(x,fn)=>{fn(0);if(x<340)fn(2048);if(x>1708)fn(-2048);};
 for(let i=0;i<64;i++){const x=rnd()*2048,y=rnd()*430,rx=90+rnd()*210,ry=24+rnd()*52,rot=rnd()*.6-.3;g.fillStyle='hsla('+(215+rnd()*40)+',65%,'+(26+rnd()*30)+'%,.05)';const dr=ox=>{g.beginPath();g.ellipse(x+ox,y,rx,ry,rot,0,7);g.fill();};dr(0);dr(-2048);dr(2048);}
@@ -511,7 +511,7 @@ const hg=g.createLinearGradient(0,462,0,514);hg.addColorStop(0,'rgba(255,246,205
 g.fillStyle='#101f18';let cx2=20;while(cx2<2020){const clx=cx2;const one=ox=>{const n=1+Math.floor(rnd()*3);for(let j=0;j<n;j++){const h=26+rnd()*36,w=6+rnd()*9,x=clx+ox+j*(w+5);g.beginPath();g.moveTo(x-w,514);g.quadraticCurveTo(x-w*.9,514-h*.55,x+(rnd()-.5)*4,514-h);g.quadraticCurveTo(x+w*.9,514-h*.55,x+w,514);g.closePath();g.fill();}};one(0);if(clx<200)one(2048);cx2+=60+rnd()*190;}
 {const x=170;g.beginPath();g.moveTo(x-17,514);g.quadraticCurveTo(x-13,394,x+3,346);g.quadraticCurveTo(x+13,394,x+17,514);g.closePath();g.fill();}
 const pg=g.createLinearGradient(0,0,0,120);pg.addColorStop(0,'rgba(10,18,64,.94)');pg.addColorStop(1,'rgba(10,18,64,0)');g.fillStyle=pg;g.fillRect(0,0,2048,120);
-const tx=new T.CanvasTexture(c);tx.encoding=T.sRGBEncoding;tx.anisotropy=16;vgDome=new T.Mesh(new T.SphereGeometry(1500,40,20),new T.MeshBasicMaterial({map:tx,side:T.BackSide,fog:false,depthWrite:false}));vgDome.frustumCulled=false;vgDome.renderOrder=-1;scene.add(vgDome);}
+const tx=new T.CanvasTexture(c);tx.encoding=T.sRGBEncoding;tx.anisotropy=16;vgDome=new T.Mesh(new T.SphereGeometry(1500,40,20),new T.MeshBasicMaterial({map:tx,side:T.BackSide,fog:false,depthWrite:false}));vgDome.frustumCulled=false;vgDome.renderOrder=-1;scene.add(vgDome);},30);
 const PRE=[{e:48,a:140,fog:0x9fbbd6,i:1.9,r:2.4,fd:0.006},{e:20,a:150,fog:0xc9b79f,i:1.7,r:2.9,fd:0.007},{e:4,a:165,fog:0xd09a74,i:1.1,r:3.4,fd:0.009},
 {e:30,a:150,fog:0x66717d,i:0.35,r:0.6,fd:0.018,wx:1,ex:0.8,cv:1,dk:0.4,sc:0x8a95a3},
 {e:30,a:150,fog:0xc4ccd6,i:0.5,r:0.8,fd:0.026,wx:2,ex:0.9,cv:1,dk:0.7,sc:0xb8c0cc}];
@@ -1796,7 +1796,7 @@ try{
 const STAT=[];
 
 // ---------- 输入 ----------
-const keys={};let yaw=0,pitch=0,jumpBuf=0;const joy={x:0,y:0,on:false};
+const keys={};let yaw=0,pitch=0,jumpBuf=0;let lookActT=-9;const joy={x:0,y:0,on:false};
 let locked=false;
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(bindFor){S.bk[bindFor]=k;bindFor=null;e.preventDefault();save();renderKB();return;}keys[k]=true;if(k===BK.jump){jumpBuf=0.15;e.preventDefault();}if(k===BK.reload)reload();if(k>='0'&&k<='9'&&!e.repeat){const wi=k==='0'?9:+k-1;if(W[wi])setWeapon(wi);}if(k==='q'&&!e.repeat)setWeapon((WI+1)%W.length);if(k===BK.slide&&!e.repeat)slideBtn();if(k===BK.prone&&!e.repeat)proneBtn();$('hint').style.opacity=0;});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;});
@@ -3687,7 +3687,7 @@ applyGrass();
 let AIM_ON=(S.ab==null?true:+S.ab!==0);
 {const el=$('absw');if(el){el.value=AIM_ON?'1':'0';el.addEventListener('change',()=>{AIM_ON=el.value!=='0';S.ab=AIM_ON?1:0;save();});}}
 let AIM_SPD=(S.absp==null?55:+S.absp), AIM_FOV=(S.abfv==null?120:+S.abfv);
-let aimHold=0,lookActT=-9,_rayA=null,aimLock=null,aimLockOcc=0,aimLockOn=false;
+let aimHold=0,_rayA=null,aimLock=null,aimLockOcc=0,aimLockOn=false;
 let AAS_ON=(S.aas==null?true:+S.aas!==0);
 {const el=$('aasw');if(el){el.value=AAS_ON?'1':'0';el.addEventListener('change',()=>{AAS_ON=el.value!=='0';S.aas=AAS_ON?1:0;save();});}}
 function stepAimAssist(dt){
