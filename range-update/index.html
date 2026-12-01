@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.117</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.118</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -155,7 +155,7 @@ body.touch #bheal{display:flex}
 <div class="sgroup"><div class="sgT">画面 / 环境</div>
 <label>画质档位<select id="sq"><option value="0">低</option><option value="1">标准</option><option value="2">高</option><option value="3">超高</option><option value="4">极致</option></select></label>
 <label>渲染距离（米）<input type="range" id="vdist" min="60" max="2500" step="20"><b id="vdistv"></b></label>
-<label class="chk"><input type="checkbox" id="trees"> 显示树木</label>
+<label class="chk"><input type="checkbox" id="trees"> 显示树木</label><label>草长度<input type="range" id="gln" min="0.5" max="2" step="0.05"><b id="glnv"></b></label><label>草粗细<input type="range" id="gth" min="0.5" max="2.5" step="0.05"><b id="gthv"></b></label><label>草密度<input type="range" id="gdn" min="0.25" max="1" step="0.05"><b id="gdnv"></b></label><label>风力<input type="range" id="gwnd" min="0" max="2" step="0.1"><b id="gwndv"></b></label>
 <label>渲染精度<input type="range" id="sr" min="50" max="150" step="5"><b id="srv"></b></label>
 <label>视野 FOV<input type="range" id="sf" min="60" max="100" step="1"><b id="sfv"></b></label>
 <label>实时阴影<select id="ss"><option value="1">开</option><option value="0">关</option></select></label>
@@ -640,7 +640,7 @@ col.setHSL(0.22+rnd()*0.12,0.3,0.78+rnd()*0.2);Lm.setColorAt(k,col);if(world){co
 W.count=Lm.count=k;scene.add(W,Lm);TM.push({w:W,l:Lm,n:k});}});
 
 // ---------- 草丛（实例化草叶 + 风摆动）----------
-const gUni={t:{value:0},p:{value:new T.Vector2()},sv:{value:new T.Vector3(0,1,0)},sc:{value:new T.Vector3(1,.9,.7)},snow:{value:0},wet:{value:0},dom:{value:-10},domC:{value:new T.Vector2(9999,9999)}};
+const gUni={t:{value:0},ln:{value:1},th:{value:1},wnd:{value:1},p:{value:new T.Vector2()},sv:{value:new T.Vector3(0,1,0)},sc:{value:new T.Vector3(1,.9,.7)},snow:{value:0},wet:{value:0},dom:{value:-10},domC:{value:new T.Vector2(9999,9999)}};
 function bladeGeo(seg){const P=[],C=[],N=[],I=[];
 for(let i=0;i<seg;i++){const t=i/seg,hw=0.05*(1-t*0.8),z=t*t*0.4,c=[0.07+t*0.5,0.18+t*0.62,0.04+t*0.22];
 P.push(-hw,t,z,hw,t,z);C.push(c[0],c[1],c[2],c[0],c[1],c[2]);N.push(0,1,0,0,1,0);}
@@ -655,14 +655,15 @@ for(let i=0;i<seg-1;i++){const a=2*i;I.push(a,a+1,a+2,a+1,a+3,a+2);}I.push(2*(se
 const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setIndex(I);return g;}
 function mkGrass(R,N,seg,wm,hm,fi0,fi1,fo0,fo1){
 const gMat=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:0.75});
-gMat.onBeforeCompile=sh=>{sh.uniforms.uT=gUni.t;sh.uniforms.uP=gUni.p;sh.uniforms.uSunV=gUni.sv;sh.uniforms.uSnow=gUni.snow;sh.uniforms.uWet=gUni.wet;sh.uniforms.uSunC=gUni.sc;sh.uniforms.uR={value:R};sh.uniforms.uF={value:new T.Vector4(fi0,fi1,fo0,fo1)};sh.uniforms.uDom=gUni.dom;sh.uniforms.uDomC=gUni.domC;
-sh.vertexShader='uniform float uT;uniform vec2 uP;uniform float uR;uniform vec4 uF;uniform float uDom;uniform vec2 uDomC;\n'+sh.vertexShader
+gMat.onBeforeCompile=sh=>{sh.uniforms.uT=gUni.t;sh.uniforms.uP=gUni.p;sh.uniforms.uLn=gUni.ln;sh.uniforms.uTh=gUni.th;sh.uniforms.uWnd=gUni.wnd;sh.uniforms.uSunV=gUni.sv;sh.uniforms.uSnow=gUni.snow;sh.uniforms.uWet=gUni.wet;sh.uniforms.uSunC=gUni.sc;sh.uniforms.uR={value:R};sh.uniforms.uF={value:new T.Vector4(fi0,fi1,fo0,fo1)};sh.uniforms.uDom=gUni.dom;sh.uniforms.uDomC=gUni.domC;
+sh.vertexShader='uniform float uT;uniform vec2 uP;uniform float uR;uniform vec4 uF;uniform float uDom;uniform vec2 uDomC;uniform float uLn;uniform float uTh;uniform float uWnd;\n'+sh.vertexShader
 .replace('#include <begin_vertex>',`#include <begin_vertex>
 mat4 gim=instanceMatrix;vec2 gw=mod(instanceMatrix[3].xz-uP+uR*.5,uR)-uR*.5+uP;gim[3].xz=gw;gim[3].y=0.;
 float gd=length(gw-uP);transformed.y*=smoothstep(uF.x,uF.y,gd)*(1.-smoothstep(uF.z,uF.w,gd))*smoothstep(uDom+0.2,uDom+1.0,length(gw-uDomC));
+transformed.x*=uTh;transformed.y*=uLn;
 float gbn=1.-smoothstep(0.2,0.85,gd);transformed.y*=1.-gbn*0.8;vec2 gbd=gw-uP;float gbl=length(gbd);if(gbl>0.01){transformed.x+=gbd.x/gbl*gbn*0.22*position.y;transformed.z+=gbd.y/gbl*gbn*0.22*position.y;}
 float gph=gw.x*.7+gw.y*.5,gb=position.y*position.y;
-transformed.x+=(sin(uT*1.7+gph)*.2+sin(uT*3.1+gph*2.)*.05)*gb;transformed.z+=cos(uT*1.3+gph)*.12*gb;`)
+vec2 gwd=vec2(0.83,0.55);float gwph=dot(gw,gwd)*0.30-uT*2.4;float ggust=0.5+0.5*sin(gwph+1.4*sin(dot(gw,vec2(-0.19,0.31))-uT*0.8));ggust*=ggust;float glean=(0.05+0.38*ggust)*uWnd;transformed.x+=gwd.x*glean*gb+sin(uT*3.9+gph*3.7)*0.028*gb*uWnd;transformed.z+=gwd.y*glean*gb+cos(uT*3.1+gph*2.9)*0.028*gb*uWnd;transformed.y-=glean*0.38*gb;`)
 .replace('#include <project_vertex>',`vec4 mvPosition=modelViewMatrix*(gim*vec4(transformed,1.0));gl_Position=projectionMatrix*mvPosition;
 vec4 grc=projectionMatrix*viewMatrix*vec4(gw.x,.3,gw.y,1.0);
 if(grc.w<0.||abs(grc.x)>grc.w*1.4||abs(grc.y)>grc.w*1.6)gl_Position=vec4(2.,2.,2.,1.);`)
@@ -671,10 +672,10 @@ sh.fragmentShader='uniform vec3 uSunV;uniform vec3 uSunC;uniform float uSnow;uni
 const g=new T.InstancedMesh(bladeGeo(seg),gMat,N);
 for(let gi=0;gi<N;gi++){const h=(0.35+rnd()*0.65)*hm,w=(0.8+rnd()*0.8)*wm;dm.position.set(rnd()*R,0,rnd()*R);dm.rotation.set((rnd()-.5)*0.3,rnd()*6.28,(rnd()-.5)*0.3);dm.scale.set(w,h,w);dm.updateMatrix();g.setMatrixAt(gi,dm.matrix);
 col.setHSL(0.19+rnd()*0.1,0.5,0.5+rnd()*0.35);g.setColorAt(gi,col);}
-g.receiveShadow=false;g.frustumCulled=false;scene.add(g);return g;}
-const GL=[mkGrass(40,110000,4,1,1.18,.25,.9,16,20),mkGrass(110,100000,4,1.3,1.3,15,19,78,88),mkGrass(260,60000,2,1.9,1.15,70,85,185,200)];
+g.userData.full=N;g.receiveShadow=false;g.frustumCulled=false;scene.add(g);return g;}
+const GL=[mkGrass(40,165000,4,1,1.18,.25,.9,16,20),mkGrass(110,150000,4,1.3,1.3,15,19,78,88),mkGrass(260,90000,2,1.9,1.15,70,85,185,200)];
 const GEO_G={4:bladeGeo(4),2:bladeGeo(2)},GEO_W={4:bladeGeoW(4),2:bladeGeoW(2)};
-GL.forEach((m,li)=>{const cnt=[110000,100000,60000][li],arr=new Float32Array(cnt*3);for(let i=0;i<cnt;i++){col.setHSL(0.115+rnd()*0.03,0.42+rnd()*0.2,0.7+rnd()*0.25);arr[i*3]=col.r;arr[i*3+1]=col.g;arr[i*3+2]=col.b;}m.userData.cG=m.instanceColor;m.userData.cW=new T.InstancedBufferAttribute(arr,3);m.userData.seg=li<2?4:2;});
+GL.forEach((m,li)=>{const cnt=[165000,150000,90000][li],arr=new Float32Array(cnt*3);for(let i=0;i<cnt;i++){col.setHSL(0.115+rnd()*0.03,0.42+rnd()*0.2,0.7+rnd()*0.25);arr[i*3]=col.r;arr[i*3+1]=col.g;arr[i*3+2]=col.b;}m.userData.cG=m.instanceColor;m.userData.cW=new T.InstancedBufferAttribute(arr,3);m.userData.seg=li<2?4:2;});
 const CRW=[];let crwT=0;
 {const cm=new T.MeshBasicMaterial({color:0x0b0b14,side:T.DoubleSide});
 for(let i=0;i<12;i++){const cr=new T.Group();const bd=new T.Mesh(new T.SphereGeometry(0.16,6,5),cm);bd.scale.set(1,0.75,2.6);cr.add(bd);
@@ -761,7 +762,7 @@ const FB={x:START.x,y:0.8,z:START.z,vy:0};
 // ---------- 武器与手臂：挤出轮廓建模 + 烘焙合并（少量绘制调用）----------
 const T3=T.Vector3,M4=T.Matrix4,QQ=T.Quaternion,EU=T.Euler;
 const gun=new T.Group(),magG=new T.Group(),boltG=new T.Group(),rhG=new T.Group(),lhG=new T.Group(),brlG=new T.Group();
-let lhTwo=true,gunL=null;const _lhV=new T.Vector3();function syncMirror(a,b){const ac=a.children,bc=b.children;for(let i=0;i<ac.length&&i<bc.length;i++){const x=ac[i],y=bc[i];y.position.copy(x.position);y.quaternion.copy(x.quaternion);y.scale.copy(x.scale);y.visible=x.visible;syncMirror(x,y);}}
+let lhTwo=true,gunL=null,wBuildN=0;const _lhV=new T.Vector3();function syncMirror(a,b){const ac=a.children,bc=b.children;for(let i=0;i<ac.length&&i<bc.length;i++){const x=ac[i],y=bc[i];y.position.copy(x.position);y.quaternion.copy(x.quaternion);y.scale.copy(x.scale);y.visible=x.visible;syncMirror(x,y);}}
 boltG.position.z=0.085;gun.add(magG,boltG,rhG,lhG,brlG);
 const texG=mkTex(g=>{g.fillStyle='#8c8c8c';g.fillRect(0,0,256,256);noise(g,2600,0,0,38,34,1);g.strokeStyle='rgba(255,255,255,.2)';for(let i=0;i<70;i++){g.lineWidth=.6;g.beginPath();const x=rnd()*256,y=rnd()*256;g.moveTo(x,y);g.lineTo(x+(rnd()-.5)*50,y+(rnd()-.5)*10);g.stroke();}},14);
 const gN=nm(texG,2.5),gNs=new T.Vector2(.9,.9);
@@ -806,7 +807,7 @@ const W=[
 if(S.w===undefined)S.w=0;S.wc=S.wc||{};
 if(S.rec===undefined)S.rec=1;if(S.vx===undefined)S.vx=0;if(S.vy===undefined)S.vy=0;if(S.ax===undefined)S.ax=0;if(S.ay===undefined)S.ay=0;if(S.vz===undefined)S.vz=0;if(S.vs===undefined)S.vs=1;if(S.dcant===undefined)S.dcant=10;if(S.vg===undefined)S.vg=1;if(S.vgden===undefined)S.vgden=1;if(S.vgcrw===undefined)S.vgcrw=1;if(S.xh===undefined)S.xh=1;if(S.xhc===undefined)S.xhc='#ffffff';if(S.xhl===undefined)S.xhl=10;if(S.xht===undefined)S.xht=2;if(S.xhg===undefined)S.xhg=6;if(S.xhd===undefined)S.xhd=1;if(S.xho===undefined)S.xho=90;if(S.xhv===undefined){S.xhv=1;if(S.xho===90&&S.xht===2&&S.xhl===10){S.xho=100;S.xht=3;S.xhl=12;}}
 if(S.xhv===1){S.xhv=2;if(S.xho<100)S.xho=100;if(S.xht<4)S.xht=4;if(S.xhl<14)S.xhl=14;S.xhd=1;}if(S.skDomMp===undefined)S.skDomMp=50;if(S.skDomDur===undefined)S.skDomDur=25;if(S.skSdMp===undefined)S.skSdMp=25;if(S.skSdDur===undefined)S.skSdDur=6;if(S.skSdCd===undefined)S.skSdCd=20;if(S.skTeMp===undefined)S.skTeMp=30;if(S.skTeDur===undefined)S.skTeDur=9;if(S.skEpiMp===undefined)S.skEpiMp=20;if(S.skEpiDur===undefined)S.skEpiDur=5;if(S.skHealMp===undefined)S.skHealMp=20;if(S.skHealCh===undefined)S.skHealCh=40;if(S.skZapMp===undefined)S.skZapMp=20;if(S.skZapDur===undefined)S.skZapDur=10;if(S.skZapCd===undefined)S.skZapCd=10;if(S.skZapDist===undefined)S.skZapDist=13;if(S.botSk===undefined)S.botSk=1;
-if(S.dmgFall===undefined)S.dmgFall=0;if(S.skRunMul===undefined)S.skRunMul=100;if(S.skSlideMul===undefined)S.skSlideMul=100;if(S.skJumpMul===undefined)S.skJumpMul=100;if(S.viewDist===undefined)S.viewDist=2500;function skv(k,d){const v=S[k];return v==null?d:+v;}function fogMul(){const v=+S.viewDist||2500;return Math.min(6,Math.pow(2500/Math.max(200,v),0.62));}function applyViewDist(){const v=+S.viewDist||2500;cam.far=Math.max(2000,Math.min(2500,v));cam.updateProjectionMatrix();const p=PRE[tp];if(p)scene.userData.fogT=p.fd*(Q?0.35:1)*fogMul();}
+if(S.dmgFall===undefined)S.dmgFall=0;if(S.grassLn===undefined)S.grassLn=1;if(S.grassTh===undefined)S.grassTh=1;if(S.grassDn===undefined)S.grassDn=0.75;if(S.grassWnd===undefined)S.grassWnd=1;if(S.skRunMul===undefined)S.skRunMul=100;if(S.skSlideMul===undefined)S.skSlideMul=100;if(S.skJumpMul===undefined)S.skJumpMul=100;if(S.viewDist===undefined)S.viewDist=2500;function skv(k,d){const v=S[k];return v==null?d:+v;}function fogMul(){const v=+S.viewDist||2500;return Math.min(6,Math.pow(2500/Math.max(200,v),0.62));}function applyViewDist(){const v=+S.viewDist||2500;cam.far=Math.max(2000,Math.min(2500,v));cam.updateProjectionMatrix();const p=PRE[tp];if(p)scene.userData.fogT=p.fd*(Q?0.35:1)*fogMul();}
 function applyTrees(){const v=S.trees!==0;for(const t of TM){t.w.visible=v;t.l.visible=v;}for(const tk of TRUNKS){if(tk.b){const t=tk.b.translation(),sunk=t.y<-100;if(!v&&!sunk)tk.b.setTranslation({x:t.x,y:t.y-600,z:t.z},true);else if(v&&sunk)tk.b.setTranslation({x:t.x,y:t.y+600,z:t.z},true);}}}
 if(S.wo===undefined)S.wo={};
 function effW(i){const o=S.wo[i]||{},b=W[i],u=S.wc[i]||{},m={rec:1,spr:1,mag:1,rl:1,muz:1,bm:1};
@@ -903,7 +904,7 @@ if(u==='laser'){A_('main',mB,bxg(.022,.026,.06),hr+.014,0,hz-.02);A_('main',dotM
 else if(u==='light'){A_('main',mB,cyg(.014,.08,14),hr+.016,0,hz-.02);A_('main',glM,new T.CircleGeometry(.012,14),hr+.016,0,hz-.062);}
 else if(u==='bipod'){[-1,1].forEach(sg=>{A_('main',mB,cyg(.004,.075,8),sg*.016,-hr-.03,hz-.1);});A_('main',mB,bxg(.04,.012,.02),0,-hr-.006,hz-.07);}
 if(CS.magx==='ext')A_('mag',mP,bxg(.034,.06,.06),0,mbot-.028,mz0);else if(CS.magx==='fast')A_('mag',mR,bxg(.022,.014,.034),0,mbot-.012,mz0);}}
-function buildW(){
+function buildW(){wBuildN++;
 for(const g of [gun,magG,boltG,rhG,lhG,brlG])for(let i=g.children.length-1;i>=0;i--){const c=g.children[i];if(c.userData.baked){g.remove(c);c.traverse(o=>{if(o.geometry)o.geometry.dispose();});}}
 for(const k in GI)GI[k]=[];rhG.position.set(0,0,0);rhG.rotation.set(0,0,0);boltG.rotation.set(0,0,0);brlG.rotation.set(0,0,0);magG.rotation.set(0,0,0);magG.position.set(0,0,0);boltG.position.x=0;boltG.position.y=0;brlG.position.x=0;
 const u=S.wc[CW.id]||(S.wc[CW.id]={sight:CW.sight,mz:CW.mz,mode:CW.modes[0],grip:'none',under:CW.under||'none',magx:'std'});
@@ -3373,12 +3374,13 @@ function caseGeo(sp){const k=sp.r+'_'+sp.l;if(!caseGs[k])caseGs[k]=new T.Cylinde
 const CYC=[{tr:.055,dur:.075,lock:1},{tr:.05,dur:.065,lock:1},{tr:.06,dur:.09,lock:0},null,{tr:.055,dur:.1,lock:1},{tr:.06,dur:.08,lock:0},null,{tr:.06,dur:.085,lock:0},null,{tr:.04,dur:.06,lock:1}];
 let cycT=0,cycLock=false,lockBack=false;
 function startCyc(){const cy=CYC[WI];if(!cy)return;cycT=cy.dur;cycLock=!!(cy.lock&&ammo<=0);}
+const casingT=new Map();
 function eject(){if(!world)return;const sp=CASES[WI];if(!sp)return;const r=new T.Vector3().setFromMatrixColumn(cam.matrixWorld,0),u=new T.Vector3().setFromMatrixColumn(cam.matrixWorld,1),f=new T.Vector3();cam.getWorldDirection(f);
 const p=cam.getWorldPosition(new T.Vector3()).addScaledVector(r,0.2).addScaledVector(u,-0.1).addScaledVector(f,0.3);
 const vs=sp.l>0.04?0.8:1;
 const b=mk(new T.Mesh(caseGeo(sp),caseMs[sp.m]),true,CD().cylinder(sp.l/2,sp.r).setDensity(8).setRestitution(0.45).setFriction(0.5),p.x,p.y,p.z);
 b.setLinvel({x:(r.x*(2+rnd())+u.x*1.2)*vs,y:(r.y*(2+rnd())+u.y*1.2)*vs+0.8,z:(r.z*(2+rnd())+u.z*1.2)*vs},true);b.setAngvel({x:rnd()*30,y:rnd()*30,z:rnd()*30},true);
-casings.push(b);if(casings.length>22){const o=casings.shift(),i=dynList.findIndex(a=>a[1]===o);if(i>=0){scene.remove(dynList[i][0]);dynList.splice(i,1);}world.removeRigidBody(o);}}
+casings.push(b);casingT.set(b,performance.now());if(casings.length>22){const o=casings.shift(),i=dynList.findIndex(a=>a[1]===o);if(i>=0){scene.remove(dynList[i][0]);dynList.splice(i,1);}world.removeRigidBody(o);}}
 // 子弹：弹道（重力 + 空气阻力）+ 逐帧射线扫描 + 动量冲量
 const bullets=[],tracerG=new T.CylinderGeometry(0.012,0.012,1,6).rotateX(Math.PI/2),tracerM=new T.MeshBasicMaterial({color:new T.Color(8,5,1.5),transparent:true,opacity:0.9,blending:T.AdditiveBlending,depthWrite:false,fog:false});
 function fireBullet(){trgKick=1;cam.updateMatrixWorld(true);const d0=new T.Vector3(),mp=new T.Vector3(),cp=new T.Vector3();cam.getWorldDirection(d0);muz.getWorldPosition(mp);cam.getWorldPosition(cp);
@@ -3671,6 +3673,9 @@ syncXH();
 const dfE=$('dmgfall');if(dfE){dfE.value=S.dmgFall;const dfV=$('dmgfallv');if(dfV)dfV.textContent=S.dmgFall+'%';dfE.addEventListener('input',()=>{S.dmgFall=+dfE.value;if(dfV)dfV.textContent=S.dmgFall+'%';save();});}
 const trE=$('trees');if(trE){trE.checked=S.trees!==0;trE.addEventListener('change',()=>{S.trees=trE.checked?1:0;save();applyTrees();});}
 applyTrees();
+function applyGrass(){gUni.ln.value=S.grassLn;gUni.th.value=S.grassTh;gUni.wnd.value=S.grassWnd;for(const m of GL)if(m.userData.full)m.count=Math.max(1000,Math.floor(m.userData.full*S.grassDn));}
+applyGrass();
+[['gln','grassLn','glnv'],['gth','grassTh','gthv'],['gdn','grassDn','gdnv'],['gwnd','grassWnd','gwndv']].forEach(([id,k,vid])=>{const e=$(id);if(!e)return;e.value=S[k];const lb=$(vid);const show=()=>{if(lb)lb.textContent=Math.round(e.value*100)+'%';};show();e.addEventListener('input',()=>{S[k]=+e.value;show();applyGrass();});e.addEventListener('change',save);});
 // ---------- 自瞄（开火时平滑锁定准星最近的靶子，设置里可开关） ----------
 let AIM_ON=(S.ab==null?true:+S.ab!==0);
 {const el=$('absw');if(el){el.value=AIM_ON?'1':'0';el.addEventListener('change',()=>{AIM_ON=el.value!=='0';S.ab=AIM_ON?1:0;save();});}}
@@ -4079,14 +4084,15 @@ gun.rotation.set(kick*0.4*(1-0.6*adsT)+rl*0.6+1.02*sprT+swayY*1.6*swF,0.22*sprT+
 const mo=rp<0.25?-rp/0.25*0.2:rp<0.5?-0.2:rp<0.7?-0.2+(rp-0.5)/0.2*0.2:0;magG.position.y=reloadT>0?mo:0;magG.visible=!(reloadT>0&&rp>0.3&&rp<0.45);
 const lw=reloadT>0?Math.sin(Math.min(1,rp/0.7)*Math.PI):0;const _lsw=Math.sin(phase)*sprT*(1-lw);lhG.position.set(-_lsw*0.01,-0.09*lw+_lsw*0.088-0.04*sprT*(1-lw),0.1*lw+_lsw*0.019+0.08*sprT*(1-lw));lhG.rotation.x=0;lhG.visible=(lhTwo||sprT>0.3)&&!(S.dual&&!CW.knife);
 if(sprT>0.3&&(!S.dual||CW.knife==='fan')){const _w=Math.min(1,(sprT-0.3)/0.6),_ph=Math.sin(phase);cam.updateMatrixWorld();gun.updateWorldMatrix(true,false);_lhV.set(-0.25+_ph*0.012,-0.30+_ph*0.028,-0.45+_ph*0.075);cam.localToWorld(_lhV);gun.worldToLocal(_lhV);lhG.position.lerp(_lhV,_w);lhG.rotation.x=-0.7*sprT*_w;}
-if(S.dual&&CW.knife!=='fan'){const _aSig=WI+'|'+CS.sight+'|'+CS.mz+'|'+CS.grip+'|'+CS.under+'|'+CS.magx+'|'+CS.mode;if(!gunL||gunL.userData.sig!==_aSig){if(gunL){gunL.traverse(o=>{if(o.isMesh&&o.material&&o.material.dispose)o.material.dispose();});cam.remove(gunL);gunL=null;}gunL=gun.clone(true);gunL.userData.wi=WI;gunL.userData.sig=_aSig;gunL.traverse(o=>{if(o.isMesh){o.material=o.material.clone();if(o.material.side!==undefined)o.material.side=2;o.castShadow=false;}});{const _li=gun.children.indexOf(lhG);if(_li>=0&&gunL.children[_li])gunL.children[_li].visible=false;}cam.add(gunL);}if(adsT>0.02){gun.position.x+=Math.max(0.02,0.05+S.vx*0.6)*adsT;gun.rotation.z+=(S.dcant||0)*0.01745*adsT;}gunL.position.set(-gun.position.x,gun.position.y,gun.position.z);gunL.rotation.set(gun.rotation.x,-gun.rotation.y,-gun.rotation.z);gunL.scale.set(-gun.scale.x,gun.scale.y,gun.scale.z);gunL.visible=gun.visible;syncMirror(gun,gunL);}else if(gunL)gunL.visible=false;let cycOff=0;const cy2=CYC[WI];if(cy2){if(lockBack)cycOff=cy2.tr;else if(cycT>0){const ph=1-cycT/cy2.dur;cycOff=cy2.tr*(ph<.35?ph/.35:ph<.55?1:1-(ph-.55)/.45);}}boltG.position.z=CW.bz+kick*0.03+cycOff;brlG.position.z=CW.bz+cycOff*.32;brlG.position.y=CW.knife?brlG.position.y:(cy2?-.005*(cycOff/cy2.tr):0);
+if(S.dual&&CW.knife!=='fan'){const _aSig=wBuildN+'|'+WI+'|'+CS.sight+'|'+CS.mz+'|'+CS.grip+'|'+CS.under+'|'+CS.magx+'|'+CS.mode;if(!gunL||gunL.userData.sig!==_aSig){if(gunL){gunL.traverse(o=>{if(o.isMesh&&o.material&&o.material.dispose)o.material.dispose();});cam.remove(gunL);gunL=null;}gunL=gun.clone(true);gunL.userData.wi=WI;gunL.userData.sig=_aSig;gunL.traverse(o=>{if(o.isMesh){o.material=o.material.clone();if(o.material.side!==undefined)o.material.side=2;o.castShadow=false;}});{const _li=gun.children.indexOf(lhG);if(_li>=0&&gunL.children[_li])gunL.children[_li].visible=false;}cam.add(gunL);}if(adsT>0.02){gun.position.x+=Math.max(0.02,0.05+S.vx*0.6)*adsT;gun.rotation.z+=(S.dcant||0)*0.01745*adsT;}gunL.position.set(-gun.position.x,gun.position.y,gun.position.z);gunL.rotation.set(gun.rotation.x,-gun.rotation.y,-gun.rotation.z);gunL.scale.set(-gun.scale.x,gun.scale.y,gun.scale.z);gunL.visible=gun.visible;syncMirror(gun,gunL);}else if(gunL)gunL.visible=false;let cycOff=0;const cy2=CYC[WI];if(cy2){if(lockBack)cycOff=cy2.tr;else if(cycT>0){const ph=1-cycT/cy2.dur;cycOff=cy2.tr*(ph<.35?ph/.35:ph<.55?1:1-(ph-.55)/.45);}}boltG.position.z=CW.bz+kick*0.03+cycOff;brlG.position.z=CW.bz+cycOff*.32;brlG.position.y=CW.knife?brlG.position.y:(cy2?-.005*(cycOff/cy2.tr):0);
 flash.visible=flashT>0;flashL.intensity=flashT>0?3:0;if(flashT>0)flash.scale.setScalar(0.7+rnd()*0.8);
 updAtt();stepBullets(dt);stepP(dt);stepT(dt);stepFX(dt);stepPendant(dt*domFrz(cam.position.x,cam.position.z));stepDomain(dt);stepChar(dt,hs,grounded,slideT);stepSkills(dt);stepBots(dt);stepHP(dt);stepKillUI(dt);for(const f of STAT)f.rotation.y+=dt*0.5;
 sun.position.set(ex+sunVec.x*90,ey+sunVec.y*90,ez+sunVec.z*90);sun.target.position.set(ex,0,ez);
 gUni.t.value=cloudU.t.value=dustU.uT.value=now/1000;dustU.uP.value.copy(cam.position);dust.visible=S.q>=2&&!!S.fx.dust&&!wxI;rainU.uT.value=snowU.uT.value=splU.uT.value=now/1000;rainU.uP.value.copy(cam.position);snowU.uP.value.copy(cam.position);splU.uP.value.copy(cam.position);
 wxF+=(wxT-wxF)*Math.min(1,dt*.6);
 {const _ft=scene.userData.fogT;if(_ft!=null)scene.fog.density+=(_ft-scene.fog.density)*Math.min(1,dt*2.5);}
-_cullT-=dt;if(_cullT<=0){_cullT=0.25;const _cr=(+S.viewDist||2500)*1.5+20,_cr2=_cr*_cr,_cx=cam.position.x,_cz=cam.position.z;for(const o of targets){if(o.off||o.s)continue;const dx=o.x-_cx,dz=o.z-_cz,v=dx*dx+dz*dz<_cr2;if(o.g.visible!==v)o.g.visible=v;}for(const d of dynList){const m=d[0],dx=m.position.x-_cx,dz=m.position.z-_cz,v=dx*dx+dz*dz<_cr2;if(m.visible!==v)m.visible=v;}for(const f of STAT){const dx=f.position.x-_cx,dz=f.position.z-_cz,v=dx*dx+dz*dz<_cr2;if(f.visible!==v)f.visible=v;}}gUni.snow.value+=((wxI===2?1:0)-gUni.snow.value)*Math.min(1,dt*.35);gUni.wet.value+=((wxI===1?1:0)-gUni.wet.value)*Math.min(1,dt*.5);
+_cullT-=dt;if(_cullT<=0){_cullT=0.25;const _cr=(+S.viewDist||2500)*1.5+20,_cr2=_cr*_cr,_cx=cam.position.x,_cz=cam.position.z;for(const o of targets){if(o.off||o.s)continue;const dx=o.x-_cx,dz=o.z-_cz,v=dx*dx+dz*dz<_cr2;if(o.g.visible!==v)o.g.visible=v;}
+for(let _ci=casings.length-1;_ci>=0;_ci--){const _cb=casings[_ci];if(performance.now()-(casingT.get(_cb)||0)>6000){casingT.delete(_cb);casings.splice(_ci,1);const _cj=dynList.findIndex(a=>a[1]===_cb);if(_cj>=0){scene.remove(dynList[_cj][0]);dynList.splice(_cj,1);}try{world.removeRigidBody(_cb);}catch(_e){}}}for(const d of dynList){const m=d[0],dx=m.position.x-_cx,dz=m.position.z-_cz,v=dx*dx+dz*dz<_cr2;if(m.visible!==v)m.visible=v;}for(const f of STAT){const dx=f.position.x-_cx,dz=f.position.z-_cz,v=dx*dx+dz*dz<_cr2;if(f.visible!==v)f.visible=v;}}gUni.snow.value+=((wxI===2?1:0)-gUni.snow.value)*Math.min(1,dt*.35);gUni.wet.value+=((wxI===1?1:0)-gUni.wet.value)*Math.min(1,dt*.5);
 if(wxI===1){lightT-=dt;if(lightT<=0){lightT=5+rnd()*14;lflash=1;sndThunder(.3+rnd()*1.2);}}lflash=Math.max(0,lflash-dt*3.2);hemi.intensity=(wxI?.3:.4)+(lflash>0?(Math.sin(lflash*40)>0?1:.4)*lflash*4:0)+(domState!==0?0.13:0);
 if(finalPass)finalPass.uniforms.ex.value=EXPO*domExMul;if(rainG){rainG.gain.value+=((wxI===1?.22:wxI===2?.03:0)-rainG.gain.value)*.03;windG.gain.value+=((wxI?(wxI===2?.16:.1):.05)-windG.gain.value)*.03;}
 gUni.sv.value.copy(sunVec).transformDirection(cam.matrixWorldInverse);gUni.sc.value.set(sun.color.r*sun.intensity,sun.color.g*sun.intensity,sun.color.b*sun.intensity);cloudU.sd.value.set(sunVec.x,-sunVec.z).normalize();cloudU.sc.value.set(sun.color.r*1.4,sun.color.g*1.4,sun.color.b*1.4);
