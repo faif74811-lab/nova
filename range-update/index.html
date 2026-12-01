@@ -101,7 +101,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.113</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.114</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -153,6 +153,7 @@ body.touch #bheal{display:flex}
 <div id="set"><h3>设置</h3>
 <div class="sgroup"><div class="sgT">画面 / 环境</div>
 <label>画质档位<select id="sq"><option value="0">低</option><option value="1">标准</option><option value="2">高</option><option value="3">超高</option><option value="4">极致</option></select></label>
+<label>渲染距离（米）<input type="range" id="vdist" min="300" max="2500" step="50"><b id="vdistv"></b></label>
 <label>渲染精度<input type="range" id="sr" min="50" max="150" step="5"><b id="srv"></b></label>
 <label>视野 FOV<input type="range" id="sf" min="60" max="100" step="1"><b id="sfv"></b></label>
 <label>实时阴影<select id="ss"><option value="1">开</option><option value="0">关</option></select></label>
@@ -169,7 +170,7 @@ body.touch #bheal{display:flex}
 <label>探头方式<select id="lnmd"><option value="0">常按（按住探头）</option><option value="1">点击切换（点一下保持）</option></select></label><label>双枪<select id="sdw"><option value="0">关</option><option value="1">开（左手镜像一把枪）</option></select></label><label>双枪开镜倾角<input type="range" id="sdc" min="0" max="30" step="1"><b id="sdcv"></b></label>
 </div>
 <div class="sgroup"><div class="sgT">梵高主题</div><label>主题开关<select id="sthm"><option value="1">梵高麦田</option><option value="0">原版</option></select></label><label>麦田密度<input type="range" id="vgden" min="0.3" max="1" step="0.05"><b id="vgdenv"></b></label><label>乌鸦<select id="vgcrw"><option value="1">有</option><option value="0">无</option></select></label></div>
-<div class="sgroup"><div class="sgT">准心</div><label>准心开关<select id="xhon"><option value="1">开</option><option value="0">关</option></select></label><label>颜色<select id="xhcol"><option value="#ffffff">白色</option><option value="#00ff88">绿色</option><option value="#ff3355">红色</option><option value="#00ccff">青色</option><option value="#ffd21a">黄色</option><option value="#ff6bff">品红</option><option value="#000000">黑色</option></select></label><label>线长<input type="range" id="xhlen" min="4" max="26" step="1"><span id="xhlenv"></span></label><label>粗细<input type="range" id="xhthick" min="1" max="6" step="1"><span id="xhthickv"></span></label><label>间距<input type="range" id="xhgap" min="0" max="24" step="1"><span id="xhgapv"></span></label><label>中心点<select id="xhdot"><option value="1">开</option><option value="0">关</option></select></label><label>透明度<input type="range" id="xhop" min="20" max="100" step="5"><span id="xhopv"></span></label></div>
+<div class="sgroup"><div class="sgT">准心</div><label>准心开关<select id="xhon"><option value="1">开</option><option value="0">关</option></select></label><label>颜色<select id="xhcol"><option value="#ffffff">白色</option><option value="#00ff88">绿色</option><option value="#ff3355">红色</option><option value="#00ccff">青色</option><option value="#ffd21a">黄色</option><option value="#ff6bff">品红</option><option value="#000000">黑色</option></select></label><label>线长<input type="range" id="xhlen" min="4" max="26" step="1"><span id="xhlenv"></span></label><label>粗细<input type="range" id="xhthick" min="1" max="6" step="1"><span id="xhthickv"></span></label><label>间距<input type="range" id="xhgap" min="0" max="24" step="1"><span id="xhgapv"></span></label><label>中心点<select id="xhdot"><option value="1">开</option><option value="0">关</option></select></label><label>透明度<input type="range" id="xhop" min="5" max="100" step="1"><span id="xhopv"></span></label></div><div class="sgroup"><div class="sgT">技能设置</div><label>人机技能总开关<select id="skbot"><option value="1">开</option><option value="0">关</option></select></label><label>领域·蓝耗<input type="range" id="skdommp" min="0" max="100" step="5"><span id="skdommpv"></span></label><label>领域·持续秒<input type="range" id="skdomdur" min="5" max="60" step="1"><span id="skdomdurv"></span></label><label>简易领域·蓝耗<input type="range" id="sksdmp" min="0" max="100" step="5"><span id="sksdmpv"></span></label><label>简易领域·持续秒<input type="range" id="sksddur" min="2" max="20" step="1"><span id="sksddurv"></span></label><label>简易领域·冷却秒<input type="range" id="sksdcd" min="5" max="60" step="1"><span id="sksdcdv"></span></label><label>时删·蓝耗<input type="range" id="sktemp" min="0" max="100" step="5"><span id="sktempv"></span></label><label>时删·持续秒<input type="range" id="sktedur" min="3" max="20" step="1"><span id="sktedurv"></span></label><label>墓志铭·蓝耗<input type="range" id="skepimp" min="0" max="100" step="5"><span id="skepimpv"></span></label><label>墓志铭·效果秒<input type="range" id="skepidur" min="2" max="15" step="1"><span id="skepidurv"></span></label><label>治疗·蓝耗<input type="range" id="skhealmp" min="0" max="100" step="5"><span id="skhealmpv"></span></label><label>治疗·成功率%<input type="range" id="skhealch" min="5" max="95" step="5"><span id="skhealchv"></span></label><label>雷冲·蓝耗<input type="range" id="skzapmp" min="0" max="100" step="5"><span id="skzapmpv"></span></label><label>雷冲·加速秒<input type="range" id="skzapdur" min="3" max="30" step="1"><span id="skzapdurv"></span></label><label>雷冲·冷却秒<input type="range" id="skzapcd" min="0" max="30" step="1"><span id="skzapcdv"></span></label><label>雷冲·冲刺距离米<input type="range" id="skzapdist" min="6" max="24" step="1"><span id="skzapdistv"></span></label></div>
 
 <div class="sgroup"><div class="sgT">画面特效（超高 / 极致档生效）</div>
 <label>环境光遮蔽 AO<select id="fxao"><option value="1">开</option><option value="0">关</option></select></label>
@@ -511,7 +512,7 @@ const PRE=[{e:48,a:140,fog:0x9fbbd6,i:1.9,r:2.4,fd:0.006},{e:20,a:150,fog:0xc9b7
 let wxI=0,wxT=0,wxF=0,lightT=8,lflash=0;
 let tp=0;
 function setTime(i){const p=PRE[i];wxI=p.wx||0;wxT=wxI?1:0;sunVec.setFromSphericalCoords(1,(90-p.e)*Math.PI/180,p.a*Math.PI/180);
-sun.intensity=p.i;sun.color.setHex(p.sc||(i===2?0xffb070:i===1?0xffe2b8:0xfff1d6));scene.fog.color.setHex(p.fog);scene.fog.density=p.fd*(Q?0.35:1);
+sun.intensity=p.i;sun.color.setHex(p.sc||(i===2?0xffb070:i===1?0xffe2b8:0xfff1d6));scene.fog.color.setHex(p.fog);scene.fog.density=p.fd*(Q?0.35:1)*fogMul();
 EXPO=0.42*(p.ex||1);renderer.toneMappingExposure=EXPO;
 cloudU.cv.value=p.cv||0;cloudU.dk.value=p.dk||1;cirrus.visible=false;cloud.visible=false;rain.visible=wxI===1;spl.visible=wxI===1;snow.visible=wxI===2;grassM.roughness=wxI===1?0.45:0.95;
 if(sky){const u=sky.material.uniforms;u.sunPosition.value.copy(sunVec);u.turbidity.value=wxI?18:7;u.rayleigh.value=p.r;u.mieCoefficient.value=wxI?0.04:0.005;u.mieDirectionalG.value=wxI?0.6:0.82;
@@ -796,7 +797,7 @@ const W=[
 {id:11,name:'紫电爪刀',knife:'kara',mag:0,rate:0.32,muz:0,bm:0,spr:0,rec:0,rl:0,pel:1,modes:['semi'],sight:'iron',mz:'none',snd:0,vs:1.1},
 {id:12,name:'金环苦无',knife:'kunai',mag:0,rate:0.3,muz:0,bm:0,spr:0,rec:0,rl:0,pel:1,modes:['semi'],sight:'iron',mz:'none',snd:0,vs:1.1}];
 if(S.w===undefined)S.w=0;S.wc=S.wc||{};
-if(S.rec===undefined)S.rec=1;if(S.vx===undefined)S.vx=0;if(S.vy===undefined)S.vy=0;if(S.ax===undefined)S.ax=0;if(S.ay===undefined)S.ay=0;if(S.vz===undefined)S.vz=0;if(S.vs===undefined)S.vs=1;if(S.dcant===undefined)S.dcant=10;if(S.vg===undefined)S.vg=1;if(S.vgden===undefined)S.vgden=1;if(S.vgcrw===undefined)S.vgcrw=1;if(S.xh===undefined)S.xh=1;if(S.xhc===undefined)S.xhc='#ffffff';if(S.xhl===undefined)S.xhl=10;if(S.xht===undefined)S.xht=2;if(S.xhg===undefined)S.xhg=6;if(S.xhd===undefined)S.xhd=1;if(S.xho===undefined)S.xho=90;if(S.xhv===undefined){S.xhv=1;if(S.xho===90&&S.xht===2&&S.xhl===10){S.xho=100;S.xht=3;S.xhl=12;}}
+if(S.rec===undefined)S.rec=1;if(S.vx===undefined)S.vx=0;if(S.vy===undefined)S.vy=0;if(S.ax===undefined)S.ax=0;if(S.ay===undefined)S.ay=0;if(S.vz===undefined)S.vz=0;if(S.vs===undefined)S.vs=1;if(S.dcant===undefined)S.dcant=10;if(S.vg===undefined)S.vg=1;if(S.vgden===undefined)S.vgden=1;if(S.vgcrw===undefined)S.vgcrw=1;if(S.xh===undefined)S.xh=1;if(S.xhc===undefined)S.xhc='#ffffff';if(S.xhl===undefined)S.xhl=10;if(S.xht===undefined)S.xht=2;if(S.xhg===undefined)S.xhg=6;if(S.xhd===undefined)S.xhd=1;if(S.xho===undefined)S.xho=90;if(S.xhv===undefined){S.xhv=1;if(S.xho===90&&S.xht===2&&S.xhl===10){S.xho=100;S.xht=3;S.xhl=12;}}if(S.skDomMp===undefined)S.skDomMp=50;if(S.skDomDur===undefined)S.skDomDur=25;if(S.skSdMp===undefined)S.skSdMp=25;if(S.skSdDur===undefined)S.skSdDur=6;if(S.skSdCd===undefined)S.skSdCd=20;if(S.skTeMp===undefined)S.skTeMp=30;if(S.skTeDur===undefined)S.skTeDur=9;if(S.skEpiMp===undefined)S.skEpiMp=20;if(S.skEpiDur===undefined)S.skEpiDur=5;if(S.skHealMp===undefined)S.skHealMp=20;if(S.skHealCh===undefined)S.skHealCh=40;if(S.skZapMp===undefined)S.skZapMp=20;if(S.skZapDur===undefined)S.skZapDur=10;if(S.skZapCd===undefined)S.skZapCd=10;if(S.skZapDist===undefined)S.skZapDist=13;if(S.botSk===undefined)S.botSk=1;if(S.viewDist===undefined)S.viewDist=2500;function skv(k,d){const v=S[k];return v==null?d:+v;}function fogMul(){const v=+S.viewDist||2500;return Math.pow(2500/Math.max(200,v),0.8);}function applyViewDist(){const v=+S.viewDist||2500;cam.far=Math.max(2000,Math.min(2500,v));cam.updateProjectionMatrix();const p=PRE[tp];if(p)scene.fog.density=p.fd*(Q?0.35:1)*fogMul();}
 if(S.wo===undefined)S.wo={};
 function effW(i){const o=S.wo[i]||{},b=W[i],u=S.wc[i]||{},m={rec:1,spr:1,mag:1,rl:1,muz:1,bm:1};
 const A={comp:()=>{m.rec*=.8;},supp:()=>{m.muz*=.95;m.bm*=.95;},vert:()=>{m.rec*=.88;m.spr*=.92;},ang:()=>{m.rec*=.92;},laser:()=>{m.spr*=.9;},bipod:()=>{m.rec*=.85;},ext:()=>{m.mag*=1.5;m.rl*=1.2;},fast:()=>{m.rl*=.75;}};
@@ -1456,7 +1457,7 @@ function toggleEpitaph(){   if(voidPen)return;
   if(dead)return;
   if(epiChoiceT>0||gTime<epiLifeUntil||gTime<epiDeathUntil)return;
   if(gTime<epiCDUntil||teState===2)return;
-  if(MP<20){pop('蓝量不足');return;}MP-=20;updMPBar();epiChoiceT=5;epiChoiceSec=-1;sndEpi();epiShowChoice(true);$('bepi').classList.add('on');
+  if(MP<skv('skEpiMp',20)){pop('蓝量不足');return;}MP-=skv('skEpiMp',20);updMPBar();epiChoiceT=5;epiChoiceSec=-1;sndEpi();epiShowChoice(true);$('bepi').classList.add('on');
 }
 // ---------- 墓志铭·生死抉择：点开后 5 秒内二选一 ----------
 let epiChoiceT=0,epiLifeUntil=0,epiDeathUntil=0,epiChoiceSec=-1;
@@ -1471,8 +1472,8 @@ function epiEndSkill(){epiCDUntil=gTime+cdLen();$('bepi').classList.remove('on')
 function epiPick(life){
   if(epiChoiceT<=0)return;
   epiChoiceT=0;epiShowChoice(false);$('bepi').textContent='墓志铭';epiBtnSec=-1;sndEpi();
-  if(life){epiLifeUntil=gTime+5;pop('墓志铭·生：活过这 5 秒');}
-  else{epiDeathUntil=gTime+5;pop('墓志铭·死：5 秒内敌人打不死你');}
+  if(life){epiLifeUntil=gTime+skv('skEpiDur',5);pop('墓志铭·生：活过这 '+skv('skEpiDur',5)+' 秒');}
+  else{epiDeathUntil=gTime+skv('skEpiDur',5);pop('墓志铭·死：'+skv('skEpiDur',5)+' 秒内敌人打不死你');}
 }
 function epiExecute(){
   let best=null,bd=1e12;
@@ -1505,7 +1506,7 @@ function stepEpi2(dt){
 }
 function toggleTimeErase(){   if(voidPen)return;
   if(dead||teState!==0||gTime<teCDUntil)return;
-  if(MP<30){pop('蓝量不足');return;}MP-=30;updMPBar();teState=1;teT=0;epiUpdT=0;sndTE(true);teDrawCracks();epiUpdate();epiShow(true);
+  if(MP<skv('skTeMp',30)){pop('蓝量不足');return;}MP-=skv('skTeMp',30);updMPBar();teState=1;teT=0;epiUpdT=0;sndTE(true);teDrawCracks();epiUpdate();epiShow(true);
   $('bte').classList.add('on');
 }
 function teEnd(){
@@ -1534,7 +1535,7 @@ function stepEpiGlow(){
   }
   if(teState===1){
     teT+=dt;epiUpdT-=dt;if(epiUpdT<=0){epiUpdT=0.12;epiUpdate();}
-    if(teT>=0.9){teState=2;teT=0;teDur=7+Math.random()*5;
+    if(teT>=0.9){teState=2;teT=0;teDur=skv('skTeDur',9);
       if(!teAura)teBuildAura();teAura.visible=true;
       if(charMeshEl){const mm=charMeshEl.material;mm.transparent=true;mm.opacity=0.35;mm.depthWrite=false;mm.color.setHex(0xb9a0ff);mm.needsUpdate=true;charMeshEl.castShadow=false;}
       if(!epiOn)epiShow(false);
@@ -1681,11 +1682,11 @@ function meltDrawDrips(){
 function castHeal(){   if(voidPen)return;
   if(dead)return;
   if(!meltOn){pop('现在没有熔断，不需要治疗');return;}
-  if(MP<20){pop('蓝量不足');return;}MP-=20;updMPBar();
+  if(MP<skv('skHealMp',20)){pop('蓝量不足');return;}MP-=skv('skHealMp',20);updMPBar();
   const fl=$('healFlash');fl.style.transition='none';fl.style.opacity=1;
   requestAnimationFrame(()=>{fl.style.transition='opacity .9s';fl.style.opacity=0;});
   if(aOK()){const t=AC.currentTime;tn(t,0.7,880,1320,0.12,'sine');tn(t+0.05,0.9,1320,1760,0.08,'sine');}
-  if(Math.random()<0.40){
+  if(Math.random()<skv('skHealCh',40)/100){
     endMeltdown();meltInst=null;epiCDUntil=gTime;teCDUntil=gTime;
     pop('治疗成功，熔断解除，技能已刷新');
   }else{     dmgHP(9999,{how:'修复术士熔断'});   }
@@ -2339,7 +2340,7 @@ if(meltOn&&domState===0){pop('术士熔断中，无法展开领域');meltShake=M
 if(domState===1&&curBodyId===domCasterBody){startDomainClose(true,true);return;}
 if(domState===2){startDomainClose(false,true);return;}
 if(domState!==0)return;
-if(MP<50){pop('蓝量不足，无法展开领域');return;}MP-=50;updMPBar();
+if(MP<skv('skDomMp',50)){pop('蓝量不足，无法展开领域');return;}MP-=skv('skDomMp',50);updMPBar();
 openDomainNow();
 armBotClash();
 }
@@ -2361,7 +2362,7 @@ if(t>=1.15){domR=DOM_RMAX;domState=2;domOpenT=0;domFloodT=0;domNextFlash=0;domBt
 else if(domState===2){domOpenT+=dt;domFloodT+=dt;const _rt2=domRetractTarget();const _dk2=1-Math.exp(-Math.min(dt,0.05)*14);domSX+=(_rt2.x-domSX)*_dk2;domSZ+=(_rt2.z-domSZ)*_dk2;domCX=domSX;domCZ=domSZ;domBall.position.set(domCX,0,domCZ);domFloor.position.set(domCX,0.03,domCZ);domFloorU.uC.value.set(domCX,domCZ);domMotes.position.set(domCX,0,domCZ);gUni.domC.value.set(domCX,domCZ);domSpreadClear();const left=Math.ceil(DOM_DUR*domDurMul-domOpenT);
 if(left!==domBtnSec){domBtnSec=left;$('bdm').textContent='领域 '+Math.max(0,left);}
 
-if(domOpenT>=DOM_DUR*domDurMul){startDomainClose(false);}}
+if(domOpenT>=skv('skDomDur',25)*domDurMul){startDomainClose(false);}}
 else if(domState===3){if(!domCloseInit){domCloseInit=true;domCloseT=0;domCloseFrom=domR;domCloseCX=domCX;domCloseCZ=domCZ;buildDomRestoreQ();}
 domCloseT+=dt;const _cu=domCloseFrom<=0?1:Math.min(1,domCloseT/0.9),_ce=_cu*_cu*(3-2*_cu);domR=domCloseFrom*(1-_ce);const _rt=domRetractTarget();domCX=domCloseCX+(_rt.x-domCloseCX)*_ce;domCZ=domCloseCZ+(_rt.z-domCloseCZ)*_ce;domBall.position.set(domCX,0,domCZ);domFloor.position.set(domCX,0.03,domCZ);domFloorU.uC.value.set(domCX,domCZ);domMotes.position.set(domCX,0,domCZ);gUni.domC.value.set(domCX,domCZ);while(domRestoreQ&&domRestoreQ.length&&domRestoreQ[0].d>domR){const _it=domRestoreQ.shift();try{_it.f();}catch(e){}}
 if(_cu>=1){domR=0;domState=0;domBotCast=false;if(domSuppressMelt){domSuppressMelt=false;}else if(domUpset){domUpset=false;}else startMeltdown();domExMul=1;renderer.toneMappingExposure=EXPO;
@@ -2593,7 +2594,7 @@ function hitBot(bt,pos,dmg,how){
     if(bt.body)bt.body.setTranslation({x:bt.grp.position.x,y:-60,z:bt.grp.position.z},true);
     kills++;feedPush('你','Muse',false,_zn[0]==='头'?'爆头':(how||'枪击'));spawnKillFX({g:bt.grp},pos);spawnKillMark(pos);killConfirm(10);spawnKillEmblem(pos);
   }
-  if(!bt.dead&&dmg<9000&&gTime>=(bt.reactCD||0)&&(bt.teT||0)<=0){bt.reactCD=gTime+0.7;const _r=Math.random(),_px=cam.position.x-bt.grp.position.x,_pz=cam.position.z-bt.grp.position.z,_pl=Math.hypot(_px,_pz)||1,_sx=-_pz/_pl,_sz=_px/_pl,_sd=Math.random()<0.5?-1:1;if(_r<0.34){bt.slideT=0.5;bt.sldX=_sx*_sd;bt.sldZ=_sz*_sd;if(bt.crch)botCrouchCol(bt,false);botSlideCol(bt,true);}else if(_r<0.58&&(bt.yOff||0)<=0){bt.vy=5.4;if(bt.crch)botCrouchCol(bt,false);}else if(_r<0.78&&!bt.crch){botCrouchCol(bt,true);bt.crchT=gTime+0.7;}}
+  if(S.botSk!==0&&!bt.dead&&dmg<9000&&gTime>=(bt.reactCD||0)&&(bt.teT||0)<=0){bt.reactCD=gTime+0.7;const _r=Math.random(),_px=cam.position.x-bt.grp.position.x,_pz=cam.position.z-bt.grp.position.z,_pl=Math.hypot(_px,_pz)||1,_sx=-_pz/_pl,_sz=_px/_pl,_sd=Math.random()<0.5?-1:1;if(_r<0.34){bt.slideT=0.5;bt.sldX=_sx*_sd;bt.sldZ=_sz*_sd;if(bt.crch)botCrouchCol(bt,false);botSlideCol(bt,true);}else if(_r<0.58&&(bt.yOff||0)<=0){bt.vy=5.4;if(bt.crch)botCrouchCol(bt,false);}else if(_r<0.78&&!bt.crch){botCrouchCol(bt,true);bt.crchT=gTime+0.7;}}
   drawBotBar(bt);
 }
 
@@ -2750,6 +2751,7 @@ function stepBotSkills(bt,dt){
   if(bt.id===curBodyId||frz||(bt.stunT||0)>0||(bt.meltT||0)>0)return;
   if(gTime<(bt.zapUntil||0)){bt.zapFxT=(bt.zapFxT||0)-dt;if(bt.zapFxT<=0){bt.zapFxT=0.12;zapBolt(p.x+(Math.random()-.5)*.5,p.y+1.5,p.z+(Math.random()-.5)*.5,false);}}
   bt.skillT=(bt.skillT||0)-dt;if(bt.skillT>0)return;bt.skillT=0.35;
+  if(S.botSk===0)return;
   const dxp=cam.position.x-p.x,dzp=cam.position.z-p.z,distP=Math.hypot(dxp,dzp)||1;
   const anyEpi=bots.some(b=>gTime<(b.epiLifeUntil||0)||gTime<(b.epiDeathUntil||0));
   const anyTE=bots.some(b=>(b.teT||0)>0);
@@ -2783,17 +2785,17 @@ function stepBots(dt){
     const p=bt.grp.position;
     bt.x=p.x;bt.z=p.z;bt.s=bt.dead?1:0;
     if((domState===1||domState===2)&&domCasterBody===bt.id&&bt.id!==curBodyId){bt.mp=Math.max(0,(bt.mp==null?mpMax():bt.mp)-1*dt);}else bt.mp=Math.min(mpMax(),(bt.mp==null?mpMax():bt.mp)+mpReg()*dt);
-if(botClashPend&&bt.id===botClashPend.id&&gTime>=botClashPend.at){botClashPend=null;if(!dead&&!bt.dead&&domState!==0&&domCasterBody===curBodyId&&!clashFx&&(gTime-domCastClock)<=1.6&&(bt.mp==null||bt.mp>=50))startBotClash(bt);}
+if(S.botSk!==0&&botClashPend&&bt.id===botClashPend.id&&gTime>=botClashPend.at){botClashPend=null;if(!dead&&!bt.dead&&domState!==0&&domCasterBody===curBodyId&&!clashFx&&(gTime-domCastClock)<=1.6&&(bt.mp==null||bt.mp>=50))startBotClash(bt);}
 if(botClashPend&&gTime>botClashPend.at+2)botClashPend=null;
 bt.sdCD=Math.max(0,(bt.sdCD||0)-dt);
 if((bt.sdT||0)>0){bt.sdT-=dt;if(!bt.sdMesh){bt.sdMesh=sdMesh.clone();bt.sdMesh.material=sdMesh.material.clone();bt.sdMesh.visible=false;scene.add(bt.sdMesh);}bt.sdMesh.visible=bt.sdT>0&&!bt.dead;if(bt.sdMesh.visible){const sp=bt.grp.position;bt.sdMesh.position.set(sp.x,sp.y+1.35,sp.z);bt.sdMesh.material.uniforms.uA.value=(bt.sdT<0.8?Math.max(0,bt.sdT/0.8):1)*(0.9+0.1*Math.sin(gTime*3));}}
 else if(bt.sdMesh)bt.sdMesh.visible=false;
-if(!bt.dead&&bt.id!==curBodyId&&(bt.sdT||0)<=0&&(bt.sdCD||0)<=0&&(bt.stunT||0)<=0&&(bt.mp==null||bt.mp>=25)&&domState===2&&domCasterBody!==bt.id&&!clashFx&&gTime-domCastClock>1.5){const sp2=bt.grp.position;if(Math.hypot(sp2.x-domCX,sp2.z-domCZ)<domR){bt.sdRollT=(bt.sdRollT||0)-dt;if(bt.sdRollT<=0){bt.sdRollT=0.8;if(Math.random()<0.3){bt.mp=Math.max(0,(bt.mp==null?mpMax():bt.mp)-25);bt.sdT=6;bt.sdCD=20;sndSD();}}}}
-    if(bt.sdPend){bt.sdPend-=dt;if(bt.sdPend<=0)bt.sdPend=0;else if(!bt.dead&&(bt.sdCD||0)<=0&&(bt.sdT||0)<=0&&(bt.mp==null||bt.mp>=25)&&domState!==0&&domCasterBody!==bt.id&&bt.id!==curBodyId){const sp=bt.grp.position;if(Math.hypot(sp.x-domCX,sp.z-domCZ)<domR){bt.mp=Math.max(0,(bt.mp==null?mpMax():bt.mp)-25);bt.sdT=6;bt.sdCD=20;bt.sdPend=0;sndSD();}}}
+if(S.botSk!==0&&!bt.dead&&bt.id!==curBodyId&&(bt.sdT||0)<=0&&(bt.sdCD||0)<=0&&(bt.stunT||0)<=0&&(bt.mp==null||bt.mp>=25)&&domState===2&&domCasterBody!==bt.id&&!clashFx&&gTime-domCastClock>1.5){const sp2=bt.grp.position;if(Math.hypot(sp2.x-domCX,sp2.z-domCZ)<domR){bt.sdRollT=(bt.sdRollT||0)-dt;if(bt.sdRollT<=0){bt.sdRollT=0.8;if(Math.random()<0.3){bt.mp=Math.max(0,(bt.mp==null?mpMax():bt.mp)-25);bt.sdT=6;bt.sdCD=20;sndSD();}}}}
+    if(bt.sdPend){bt.sdPend-=dt;if(bt.sdPend<=0)bt.sdPend=0;else if(S.botSk!==0&&!bt.dead&&(bt.sdCD||0)<=0&&(bt.sdT||0)<=0&&(bt.mp==null||bt.mp>=25)&&domState!==0&&domCasterBody!==bt.id&&bt.id!==curBodyId){const sp=bt.grp.position;if(Math.hypot(sp.x-domCX,sp.z-domCZ)<domR){bt.mp=Math.max(0,(bt.mp==null?mpMax():bt.mp)-25);bt.sdT=6;bt.sdCD=20;bt.sdPend=0;sndSD();}}}
     if(bt.meltT>0&&!bt.dead){bt.meltT-=dt;bt.hp-=2*dt;if(bt.hp<=0){bt.hp=0;bt.dead=true;bt.deadT=0;botSetAct(bt,'idle',1);if(bt.body)bt.body.setTranslation({x:p.x,y:-60,z:p.z},true);drawBotBar(bt);feedPush(null,'Muse',true,'术士熔断');}else{if((bt._mb|0)!==(bt.hp|0)){bt._mb=bt.hp;drawBotBar(bt);}
-      if(bt.meltT<25){bt.healT=(bt.healT||0)-dt;if(bt.healT<=0){bt.healT=1;if(Math.random()<0.15){if(Math.random()<0.4){bt.meltT=0;}else{bt.hp=0;bt.dead=true;bt.deadT=0;botSetAct(bt,'idle',1);if(bt.body)bt.body.setTranslation({x:p.x,y:-60,z:p.z},true);drawBotBar(bt);feedPush(null,'Muse',true,'修复术士熔断');}}}}}}
+      if(S.botSk!==0&&bt.meltT<25){bt.healT=(bt.healT||0)-dt;if(bt.healT<=0){bt.healT=1;if(Math.random()<0.15){if(Math.random()<0.4){bt.meltT=0;}else{bt.hp=0;bt.dead=true;bt.deadT=0;botSetAct(bt,'idle',1);if(bt.body)bt.body.setTranslation({x:p.x,y:-60,z:p.z},true);drawBotBar(bt);feedPush(null,'Muse',true,'修复术士熔断');}}}}}}
     bt.domT=(bt.domT||0)-dt;
-    if(BOT_DOM&&domState===0&&!bt.dead&&(bt.meltT||0)<=0&&(bt.stunT||0)<=0&&bt.mp>=50&&bt.domT<=0){
+    if(S.botSk!==0&&BOT_DOM&&domState===0&&!bt.dead&&(bt.meltT||0)<=0&&(bt.stunT||0)<=0&&bt.mp>=50&&bt.domT<=0){
       bt.domT=0.7;
       bt.castLog=(bt.castLog||[]).filter(t=>gTime-t<60);
       botDomHist=botDomHist.filter(t=>gTime-t<90);
@@ -2855,7 +2857,7 @@ if(!bt.dead&&bt.id!==curBodyId&&(bt.sdT||0)<=0&&(bt.sdCD||0)<=0&&(bt.stunT||0)<=
       const _dlp=Math.hypot(_wx,_wz)||1,_fx=_wx/_dlp,_fz=_wz/_dlp;
       bt.mvT=(bt.mvT||0)-fdt;
       if(bt.mvT<=0){
-        const _modes=['strafe','orbit','zig','hop','slide','crouch','feint','pulse'];
+        const _modes=S.botSk===0?['strafe','orbit','zig','pulse']:['strafe','orbit','zig','hop','slide','crouch','feint','pulse'];
         let _nm=_modes[(Math.random()*_modes.length)|0];if(_nm===bt.mvMode)_nm=_modes[(Math.random()*_modes.length)|0];
         bt.mvMode=_nm;bt.mvDir=Math.random()<0.5?-1:1;bt.mvPh=0;
         bt.mvT=_nm==='feint'?1+Math.random()*0.5:(_nm==='crouch'?1.5+Math.random()*0.9:0.85+Math.random()*1.05);
@@ -3012,8 +3014,8 @@ function sndSD(){if(!aOK())return;const t=AC.currentTime;tn(t,0.4,1180,1180,0.5,
 function castSimpleDomain(){
   if(dead||teState===2)return;
   if(sdActive()||gTime<sdCDUntil)return;
-  if(MP<25){pop('蓝量不足');return;}
-  MP-=25;updMPBar();sdBody=curBodyId;sdUntil=gTime+6;sdCDUntil=gTime+20;sdBtnSec=-1;
+  if(MP<skv('skSdMp',25)){pop('蓝量不足');return;}
+  MP-=skv('skSdMp',25);updMPBar();sdBody=curBodyId;sdUntil=gTime+skv('skSdDur',6);sdCDUntil=gTime+skv('skSdCd',20);sdBtnSec=-1;
   sndSD();pop('简易领域');
 }
 function stepSD(dt){
@@ -3048,14 +3050,14 @@ function zapBolt(x,y,z,big){
 function castZap(){
   if(dead||teState===2)return;
   if(gTime<zapUntil){
-    zapUntil=0;zapCDUntil=gTime+10;dashT=0.32;ddx=-Math.sin(yaw);ddz=-Math.cos(yaw);slideT=0;jmx=0;jmz=0;
+    zapUntil=0;zapCDUntil=gTime+skv('skZapCd',10);dashT=0.32;ddx=-Math.sin(yaw);ddz=-Math.cos(yaw);slideT=0;jmx=0;jmz=0;
     sndZapDash();zapFlashA=1;
     const p=cam.position;for(let i=0;i<5;i++)zapBolt(p.x,p.y+0.3,p.z,true);
     pop('雷冲！');return;
   }
   if(gTime<zapCDUntil)return;
-  if(MP<20){pop('蓝量不足');return;}
-  MP-=20;updMPBar();zapUntil=gTime+10;sndZapOn();zapFlashA=0.45;pop('疾雷 10 秒：再点雷冲向前冲刺');
+  if(MP<skv('skZapMp',20)){pop('蓝量不足');return;}
+  MP-=skv('skZapMp',20);updMPBar();zapUntil=gTime+skv('skZapDur',10);sndZapOn();zapFlashA=0.45;pop('疾雷 '+skv('skZapDur',10)+' 秒：再点雷冲向前冲刺');
 }
 function stepZap(dt){
   const b=$('bzap');
@@ -3067,6 +3069,7 @@ function stepZap(dt){
   if(!zapFlashEl){zapFlashEl=document.createElement('div');zapFlashEl.style.cssText='position:fixed;inset:0;z-index:57;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(160,210,255,0) 42%,rgba(150,205,255,.5) 78%,rgba(210,240,255,.85) 100%)';document.body.appendChild(zapFlashEl);}
   if(zapFlashA>0){zapFlashA=Math.max(0,zapFlashA-dt*4.5);zapFlashEl.style.opacity=(zapFlashA*0.8).toFixed(3);}
   const buff=gTime<zapUntil;
+  if(dashT>0&&!dead){for(const bt of bots){if(bt.dead||bt.id===curBodyId||(bt.teT||0)>0)continue;const _kx=bt.grp.position.x-cam.position.x,_kz=bt.grp.position.z-cam.position.z;if(_kx*_kx+_kz*_kz<1.56)hitBot(bt,bt.grp.position,99999,'雷冲冲撞');}}
   if((buff||dashT>0)&&!dead){
     zapFxT-=dt;
     if(zapFxT<=0){zapFxT=dashT>0?0.03:0.09;const p=cam.position;zapBolt(p.x+(Math.random()-.5)*.5,p.y+0.35,p.z+(Math.random()-.5)*.5,dashT>0);if(dashT>0)zapBolt(p.x,p.y+0.35,p.z,true);}
@@ -3152,6 +3155,7 @@ function startVoidSeq(){
 function armBotClash(){
   botClashPend=null;
   if(!BOT_DOM)return;
+  if(S.botSk===0)return;
   if(Math.random()>=0.18)return;
   let best=null,bestKey=-1;
   for(const bt of bots){
@@ -3650,6 +3654,9 @@ function stepXH(){const e=$('xh');if(!e)return;const show=S.xh!==0&&!dead&&_last
 [['xhlen','xhl'],['xhthick','xht'],['xhgap','xhg'],['xhop','xho']].forEach(a=>{const el=$(a[0]);if(!el)return;el.value=S[a[1]];const lb=$(a[0]+'v');if(lb)lb.textContent=S[a[1]];el.addEventListener('input',()=>{S[a[1]]=+el.value;save();if(lb)lb.textContent=el.value;syncXH();});});
 syncXH();
 
+[['skdommp','skDomMp'],['skdomdur','skDomDur'],['sksdmp','skSdMp'],['sksddur','skSdDur'],['sksdcd','skSdCd'],['sktemp','skTeMp'],['sktedur','skTeDur'],['skepimp','skEpiMp'],['skepidur','skEpiDur'],['skhealmp','skHealMp'],['skhealch','skHealCh'],['skzapmp','skZapMp'],['skzapdur','skZapDur'],['skzapcd','skZapCd'],['skzapdist','skZapDist']].forEach(a=>{const el=$(a[0]);if(!el)return;el.value=S[a[1]];const lb=$(a[0]+'v');if(lb)lb.textContent=S[a[1]];el.addEventListener('input',()=>{S[a[1]]=+el.value;if(lb)lb.textContent=el.value;save();});});
+{const el=$('skbot');if(el){el.value=S.botSk===0?'0':'1';el.addEventListener('change',()=>{S.botSk=+el.value;save();pop(S.botSk?'人机技能总开关：开':'人机技能总开关：关');});}}
+{const el=$('vdist');if(el){el.value=S.viewDist;const lb=$('vdistv');if(lb)lb.textContent=S.viewDist;el.addEventListener('input',()=>{S.viewDist=+el.value;if(lb)lb.textContent=el.value;save();applyViewDist();});applyViewDist();}}
 // ---------- 自瞄（开火时平滑锁定准星最近的靶子，设置里可开关） ----------
 let AIM_ON=(S.ab==null?true:+S.ab!==0);
 {const el=$('absw');if(el){el.value=AIM_ON?'1':'0';el.addEventListener('change',()=>{AIM_ON=el.value!=='0';S.ab=AIM_ON?1:0;save();});}}
@@ -4022,7 +4029,7 @@ const k=Math.min(1,dt*(grounded?12:2.5)),hsN=Math.hypot(v.x,v.z);let vy=v.y;
 if(slideReq){slideReq=false;if(grounded&&slideT<=0&&hsN>3.2){slideT=0.95;sdx=v.x/hsN;sdz=v.z/hsN;slideSpd=Math.min(12.5,Math.max(hsN*1.3,9));}}
 let nvx=v.x+(tx-v.x)*k,nvz=v.z+(tz-v.z)*k;
 if(slideT>0){slideT-=dt;const sp3=slideSpd*(meltOn?0.7:1)*(voidPen?0.05:1)*(0.3+0.7*Math.max(0,slideT/0.95));nvx=sdx*sp3;nvz=sdz*sp3;if(!grounded&&slideT>0.2)slideT=0.2;}
-if(grounded&&jumpBuf>0&&stance>0){stance=0;jumpBuf=0;}if(grounded&&jumpBuf>0){vy=4.9*(meltOn?0.78:1)*(voidPen?0.05:1);jumpBuf=0;if(slideT>0){jmx=(nvx-tx)*0.5;jmz=(nvz-tz)*0.5;slideT=0;}}if(dashT>0){dashT-=dt;const dsp=46*(0.3+0.7*Math.max(0,dashT/0.32));nvx=ddx*dsp;nvz=ddz*dsp;}if(jmx||jmz){const jd=Math.exp(-dt*4.2);jmx*=jd;jmz*=jd;if(Math.abs(jmx)<0.05&&Math.abs(jmz)<0.05){jmx=0;jmz=0;}else{nvx+=jmx;nvz+=jmz;}}
+if(grounded&&jumpBuf>0&&stance>0){stance=0;jumpBuf=0;}if(grounded&&jumpBuf>0){vy=4.9*(meltOn?0.78:1)*(voidPen?0.05:1);jumpBuf=0;if(slideT>0){jmx=(nvx-tx)*0.5;jmz=(nvz-tz)*0.5;slideT=0;}}if(dashT>0){dashT-=dt;const dsp=46*(skv('skZapDist',13)/9.6)*(0.3+0.7*Math.max(0,dashT/0.32));nvx=ddx*dsp;nvz=ddz*dsp;}if(jmx||jmz){const jd=Math.exp(-dt*4.2);jmx*=jd;jmz*=jd;if(Math.abs(jmx)<0.05&&Math.abs(jmz)<0.05){jmx=0;jmz=0;}else{nvx+=jmx;nvz+=jmz;}}
 _lv.x=nvx;_lv.y=vy;_lv.z=nvz;pb.setLinvel(_lv,true);
 acc+=dt;let n=0;while(acc>=DT&&n<5){world.step();acc-=DT;n++;}if(n===5)acc=0;
 for(const [m,b] of dynList){const t=b.translation(),r=b.rotation();m.position.set(t.x,t.y,t.z);m.quaternion.set(r.x,r.y,r.z,r.w);}
@@ -4032,7 +4039,7 @@ grounded=FB.y<=0.8;let mx=tx,mz=tz;
 if(slideReq){slideReq=false;const l2=Math.hypot(tx,tz);if(grounded&&slideT<=0&&l2>3.2){slideT=0.95;sdx=tx/l2;sdz=tz/l2;slideSpd=9.5;}}
 if(slideT>0){slideT-=dt;const sp3=slideSpd*(meltOn?0.7:1)*(voidPen?0.05:1)*(0.3+0.7*Math.max(0,slideT/0.95));mx=sdx*sp3;mz=sdz*sp3;}
 FB.x=Math.max(-95,Math.min(95,FB.x+mx*dt));FB.z=Math.max(-95,Math.min(95,FB.z+mz*dt));
-if(grounded&&jumpBuf>0&&stance>0){stance=0;jumpBuf=0;}if(grounded&&jumpBuf>0){FB.vy=4.9*(meltOn?0.78:1)*(voidPen?0.05:1);jumpBuf=0;if(slideT>0){jmx=(mx-tx)*0.5;jmz=(mz-tz)*0.5;slideT=0;}}if(dashT>0){dashT-=dt;const dsp=46*(0.3+0.7*Math.max(0,dashT/0.32));mx=ddx*dsp;mz=ddz*dsp;}if(jmx||jmz){const jd=Math.exp(-dt*4.2);jmx*=jd;jmz*=jd;if(Math.abs(jmx)<0.05&&Math.abs(jmz)<0.05){jmx=0;jmz=0;}else{FB.x+=jmx*dt;FB.z+=jmz*dt;}}FB.vy-=9.81*dt;if(FB.vy<fallV)fallV=FB.vy;FB.y=Math.max(0.8,FB.y+FB.vy*dt);if(FB.y<=0.8)FB.vy=0;
+if(grounded&&jumpBuf>0&&stance>0){stance=0;jumpBuf=0;}if(grounded&&jumpBuf>0){FB.vy=4.9*(meltOn?0.78:1)*(voidPen?0.05:1);jumpBuf=0;if(slideT>0){jmx=(mx-tx)*0.5;jmz=(mz-tz)*0.5;slideT=0;}}if(dashT>0){dashT-=dt;const dsp=46*(skv('skZapDist',13)/9.6)*(0.3+0.7*Math.max(0,dashT/0.32));mx=ddx*dsp;mz=ddz*dsp;}if(jmx||jmz){const jd=Math.exp(-dt*4.2);jmx*=jd;jmz*=jd;if(Math.abs(jmx)<0.05&&Math.abs(jmz)<0.05){jmx=0;jmz=0;}else{FB.x+=jmx*dt;FB.z+=jmz*dt;}}FB.vy-=9.81*dt;if(FB.vy<fallV)fallV=FB.vy;FB.y=Math.max(0.8,FB.y+FB.vy*dt);if(FB.y<=0.8)FB.vy=0;
 hs=Math.hypot(mx,mz);ex=FB.x;ey=FB.y;ez=FB.z;}
 phase+=dt*hs*1.9;const bob=grounded?Math.sin(phase)*0.035*Math.min(1,hs/5)*(1-eyeLow*2):0;
 if(AC){const sn=Math.floor(phase/Math.PI);if(sn!==lastStep){lastStep=sn;if(grounded&&hs>0.25&&slideT<=0)sndStep(hs>6.5,hs);}
