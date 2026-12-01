@@ -1,5 +1,5 @@
 {
- "code": 157,
- "name": "v6.92",
- "notes": "lean mode setting (hold vs tap-to-toggle, in Settings > Controls); new left-side fire button (layout-adjustable); ADS now follows the lean exactly (gun counter-tilt fades out as you aim, so the sight stays centred and tilts with your head)"
+ "code": 158,
+ "name": "v6.93",
+ "notes": "tactical sprint carry: gun rides high and diagonal across the body while sprinting (muzzle up-left, rolled), with gait-locked swing; domain now stays centred on the caster: it spreads from under your feet, keeps following you while open and clears props it rolls over, and the expansion eases in/out smoothly (1.15s) instead of slamming to a stop; leg fix: walk/run clip playback now matches real stride length (measured from the clips), so feet stop skating at sprint speed"
 }
