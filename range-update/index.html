@@ -101,7 +101,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="dbgHud" style="position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:99;font:11px monospace;color:#8ff;background:rgba(0,0,0,.4);padding:2px 8px;border-radius:6px;display:none;pointer-events:none"></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.109</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="dbgHud" style="position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:99;font:11px monospace;color:#8ff;background:rgba(0,0,0,.4);padding:2px 8px;border-radius:6px;display:none;pointer-events:none"></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.110</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -491,7 +491,7 @@ for(let i=0;i<500;i++){const x=rnd()*2048,y=520+rnd()*490;g.strokeStyle='hsla('+
 const hg=g.createLinearGradient(0,462,0,514);hg.addColorStop(0,'rgba(255,246,205,0)');hg.addColorStop(1,'rgba(255,246,205,.4)');g.fillStyle=hg;g.fillRect(0,462,2048,52);
 g.fillStyle='#101f18';let cx2=20;while(cx2<2020){const n=1+Math.floor(rnd()*3);for(let j=0;j<n;j++){const h=26+rnd()*36,w=6+rnd()*9,x=cx2+j*(w+5);g.beginPath();g.moveTo(x-w,514);g.quadraticCurveTo(x-w*.9,514-h*.55,x+(rnd()-.5)*4,514-h);g.quadraticCurveTo(x+w*.9,514-h*.55,x+w,514);g.closePath();g.fill();}cx2+=60+rnd()*190;}
 const pg=g.createLinearGradient(0,0,0,120);pg.addColorStop(0,'rgba(16,27,99,.94)');pg.addColorStop(1,'rgba(16,27,99,0)');g.fillStyle=pg;g.fillRect(0,0,2048,120);
-const tx=new T.CanvasTexture(c);tx.encoding=T.sRGBEncoding;tx.anisotropy=8;vgDome=new T.Mesh(new T.SphereGeometry(3800,40,20),new T.MeshBasicMaterial({map:tx,side:T.BackSide,fog:false,depthWrite:false}));vgDome.frustumCulled=false;vgDome.renderOrder=-1;scene.add(vgDome);}
+const tx=new T.CanvasTexture(c);tx.encoding=T.sRGBEncoding;tx.anisotropy=8;vgDome=new T.Mesh(new T.SphereGeometry(1500,40,20),new T.MeshBasicMaterial({map:tx,side:T.BackSide,fog:false,depthWrite:false}));vgDome.frustumCulled=false;vgDome.renderOrder=-1;scene.add(vgDome);}
 const PRE=[{e:48,a:140,fog:0x9fbbd6,i:1.9,r:2.4,fd:0.006},{e:20,a:150,fog:0xc9b79f,i:1.7,r:2.9,fd:0.007},{e:4,a:165,fog:0xd09a74,i:1.1,r:3.4,fd:0.009},
 {e:30,a:150,fog:0x66717d,i:0.35,r:0.6,fd:0.018,wx:1,ex:0.8,cv:1,dk:0.4,sc:0x8a95a3},
 {e:30,a:150,fog:0xc4ccd6,i:0.5,r:0.8,fd:0.026,wx:2,ex:0.9,cv:1,dk:0.7,sc:0xb8c0cc}];
