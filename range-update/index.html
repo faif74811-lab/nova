@@ -166,8 +166,9 @@ body.touch #bheal{display:flex}
 <label>陀螺仪灵敏度<input type="range" id="sg1" min="0.2" max="4" step="0.1"><b id="sg1v"></b></label>
 <label>陀螺仪左右反转<select id="sgx"><option value="0">否</option><option value="1">是</option></select></label>
 <label>上下反转<select id="si"><option value="0">否</option><option value="1">是</option></select></label>
-<label>探头方式<select id="lnmd"><option value="0">常按（按住探头）</option><option value="1">点击切换（点一下保持）</option></select></label><label>双枪<select id="sdw"><option value="0">关</option><option value="1">开（左手镜像一把枪）</option></select></label><label>双枪开镜倾角<input type="range" id="sdc" min="0" max="30" step="1"><b id="sdcv"></b></label><label>主题<select id="sthm"><option value="1">梵高麦田</option><option value="0">原版</option></select></label>
+<label>探头方式<select id="lnmd"><option value="0">常按（按住探头）</option><option value="1">点击切换（点一下保持）</option></select></label><label>双枪<select id="sdw"><option value="0">关</option><option value="1">开（左手镜像一把枪）</option></select></label><label>双枪开镜倾角<input type="range" id="sdc" min="0" max="30" step="1"><b id="sdcv"></b></label>
 </div>
+<div class="sgroup"><div class="sgT">梵高主题</div><label>主题开关<select id="sthm"><option value="1">梵高麦田</option><option value="0">原版</option></select></label><label>麦田密度<input type="range" id="vgden" min="0.3" max="1" step="0.05"><b id="vgdenv"></b></label><label>乌鸦<select id="vgcrw"><option value="1">有</option><option value="0">无</option></select></label></div>
 <div class="sgroup"><div class="sgT">画面特效（超高 / 极致档生效）</div>
 <label>环境光遮蔽 AO<select id="fxao"><option value="1">开</option><option value="0">关</option></select></label>
 <label>屏幕空间全局光照<select id="fxgi"><option value="1">开</option><option value="0">关</option></select></label>
@@ -494,7 +495,7 @@ let tp=0;
 function setTime(i){const p=PRE[i];wxI=p.wx||0;wxT=wxI?1:0;sunVec.setFromSphericalCoords(1,(90-p.e)*Math.PI/180,p.a*Math.PI/180);
 sun.intensity=p.i;sun.color.setHex(p.sc||(i===2?0xffb070:i===1?0xffe2b8:0xfff1d6));scene.fog.color.setHex(p.fog);scene.fog.density=p.fd*(Q?0.35:1);
 EXPO=0.42*(p.ex||1);renderer.toneMappingExposure=EXPO;
-cloudU.cv.value=p.cv||0;cloudU.dk.value=p.dk||1;cirrus.visible=!wxI;rain.visible=wxI===1;spl.visible=wxI===1;snow.visible=wxI===2;grassM.roughness=wxI===1?0.45:0.95;
+cloudU.cv.value=p.cv||0;cloudU.dk.value=p.dk||1;cirrus.visible=!wxI&&!S.vg;cloud.visible=!S.vg;rain.visible=wxI===1;spl.visible=wxI===1;snow.visible=wxI===2;grassM.roughness=wxI===1?0.45:0.95;
 if(sky){const u=sky.material.uniforms;u.sunPosition.value.copy(sunVec);u.turbidity.value=wxI?18:7;u.rayleigh.value=p.r;u.mieCoefficient.value=wxI?0.04:0.005;u.mieDirectionalG.value=wxI?0.6:0.82;
 envScene.add(sky);sky.visible=true;if(envRT)envRT.dispose();envRT=pm.fromScene(envScene);scene.environment=envRT.texture;sky.visible=!S.vg;scene.add(sky);}
 else scene.background=new T.Color(p.fog);
@@ -655,7 +656,7 @@ const wgL=wgR.clone();wgL.scale(-1,1,1);
 const wr=new T.Mesh(wgR,cm),wl=new T.Mesh(wgL,cm);cr.add(wl,wr);scene.add(cr);
 CRW.push({g:cr,wl,wr,cx:(rnd()*2-1)*70,cz:(rnd()*2-1)*70,r:16+rnd()*30,h:25+rnd()*15,sp:(0.05+rnd()*0.05)*(rnd()<.5?1:-1),ph:rnd()*6.28,fl:7+rnd()*3});}}
 function stepCrows(dt){crwT+=dt;for(const c of CRW){c.ph+=dt*c.sp*3.2;const x=c.cx+Math.cos(c.ph)*c.r,z=c.cz+Math.sin(c.ph)*c.r;c.g.position.set(x,c.h+Math.sin(crwT*0.9+c.fl)*1.2,z);c.g.rotation.y=c.sp>0?-c.ph:-c.ph+Math.PI;const f=Math.sin(crwT*c.fl+c.r)*0.75;c.wr.rotation.z=f;c.wl.rotation.z=-f;}}
-function applyTheme(){const on=!!S.vg;if(vgDome)vgDome.visible=on;if(sky)sky.visible=!on;hemi.groundColor.setHex(on?0x8a6b32:0x4a6b36);GL.forEach(m=>{m.geometry=on?GEO_W[m.userData.seg]:GEO_G[m.userData.seg];m.instanceColor=on?m.userData.cW:m.userData.cG;if(m.instanceColor)m.instanceColor.needsUpdate=true;});grassM.map=on?wheatT:grassT;grassM.normalMap=on?wheatNG:grassNG;grassM.needsUpdate=true;leafMats.forEach((m,k)=>{if(!m.userData.vgT)m.userData.vgT=leafTex(k,true);if(!m.userData.grT)m.userData.grT=m.map;m.map=on?m.userData.vgT:m.userData.grT;m.needsUpdate=true;});CRW.forEach(c=>c.g.visible=on);}
+function applyTheme(){const on=!!S.vg;if(vgDome)vgDome.visible=on;if(sky)sky.visible=!on;hemi.groundColor.setHex(on?0x8a6b32:0x4a6b36);GL.forEach(m=>{m.geometry=on?GEO_W[m.userData.seg]:GEO_G[m.userData.seg];m.instanceColor=on?m.userData.cW:m.userData.cG;if(m.instanceColor)m.instanceColor.needsUpdate=true;});grassM.map=on?wheatT:grassT;grassM.normalMap=on?wheatNG:grassNG;grassM.needsUpdate=true;leafMats.forEach((m,k)=>{if(!m.userData.vgT)m.userData.vgT=leafTex(k,true);if(!m.userData.grT)m.userData.grT=m.map;m.map=on?m.userData.vgT:m.userData.grT;m.needsUpdate=true;});CRW.forEach(c=>c.g.visible=on&&!!S.vgcrw);const _bd=[110000,100000,60000];GL.forEach((m,li)=>{m.count=Math.floor(_bd[li]*(on?S.vgden:1));});cloud.visible=!on;cirrus.visible=!on&&!wxI;}
 const GC=[[0,6000,14000,22000,44000],[0,4000,9000,16000,36000],[0,0,2000,6000,14000]];
 const peb=new T.InstancedMesh(new T.IcosahedronGeometry(1,1),PBR({color:0x8a8780,roughness:0.95}),500);
 for(let i=0;i<500;i++){const k=0.03+rnd()*0.12;dm.position.set((rnd()*2-1)*80,k*0.3,(rnd()*2-1)*80);dm.rotation.set(rnd()*3,rnd()*3,rnd()*3);dm.scale.set(k,k*0.6,k);dm.updateMatrix();peb.setMatrixAt(i,dm.matrix);col.setHSL(0.08,0.06,0.3+rnd()*0.3);peb.setColorAt(i,col);}
@@ -773,7 +774,7 @@ const W=[
 {id:11,name:'紫电爪刀',knife:'kara',mag:0,rate:0.32,muz:0,bm:0,spr:0,rec:0,rl:0,pel:1,modes:['semi'],sight:'iron',mz:'none',snd:0,vs:1.1},
 {id:12,name:'金环苦无',knife:'kunai',mag:0,rate:0.3,muz:0,bm:0,spr:0,rec:0,rl:0,pel:1,modes:['semi'],sight:'iron',mz:'none',snd:0,vs:1.1}];
 if(S.w===undefined)S.w=0;S.wc=S.wc||{};
-if(S.rec===undefined)S.rec=1;if(S.vx===undefined)S.vx=0;if(S.vy===undefined)S.vy=0;if(S.vz===undefined)S.vz=0;if(S.vs===undefined)S.vs=1;if(S.dcant===undefined)S.dcant=10;if(S.vg===undefined)S.vg=1;
+if(S.rec===undefined)S.rec=1;if(S.vx===undefined)S.vx=0;if(S.vy===undefined)S.vy=0;if(S.vz===undefined)S.vz=0;if(S.vs===undefined)S.vs=1;if(S.dcant===undefined)S.dcant=10;if(S.vg===undefined)S.vg=1;if(S.vgden===undefined)S.vgden=1;if(S.vgcrw===undefined)S.vgcrw=1;
 if(S.wo===undefined)S.wo={};
 function effW(i){const o=S.wo[i]||{},b=W[i],u=S.wc[i]||{},m={rec:1,spr:1,mag:1,rl:1,muz:1,bm:1};
 const A={comp:()=>{m.rec*=.8;},supp:()=>{m.muz*=.95;m.bm*=.95;},vert:()=>{m.rec*=.88;m.spr*=.92;},ang:()=>{m.rec*=.92;},laser:()=>{m.spr*=.9;},bipod:()=>{m.rec*=.85;},ext:()=>{m.mag*=1.5;m.rl*=1.2;},fast:()=>{m.rl*=.75;}};
@@ -2333,7 +2334,7 @@ else if(domState===3){if(!domCloseInit){domCloseInit=true;domCloseT=0;domCloseFr
 domCloseT+=dt;const _cu=domCloseFrom<=0?1:Math.min(1,domCloseT/0.9),_ce=_cu*_cu*(3-2*_cu);domR=domCloseFrom*(1-_ce);const _rt=domRetractTarget();domCX=domCloseCX+(_rt.x-domCloseCX)*_ce;domCZ=domCloseCZ+(_rt.z-domCloseCZ)*_ce;domBall.position.set(domCX,0,domCZ);domFloor.position.set(domCX,0.03,domCZ);domFloorU.uC.value.set(domCX,domCZ);domMotes.position.set(domCX,0,domCZ);gUni.domC.value.set(domCX,domCZ);while(domRestoreQ&&domRestoreQ.length&&domRestoreQ[0].d>domR){const _it=domRestoreQ.shift();try{_it.f();}catch(e){}}
 if(_cu>=1){domR=0;domState=0;domBotCast=false;if(domSuppressMelt){domSuppressMelt=false;}else if(domUpset){domUpset=false;}else startMeltdown();domExMul=1;renderer.toneMappingExposure=EXPO;
 setChain(chainN);applyResDeferred();gUni.dom.value=-10;scene.fog.density=domFogD;scene.fog.color.copy(domFogC);sun.intensity=domSunI;
-domFloor.visible=false;cloud.visible=true;cirrus.visible=!wxI;
+domFloor.visible=false;cloud.visible=!S.vg;cirrus.visible=!wxI&&!S.vg;
 domBH.visible=domBH2.visible=domBall.visible=domMotes.visible=domFlow.visible=false;domRays.visible=false;domLightA.intensity=0;domLightB.intensity=0;domCaseLock.clear();try{domRestoreProps();}catch(e){pop('恢复出错:'+e.message);}
 domFx.animate([{opacity:1},{opacity:0}],{duration:450,easing:'ease-out',fill:'forwards'});
 setTimeout(()=>{domFxC.clearRect(0,0,domFx.width,domFx.height);domFx.getAnimations().forEach(a=>a.cancel());},480);
@@ -2363,7 +2364,7 @@ else if(domState===2){const ft=domFloodT;_fi=ft<4?1:Math.max(0,1-(ft-4)/1.5);_fs
 else if(domState===3){_fi=.35*P;domDrawInk(1-P);}
 domFlowU.uT.value=now;domFlowU.uInt.value=_fi;domFlowU.uSpd.value=_fs;
 if(P>=.85){cloud.visible=false;cirrus.visible=false;}
-else if(domState===3){cloud.visible=true;cirrus.visible=!wxI;}
+else if(domState===3){cloud.visible=!S.vg;cirrus.visible=!wxI&&!S.vg;}
 if(teState===2&&domState!==0){domBH.visible=domBH2.visible=domBall.visible=domBallOut.visible=domMotes.visible=domFlow.visible=domFloor.visible=domRim.visible=domRim2.visible=false;domTeHid=true;}
 else if(domTeHid){domTeHid=false;if(domState!==0){domBH.visible=domBH2.visible=domBall.visible=domMotes.visible=domFloor.visible=true;domFlow.visible=(domState===1||domState===2);}}
 }
@@ -3433,6 +3434,8 @@ on('wth','change',()=>{tp=+$('wth').value;setTime(tp);});
 {const el=$('sdw');if(el){el.value=S.dual?'1':'0';el.addEventListener('change',()=>{S.dual=+el.value;save();});}}
 {const el=$('sdc');if(el){el.value=S.dcant||0;$('sdcv').textContent=(S.dcant||0)+'°';el.addEventListener('input',()=>{S.dcant=+el.value;$('sdcv').textContent=el.value+'°';save();});}}
 {const el=$('sthm');if(el){el.value=S.vg?'1':'0';el.addEventListener('change',()=>{S.vg=+el.value;save();applyTheme();});}}
+{const el=$('vgden');if(el){el.value=S.vgden;$('vgdenv').textContent=Math.round(S.vgden*100)+'%';el.addEventListener('input',()=>{S.vgden=+el.value;$('vgdenv').textContent=Math.round(S.vgden*100)+'%';save();applyTheme();});}}
+{const el=$('vgcrw');if(el){el.value=S.vgcrw?'1':'0';el.addEventListener('change',()=>{S.vgcrw=+el.value;save();applyTheme();});}}
 
 // ---------- 自瞄（开火时平滑锁定准星最近的靶子，设置里可开关） ----------
 let AIM_ON=(S.ab==null?true:+S.ab!==0);
