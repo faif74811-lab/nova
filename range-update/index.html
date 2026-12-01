@@ -1725,7 +1725,7 @@ $('bs').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI||voidPe
 $('bsl').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI||voidPen)return;firing=true;fireId=e.pointerId;fireL={x:e.clientX,y:e.clientY};});
 $('br').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;reload();});
 function slideBtn(){if(editUI||slideT>0||dead)return;if(hs>6.5){slideReq=true;stance=0;}else stance=stance===1?0:1;}
-function proneBtn(){if(editUI||slideT>0||dead)return;stance=stance===2?0:2;}
+function proneBtn(){if(editUI||dead)return;if(stance===2){stance=0;return;}stance=2;if(pgnd===1&&hs>4&&slideT<=0){slideT=0.6;sdx=-Math.sin(yaw);sdz=-Math.cos(yaw);slideSpd=Math.min(11.5,hs*1.15);}}
 $('bl').addEventListener('pointerdown',e=>{e.stopPropagation();slideBtn();});
 $('bp').addEventListener('pointerdown',e=>{e.stopPropagation();proneBtn();});
 $('ba').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI||voidPen)return;adsTog=!adsTog;$('ba').classList.toggle('on',adsTog);aimId=e.pointerId;aimL={x:e.clientX,y:e.clientY};});
@@ -3739,7 +3739,7 @@ function hackAimbot(dt) {
 
 const _bd=new T.Vector3();let _rayG=null,_rayD=null,_rayB=null,_lastCO=-1,_lastSO=-1,_espR=0,_espTx='';
 // ---------- 主循环 ----------
-let acc=0,last=performance.now(),fN=0,fT=0,phase=0,hs=0,fc=0,fAcc=0,fCnt=0,hzEst=60,hzN=0,slideT=0,slideReq=false,stance=0,sdx=0,sdz=0,slideSpd=9,adsT=0,adsHold=false,adsTog=false,swayX=0,swayY=0,prevYaw=0,prevPitch=0,gunSlideZ=0,eyeLow=0,tilt=0,lastFov=0,sprT=0,sRoll=0,jmx=0,jmz=0;const dts=[];
+let acc=0,last=performance.now(),fN=0,fT=0,phase=0,hs=0,fc=0,fAcc=0,fCnt=0,hzEst=60,hzN=0,slideT=0,slideReq=false,stance=0,pgnd=1,sdx=0,sdz=0,slideSpd=9,adsT=0,adsHold=false,adsTog=false,swayX=0,swayY=0,prevYaw=0,prevPitch=0,gunSlideZ=0,eyeLow=0,tilt=0,lastFov=0,sprT=0,sRoll=0,jmx=0,jmz=0;const dts=[];
 let leanBtnL=false,leanBtnR=false,leanCur=0;
 function stepLean(dt){const tg=(typeof dead!=='undefined'&&dead)||voidPen?0:((leanBtnR?1:0)-(leanBtnL?1:0));leanCur+=(tg-leanCur)*Math.min(1,dt*(tg!==0?11:9));if(tg===0&&Math.abs(leanCur)<0.002)leanCur=0;}
 cam.rotation.order='YXZ';const _lv={x:0,y:0,z:0};
@@ -3779,13 +3779,13 @@ hs=Math.hypot(mx,mz);ex=FB.x;ey=FB.y;ez=FB.z;}
 phase+=dt*hs*1.9;const bob=grounded?Math.sin(phase)*0.035*Math.min(1,hs/5)*(1-eyeLow*2):0;
 if(AC){const sn=Math.floor(phase/Math.PI);if(sn!==lastStep){lastStep=sn;if(grounded&&hs>0.25&&slideT<=0)sndStep(hs>6.5,hs);}
 if(grounded&&!wasG){sndLand(slideT>0);if(fallV<-9)dmgHP(Math.min(85,Math.round((-fallV-9)*6)),{how:'坠落'});fallV=0;}if(!grounded&&wasG)sndJump();wasG=grounded;const sl2=slideT>0;if(sl2&&!wasSl)sndSlide();wasSl=sl2;audListen(ex,ey+0.7,ez,yaw,pitch);}
-eyeLow+=((slideT>0?0.5:stance===2?1.15:stance===1?0.42:0)-eyeLow)*Math.min(1,dt*(slideT>0?12:stance>0?10:7));sRoll+=((slideT>0?0.07:0)-sRoll)*Math.min(1,dt*(slideT>0?10:6));
+if(pgnd===0&&grounded&&stance===2&&hs>2.5&&slideT<=0){slideT=0.55;sdx=-Math.sin(yaw);sdz=-Math.cos(yaw);slideSpd=Math.min(11,Math.max(hs*1.1,6));}pgnd=grounded?1:0;eyeLow+=((slideT>0?0.5:stance===2?1.15:stance===1?0.42:0)-eyeLow)*Math.min(1,dt*(slideT>0?12:stance>0?10:7));sRoll+=((slideT>0?0.07:0)-sRoll)*Math.min(1,dt*(slideT>0?10:6));
 stepLean(dt);const _lx=Math.cos(yaw)*0.30*leanCur,_lz=-Math.sin(yaw)*0.30*leanCur;cam.position.set(ex+_lx,ey+0.7+bob-eyeLow-0.05*Math.abs(leanCur),ez+_lz);cam.rotation.set(pitch+rk+meltCamX,yaw,sRoll+meltCamZ-0.14*leanCur);hackAimbot(dt);stepAimAssist(dt);gUni.p.value.set(ex,ez);
 const adsGo=(reloadT<=0&&(adsHold||adsTog||keys[BK.ads]))?1:0;adsT+=(adsGo-adsT)*Math.min(1,dt*14);
 {const bf=S.fov+(innerWidth<innerHeight?10:0),nf=bf/(1+(CS.zoom-1)*adsT);if(Math.abs(nf-lastFov)>0.01){cam.fov=nf;cam.updateProjectionMatrix();lastFov=nf;}}
 {const co=1-adsT;if(Math.abs(co-_lastCO)>0.002){_lastCO=co;}const scp=(CS.sight==='scope'||CS.sight==='scope8')?Math.pow(adsT,3):0;if(Math.abs(scp-_lastSO)>0.002){_lastSO=scp;$('scope').style.opacity=scp;}gun.visible=scp<0.6;}
-const bk2=0.23+0.14*Math.max(0,-pitch)/1.5-Math.max(0,pitch)*0.55;pRoot.position.set(ex+Math.sin(yaw)*bk2,ey-0.8-Math.max(0,pitch)*0.18,ez+Math.cos(yaw)*bk2);pRoot.rotation.y=yaw+Math.PI;
-const sl=slideT>0,kk=Math.min(1,dt*14);tilt+=((sl?-0.85:stance===2?-1.15:stance===1?0.18:(hs>6.5&&grounded?0.22:0))-tilt)*Math.min(1,dt*10);pHip.rotation.x=tilt;pHip.position.y+=((sl?0.42:0.93)-pHip.position.y)*Math.min(1,dt*12);
+const bk2=0.23+0.14*Math.max(0,-pitch)/1.5-Math.max(0,pitch)*0.55;pRoot.position.set(ex+Math.sin(yaw)*bk2,ey-0.8-Math.max(0,pitch)*0.18-Math.max(0,eyeLow-0.5)*0.95,ez+Math.cos(yaw)*bk2);pRoot.rotation.y=yaw+Math.PI;
+const sl=slideT>0,kk=Math.min(1,dt*14);tilt+=((sl?-0.85:stance===2?-1.42:stance===1?0.18:(hs>6.5&&grounded?0.22:0))-tilt)*Math.min(1,dt*10);pHip.rotation.x=tilt;pHip.position.y+=((sl?0.42:0.93)-pHip.position.y)*Math.min(1,dt*12);
 const amp2=grounded?Math.min(1,hs/5)*(hs>6.5?1:0.7):0.2,sw2=Math.sin(phase)*amp2,ud=pBody.userData;
 ud.legL.rotation.x+=((sl?-0.75:(grounded?sw2:-0.55))-ud.legL.rotation.x)*kk;ud.legR.rotation.x+=((sl?-0.5:(grounded?-sw2:0.35))-ud.legR.rotation.x)*kk;
 ud.kneeL.rotation.x+=((sl?0.25:(grounded?Math.max(0,-sw2)*1.2:0.8))-ud.kneeL.rotation.x)*kk;ud.kneeR.rotation.x+=((sl?0.45:(grounded?Math.max(0,sw2)*1.2:0.3))-ud.kneeR.rotation.x)*kk;
@@ -3798,7 +3798,7 @@ sprT+=(((hs>6.5&&grounded&&adsT<0.1&&slideT<=0&&reloadT<=0)?1:0)-sprT)*Math.min(
 const vsc=S.vs*CW.vs*1.15;gun.scale.setScalar(vsc);{let dyv=yaw-prevYaw;if(dyv>3)dyv-=6.283;else if(dyv<-3)dyv+=6.283;const dpv=pitch-prevPitch;prevYaw=yaw;prevPitch=pitch;swayX+=((-dyv*1.4)-swayX)*Math.min(1,dt*10);swayY+=((-dpv*1.1)-swayY)*Math.min(1,dt*10);swayX=Math.max(-0.05,Math.min(0.05,swayX));swayY=Math.max(-0.04,Math.min(0.04,swayY));}gunSlideZ+=((slideT>0?0.3:0)-gunSlideZ)*Math.min(1,dt*9);const swF=1-adsT*0.75;gun.position.set((0.19+S.vx)*(1-adsT)-0.03*sprT+swayX*swF,(-0.2+S.vy)*(1-adsT)-CS.sy*vsc*adsT+bob*0.5*(1-adsT)-rl*0.2+0.07*sprT+swayY*swF,-0.36+S.vz+0.04*sprT+kick*0.06*(1-0.5*adsT));
 gun.rotation.set(kick*0.4*(1-0.6*adsT)+rl*0.6+1.02*sprT+swayY*1.6*swF,0.22*sprT+swayX*1.8*swF,-rl*0.5+gunSlideZ+0.08*sprT+swayX*0.9*swF);if(sprT>0.01){const _gk=1-Math.exp(-10*dt);_gsxS+=(Math.sin(phase)-_gsxS)*_gk;_gsyS+=(Math.sin(phase*2)-_gsyS)*_gk;const _swp=_gsxS;gun.position.x+=_swp*0.016*sprT;gun.position.y-=Math.abs(_swp)*0.016*sprT;gun.rotation.z+=_swp*0.035*sprT;gun.rotation.x+=_gsyS*0.022*sprT;gun.rotation.y+=_swp*0.012*sprT;}gun.rotation.z+=leanCur*0.06*(1-adsT);gun.position.x-=leanCur*0.025*(1-adsT);stepKnife(dt);stepSpin(dt);stepHands(dt);stepTrigger(dt);
 const mo=rp<0.25?-rp/0.25*0.2:rp<0.5?-0.2:rp<0.7?-0.2+(rp-0.5)/0.2*0.2:0;magG.position.y=reloadT>0?mo:0;magG.visible=!(reloadT>0&&rp>0.3&&rp<0.45);
-const lw=reloadT>0?Math.sin(Math.min(1,rp/0.7)*Math.PI):0;const _lsw=Math.sin(phase)*sprT*(1-lw);lhG.position.set(-_lsw*0.01,-0.09*lw+_lsw*0.088-0.04*sprT*(1-lw),0.1*lw+_lsw*0.019+0.08*sprT*(1-lw));lhG.rotation.x=0;let cycOff=0;const cy2=CYC[WI];if(cy2){if(lockBack)cycOff=cy2.tr;else if(cycT>0){const ph=1-cycT/cy2.dur;cycOff=cy2.tr*(ph<.35?ph/.35:ph<.55?1:1-(ph-.55)/.45);}}boltG.position.z=CW.bz+kick*0.03+cycOff;brlG.position.z=CW.bz+cycOff*.32;brlG.position.y=CW.knife?brlG.position.y:(cy2?-.005*(cycOff/cy2.tr):0);
+const lw=reloadT>0?Math.sin(Math.min(1,rp/0.7)*Math.PI):0;const _lsw=Math.sin(phase)*sprT*(1-lw);lhG.position.set(-_lsw*0.01,-0.09*lw+_lsw*0.088-0.04*sprT*(1-lw),0.1*lw+_lsw*0.019+0.08*sprT*(1-lw));lhG.rotation.x=0;lhG.visible=two||sprT>0.3;if(!two&&sprT>0.3){lhG.position.y-=0.05*sprT;lhG.position.x-=0.06*sprT;}let cycOff=0;const cy2=CYC[WI];if(cy2){if(lockBack)cycOff=cy2.tr;else if(cycT>0){const ph=1-cycT/cy2.dur;cycOff=cy2.tr*(ph<.35?ph/.35:ph<.55?1:1-(ph-.55)/.45);}}boltG.position.z=CW.bz+kick*0.03+cycOff;brlG.position.z=CW.bz+cycOff*.32;brlG.position.y=CW.knife?brlG.position.y:(cy2?-.005*(cycOff/cy2.tr):0);
 flash.visible=flashT>0;flashL.intensity=flashT>0?3:0;if(flashT>0)flash.scale.setScalar(0.7+rnd()*0.8);
 updAtt();stepBullets(dt);stepP(dt);stepT(dt);stepFX(dt);stepPendant(dt*domFrz(cam.position.x,cam.position.z));stepDomain(dt);stepChar(dt,hs,grounded,slideT);stepSkills(dt);stepBots(dt);stepHP(dt);stepKillUI(dt);for(const f of STAT)f.rotation.y+=dt*0.5;
 sun.position.set(ex+sunVec.x*90,ey+sunVec.y*90,ez+sunVec.z*90);sun.target.position.set(ex,0,ez);
