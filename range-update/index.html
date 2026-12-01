@@ -101,7 +101,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.89</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.90</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -1534,28 +1534,43 @@ function meltDrawVeins(){
   const cv=$('meltFx');cv.width=innerWidth;cv.height=innerHeight;const cx=cv.getContext('2d');
   cx.clearRect(0,0,cv.width,cv.height);
   const W=cv.width,H=cv.height;
-  function vein(x,y,ang,len,w){
-    if(w<0.35||len<8)return;
-    const segs=3+(Math.random()*3|0);let px=x,py=y;
-    cx.beginPath();cx.moveTo(px,py);
-    for(let i=0;i<segs;i++){ang+=(Math.random()-0.5)*0.7;const l=len/segs;px+=Math.cos(ang)*l;py+=Math.sin(ang)*l;cx.lineTo(px,py);}
-    cx.strokeStyle='rgba(140,8,14,0.85)';cx.lineWidth=w;cx.stroke();
-    if(Math.random()<0.8){vein(px,py,ang+0.5+Math.random()*0.5,len*0.55,w*0.6);vein(px,py,ang-0.5-Math.random()*0.5,len*0.5,w*0.55);}
-    else vein(px,py,ang+(Math.random()-0.5)*0.4,len*0.7,w*0.65);
+  cx.lineCap='round';cx.lineJoin='round';
+  const g0=cx.createRadialGradient(W/2,H/2,Math.min(W,H)*0.34,W/2,H/2,Math.max(W,H)*0.72);
+  g0.addColorStop(0,'rgba(150,30,26,0)');
+  g0.addColorStop(1,'rgba(150,30,26,0.13)');
+  cx.fillStyle=g0;cx.fillRect(0,0,W,H);
+  const cxE=W/2,cyE=H/2,rx=W*0.30,ry=H*0.33;
+  let budget=5200;
+  function grow(x,y,ang,w,alpha){
+    let px=x,py=y,steps=0;
+    while(w>0.35&&steps<130&&budget>0){
+      steps++;budget--;
+      ang+=(Math.random()-0.5)*0.34;
+      const ta=Math.atan2(cyE-py,cxE-px);let da=ta-ang;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;ang+=da*0.045;
+      const l=7+Math.random()*5;
+      const nx=px+Math.cos(ang)*l,ny=py+Math.sin(ang)*l;
+      const ex=(nx-cxE)/rx,ey=(ny-cyE)/ry,ed=ex*ex+ey*ey;
+      let a=alpha;if(ed<1.15)a*=Math.max(0,(ed-0.55)/0.6);
+      if(a>0.004){
+        cx.strokeStyle='rgba(146,16,20,'+(a*0.16).toFixed(3)+')';cx.lineWidth=w*2.1;
+        cx.beginPath();cx.moveTo(px,py);cx.lineTo(nx,ny);cx.stroke();
+        cx.strokeStyle='rgba('+(118+Math.random()*38|0)+','+(8+Math.random()*10|0)+','+(12+Math.random()*10|0)+','+a.toFixed(3)+')';cx.lineWidth=Math.max(0.3,w);
+        cx.beginPath();cx.moveTo(px,py);cx.lineTo(nx,ny);cx.stroke();
+      }
+      px=nx;py=ny;
+      if(ed<0.6&&Math.random()<0.5)break;
+      w*=0.965;
+      if(Math.random()<0.055&&w>0.8)grow(px,py,ang+(Math.random()<0.5?-1:1)*(0.35+Math.random()*0.4),w*0.62,alpha*0.85);
+    }
   }
-  for(let i=0;i<16;i++){
+  const roots=34+(Math.random()*10|0);
+  for(let i=0;i<roots;i++){
     const edge=Math.random();let x,y,ang;
-    if(edge<0.3){x=Math.random()*W;y=-4;ang=Math.PI/2+(Math.random()-0.5);}
-    else if(edge<0.6){x=Math.random()*W;y=H+4;ang=-Math.PI/2+(Math.random()-0.5);}
-    else if(edge<0.8){x=-4;y=Math.random()*H;ang=(Math.random()-0.5);}
-    else{x=W+4;y=Math.random()*H;ang=Math.PI+(Math.random()-0.5);}
-    vein(x,y,ang,60+Math.random()*130,2.6);
-  }
-  for(let i=0;i<5;i++){
-    let x=W*0.2+Math.random()*W*0.6,y=H*0.2+Math.random()*H*0.6,ang=Math.random()*6.28;
-    cx.beginPath();cx.moveTo(x,y);
-    for(let k=0;k<4;k++){ang+=(Math.random()-0.5)*0.9;const l=14+Math.random()*22;x+=Math.cos(ang)*l;y+=Math.sin(ang)*l;cx.lineTo(x,y);}
-    cx.strokeStyle='rgba(150,10,16,0.5)';cx.lineWidth=1.1;cx.stroke();
+    if(edge<0.3){x=Math.random()*W;y=-4;ang=Math.PI/2+(Math.random()-0.5)*0.9;}
+    else if(edge<0.6){x=Math.random()*W;y=H+4;ang=-Math.PI/2+(Math.random()-0.5)*0.9;}
+    else if(edge<0.8){x=-4;y=Math.random()*H;ang=(Math.random()-0.5)*0.9;}
+    else{x=W+4;y=Math.random()*H;ang=Math.PI+(Math.random()-0.5)*0.9;}
+    grow(x,y,ang,2.0+Math.random()*2.3,0.34+Math.random()*0.4);
   }
 }
 

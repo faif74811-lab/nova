@@ -1,5 +1,5 @@
 {
- "code": 154,
- "name": "v6.89",
- "notes": "ADS is now allowed while sliding (user reversed the v6.84 rule): slide start no longer cancels toggle-aim, the ADS gate no longer excludes sliding, aim-in uses the normal smooth rate"
+ "code": 155,
+ "name": "v6.90",
+ "notes": "realistic meltdown blood-veins: vessels now grow inward from the screen edges with continuous taper, organic branching and per-segment colour/alpha variation, dense at the periphery and clearing before the centre (no more uniform crack web or centre squiggles); includes v6.89 slide-ADS and v6.88 motion blending"
 }
