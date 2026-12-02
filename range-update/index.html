@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.151</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.152</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -156,7 +156,7 @@ body.touch #bheal{display:flex}
 <div class="sgroup"><div class="sgT">画面 / 环境</div>
 <label>画质档位<select id="sq"><option value="0">低</option><option value="1">标准</option><option value="2">高</option><option value="3">超高</option><option value="4">极致</option></select></label>
 <label>渲染距离（米）<input type="range" id="vdist" min="60" max="2500" step="20"><b id="vdistv"></b></label>
-<label class="chk"><input type="checkbox" id="trees"> 显示树木</label><label>草长度<input type="range" id="gln" min="0.5" max="2" step="0.05"><b id="glnv"></b></label><label>草粗细<input type="range" id="gth" min="0.5" max="2.5" step="0.05"><b id="gthv"></b></label><label>草密度<input type="range" id="gdn" min="0.25" max="1" step="0.05"><b id="gdnv"></b></label><label>风力<input type="range" id="gwnd" min="0" max="2" step="0.1"><b id="gwndv"></b></label>
+<label class="chk"><input type="checkbox" id="trees"> 显示树木</label><label>草长度<input type="range" id="gln" min="0.5" max="2" step="0.05"><b id="glnv"></b></label><label>草粗细<input type="range" id="gth" min="0.5" max="2.5" step="0.05"><b id="gthv"></b></label><label>草密度<input type="range" id="gdn" min="0.25" max="1" step="0.05"><b id="gdnv"></b></label><label>风力<input type="range" id="gwnd" min="0" max="2" step="0.1"><b id="gwndv"></b></label><label>花密度<input type="range" id="fdn" min="0.25" max="1" step="0.05"><b id="fdnv"></b></label><label>花大小<input type="range" id="fsz" min="0.6" max="1.8" step="0.05"><b id="fszv"></b></label><label>花发光<input type="range" id="fglow" min="0" max="1.6" step="0.05"><b id="fglowv"></b></label><label>花摆动<input type="range" id="fwnd" min="0" max="2" step="0.1"><b id="fwndv"></b></label>
 <label>渲染精度<input type="range" id="sr" min="50" max="150" step="5"><b id="srv"></b></label>
 <label>视野 FOV<input type="range" id="sf" min="60" max="100" step="1"><b id="sfv"></b></label>
 <label>实时阴影<select id="ss"><option value="1">开</option><option value="0">关</option></select></label>
@@ -181,7 +181,7 @@ body.touch #bheal{display:flex}
 <label>下坠倍率<input type="range" id="strgrav" min="0" max="2" step="0.05"><b id="strgravv"></b></label>
 <div style="font-size:11px;opacity:.75;margin-top:2px">下坠倍率 0 = 没有下坠、指哪打哪；1 = 现在的下坠；2 = 下坠加倍。只影响你自己的子弹。</div>
 </div>
-<div class="sgroup"><div class="sgT">梵高主题</div><label>主题开关<select id="sthm"><option value="1">梵高麦田</option><option value="0">原版</option></select></label><label>麦田密度<input type="range" id="vgden" min="0.3" max="1" step="0.05"><b id="vgdenv"></b></label><label>乌鸦<select id="vgcrw"><option value="1">有</option><option value="0">无</option></select></label><label>天空分辨率<select id="vgres"><option value="0">2048</option><option value="1">4096</option><option value="2">6144</option><option value="3">8192</option></select></label><label>天空画质<select id="vgq"><option value="0">低</option><option value="1">中</option><option value="2">高</option><option value="3">极高</option></select></label><label>漩涡<select id="vgswirl"><option value="0">少</option><option value="1">中</option><option value="2">多</option></select></label><label>星光<select id="vgstar"><option value="0">暗</option><option value="1">中</option><option value="2">亮</option></select></label><label>月亮<select id="vgmoon"><option value="1">有</option><option value="0">无</option></select></label><label>村庄<select id="vgvillage"><option value="1">有</option><option value="0">无</option></select></label></div>
+<div class="sgroup"><div class="sgT">梵高主题</div><label>主题开关<select id="sthm"><option value="1">梵高麦田</option><option value="0">原版</option><option value="2">花海</option></select></label><label>麦田密度<input type="range" id="vgden" min="0.3" max="1" step="0.05"><b id="vgdenv"></b></label><label>乌鸦<select id="vgcrw"><option value="1">有</option><option value="0">无</option></select></label><label>天空分辨率<select id="vgres"><option value="0">2048</option><option value="1">4096</option><option value="2">6144</option><option value="3">8192</option></select></label><label>天空画质<select id="vgq"><option value="0">低</option><option value="1">中</option><option value="2">高</option><option value="3">极高</option></select></label><label>漩涡<select id="vgswirl"><option value="0">少</option><option value="1">中</option><option value="2">多</option></select></label><label>星光<select id="vgstar"><option value="0">暗</option><option value="1">中</option><option value="2">亮</option></select></label><label>月亮<select id="vgmoon"><option value="1">有</option><option value="0">无</option></select></label><label>村庄<select id="vgvillage"><option value="1">有</option><option value="0">无</option></select></label></div>
 <div class="sgroup"><div class="sgT">准心</div><label>准心开关<select id="xhon"><option value="1">开</option><option value="0">关</option></select></label><label>颜色<select id="xhcol"><option value="#ffffff">白色</option><option value="#00ff88">绿色</option><option value="#ff3355">红色</option><option value="#00ccff">青色</option><option value="#ffd21a">黄色</option><option value="#ff6bff">品红</option><option value="#000000">黑色</option></select></label><label>线长<input type="range" id="xhlen" min="4" max="26" step="1"><span id="xhlenv"></span></label><label>粗细<input type="range" id="xhthick" min="1" max="6" step="1"><span id="xhthickv"></span></label><label>间距<input type="range" id="xhgap" min="0" max="24" step="1"><span id="xhgapv"></span></label><label>中心点<select id="xhdot"><option value="1">开</option><option value="0">关</option></select></label><label>透明度<input type="range" id="xhop" min="5" max="200" step="1"><span id="xhopv"></span></label></div><div class="sgroup"><div class="sgT">技能设置</div><label>人机技能总开关<select id="skbot"><option value="1">开</option><option value="0">关</option></select></label><label>领域·蓝耗<input type="range" id="skdommp" min="0" max="100" step="5"><span id="skdommpv"></span></label><label>领域·持续秒<input type="range" id="skdomdur" min="5" max="60" step="1"><span id="skdomdurv"></span></label><label>简易领域·蓝耗<input type="range" id="sksdmp" min="0" max="100" step="5"><span id="sksdmpv"></span></label><label>简易领域·持续秒<input type="range" id="sksddur" min="2" max="20" step="1"><span id="sksddurv"></span></label><label>简易领域·冷却秒<input type="range" id="sksdcd" min="5" max="60" step="1"><span id="sksdcdv"></span></label><label>时删·蓝耗<input type="range" id="sktemp" min="0" max="100" step="5"><span id="sktempv"></span></label><label>时删·持续秒<input type="range" id="sktedur" min="3" max="20" step="1"><span id="sktedurv"></span></label><label>墓志铭·蓝耗<input type="range" id="skepimp" min="0" max="100" step="5"><span id="skepimpv"></span></label><label>墓志铭·效果秒<input type="range" id="skepidur" min="2" max="15" step="1"><span id="skepidurv"></span></label><label>治疗·蓝耗<input type="range" id="skhealmp" min="0" max="100" step="5"><span id="skhealmpv"></span></label><label>治疗·成功率%<input type="range" id="skhealch" min="5" max="95" step="5"><span id="skhealchv"></span></label><label>雷冲·蓝耗<input type="range" id="skzapmp" min="0" max="100" step="5"><span id="skzapmpv"></span></label><label>雷冲·加速秒<input type="range" id="skzapdur" min="3" max="30" step="1"><span id="skzapdurv"></span></label><label>雷冲·冷却秒<input type="range" id="skzapcd" min="0" max="30" step="1"><span id="skzapcdv"></span></label><label>雷冲·冲刺距离米<input type="range" id="skzapdist" min="6" max="24" step="1"><span id="skzapdistv"></span></label><label>雷驰·蓝耗<input type="range" id="skflsmp" min="0" max="100" step="5"><span id="skflsmpv"></span></label><label>雷驰·持续秒<input type="range" id="skflsdur" min="10" max="20" step="1"><span id="skflsdurv"></span></label><label>雷驰·冷却秒<input type="range" id="skflscd" min="0" max="30" step="1"><span id="skflscdv"></span></label><label>雷驰·速度%<input type="range" id="skflsmul" min="150" max="400" step="10"><span id="skflsmulv"></span></label><label>雷驰·免伤%<input type="range" id="skflsdr" min="0" max="90" step="5"><span id="skflsdrv"></span></label>
 <label>奔跑加速%<input type="range" id="skrun" min="50" max="250" step="5"><span id="skrunv"></span></label>
 <label>滑铲加速%<input type="range" id="skslide" min="50" max="250" step="5"><span id="skslidev"></span></label>
@@ -1136,6 +1136,7 @@ const noise=(g,n,h,s,l,a,sz)=>{g.save();g.setTransform(1,0,0,1,0,0);const W=g.ca
 const grassF=g=>{g.fillStyle='#4c7f35';g.fillRect(0,0,256,256);noise(g,3500,70,50,22,26,2);noise(g,500,60,60,14,30,5);g.save();g.setTransform(1,0,0,1,0,0);const W=g.canvas.width;for(let i=0;i<W*5;i++){g.strokeStyle='hsla('+(65+rnd()*55)+',50%,'+(27+rnd()*21)+'%,.55)';g.lineWidth=1.2+rnd()*1.6;const x=rnd()*W,y=rnd()*W;g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-.5)*18,y-(5+rnd()*18));g.stroke();}g.restore();};
 const wheatF=g=>{g.fillStyle='#9c7422';g.fillRect(0,0,256,256);noise(g,3500,44,10,30,22,2);noise(g,900,70,25,26,16,3);noise(g,500,48,12,42,20,5);g.save();g.setTransform(1,0,0,1,0,0);const W=g.canvas.width;for(let i=0;i<W*7;i++){g.strokeStyle='hsla('+(38+rnd()*16)+',62%,'+(34+rnd()*30)+'%,.5)';g.lineWidth=1.2+rnd()*1.8;const x=rnd()*W,y=rnd()*W;g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-.5)*14,y-(5+rnd()*16));g.stroke();}g.restore();};
 const grassT=mkTex(grassF,220,true,2048),wheatT=mkTex(wheatF,220,true,2048);
+const flwrT=mkTex(g=>{g.fillStyle='#0c1811';g.fillRect(0,0,256,256);noise(g,3200,140,50,5,9,2);noise(g,600,170,40,9,10,4);},220,true,1024);
 const woodT=mkTex(g=>{g.fillStyle='#a9743c';g.fillRect(0,0,256,256);noise(g,1500,25,15,25,25,1);g.fillStyle='#4a2c12';for(let i=0;i<4;i++)g.fillRect(i*64,0,3,256);g.lineWidth=14;g.strokeStyle='#6b4423';g.strokeRect(7,7,242,242);},1);
 const concT=mkTex(g=>{g.fillStyle='#8b8d8f';g.fillRect(0,0,256,256);noise(g,3000,210,40,35,30,2);},3);
 const leafT=mkTex(g=>{g.fillStyle='#2f5f2a';g.fillRect(0,0,256,256);noise(g,3000,90,50,18,24,2);},2);
@@ -1148,6 +1149,7 @@ g.putImageData(o,0,0);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWra
 function nmS(tex,k){const c=document.createElement('canvas');c.width=c.height=1024;c.getContext('2d').drawImage(tex.image,0,0,1024,1024);return nm({image:c,repeat:tex.repeat},k);}
 const PBR=(o)=>new T.MeshStandardMaterial(o);
 const grassNG=nmS(grassT,1.6),wheatNG=nmS(wheatT,1.6);
+const flwrNG=nmS(flwrT,1.2);
 const grassM=PBR({map:grassT,normalMap:grassNG,normalScale:new T.Vector2(0.55,0.55),roughness:0.95}),woodM=PBR({map:woodT,normalMap:nm(woodT,3),normalScale:new T.Vector2(1,1),roughness:0.7}),
 concM=PBR({map:concT,normalMap:nm(concT,3),normalScale:new T.Vector2(1,1),roughness:0.9}),leafM=PBR({map:leafT,roughness:0.9});
 
@@ -1293,6 +1295,153 @@ g.userData.full=N;g.receiveShadow=false;g.frustumCulled=false;scene.add(g);retur
 const GL=[mkGrass(40,165000,4,1,1.18,.25,.9,16,20),mkGrass(110,150000,4,1.3,1.3,15,19,78,88),mkGrass(260,90000,2,1.9,1.15,70,85,185,200)];
 const GEO_G={4:bladeGeo(4),2:bladeGeo(2)},GEO_W={4:bladeGeoW(4),2:bladeGeoW(2)};
 GL.forEach((m,li)=>{const cnt=[165000,150000,90000][li],arr=new Float32Array(cnt*3);for(let i=0;i<cnt;i++){col.setHSL(0.115+rnd()*0.03,0.42+rnd()*0.2,0.7+rnd()*0.25);arr[i*3]=col.r;arr[i*3+1]=col.g;arr[i*3+2]=col.b;}m.userData.cG=m.instanceColor;m.userData.cW=new T.InstancedBufferAttribute(arr,3);m.userData.seg=li<2?4:2;});
+// ===== 蓝星花海（FL 模块 + 环绕平铺整合层） =====
+/* ============ 花模块（拷进游戏只需这一段）============
+   FL.build(variant 0|1|2, lod 0|1|2|3) -> BufferGeometry（单位：花高=1，花冠直径≈0.25）
+   FL.mat(variant) -> ShaderMaterial（支持 InstancedMesh；风、发光、雾都在着色器里）
+   每朵花=1 个 InstancedMesh（共 3 个 draw call）。务必 mesh.frustumCulled=false，并按区块分块。
+   LOD0 近景细节 / LOD1 中近 / LOD2 中远 / LOD3 远景（约 26 面） */
+const FL={};
+(function(){
+const T=THREE,V3=T.Vector3;
+class B{
+ constructor(){this.p=[];this.n=[];this.uv=[];this.k=[];this.i=[];this.m=new T.Matrix4();}
+ grid(fn,nu,nv,kind){
+  const b=this.p.length/3,e=.002,m=this.m;
+  for(let i=0;i<=nu;i++)for(let j=0;j<=nv;j++){
+   const u=i/nu,v=j/nv*2-1;
+   const p=fn(u,v).applyMatrix4(m);
+   const a=fn(Math.min(u+e,1),v).sub(fn(Math.max(u-e,0),v));
+   const c=fn(u,Math.min(v+e,1)).sub(fn(u,Math.max(v-e,-1)));
+   const n=a.cross(c);if(n.lengthSq()<1e-14)n.set(0,1,0);
+   n.normalize().transformDirection(m);
+   this.p.push(p.x,p.y,p.z);this.n.push(n.x,n.y,n.z);this.uv.push(u,v);this.k.push(kind);
+  }
+  for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const a=b+i*(nv+1)+j,d=nv+1;this.i.push(a,a+d,a+1,a+1,a+d,a+d+1);}
+ }
+ geo(){
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(this.p,3));
+  g.setAttribute('normal',new T.Float32BufferAttribute(this.n,3));
+  g.setAttribute('aUV',new T.Float32BufferAttribute(this.uv,2));
+  g.setAttribute('aKind',new T.Float32BufferAttribute(this.k,1));
+  g.setIndex(this.i);return g;
+ }
+}
+/* 花瓣/叶片曲面：尖头星形，中肋凹槽，杯状，边缘波纹，微旋 */
+const petal=o=>{o=Object.assign({y:0,sw:0,rp:0,cup:0,l0:0,l1:0},o);
+ const c=Math.cos(o.f),s=Math.sin(o.f);
+ return(u,v)=>{
+  const w=Math.max(o.W*Math.pow(u,.4)*Math.pow(1-u,.9)/.449,.0015);
+  const r=o.L*u, t=v*w+o.sw*o.L*u*u;
+  const y=o.y+o.L*(o.l0*u+o.l1*u*u)+o.cup*v*v*w-.12*w*Math.exp(-v*v*40)+o.rp*w*Math.sin(u*11+o.f*2)*v*v;
+  return new V3(c*r-s*t,y,s*r+c*t);
+ };};
+const PET=[
+ {L:.12,W:.075,l0:.12,l1:-.1,cup:.25,sw:.06,rp:.05},
+ {L:.11,W:.07,l0:.5,l1:-.28,cup:.6,sw:.12,rp:.03},
+ {L:.125,W:.06,l0:.1,l1:-.08,cup:.15,sw:.1,rp:.06}];
+FL.build=function(vi,lod){
+ lod=lod|0;const b=new B();
+ const nu=[12,6,3,1][lod],nv=[10,4,2,2][lod],ns=[16,5,2,1][lod],nr=[8,4,3,3][lod];
+ const bend=[.10,.16,.06][vi],sc=u=>new V3(bend*u*u,u,bend*.4*u*u*u),top=sc(1);
+ const tube=(cv,rf)=>(u,v)=>{const c=cv(u),a=v*Math.PI,r=rf(u);return new V3(c.x+Math.cos(a)*r,c.y,c.z+Math.sin(a)*r);};
+ b.m.identity();
+ b.grid(tube(sc,u=>.011*(1-.45*u)),ns,nr,1);                         // 花茎
+ if(lod<2)[[.16,.5],[.34,3.6]].forEach(([h,f])=>{                     // 叶
+  b.m.identity().setPosition(sc(h));
+  b.grid(petal({f,L:.2,W:.055,l0:.4,l1:-.55,cup:.1,sw:.05,rp:.08}),nu,nv,1);});
+ if(vi==1&&lod<2)[[.52,.9],[.7,-2.2]].forEach(([h,f])=>{              // 侧枝+花苞
+  const o=sc(h),cf=Math.cos(f),sf=Math.sin(f);
+  const cv=u=>new V3(o.x+cf*.1*u,o.y+.11*u-.02*u*u,o.z+sf*.1*u);
+  b.m.identity();b.grid(tube(cv,()=>.0035),ns,nr,1);
+  const q=new T.Quaternion().setFromUnitVectors(new V3(0,1,0),new V3(cf*.35,1,sf*.35).normalize());
+  b.m.compose(cv(1),q,new V3(1,1,1));
+  b.grid((u,v)=>{const a=v*Math.PI+u*1.2,R=.028*Math.sin(Math.PI*Math.pow(u,.75))*(1+.15*Math.sin(a*5+u*4));
+   return new V3(Math.cos(a)*R,u*.1,Math.sin(a)*R);},nu,nr+4,3);});
+ b.m.makeRotationFromEuler(new T.Euler(.12,0,-bend*2.2)).setPosition(top); // 花头
+ const P=PET[vi];
+ for(let k=0;k<5;k++)b.grid(petal(Object.assign({f:k*1.2566+vi*.3},P)),nu,nv,0);
+ if(vi==2&&lod==0)for(let k=0;k<5;k++)                                 // 内层花瓣
+  b.grid(petal({f:k*1.2566+.628,L:.08,W:.05,l0:.5,l1:-.3,cup:.5,sw:.08,rp:.03,y:.004}),nu,nv,0);
+ if(lod<2)for(let k=0;k<5;k++)                                         // 副冠
+  b.grid(petal({f:k*1.2566+.628,L:.032,W:.02,l0:1.2,l1:-.9,y:.004}),4,3,2);
+ if(lod==0)for(let k=0;k<5;k++){const f=k*1.2566+.3;                    // 雄蕊
+  b.grid(tube(u=>new V3(Math.cos(f)*.028*u,.012+.05*u-.035*u*u,Math.sin(f)*.028*u),u=>.002+.004*Math.pow(u,12)),6,4,2);}
+ return b.geo();
+};
+/* 共享 uniform：改一次，3 种花全部生效 */
+FL.U={uTime:{value:0},uGlow:{value:.8},uAmb:{value:.35},uWind:{value:.6},
+ uLD:{value:new V3(.4,.8,.3).normalize()},uLC:{value:new V3(.55,.65,.9)},
+ uFog:{value:new T.Color(.02,.03,.07)},uFogD:{value:.012}};
+const PAL=[
+ [[.75,.95,1],[.25,.7,1],[.1,.35,.95]],      // 0 天蓝：青白→天蓝→钴蓝
+ [[.55,.75,1],[.15,.4,1],[.22,.12,.85]],     // 1 宝石蓝：半开+花苞，瓣尖偏紫
+ [[.8,1,.98],[.2,.85,.95],[.35,.45,1]]];     // 2 冰青：双层花瓣，瓣尖偏蓝紫
+const VS=`attribute vec2 aUV;attribute float aKind;uniform float uTime,uWind;
+varying vec3 vN,vVP;varying vec2 vUV;varying float vK,vR;
+float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+void main(){
+ mat4 M=modelMatrix*instanceMatrix;vec4 wp=M*vec4(position,1.);
+ float r=hs(M[3].xz),sw=position.y*position.y,sc=length(M[0].xyz);
+ float t=uTime*1.7+M[3].x*.31+M[3].z*.23+r*6.283;
+ wp.x+=sin(t)*uWind*.07*sw*sc;wp.z+=cos(t*.83)*uWind*.05*sw*sc;
+ vec4 vp=viewMatrix*wp;
+ vN=mat3(viewMatrix)*normalize(mat3(M)*normal);vVP=vp.xyz;vUV=aUV;vK=aKind;vR=r;
+ gl_Position=projectionMatrix*vp;}`;
+const FS=`uniform vec3 uA,uB,uC,uLf,uLD,uLC,uFog;uniform float uGlow,uAmb,uFogD;
+varying vec3 vN,vVP;varying vec2 vUV;varying float vK,vR;
+void main(){
+ vec3 N=normalize(vN);if(!gl_FrontFacing)N=-N;vec3 V=normalize(-vVP);
+ float u=vUV.x,v=vUV.y,av=abs(v);
+ float s=abs(sin(v*9.42478));
+ float vein=(1.-smoothstep(.12,.5,s))*smoothstep(.03,.15,u)*(1.-smoothstep(.55,.98,u));
+ float fres=pow(1.-clamp(dot(N,V),0.,1.),2.5);
+ vec3 al;float em;
+ if(vK<.5){
+  al=mix(uA,uB,smoothstep(0.,.4,u));al=mix(al,uC,smoothstep(.45,1.,u));
+  al=mix(al,min(al*1.45+.1,vec3(1.)),vein*.65);
+  al*=.65+.35*smoothstep(0.,.18,u);
+  em=.30+.35*pow(1.-u,2.)+vein*.22+smoothstep(.7,1.,av)*.28+fres*.25;
+ }else if(vK<1.5){al=uLf*(.8+.4*vein);em=.05+vein*.12;}
+ else if(vK<2.5){al=mix(vec3(.9,1.,1.),uA,u);em=.75;}
+ else{al=mix(uLf*1.3,uB,smoothstep(.15,.75,u));em=.12+.4*smoothstep(.4,1.,u);}
+ float dif=uAmb+(1.-uAmb)*clamp(dot(N,uLD)*.5+.5,0.,1.);
+ float tr=pow(clamp(dot(V,-uLD),0.,1.),3.)*.35;
+ float g=uGlow*(.85+.3*vR);
+ vec3 col=al*uLC*dif*.55+al*(em*g+tr*.4);
+ col=1.-exp(-col*1.25);
+ float d=length(vVP);col=mix(uFog,col,exp(-uFogD*uFogD*d*d));
+ gl_FragColor=vec4(col,1.);}`;
+FL.mat=vi=>new T.ShaderMaterial({side:T.DoubleSide,vertexShader:VS,fragmentShader:FS,
+ uniforms:Object.assign({uA:{value:new T.Color(...PAL[vi][0])},uB:{value:new T.Color(...PAL[vi][1])},
+  uC:{value:new T.Color(...PAL[vi][2])},uLf:{value:new T.Color(.05,.25,.3)}},FL.U)});
+})();
+/* ============ 花模块结束 ============ */
+const FLW_VS=`attribute vec2 aUV;attribute float aKind;uniform float uTime,uWind;
+varying vec3 vN,vVP;varying vec2 vUV;varying float vK,vR;
+float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+uniform vec2 uP;uniform float uTile;uniform vec4 uFade;uniform vec3 uEx[8];\nvoid main(){
+ mat4 M=modelMatrix*instanceMatrix;vec2 fc=mod(M[3].xz-uP+uTile*.5,uTile)-uTile*.5+uP;float fd=length(fc-uP);float fa=smoothstep(uFade.x,uFade.y,fd)*(1.-smoothstep(uFade.z,uFade.w,fd));for(int i=0;i<8;i++){if(uEx[i].z>0.&&length(fc-uEx[i].xy)<uEx[i].z){fa=0.;break;}}vec3 pp=position*fa;vec4 wp=M*vec4(pp,1.);wp.xz+=fc-M[3].xz;
+ float r=hs(fc),sw=pp.y*pp.y,sc=length(M[0].xyz);
+ float t=uTime*1.7+fc.x*.31+fc.y*.23+r*6.283;
+ wp.x+=sin(t)*uWind*.07*sw*sc;wp.z+=cos(t*.83)*uWind*.05*sw*sc;
+ vec4 vp=viewMatrix*wp;
+ vN=mat3(viewMatrix)*normalize(mat3(M)*normal);vVP=vp.xyz;vUV=aUV;vK=aKind;vR=r;
+ gl_Position=projectionMatrix*vp;}`;
+const FLW={layers:[],ready:false,ex:{value:[new T.Vector3(40,-55,5.9),new T.Vector3(62,10,6.4),new T.Vector3(-45,40,6.8),new T.Vector3(-70,-10,5.3),new T.Vector3(25,55,5),new T.Vector3(0,-85,7.7),new T.Vector3(-58,-63.5,9),new T.Vector3(0,0,0)]},
+build(){const defs=[[1,15,700,.3,.9,6.4,7.4],[2,40,5200,.35,1.1,15,19.5],[3,300,2600,14,22,120,148]];
+for(const df of defs){const lod=df[0],tile=df[1],cnt=df[2];
+for(let vi=0;vi<3;vi++){const mt=FL.mat(vi);mt.vertexShader=FLW_VS;mt.uniforms.uP=gUni.p;mt.uniforms.uTile={value:tile};mt.uniforms.uFade={value:new T.Vector4(df[3],df[4],df[5],df[6])};mt.uniforms.uEx=FLW.ex;
+const m=new T.InstancedMesh(FL.build(vi,lod),mt,cnt);m.frustumCulled=false;m.visible=false;
+const dat=new Float32Array(cnt*4);for(let i=0;i<cnt;i++){dat[i*4]=rnd()*tile;dat[i*4+1]=rnd()*tile;dat[i*4+2]=.3+rnd()*.32;dat[i*4+3]=rnd()*6.283;}
+m.userData.dat=dat;m.userData.full=cnt;FLW.setMats(m);scene.add(m);FLW.layers.push(m);}}
+FLW.ready=true;},
+setMats(m){const dat=m.userData.dat,cnt=m.userData.full,sz=S.flSz||1,M4=new T.Matrix4(),Q=new T.Quaternion(),UP=new T.Vector3(0,1,0),PV=new T.Vector3(),SV=new T.Vector3();
+for(let i=0;i<cnt;i++){const sc=dat[i*4+2]*sz;PV.set(dat[i*4],0,dat[i*4+1]);Q.setFromAxisAngle(UP,dat[i*4+3]);SV.set(sc,sc*(0.92+((i*37)%10)*0.016),sc);M4.compose(PV,Q,SV);m.setMatrixAt(i,M4);}m.instanceMatrix.needsUpdate=true;},
+apply(){if(!FLW.ready)return;const on=S.vg===2;for(const m of FLW.layers){m.visible=on;m.count=Math.max(50,Math.floor(m.userData.full*(S.flDn||1)));}FL.U.uGlow.value=S.flGlow;FL.U.uWind.value=S.flWnd;},
+tick(t){FL.U.uTime.value=t;if(scene.fog){FL.U.uFog.value.copy(scene.fog.color);if(scene.fog.density!==undefined)FL.U.uFogD.value=scene.fog.density;}}};
+
 const CRW=[];let crwT=0;
 {const cm=new T.MeshBasicMaterial({color:0x0b0b14,side:T.DoubleSide});
 for(let i=0;i<12;i++){const cr=new T.Group();const bd=new T.Mesh(new T.SphereGeometry(0.16,6,5),cm);bd.scale.set(1,0.75,2.6);cr.add(bd);
@@ -1304,7 +1453,7 @@ function stepCrows(dt){crwT+=dt;for(const c of CRW){c.ph+=dt*c.sp*3.2;const x=c.
 function vgConcTex(){return mkTex(g=>{g.fillStyle='#c9b489';g.fillRect(0,0,256,256);for(let i=0;i<900;i++){const x=rnd()*256,y=rnd()*256;g.strokeStyle=['rgba(90,110,166,.25)','rgba(217,164,65,.22)','rgba(122,92,46,.2)','rgba(240,230,200,.25)'][i%4];g.lineWidth=1.5+rnd()*3;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+8+rnd()*14,y+(rnd()-.5)*7,x+18+rnd()*22,y+(rnd()-.5)*9);g.stroke();}noise(g,1200,30,20,40,25,1);},3);}
 function vgWoodTex(){return mkTex(g=>{g.fillStyle='#5c3a1c';g.fillRect(0,0,256,256);for(let i=0;i<380;i++){const x=rnd()*256,y=rnd()*256;g.strokeStyle=['rgba(60,36,16,.35)','rgba(122,77,34,.3)','rgba(202,164,55,.18)'][i%3];g.lineWidth=1+rnd()*2.4;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+16+rnd()*20,y+(rnd()-.5)*10,x+34+rnd()*26,y+(rnd()-.5)*12);g.stroke();}g.fillStyle='rgba(30,18,8,.5)';for(let i=0;i<4;i++)g.fillRect(i*64,0,3,256);},1);}
 function vgLeafGTex(){return mkTex(g=>{g.fillStyle='#7a5c26';g.fillRect(0,0,256,256);noise(g,3000,60,40,30,30,2);for(let i=0;i<300;i++){const x=rnd()*256,y=rnd()*256;g.strokeStyle=['rgba(216,185,106,.3)','rgba(90,110,50,.3)','rgba(60,40,16,.3)'][i%3];g.lineWidth=1.4+rnd()*2;g.beginPath();g.moveTo(x,y);g.lineTo(x+8+rnd()*12,y+(rnd()-.5)*6);g.stroke();}},2);}
-function applyTheme(){const on=!!S.vg;if(vgDome)vgDome.visible=false;if(sky)sky.visible=false;if(NRH.mesh)NRH.mesh.visible=true;hemi.groundColor.setHex(on?0x8a6b32:0x4a6b36);GL.forEach(m=>{m.geometry=on?GEO_W[m.userData.seg]:GEO_G[m.userData.seg];m.instanceColor=on?m.userData.cW:m.userData.cG;if(m.instanceColor)m.instanceColor.needsUpdate=true;});grassM.map=on?wheatT:grassT;grassM.normalMap=on?wheatNG:grassNG;grassM.needsUpdate=true;leafMats.forEach((m,k)=>{if(!m.userData.vgT)m.userData.vgT=leafTex(k,true);if(!m.userData.grT)m.userData.grT=m.map;m.map=on?m.userData.vgT:m.userData.grT;m.needsUpdate=true;});CRW.forEach(c=>c.g.visible=on&&!!S.vgcrw);const _bd=[110000,100000,60000];GL.forEach((m,li)=>{m.count=Math.floor(_bd[li]*(on?S.vgden:1));});cloud.visible=false;cirrus.visible=false;[concM,woodM].forEach(m=>{if(!m.userData.vgT){m.userData.vgT=m===concM?vgConcTex():vgWoodTex();m.userData.vgN=nm(m.userData.vgT,3);m.userData.grT=m.map;m.userData.grN=m.normalMap;}m.map=on?m.userData.vgT:m.userData.grT;m.normalMap=on?m.userData.vgN:m.userData.grN;m.needsUpdate=true;});if(!leafM.userData.vgT){leafM.userData.vgT=vgLeafGTex();leafM.userData.grT=leafM.map;}leafM.map=on?leafM.userData.vgT:leafM.userData.grT;leafM.needsUpdate=true;peb.material.color.setHex(on?0x6f7a94:0x8a8780);applyTrees();}
+function applyTheme(){const on=S.vg===1,flw=S.vg===2;if(!FLW.ready)FLW.build();FLW.apply();if(vgDome)vgDome.visible=false;if(sky)sky.visible=false;if(NRH.mesh)NRH.mesh.visible=true;hemi.groundColor.setHex(flw?0x12211a:(on?0x8a6b32:0x4a6b36));GL.forEach(m=>{m.visible=!flw;m.geometry=on?GEO_W[m.userData.seg]:GEO_G[m.userData.seg];m.instanceColor=on?m.userData.cW:m.userData.cG;if(m.instanceColor)m.instanceColor.needsUpdate=true;});grassM.map=flw?flwrT:(on?wheatT:grassT);grassM.normalMap=flw?flwrNG:(on?wheatNG:grassNG);grassM.needsUpdate=true;leafMats.forEach((m,k)=>{if(!m.userData.vgT)m.userData.vgT=leafTex(k,true);if(!m.userData.grT)m.userData.grT=m.map;m.map=on?m.userData.vgT:m.userData.grT;m.needsUpdate=true;});CRW.forEach(c=>c.g.visible=on&&!!S.vgcrw);const _bd=[110000,100000,60000];GL.forEach((m,li)=>{m.count=Math.floor(_bd[li]*(on?S.vgden:1));});cloud.visible=false;cirrus.visible=false;[concM,woodM].forEach(m=>{if(!m.userData.vgT){m.userData.vgT=m===concM?vgConcTex():vgWoodTex();m.userData.vgN=nm(m.userData.vgT,3);m.userData.grT=m.map;m.userData.grN=m.normalMap;}m.map=on?m.userData.vgT:m.userData.grT;m.normalMap=on?m.userData.vgN:m.userData.grN;m.needsUpdate=true;});if(!leafM.userData.vgT){leafM.userData.vgT=vgLeafGTex();leafM.userData.grT=leafM.map;}leafM.map=on?leafM.userData.vgT:leafM.userData.grT;leafM.needsUpdate=true;peb.material.color.setHex(on?0x6f7a94:0x8a8780);applyTrees();}
 const GC=[[0,6000,14000,22000,44000],[0,4000,9000,16000,36000],[0,0,2000,6000,14000]];
 const peb=new T.InstancedMesh(new T.IcosahedronGeometry(1,1),PBR({color:0x8a8780,roughness:0.95}),500);
 for(let i=0;i<500;i++){const k=0.03+rnd()*0.12;dm.position.set((rnd()*2-1)*80,k*0.3,(rnd()*2-1)*80);dm.rotation.set(rnd()*3,rnd()*3,rnd()*3);dm.scale.set(k,k*0.6,k);dm.updateMatrix();peb.setMatrixAt(i,dm.matrix);col.setHSL(0.08,0.06,0.3+rnd()*0.3);peb.setColorAt(i,col);}
@@ -1424,8 +1573,8 @@ const W=[
 if(S.w===undefined)S.w=0;S.wc=S.wc||{};
 if(S.rec===undefined)S.rec=1;if(S.vx===undefined)S.vx=0;if(S.vy===undefined)S.vy=0;if(S.ax===undefined)S.ax=0;if(S.ay===undefined)S.ay=0;if(S.vz===undefined)S.vz=0;if(S.vs===undefined)S.vs=1;if(S.dcant===undefined)S.dcant=10;if(S.vg===undefined)S.vg=1;if(S.vgden===undefined)S.vgden=1;if(S.vgcrw===undefined)S.vgcrw=1;if(S.vgres===undefined)S.vgres=3;if(S.vgq===undefined)S.vgq=2;if(S.vgswirl===undefined)S.vgswirl=1;if(S.vgstar===undefined)S.vgstar=1;if(S.vgmoon===undefined)S.vgmoon=1;if(S.vgvillage===undefined)S.vgvillage=1;if(!S.vgMig){S.vgMig=1;S.vgres=3;}if(S.xh===undefined)S.xh=1;if(S.xhc===undefined)S.xhc='#ffffff';if(S.xhl===undefined)S.xhl=10;if(S.xht===undefined)S.xht=2;if(S.xhg===undefined)S.xhg=6;if(S.xhd===undefined)S.xhd=1;if(S.xho===undefined)S.xho=90;if(S.xhv===undefined){S.xhv=1;if(S.xho===90&&S.xht===2&&S.xhl===10){S.xho=100;S.xht=3;S.xhl=12;}}
 if(S.xhv===1){S.xhv=2;if(S.xho<100)S.xho=100;if(S.xht<4)S.xht=4;if(S.xhl<14)S.xhl=14;S.xhd=1;}if(S.skDomMp===undefined)S.skDomMp=50;if(S.skDomDur===undefined)S.skDomDur=25;if(S.skSdMp===undefined)S.skSdMp=25;if(S.skSdDur===undefined)S.skSdDur=6;if(S.skSdCd===undefined)S.skSdCd=20;if(S.skTeMp===undefined)S.skTeMp=30;if(S.skTeDur===undefined)S.skTeDur=9;if(S.skEpiMp===undefined)S.skEpiMp=20;if(S.skEpiDur===undefined)S.skEpiDur=5;if(S.skHealMp===undefined)S.skHealMp=20;if(S.skHealCh===undefined)S.skHealCh=40;if(S.skZapMp===undefined)S.skZapMp=20;if(S.skZapDur===undefined)S.skZapDur=10;if(S.skZapCd===undefined)S.skZapCd=10;if(S.skZapDist===undefined)S.skZapDist=13;if(S.skFlsMp===undefined)S.skFlsMp=30;if(S.skFlsDur===undefined)S.skFlsDur=15;if(S.skFlsCd===undefined)S.skFlsCd=12;if(S.skFlsMul===undefined)S.skFlsMul=260;if(S.skFlsDr===undefined)S.skFlsDr=30;if(S.botSk===undefined)S.botSk=1;
-if(S.dmgFall===undefined)S.dmgFall=0;if(S.trOn===undefined)S.trOn=1;if(S.trCol===undefined)S.trCol='#ffa030';if(S.trLen===undefined)S.trLen=1.6;if(S.trThk===undefined)S.trThk=1;if(S.trBri===undefined)S.trBri=1;if(S.trGrav===undefined)S.trGrav=1;if(S.lzCol===undefined)S.lzCol='ff2222';if(S.lzSize===undefined)S.lzSize=1;if(S.grassLn===undefined)S.grassLn=1;if(S.grassTh===undefined)S.grassTh=1;if(S.grassDn===undefined)S.grassDn=0.75;if(S.grassWnd===undefined)S.grassWnd=1;if(S.skRunMul===undefined)S.skRunMul=100;if(S.skSlideMul===undefined)S.skSlideMul=100;if(S.skJumpMul===undefined)S.skJumpMul=100;if(S.viewDist===undefined)S.viewDist=2500;function skv(k,d){const v=S[k];return v==null?d:+v;}function fogMul(){const v=+S.viewDist||2500;return Math.min(6,Math.pow(2500/Math.max(200,v),0.62));}function applyViewDist(){const v=+S.viewDist||2500;cam.far=Math.max(2000,Math.min(2500,v));cam.updateProjectionMatrix();const p=PRE[tp];if(p)scene.userData.fogT=p.fd*(Q?0.35:1)*fogMul();}
-function applyTrees(){const v=S.trees!==0&&!S.vg;for(const t of TM){t.w.visible=v;t.l.visible=v;}for(const tk of TRUNKS){if(tk.b){const t=tk.b.translation(),sunk=t.y<-100;if(!v&&!sunk)tk.b.setTranslation({x:t.x,y:t.y-600,z:t.z},true);else if(v&&sunk)tk.b.setTranslation({x:t.x,y:t.y+600,z:t.z},true);}}}
+if(S.dmgFall===undefined)S.dmgFall=0;if(S.trOn===undefined)S.trOn=1;if(S.trCol===undefined)S.trCol='#ffa030';if(S.trLen===undefined)S.trLen=1.6;if(S.trThk===undefined)S.trThk=1;if(S.trBri===undefined)S.trBri=1;if(S.trGrav===undefined)S.trGrav=1;if(S.lzCol===undefined)S.lzCol='ff2222';if(S.lzSize===undefined)S.lzSize=1;if(S.grassLn===undefined)S.grassLn=1;if(S.grassTh===undefined)S.grassTh=1;if(S.grassDn===undefined)S.grassDn=0.75;if(S.grassWnd===undefined)S.grassWnd=1;if(S.flDn===undefined)S.flDn=0.85;if(S.flSz===undefined)S.flSz=1;if(S.flGlow===undefined)S.flGlow=0.9;if(S.flWnd===undefined)S.flWnd=0.6;if(S.skRunMul===undefined)S.skRunMul=100;if(S.skSlideMul===undefined)S.skSlideMul=100;if(S.skJumpMul===undefined)S.skJumpMul=100;if(S.viewDist===undefined)S.viewDist=2500;function skv(k,d){const v=S[k];return v==null?d:+v;}function fogMul(){const v=+S.viewDist||2500;return Math.min(6,Math.pow(2500/Math.max(200,v),0.62));}function applyViewDist(){const v=+S.viewDist||2500;cam.far=Math.max(2000,Math.min(2500,v));cam.updateProjectionMatrix();const p=PRE[tp];if(p)scene.userData.fogT=p.fd*(Q?0.35:1)*fogMul();}
+function applyTrees(){const v=S.trees!==0&&S.vg!==1;for(const t of TM){t.w.visible=v;t.l.visible=v;}for(const tk of TRUNKS){if(tk.b){const t=tk.b.translation(),sunk=t.y<-100;if(!v&&!sunk)tk.b.setTranslation({x:t.x,y:t.y-600,z:t.z},true);else if(v&&sunk)tk.b.setTranslation({x:t.x,y:t.y+600,z:t.z},true);}}}
 if(S.wo===undefined)S.wo={};
 function effW(i){const o=S.wo[i]||{},b=W[i],u=S.wc[i]||{},m={rec:1,spr:1,mag:1,rl:1,muz:1,bm:1};
 const A={comp:()=>{m.rec*=.8;},supp:()=>{m.muz*=.95;m.bm*=.95;},vert:()=>{m.rec*=.88;m.spr*=.92;},ang:()=>{m.rec*=.92;},laser:()=>{m.spr*=.9;},bipod:()=>{m.rec*=.85;},ext:()=>{m.mag*=1.5;m.rl*=1.2;},fast:()=>{m.rl*=.75;}};
@@ -5752,7 +5901,7 @@ on('wth','change',()=>{tp=+$('wth').value;setTime(tp);});
 {const el=$('lnmd');if(el){el.value=S.leanTog?'1':'0';el.addEventListener('change',()=>{S.leanTog=+el.value;leanBtnL=leanBtnR=false;$('blnL').classList.remove('on');$('blnR').classList.remove('on');save();});}}
 {const el=$('sdw');if(el){el.value=S.dual?'1':'0';el.addEventListener('change',()=>{S.dual=+el.value;save();});}}
 {const el=$('sdc');if(el){el.value=S.dcant||0;$('sdcv').textContent=(S.dcant||0)+'°';el.addEventListener('input',()=>{S.dcant=+el.value;$('sdcv').textContent=el.value+'°';save();});}}
-{const el=$('sthm');if(el){el.value=S.vg?'1':'0';el.addEventListener('change',()=>{S.vg=+el.value;save();applyTheme();});}}
+{const el=$('sthm');if(el){el.value=''+(S.vg||0);el.addEventListener('change',()=>{S.vg=+el.value;save();applyTheme();});}}
 {const el=$('vgden');if(el){el.value=S.vgden;$('vgdenv').textContent=Math.round(S.vgden*100)+'%';el.addEventListener('input',()=>{S.vgden=+el.value;$('vgdenv').textContent=Math.round(S.vgden*100)+'%';save();applyTheme();});}}
 {const el=$('vgcrw');if(el){el.value=S.vgcrw?'1':'0';el.addEventListener('change',()=>{S.vgcrw=+el.value;save();applyTheme();});}}
 {const el=$('vgres');if(el){el.value=''+S.vgres;el.addEventListener('change',()=>{S.vgres=+el.value;save();paintVG();});}}
@@ -5778,6 +5927,7 @@ applyTrees();
 function applyGrass(){gUni.ln.value=S.grassLn;gUni.th.value=S.grassTh;gUni.wnd.value=S.grassWnd;for(const m of GL)if(m.userData.full)m.count=Math.max(1000,Math.floor(m.userData.full*S.grassDn));}
 applyGrass();
 [['gln','grassLn','glnv'],['gth','grassTh','gthv'],['gdn','grassDn','gdnv'],['gwnd','grassWnd','gwndv']].forEach(([id,k,vid])=>{const e=$(id);if(!e)return;e.value=S[k];const lb=$(vid);const show=()=>{if(lb)lb.textContent=Math.round(e.value*100)+'%';};show();e.addEventListener('input',()=>{S[k]=+e.value;show();applyGrass();});e.addEventListener('change',save);});
+[['fdn','flDn','fdnv'],['fsz','flSz','fszv'],['fglow','flGlow','fglowv'],['fwnd','flWnd','fwndv']].forEach(([id,k,vid])=>{const e=$(id);if(!e)return;e.value=S[k];const lb=$(vid);const show=()=>{if(lb)lb.textContent=Math.round(e.value*100)+'%';};show();e.addEventListener('input',()=>{S[k]=+e.value;show();if(k==='flSz'){if(FLW.ready)for(const m of FLW.layers)FLW.setMats(m);}else if(FLW.ready)FLW.apply();});e.addEventListener('change',save);});
 // ---------- 自瞄（开火时平滑锁定准星最近的靶子，设置里可开关） ----------
 let AIM_ON=(S.ab==null?true:+S.ab!==0);
 {const el=$('absw');if(el){el.value=AIM_ON?'1':'0';el.addEventListener('change',()=>{AIM_ON=el.value!=='0';S.ab=AIM_ON?1:0;save();});}}
@@ -6191,7 +6341,7 @@ if(S.dual&&CW.knife!=='fan'){const _aSig=wBuildN+'|'+WI+'|'+CS.sight+'|'+CS.mz+'
 flash.visible=flashT>0;flashL.intensity=flashT>0?3:0;if(flashT>0)flash.scale.setScalar(0.7+rnd()*0.8);
 updAtt();stepBullets(dt);stepP(dt);stepT(dt);stepFX(dt);stepPendant(dt*domFrz(cam.position.x,cam.position.z));stepDomain(dt);stepChar(dt,hs,grounded,slideT);stepSkills(dt);stepBots(dt);stepHP(dt);stepKillUI(dt);for(const f of STAT)f.rotation.y+=dt*0.5;
 sun.position.set(ex+sunVec.x*90,ey+sunVec.y*90,ez+sunVec.z*90);sun.target.position.set(ex,0,ez);
-gUni.t.value=cloudU.t.value=dustU.uT.value=now/1000;dustU.uP.value.copy(cam.position);dust.visible=S.q>=2&&!!S.fx.dust&&!wxI;rainU.uT.value=snowU.uT.value=splU.uT.value=now/1000;rainU.uP.value.copy(cam.position);snowU.uP.value.copy(cam.position);splU.uP.value.copy(cam.position);
+gUni.t.value=cloudU.t.value=dustU.uT.value=now/1000;if(FLW.ready)FLW.tick(now/1000);dustU.uP.value.copy(cam.position);dust.visible=S.q>=2&&!!S.fx.dust&&!wxI;rainU.uT.value=snowU.uT.value=splU.uT.value=now/1000;rainU.uP.value.copy(cam.position);snowU.uP.value.copy(cam.position);splU.uP.value.copy(cam.position);
 wxF+=(wxT-wxF)*Math.min(1,dt*.6);
 {const _ft=scene.userData.fogT;if(_ft!=null)scene.fog.density+=(_ft-scene.fog.density)*Math.min(1,dt*2.5);}
 _cullT-=dt;if(_cullT<=0){_cullT=0.25;const _cr=(+S.viewDist||2500)*1.5+20,_cr2=_cr*_cr,_cx=cam.position.x,_cz=cam.position.z;for(const o of targets){if(o.off||o.s)continue;const dx=o.x-_cx,dz=o.z-_cz,v=dx*dx+dz*dz<_cr2;if(o.g.visible!==v)o.g.visible=v;}
