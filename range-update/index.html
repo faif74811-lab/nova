@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.127</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.128</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -1037,6 +1037,17 @@ function gCloneHand(src){
  cl.traverse(o=>{if(o.isMesh)o.frustumCulled=false;});
  return cl;
 }
+function gRebindMirror(){
+ if(!gunL)return;
+ const sB=[],cB=[];
+ gun.traverse(o=>{if(o.isBone)sB.push(o);});
+ gunL.traverse(o=>{if(o.isBone)cB.push(o);});
+ const map=new Map();sB.forEach((b,i)=>map.set(b,cB[i]));
+ gunL.traverse(o=>{if(o.isSkinnedMesh&&o.skeleton){
+  const bones=o.skeleton.bones.map(b=>map.get(b)||b);
+  o.skeleton=new T.Skeleton(bones,o.skeleton.boneInverses.map(m=>m.clone()));
+ }});
+}
 function mkHandG(grp,th,bas,org,Ac,fdir,flen,tpO){
  const AD=gAdapt(grp),sfx=grp==='lh'?'_L':'_R';
  const root=new T.Group();root.userData.baked=true;
@@ -1047,7 +1058,7 @@ function mkHandG(grp,th,bas,org,Ac,fdir,flen,tpO){
  const segM=(a,b,r0,r1,mat)=>{const d=b.clone().sub(a),L=d.length();const m=new T.Mesh(new T.CylinderGeometry(r1,r0,L,14),mat);m.position.copy(a).addScaledVector(d,0.5);m.quaternion.setFromUnitVectors(new T3(0,1,0),d.clone().normalize());root.add(m);};
  const holder=new T.Group();
  holder.quaternion.setFromRotationMatrix(grp==='lh'?new M4().makeBasis(new T3(0,-1,0),new T3(-1,0,0),new T3(0,0,-1)):new M4().makeBasis(new T3(1,0,0),new T3(0,-1,0),new T3(0,0,-1)));
- holder.scale.setScalar(0.92);root.add(holder);
+ holder.scale.setScalar(0.87);root.add(holder);
  holder.add(gCloneHand(grp==='lh'?GHAND.l:GHAND.r));
  const BN={},REST={};holder.traverse(o=>{if(o.isBone){BN[o.name]=o;REST[o.name]=o.quaternion.clone();}});
  const setB=(name,ax,ay,az)=>{const b=BN[name];if(!b)return;_GQ.copy(REST[name]);if(ax){_GQx.setFromAxisAngle(_GX,ax);_GQ.multiply(_GQx);}if(ay){_GQy.setFromAxisAngle(_GY,ay);_GQ.multiply(_GQy);}if(az){_GQz.setFromAxisAngle(_GZ,az);_GQ.multiply(_GQz);}b.quaternion.copy(_GQ);};
@@ -4700,7 +4711,7 @@ gun.rotation.set(kick*0.4*(1-0.6*adsT)+rl*0.6+1.02*sprT+swayY*1.6*swF,0.22*sprT+
 const mo=rp<0.25?-rp/0.25*0.2:rp<0.5?-0.2:rp<0.7?-0.2+(rp-0.5)/0.2*0.2:0;magG.position.y=reloadT>0?mo:0;magG.visible=!(reloadT>0&&rp>0.3&&rp<0.45);
 const lw=reloadT>0?Math.sin(Math.min(1,rp/0.7)*Math.PI):0;const _lsw=Math.sin(phase)*sprT*(1-lw);lhG.position.set(-_lsw*0.01,-0.09*lw+_lsw*0.088-0.04*sprT*(1-lw),0.1*lw+_lsw*0.019+0.08*sprT*(1-lw));lhG.rotation.x=0;lhG.visible=(lhTwo||sprT>0.3)&&!(S.dual&&!CW.knife);
 if(sprT>0.3&&(!S.dual||CW.knife==='fan')){const _w=Math.min(1,(sprT-0.3)/0.6),_ph=Math.sin(phase);cam.updateMatrixWorld();gun.updateWorldMatrix(true,false);_lhV.set(-0.25+_ph*0.012,-0.30+_ph*0.028,-0.45+_ph*0.075);cam.localToWorld(_lhV);gun.worldToLocal(_lhV);lhG.position.lerp(_lhV,_w);lhG.rotation.x=-0.7*sprT*_w;}
-if(S.dual&&CW.knife!=='fan'){const _aSig=wBuildN+'|'+WI+'|'+CS.sight+'|'+CS.mz+'|'+CS.grip+'|'+CS.under+'|'+CS.magx+'|'+CS.mode;if(!gunL||gunL.userData.sig!==_aSig){if(gunL){gunL.traverse(o=>{if(o.isMesh&&o.material&&o.material.dispose)o.material.dispose();});cam.remove(gunL);gunL=null;}gunL=gun.clone(true);gunL.userData.wi=WI;gunL.userData.sig=_aSig;gunL.traverse(o=>{if(o.isMesh){o.material=Array.isArray(o.material)?o.material.map(m2=>m2.clone()):o.material.clone();if(o.material.side!==undefined)o.material.side=2;o.castShadow=false;}});{const _li=gun.children.indexOf(lhG);if(_li>=0&&gunL.children[_li])gunL.children[_li].visible=false;}cam.add(gunL);}if(adsT>0.02){gun.position.x+=Math.max(0.02,0.05+S.vx*0.6)*adsT;gun.rotation.z+=(S.dcant||0)*0.01745*adsT;}gunL.position.set(-gun.position.x,gun.position.y,gun.position.z);gunL.rotation.set(gun.rotation.x,-gun.rotation.y,-gun.rotation.z);gunL.scale.set(-gun.scale.x,gun.scale.y,gun.scale.z);gunL.visible=gun.visible;syncMirror(gun,gunL);}else if(gunL)gunL.visible=false;let cycOff=0;const cy2=CYC[WI];if(cy2){if(lockBack)cycOff=cy2.tr;else if(cycT>0){const ph=1-cycT/cy2.dur;cycOff=cy2.tr*(ph<.35?ph/.35:ph<.55?1:1-(ph-.55)/.45);}}boltG.position.z=CW.bz+kick*0.03+cycOff;brlG.position.z=CW.bz+cycOff*.32;brlG.position.y=CW.knife?brlG.position.y:(cy2?-.005*(cycOff/cy2.tr):0);
+if(S.dual&&CW.knife!=='fan'){const _aSig=wBuildN+'|'+WI+'|'+CS.sight+'|'+CS.mz+'|'+CS.grip+'|'+CS.under+'|'+CS.magx+'|'+CS.mode;if(!gunL||gunL.userData.sig!==_aSig){if(gunL){gunL.traverse(o=>{if(o.isMesh&&o.material&&o.material.dispose)o.material.dispose();});cam.remove(gunL);gunL=null;}gunL=gun.clone(true);gunL.userData.wi=WI;gunL.userData.sig=_aSig;gunL.traverse(o=>{if(o.isMesh){o.material=Array.isArray(o.material)?o.material.map(m2=>m2.clone()):o.material.clone();if(o.material.side!==undefined)o.material.side=2;o.castShadow=false;}});{const _li=gun.children.indexOf(lhG);if(_li>=0&&gunL.children[_li])gunL.children[_li].visible=false;}cam.add(gunL);gRebindMirror();}if(adsT>0.02){gun.position.x+=Math.max(0.02,0.05+S.vx*0.6)*adsT;gun.rotation.z+=(S.dcant||0)*0.01745*adsT;}gunL.position.set(-gun.position.x,gun.position.y,gun.position.z);gunL.rotation.set(gun.rotation.x,-gun.rotation.y,-gun.rotation.z);gunL.scale.set(-gun.scale.x,gun.scale.y,gun.scale.z);gunL.visible=gun.visible;syncMirror(gun,gunL);}else if(gunL)gunL.visible=false;let cycOff=0;const cy2=CYC[WI];if(cy2){if(lockBack)cycOff=cy2.tr;else if(cycT>0){const ph=1-cycT/cy2.dur;cycOff=cy2.tr*(ph<.35?ph/.35:ph<.55?1:1-(ph-.55)/.45);}}boltG.position.z=CW.bz+kick*0.03+cycOff;brlG.position.z=CW.bz+cycOff*.32;brlG.position.y=CW.knife?brlG.position.y:(cy2?-.005*(cycOff/cy2.tr):0);
 flash.visible=flashT>0;flashL.intensity=flashT>0?3:0;if(flashT>0)flash.scale.setScalar(0.7+rnd()*0.8);
 updAtt();stepBullets(dt);stepP(dt);stepT(dt);stepFX(dt);stepPendant(dt*domFrz(cam.position.x,cam.position.z));stepDomain(dt);stepChar(dt,hs,grounded,slideT);stepSkills(dt);stepBots(dt);stepHP(dt);stepKillUI(dt);for(const f of STAT)f.rotation.y+=dt*0.5;
 sun.position.set(ex+sunVec.x*90,ey+sunVec.y*90,ez+sunVec.z*90);sun.target.position.set(ex,0,ez);
