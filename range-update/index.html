@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>曜石靶场 OBSIDIAN RANGE</title>
+<title>无限进步 INFINITE PROGRESS</title>
 <style>
 :root{--bg:#0b1220;--fg:#fff;--muted:#cfd9e8;--panel:rgba(10,18,32,.55);color-scheme:dark;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.152</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.153</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -123,7 +123,7 @@ body.touch #bheal{display:flex}
 <div class="meltGhost" id="mg1"></div>
 <div class="meltGhost" id="mg2"></div>
 <div class="meltGhost" id="mg3"></div>
-<div id="load">正在加载光影与物理引擎…</div>
+<style>#load{flex-direction:column;gap:10px}#load .mDraw{width:min(210px,52vw);height:auto;overflow:visible;filter:drop-shadow(0 0 7px rgba(46,124,246,.45))}#load .mDraw path{stroke:url(#mGrad);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;animation:mDrawIn .5s cubic-bezier(.45,.02,.35,1) forwards}#load .mDraw path:nth-of-type(1){animation-duration:0.50s;animation-delay:0.12s}#load .mDraw path:nth-of-type(2){animation-duration:0.50s;animation-delay:0.57s}#load .mDraw path:nth-of-type(3){animation-duration:0.55s;animation-delay:1.02s}#load .mDraw path:nth-of-type(4){animation-duration:0.55s;animation-delay:1.52s}#load .mDraw path:nth-of-type(5){animation-duration:0.55s;animation-delay:2.02s}#load .mDraw path:nth-of-type(6){animation-duration:0.50s;animation-delay:2.52s}#load .mDraw path:nth-of-type(7){animation-duration:0.50s;animation-delay:2.97s}@keyframes mDrawIn{to{stroke-dashoffset:0}}#load .loadT{font-size:19px;letter-spacing:.3em;text-indent:.3em;color:#eaf3ff}#load .loadS{font-size:12.5px}</style><div id="load"><svg class="mDraw" viewBox="0 0 240 140" fill="none" aria-hidden="true"><defs><linearGradient id="mGrad" x1="0" y1="0" x2="240" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6FC3FF"/><stop offset=".5" stop-color="#2E7CF6"/><stop offset="1" stop-color="#1D5FDB"/></linearGradient></defs><path pathLength="100" d="M8,84 Q18,64 30,56"/><path pathLength="100" d="M30,56 Q44,30 58,22"/><path pathLength="100" d="M58,22 Q76,64 96,118"/><path pathLength="100" d="M96,118 Q114,58 134,22"/><path pathLength="100" d="M134,22 Q152,64 172,118"/><path pathLength="100" d="M172,118 Q188,52 204,26"/><path pathLength="100" d="M204,26 Q218,52 232,80"/></svg><div class="loadT">Muse 无限进步</div><div class="loadS">正在加载光影与物理引擎…</div></div>
 <div id="rot">横屏体验更好<br>若应用内无法旋转，请用 Chrome 直接打开</div>
 <div id="eb" style="position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:45;display:none;gap:8px;align-items:center;background:rgba(10,18,32,.92);padding:8px 12px;border-radius:12px;font-size:13px">拖动控件到想要的位置<button id="esm">－</button><button id="epl">＋</button><button id="edone">完成</button></div>
 <div id="sbar">击杀 <b id="sbKills">0</b><span class="sbDot">·</span>得分 <b id="sbScore">0</b></div>
@@ -151,18 +151,18 @@ body.touch #bheal{display:flex}
 <label>界面透明度<input type="range" id="hop" min="0.2" max="1" step="0.05"></label>
 <label>界面大小<input type="range" id="hsz" min="0.7" max="1.5" step="0.05"></label>
 <div class="row"><button class="b" id="hnw">切换下一把枪</button><button class="b" id="hall">全部显示</button><button class="b" id="hnone">全部隐藏</button><button class="b" id="hx">完成</button></div></div>
-<div id="set"><h3>设置</h3>
+<style>#set input[type=range]{touch-action:none}</style><div id="set"><h3>设置</h3>
 <div class="sgroup"><div class="sgT">手部调节（实验）</div><button id="bhtuner" class="b" style="width:100%;padding:10px">打开手部调节面板</button><div style="font-size:11px;opacity:.75;margin-top:4px">拿着手枪时打开：逐节调右手的位置、角度、大小和长度，调好后点面板里的「复制给 AI」，把内容粘贴发给我，我写进代码。切枪后重新打开一次即可。</div></div>
 <div class="sgroup"><div class="sgT">画面 / 环境</div>
 <label>画质档位<select id="sq"><option value="0">低</option><option value="1">标准</option><option value="2">高</option><option value="3">超高</option><option value="4">极致</option></select></label>
 <label>渲染距离（米）<input type="range" id="vdist" min="60" max="2500" step="20"><b id="vdistv"></b></label>
-<label class="chk"><input type="checkbox" id="trees"> 显示树木</label><label>草长度<input type="range" id="gln" min="0.5" max="2" step="0.05"><b id="glnv"></b></label><label>草粗细<input type="range" id="gth" min="0.5" max="2.5" step="0.05"><b id="gthv"></b></label><label>草密度<input type="range" id="gdn" min="0.25" max="1" step="0.05"><b id="gdnv"></b></label><label>风力<input type="range" id="gwnd" min="0" max="2" step="0.1"><b id="gwndv"></b></label><label>花密度<input type="range" id="fdn" min="0.25" max="1" step="0.05"><b id="fdnv"></b></label><label>花大小<input type="range" id="fsz" min="0.6" max="1.8" step="0.05"><b id="fszv"></b></label><label>花发光<input type="range" id="fglow" min="0" max="1.6" step="0.05"><b id="fglowv"></b></label><label>花摆动<input type="range" id="fwnd" min="0" max="2" step="0.1"><b id="fwndv"></b></label>
+<label class="chk"><input type="checkbox" id="trees"> 显示树木</label><label>草长度<input type="range" id="gln" min="0.5" max="2" step="0.05"><b id="glnv"></b></label><label>草粗细<input type="range" id="gth" min="0.5" max="2.5" step="0.05"><b id="gthv"></b></label><label>草密度<input type="range" id="gdn" min="0.25" max="1" step="0.05"><b id="gdnv"></b></label><label>风力<input type="range" id="gwnd" min="0" max="2" step="0.1"><b id="gwndv"></b></label><label>草分辨率<input type="range" id="gres" min="0.5" max="1.25" step="0.05"><b id="gresv"></b></label><div class="sgT" style="margin-top:12px">花海（主题切到「花海」时生效）</div><label>花密度<input type="range" id="fdn" min="0.25" max="1" step="0.05"><b id="fdnv"></b></label><label>花大小<input type="range" id="fsz" min="0.6" max="1.8" step="0.05"><b id="fszv"></b></label><label>花发光<input type="range" id="fglow" min="0" max="1.6" step="0.05"><b id="fglowv"></b></label><label>花摆动<input type="range" id="fwnd" min="0" max="2" step="0.1"><b id="fwndv"></b></label><label>花海精度<input type="range" id="fres" min="0.5" max="1.5" step="0.1"><b id="fresv"></b></label>
 <label>渲染精度<input type="range" id="sr" min="50" max="150" step="5"><b id="srv"></b></label>
 <label>视野 FOV<input type="range" id="sf" min="60" max="100" step="1"><b id="sfv"></b></label>
 <label>实时阴影<select id="ss"><option value="1">开</option><option value="0">关</option></select></label>
 <label>自适应帧率目标<select id="stf"><option value="-1">自动（匹配屏幕）</option><option value="0">关</option><option value="60">60</option><option value="90">90</option><option value="120">120</option><option value="144">144</option><option value="165">165</option></select></label>
 <label>时间 / 天气<select id="wth"><option value="0">正午</option><option value="1">午后</option><option value="2">黄昏</option><option value="3">大暴雨</option><option value="4">大暴雪</option></select></label>
-<label>音量<input type="range" id="svol" min="0" max="1" step="0.05"><b id="svolv"></b></label>
+<label>音量<input type="range" id="svol" min="0" max="1" step="0.05"><b id="svolv"></b></label><label>背景音乐<select id="sbgm"><option value="1">开</option><option value="0">关</option></select></label>
 </div>
 <div class="sgroup"><div class="sgT">操作</div>
 <label>触屏灵敏度<input type="range" id="st1" min="0.3" max="3" step="0.1"><b id="st1v"></b></label>
@@ -1291,10 +1291,10 @@ sh.fragmentShader='uniform vec3 uSunV;uniform vec3 uSunC;uniform float uSnow;uni
 const g=new T.InstancedMesh(bladeGeo(seg),gMat,N);
 for(let gi=0;gi<N;gi++){const h=(0.35+rnd()*0.65)*hm,w=(0.8+rnd()*0.8)*wm;dm.position.set(rnd()*R,0,rnd()*R);dm.rotation.set((rnd()-.5)*0.3,rnd()*6.28,(rnd()-.5)*0.3);dm.scale.set(w,h,w);dm.updateMatrix();g.setMatrixAt(gi,dm.matrix);
 col.setHSL(0.19+rnd()*0.1,0.5,0.5+rnd()*0.35);g.setColorAt(gi,col);}
-g.userData.full=N;g.receiveShadow=false;g.frustumCulled=false;scene.add(g);return g;}
-const GL=[mkGrass(40,165000,4,1,1.18,.25,.9,16,20),mkGrass(110,150000,4,1.3,1.3,15,19,78,88),mkGrass(260,90000,2,1.9,1.15,70,85,185,200)];
+g.userData.full=N;g.userData.base=Math.round(N/1.25);g.receiveShadow=false;g.frustumCulled=false;scene.add(g);return g;}
+const GL=[mkGrass(40,206250,4,1,1.18,.25,.9,16,20),mkGrass(110,187500,4,1.3,1.3,15,19,78,88),mkGrass(260,112500,2,1.9,1.15,70,85,185,200)];
 const GEO_G={4:bladeGeo(4),2:bladeGeo(2)},GEO_W={4:bladeGeoW(4),2:bladeGeoW(2)};
-GL.forEach((m,li)=>{const cnt=[165000,150000,90000][li],arr=new Float32Array(cnt*3);for(let i=0;i<cnt;i++){col.setHSL(0.115+rnd()*0.03,0.42+rnd()*0.2,0.7+rnd()*0.25);arr[i*3]=col.r;arr[i*3+1]=col.g;arr[i*3+2]=col.b;}m.userData.cG=m.instanceColor;m.userData.cW=new T.InstancedBufferAttribute(arr,3);m.userData.seg=li<2?4:2;});
+GL.forEach((m,li)=>{const cnt=[206250,187500,112500][li],arr=new Float32Array(cnt*3);for(let i=0;i<cnt;i++){col.setHSL(0.115+rnd()*0.03,0.42+rnd()*0.2,0.7+rnd()*0.25);arr[i*3]=col.r;arr[i*3+1]=col.g;arr[i*3+2]=col.b;}m.userData.cG=m.instanceColor;m.userData.cW=new T.InstancedBufferAttribute(arr,3);m.userData.seg=li<2?4:2;});
 // ===== 蓝星花海（FL 模块 + 环绕平铺整合层） =====
 /* ============ 花模块（拷进游戏只需这一段）============
    FL.build(variant 0|1|2, lod 0|1|2|3) -> BufferGeometry（单位：花高=1，花冠直径≈0.25）
@@ -1431,15 +1431,15 @@ uniform vec2 uP;uniform float uTile;uniform vec4 uFade;uniform vec3 uEx[8];\nvoi
  gl_Position=projectionMatrix*vp;}`;
 const FLW={layers:[],ready:false,ex:{value:[new T.Vector3(40,-55,5.9),new T.Vector3(62,10,6.4),new T.Vector3(-45,40,6.8),new T.Vector3(-70,-10,5.3),new T.Vector3(25,55,5),new T.Vector3(0,-85,7.7),new T.Vector3(-58,-63.5,9),new T.Vector3(0,0,0)]},
 build(){const defs=[[1,15,700,.3,.9,6.4,7.4],[2,40,5200,.35,1.1,15,19.5],[3,300,2600,14,22,120,148]];
-for(const df of defs){const lod=df[0],tile=df[1],cnt=df[2];
+for(const df of defs){const lod=df[0],tile=df[1],cnt=Math.round(df[2]*1.5);
 for(let vi=0;vi<3;vi++){const mt=FL.mat(vi);mt.vertexShader=FLW_VS;mt.uniforms.uP=gUni.p;mt.uniforms.uTile={value:tile};mt.uniforms.uFade={value:new T.Vector4(df[3],df[4],df[5],df[6])};mt.uniforms.uEx=FLW.ex;
 const m=new T.InstancedMesh(FL.build(vi,lod),mt,cnt);m.frustumCulled=false;m.visible=false;
 const dat=new Float32Array(cnt*4);for(let i=0;i<cnt;i++){dat[i*4]=rnd()*tile;dat[i*4+1]=rnd()*tile;dat[i*4+2]=.3+rnd()*.32;dat[i*4+3]=rnd()*6.283;}
-m.userData.dat=dat;m.userData.full=cnt;FLW.setMats(m);scene.add(m);FLW.layers.push(m);}}
+m.userData.dat=dat;m.userData.full=cnt;m.userData.base=df[2];FLW.setMats(m);scene.add(m);FLW.layers.push(m);}}
 FLW.ready=true;},
 setMats(m){const dat=m.userData.dat,cnt=m.userData.full,sz=S.flSz||1,M4=new T.Matrix4(),Q=new T.Quaternion(),UP=new T.Vector3(0,1,0),PV=new T.Vector3(),SV=new T.Vector3();
 for(let i=0;i<cnt;i++){const sc=dat[i*4+2]*sz;PV.set(dat[i*4],0,dat[i*4+1]);Q.setFromAxisAngle(UP,dat[i*4+3]);SV.set(sc,sc*(0.92+((i*37)%10)*0.016),sc);M4.compose(PV,Q,SV);m.setMatrixAt(i,M4);}m.instanceMatrix.needsUpdate=true;},
-apply(){if(!FLW.ready)return;const on=S.vg===2;for(const m of FLW.layers){m.visible=on;m.count=Math.max(50,Math.floor(m.userData.full*(S.flDn||1)));}FL.U.uGlow.value=S.flGlow;FL.U.uWind.value=S.flWnd;},
+apply(){if(!FLW.ready)return;const on=S.vg===2;for(const m of FLW.layers){m.visible=on;m.count=Math.max(50,Math.min(m.userData.full,Math.floor(m.userData.base*(S.flDn||1)*(S.flRes||1))));}FL.U.uGlow.value=S.flGlow;FL.U.uWind.value=S.flWnd;},
 tick(t){FL.U.uTime.value=t;if(scene.fog){FL.U.uFog.value.copy(scene.fog.color);if(scene.fog.density!==undefined)FL.U.uFogD.value=scene.fog.density;}}};
 
 const CRW=[];let crwT=0;
@@ -1573,7 +1573,7 @@ const W=[
 if(S.w===undefined)S.w=0;S.wc=S.wc||{};
 if(S.rec===undefined)S.rec=1;if(S.vx===undefined)S.vx=0;if(S.vy===undefined)S.vy=0;if(S.ax===undefined)S.ax=0;if(S.ay===undefined)S.ay=0;if(S.vz===undefined)S.vz=0;if(S.vs===undefined)S.vs=1;if(S.dcant===undefined)S.dcant=10;if(S.vg===undefined)S.vg=1;if(S.vgden===undefined)S.vgden=1;if(S.vgcrw===undefined)S.vgcrw=1;if(S.vgres===undefined)S.vgres=3;if(S.vgq===undefined)S.vgq=2;if(S.vgswirl===undefined)S.vgswirl=1;if(S.vgstar===undefined)S.vgstar=1;if(S.vgmoon===undefined)S.vgmoon=1;if(S.vgvillage===undefined)S.vgvillage=1;if(!S.vgMig){S.vgMig=1;S.vgres=3;}if(S.xh===undefined)S.xh=1;if(S.xhc===undefined)S.xhc='#ffffff';if(S.xhl===undefined)S.xhl=10;if(S.xht===undefined)S.xht=2;if(S.xhg===undefined)S.xhg=6;if(S.xhd===undefined)S.xhd=1;if(S.xho===undefined)S.xho=90;if(S.xhv===undefined){S.xhv=1;if(S.xho===90&&S.xht===2&&S.xhl===10){S.xho=100;S.xht=3;S.xhl=12;}}
 if(S.xhv===1){S.xhv=2;if(S.xho<100)S.xho=100;if(S.xht<4)S.xht=4;if(S.xhl<14)S.xhl=14;S.xhd=1;}if(S.skDomMp===undefined)S.skDomMp=50;if(S.skDomDur===undefined)S.skDomDur=25;if(S.skSdMp===undefined)S.skSdMp=25;if(S.skSdDur===undefined)S.skSdDur=6;if(S.skSdCd===undefined)S.skSdCd=20;if(S.skTeMp===undefined)S.skTeMp=30;if(S.skTeDur===undefined)S.skTeDur=9;if(S.skEpiMp===undefined)S.skEpiMp=20;if(S.skEpiDur===undefined)S.skEpiDur=5;if(S.skHealMp===undefined)S.skHealMp=20;if(S.skHealCh===undefined)S.skHealCh=40;if(S.skZapMp===undefined)S.skZapMp=20;if(S.skZapDur===undefined)S.skZapDur=10;if(S.skZapCd===undefined)S.skZapCd=10;if(S.skZapDist===undefined)S.skZapDist=13;if(S.skFlsMp===undefined)S.skFlsMp=30;if(S.skFlsDur===undefined)S.skFlsDur=15;if(S.skFlsCd===undefined)S.skFlsCd=12;if(S.skFlsMul===undefined)S.skFlsMul=260;if(S.skFlsDr===undefined)S.skFlsDr=30;if(S.botSk===undefined)S.botSk=1;
-if(S.dmgFall===undefined)S.dmgFall=0;if(S.trOn===undefined)S.trOn=1;if(S.trCol===undefined)S.trCol='#ffa030';if(S.trLen===undefined)S.trLen=1.6;if(S.trThk===undefined)S.trThk=1;if(S.trBri===undefined)S.trBri=1;if(S.trGrav===undefined)S.trGrav=1;if(S.lzCol===undefined)S.lzCol='ff2222';if(S.lzSize===undefined)S.lzSize=1;if(S.grassLn===undefined)S.grassLn=1;if(S.grassTh===undefined)S.grassTh=1;if(S.grassDn===undefined)S.grassDn=0.75;if(S.grassWnd===undefined)S.grassWnd=1;if(S.flDn===undefined)S.flDn=0.85;if(S.flSz===undefined)S.flSz=1;if(S.flGlow===undefined)S.flGlow=0.9;if(S.flWnd===undefined)S.flWnd=0.6;if(S.skRunMul===undefined)S.skRunMul=100;if(S.skSlideMul===undefined)S.skSlideMul=100;if(S.skJumpMul===undefined)S.skJumpMul=100;if(S.viewDist===undefined)S.viewDist=2500;function skv(k,d){const v=S[k];return v==null?d:+v;}function fogMul(){const v=+S.viewDist||2500;return Math.min(6,Math.pow(2500/Math.max(200,v),0.62));}function applyViewDist(){const v=+S.viewDist||2500;cam.far=Math.max(2000,Math.min(2500,v));cam.updateProjectionMatrix();const p=PRE[tp];if(p)scene.userData.fogT=p.fd*(Q?0.35:1)*fogMul();}
+if(S.dmgFall===undefined)S.dmgFall=0;if(S.trOn===undefined)S.trOn=1;if(S.trCol===undefined)S.trCol='#ffa030';if(S.trLen===undefined)S.trLen=1.6;if(S.trThk===undefined)S.trThk=1;if(S.trBri===undefined)S.trBri=1;if(S.trGrav===undefined)S.trGrav=1;if(S.lzCol===undefined)S.lzCol='ff2222';if(S.lzSize===undefined)S.lzSize=1;if(S.grassLn===undefined)S.grassLn=1;if(S.grassTh===undefined)S.grassTh=1;if(S.grassDn===undefined)S.grassDn=0.75;if(S.grassWnd===undefined)S.grassWnd=1;if(S.flDn===undefined)S.flDn=0.85;if(S.flSz===undefined)S.flSz=1;if(S.flGlow===undefined)S.flGlow=0.9;if(S.flWnd===undefined)S.flWnd=0.6;if(S.flRes===undefined)S.flRes=1;if(S.grassRes===undefined)S.grassRes=1;if(S.bgm===undefined)S.bgm=1;if(S.skRunMul===undefined)S.skRunMul=100;if(S.skSlideMul===undefined)S.skSlideMul=100;if(S.skJumpMul===undefined)S.skJumpMul=100;if(S.viewDist===undefined)S.viewDist=2500;function skv(k,d){const v=S[k];return v==null?d:+v;}function fogMul(){const v=+S.viewDist||2500;return Math.min(6,Math.pow(2500/Math.max(200,v),0.62));}function applyViewDist(){const v=+S.viewDist||2500;cam.far=Math.max(2000,Math.min(2500,v));cam.updateProjectionMatrix();const p=PRE[tp];if(p)scene.userData.fogT=p.fd*(Q?0.35:1)*fogMul();}
 function applyTrees(){const v=S.trees!==0&&S.vg!==1;for(const t of TM){t.w.visible=v;t.l.visible=v;}for(const tk of TRUNKS){if(tk.b){const t=tk.b.translation(),sunk=t.y<-100;if(!v&&!sunk)tk.b.setTranslation({x:t.x,y:t.y-600,z:t.z},true);else if(v&&sunk)tk.b.setTranslation({x:t.x,y:t.y+600,z:t.z},true);}}}
 if(S.wo===undefined)S.wo={};
 function effW(i){const o=S.wo[i]||{},b=W[i],u=S.wc[i]||{},m={rec:1,spr:1,mag:1,rl:1,muz:1,bm:1};
@@ -5847,6 +5847,14 @@ else if(dyn){nz(t,0.09,900,300,'bandpass',1.2,0.8,dst);tn(t,0.07,260,120,0.5,'tr
 else{nz(t,0.07,2400,800,'bandpass',0.9,0.7,dst);nz(t,0.18,500,150,'lowpass',0.6,0.5,dst);}}
 $('svol').value=S.vol;$('svolv').textContent=Math.round(S.vol*100)+'%';
 on('svol','input',()=>{S.vol=+$('svol').value;if(mG)mG.gain.value=S.vol;$('svolv').textContent=Math.round(S.vol*100)+'%';save();});
+// ---------- 背景音乐（bgm.mp3 循环播放，进场 3.8 秒淡入，设置可关） ----------
+let bgmEl=null,bgmFT=null;
+function bgmPlay(){if(!S.bgm)return;if(!bgmEl){bgmEl=new Audio('bgm.mp3');bgmEl.loop=true;bgmEl.volume=0;bgmEl.preload='auto';}
+ if(!bgmEl.paused)return;const pr=bgmEl.play();if(pr&&pr.catch)pr.catch(()=>{});
+ clearInterval(bgmFT);const t0=performance.now();bgmFT=setInterval(()=>{if(!bgmEl||bgmEl.paused){clearInterval(bgmFT);return;}const k=Math.min(1,(performance.now()-t0)/3800);bgmEl.volume=0.85*(k*k*(3-2*k));if(k>=1)clearInterval(bgmFT);},100);}
+function bgmStop(){clearInterval(bgmFT);if(bgmEl)bgmEl.pause();}
+{const be=$('sbgm');if(be){be.value=S.bgm?'1':'0';be.addEventListener('change',()=>{S.bgm=be.value!=='0';save();if(S.bgm)bgmPlay();else bgmStop();});}}
+bgmPlay();addEventListener('pointerdown',()=>bgmPlay());
 
 // ---------- 激光 / 手电 ----------
 const lzDot=new T.Mesh(new T.SphereGeometry(.03,10,8),new T.MeshBasicMaterial({color:new T.Color(6,.3,.3),transparent:true,blending:T.AdditiveBlending,depthWrite:false,fog:false})),
@@ -5924,10 +5932,10 @@ syncXH();
 const dfE=$('dmgfall');if(dfE){dfE.value=S.dmgFall;const dfV=$('dmgfallv');if(dfV)dfV.textContent=S.dmgFall+'%';dfE.addEventListener('input',()=>{S.dmgFall=+dfE.value;if(dfV)dfV.textContent=S.dmgFall+'%';save();});}
 const trE=$('trees');if(trE){trE.checked=S.trees!==0;trE.addEventListener('change',()=>{S.trees=trE.checked?1:0;save();applyTrees();});}
 applyTrees();
-function applyGrass(){gUni.ln.value=S.grassLn;gUni.th.value=S.grassTh;gUni.wnd.value=S.grassWnd;for(const m of GL)if(m.userData.full)m.count=Math.max(1000,Math.floor(m.userData.full*S.grassDn));}
+function applyGrass(){gUni.ln.value=S.grassLn;gUni.th.value=S.grassTh;gUni.wnd.value=S.grassWnd;for(const m of GL)if(m.userData.full)m.count=Math.max(1000,Math.min(m.userData.full,Math.floor((m.userData.base||m.userData.full)*S.grassDn*(S.grassRes||1))));}
 applyGrass();
-[['gln','grassLn','glnv'],['gth','grassTh','gthv'],['gdn','grassDn','gdnv'],['gwnd','grassWnd','gwndv']].forEach(([id,k,vid])=>{const e=$(id);if(!e)return;e.value=S[k];const lb=$(vid);const show=()=>{if(lb)lb.textContent=Math.round(e.value*100)+'%';};show();e.addEventListener('input',()=>{S[k]=+e.value;show();applyGrass();});e.addEventListener('change',save);});
-[['fdn','flDn','fdnv'],['fsz','flSz','fszv'],['fglow','flGlow','fglowv'],['fwnd','flWnd','fwndv']].forEach(([id,k,vid])=>{const e=$(id);if(!e)return;e.value=S[k];const lb=$(vid);const show=()=>{if(lb)lb.textContent=Math.round(e.value*100)+'%';};show();e.addEventListener('input',()=>{S[k]=+e.value;show();if(k==='flSz'){if(FLW.ready)for(const m of FLW.layers)FLW.setMats(m);}else if(FLW.ready)FLW.apply();});e.addEventListener('change',save);});
+[['gln','grassLn','glnv'],['gth','grassTh','gthv'],['gdn','grassDn','gdnv'],['gwnd','grassWnd','gwndv'],['gres','grassRes','gresv']].forEach(([id,k,vid])=>{const e=$(id);if(!e)return;e.value=S[k];const lb=$(vid);const show=()=>{if(lb)lb.textContent=Math.round(e.value*100)+'%';};show();e.addEventListener('input',()=>{S[k]=+e.value;show();applyGrass();});e.addEventListener('change',()=>{S[k]=+e.value;show();applyGrass();save();});});
+[['fdn','flDn','fdnv'],['fsz','flSz','fszv'],['fglow','flGlow','fglowv'],['fwnd','flWnd','fwndv'],['fres','flRes','fresv']].forEach(([id,k,vid])=>{const e=$(id);if(!e)return;e.value=S[k];const lb=$(vid);const show=()=>{if(lb)lb.textContent=Math.round(e.value*100)+'%';};show();const ap=()=>{if(k==='flSz'){if(FLW.ready)for(const m of FLW.layers)FLW.setMats(m);}else if(FLW.ready)FLW.apply();};e.addEventListener('input',()=>{S[k]=+e.value;show();ap();});e.addEventListener('change',()=>{S[k]=+e.value;show();ap();save();});});
 // ---------- 自瞄（开火时平滑锁定准星最近的靶子，设置里可开关） ----------
 let AIM_ON=(S.ab==null?true:+S.ab!==0);
 {const el=$('absw');if(el){el.value=AIM_ON?'1':'0';el.addEventListener('change',()=>{AIM_ON=el.value!=='0';S.ab=AIM_ON?1:0;save();});}}
