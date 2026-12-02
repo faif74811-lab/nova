@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.133</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.134</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -1683,7 +1683,7 @@ function gMetalize(root){
   m.needsUpdate=true;
  }});
 }
-const heilun=buildHeilunGun(T,{metalness:0.8});heilun.position.set(0,0.025,-0.062);heilun.visible=false;gun.add(heilun);{const _hf=heilun.getObjectByName('frame');if(_hf){const _hood=new T.Mesh(new T.BoxGeometry(0.0166,0.0093,0.077),new T.MeshStandardMaterial({color:0x9aa0a6,metalness:0.85,roughness:0.35}));_hood.position.set(0,0.01765,0.0085);_hf.add(_hood);}}gMetalize(heilun);
+const heilun=buildHeilunGun(T,{metalness:0.8});heilun.position.set(0,0.025,-0.062);heilun.visible=false;gun.add(heilun);{const _hf=heilun.getObjectByName('frame');if(_hf){const _hood=new T.Mesh(new T.BoxGeometry(0.0166,0.0093,0.077),new T.MeshStandardMaterial({color:0x9aa0a6,metalness:0.85,roughness:0.35}));_hood.position.set(0,0.01765,0.0085);_hf.add(_hood);}}{const _gg=heilun.getObjectByName('grip');if(_gg){_gg.position.z+=0.006;_gg.scale.set(0.93,0.97,0.96);}}gMetalize(heilun);
 function heilunOn(){return CW.id===4&&!CW.knife}
 function applyHeilun(){const on=heilunOn();heilun.visible=on;if(on){magG.visible=false;boltG.visible=false;brlG.visible=false;if(trgMesh)trgMesh.visible=false;muz.position.set(0,0.0295,-0.252);}else{magG.visible=true;boltG.visible=true;brlG.visible=true;if(trgMesh)trgMesh.visible=true;}}
 const flash=new T.Mesh(new T.ConeGeometry(.06,.24,10,1,true),new T.MeshBasicMaterial({color:new T.Color(6,4,1.6),transparent:true,blending:T.AdditiveBlending,depthWrite:false,fog:false,side:T.DoubleSide}));
@@ -1876,7 +1876,7 @@ H.joints[f][j].rotation.x=v;
 }
 function spinHand(on){
 if(on)handPose('rh',[new T3(0,0,1),new T3(1,0,0),new T3(0,1,0)],(CW.id===4&&!CW.knife)?new T3(.012,-.107,-.119):new T3(.012,-.142,-.0195),[[.06,.08,.06],[.25,1.15,1.1],[.3,1.25,1.15],[.35,1.2,1.1]],0.23,0);
-else{if(CW.id===4&&!CW.knife){const c=Math.cos(-0.35),sn=Math.sin(-0.35);handPose('rh',[new T3(0,c,sn),new T3(1,0,0),new T3(0,sn,-c)],new T3(.03,-.029,-.001),[[-.15,.8,.9],[0,1.2,1.1],[-.02,1.12,.96],[-.05,1.1,.9]],0.22,0.30);}else{const c=Math.cos(-.27),sn=Math.sin(-.27);handPose('rh',[new T3(0,c,sn),new T3(1,0,0),new T3(0,sn,-c)],new T3(.03,-.075,.135),[[.253,.021,.476],[.12,1.38,1.28],[.16,1.48,1.32],[.22,1.58,1.38]],0.22,0.332);}}
+else{if(CW.id===4&&!CW.knife){const c=Math.cos(-0.35),sn=Math.sin(-0.35);handPose('rh',[new T3(0,c,sn),new T3(1,0,0),new T3(0,sn,-c)],new T3(.03,-.029,.002),[[-.15,.8,.9],[0,1.2,1.1],[-.02,1.12,.96],[-.05,1.1,.9]],0.22,0.30);}else{const c=Math.cos(-.27),sn=Math.sin(-.27);handPose('rh',[new T3(0,c,sn),new T3(1,0,0),new T3(0,sn,-c)],new T3(.03,-.075,.135),[[.253,.021,.476],[.12,1.38,1.28],[.16,1.48,1.32],[.22,1.58,1.38]],0.22,0.332);}}
 }
 function stepSpin(dt){
 if(spinT<0)return;
