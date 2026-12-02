@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.138</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.139</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -3750,6 +3750,336 @@ function stepZap(dt){
   }
   for(let i=zapBolts.length-1;i>=0;i--){const z=zapBolts[i];z.a+=dt;if(z.a>=z.life){scene.remove(z.l);z.l.geometry.dispose();z.l.material.dispose();zapBolts.splice(i,1);}else z.l.material.opacity=.95*(1-z.a/z.life);}
 }
+/*!
+ * sprint-lightning-trail.js —— 冲刺金黄色雷电尾迹  ·  Three.js r128
+ * ---------------------------------------------------------------------------
+ * 组成：① 发光能量丝带（主尾迹，缓慢变细、变淡） ② 会"游动"的金色闪电弧
+ *       ③ 飞溅火花粒子 ④ 屏幕边缘金色光晕（第一人称时用，可关）
+ * 全部 3 个 draw call，加法混合，没有外部贴图。
+ *
+ * 用法：
+ *   const sprintTrail = createSprintTrail(THREE, scene, camera);   // 初始化一次
+ *   // 每帧（dt 为秒）：
+ *   sprintTrail.update(dt, isSprinting, player.position, player.velocity);
+ *
+ *   - isSprinting : 冲刺技能是否开启（true/false），开关时会自动淡入淡出，不会生硬
+ *   - player.position : 玩家位置（THREE.Vector3）。如果传的是相机/眼睛位置，默认会往下偏移 0.7 米
+ *                       放到身体中部；如果传的是脚底位置，把参数 offsetY 设成 +0.9
+ *   - player.velocity : 速度向量（可选，THREE.Vector3 或 {x,y,z}），用来判断方向和快慢
+ *   - 技能一开始会自动爆一小团火花 + 闪电；也可以手动 sprintTrail.burst()
+ *
+ * 可调参数（第 4 个参数）：
+ *   createSprintTrail(THREE, scene, camera, {
+ *     lifetime: 0.62,   // 尾迹存活秒数（越小越短）
+ *     maxLength: 7.5,   // 尾迹最长米数
+ *     width: 0.36,      // 丝带宽度
+ *     boltRate: 16,     // 闪电每秒数量
+ *     sparkRate: 110,   // 火花每秒数量
+ *     offsetY: -0.7, backOffset: 0.3,
+ *     screenFX: true,   // 屏幕边缘金光
+ *     renderer: renderer // 传入后火花大小按真实分辨率算（可选）
+ *   });
+ */
+(function (root) {
+'use strict';
+
+function createSprintTrail(T, scene, camera, userOpts) {
+  T = T || root.THREE;
+  const o = Object.assign({
+    lifetime: 0.62, maxLength: 7.5, width: 0.36, sampleRate: 80,
+    bolts: 12, sparks: 150, boltRate: 16, sparkRate: 110,
+    offsetY: -0.7, backOffset: 0.3, minSpeed: 5, screenFX: true, renderer: null
+  }, userOpts || {});
+  const PI = Math.PI;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const clamp01 = x => Math.max(0, Math.min(1, x));
+  const smooth = (a, b, x) => { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+
+  const GOLD = new T.Vector3(1.0, 0.60, 0.06), CORE = new T.Vector3(1.0, 0.93, 0.60), WHITE = new T.Vector3(1.0, 0.97, 0.80);
+
+  /* ============================ 着色器 ============================ */
+  const stripVS = `
+    attribute float aSide; attribute float aLife; attribute float aU;
+    varying float vSide; varying float vLife; varying float vU;
+    void main(){ vSide = aSide; vLife = aLife; vU = aU;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+  const stripFS = `
+    uniform float uTime; uniform vec3 uColor; uniform vec3 uCore; uniform float uGain;
+    varying float vSide; varying float vLife; varying float vU;
+    void main(){
+      float e = 1.0 - abs(vSide);
+      float core = pow(e, 3.2);
+      float glow = pow(e, 1.3);
+      float fade = pow(1.0 - vLife, 1.7);
+      float stripe = 0.78 + 0.22 * sin(vU * 38.0 - uTime * 34.0);
+      float flick = 0.9 + 0.1 * sin(uTime * 57.0 + vU * 21.0);
+      float a = fade * (glow * 0.5 + core * 0.95) * stripe * flick * uGain;
+      vec3 c = mix(uColor, uCore, core * core * 0.9);
+      gl_FragColor = vec4(c * (1.0 + core * 0.8), a);
+    }`;
+  const pointVS = `
+    attribute float aLife; attribute float aSize; uniform float uScale;
+    varying float vLife;
+    void main(){ vLife = aLife;
+      vec4 mv = modelViewMatrix * vec4(position, 1.0);
+      gl_PointSize = clamp(aSize * uScale / max(0.1, -mv.z), 1.0, 72.0);
+      gl_Position = projectionMatrix * mv; }`;
+  const pointFS = `
+    uniform vec3 uColor; uniform vec3 uCore; uniform float uGain; varying float vLife;
+    void main(){
+      float d = length(gl_PointCoord - 0.5) * 2.0;
+      float a = smoothstep(1.0, 0.0, d); a *= a;
+      float fade = pow(1.0 - vLife, 1.5);
+      vec3 c = mix(uColor, uCore, a * a);
+      gl_FragColor = vec4(c, a * fade * uGain);
+    }`;
+  const mkStripMat = (gain, core) => new T.ShaderMaterial({
+    uniforms: { uTime: { value: 0 }, uColor: { value: GOLD }, uCore: { value: core }, uGain: { value: gain } },
+    vertexShader: stripVS, fragmentShader: stripFS,
+    transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide
+  });
+
+  /* ============================ 丝带几何工具 ============================ */
+  function StripGeo(nStrips, nPts) {
+    const V = nStrips * nPts * 2;
+    const pos = new Float32Array(V * 3), side = new Float32Array(V), life = new Float32Array(V).fill(1), uu = new Float32Array(V);
+    const idx = new Uint16Array(nStrips * (nPts - 1) * 6);
+    let q = 0;
+    for (let s = 0; s < nStrips; s++) for (let i = 0; i < nPts; i++) {
+      const v = (s * nPts + i) * 2; side[v] = -1; side[v + 1] = 1;
+      if (i < nPts - 1) { idx[q++] = v; idx[q++] = v + 1; idx[q++] = v + 2; idx[q++] = v + 2; idx[q++] = v + 1; idx[q++] = v + 3; }
+    }
+    const geo = new T.BufferGeometry();
+    const aPos = new T.BufferAttribute(pos, 3), aLife = new T.BufferAttribute(life, 1), aU = new T.BufferAttribute(uu, 1);
+    aPos.setUsage(T.DynamicDrawUsage); aLife.setUsage(T.DynamicDrawUsage); aU.setUsage(T.DynamicDrawUsage);
+    geo.setAttribute('position', aPos); geo.setAttribute('aSide', new T.BufferAttribute(side, 1));
+    geo.setAttribute('aLife', aLife); geo.setAttribute('aU', aU); geo.setIndex(new T.BufferAttribute(idx, 1));
+    this.geo = geo; this.nPts = nPts;
+    this.set = (s, i, px, py, pz, sx, sy, sz, lf, u) => {
+      const v = (s * nPts + i) * 2, b = v * 3;
+      pos[b] = px - sx; pos[b + 1] = py - sy; pos[b + 2] = pz - sz;
+      pos[b + 3] = px + sx; pos[b + 4] = py + sy; pos[b + 5] = pz + sz;
+      life[v] = life[v + 1] = lf; uu[v] = uu[v + 1] = u;
+    };
+    this.flush = () => { aPos.needsUpdate = true; aLife.needsUpdate = true; aU.needsUpdate = true; };
+  }
+  const sv = [0, 0, 0];
+  function sideVec(px, py, pz, tx, ty, tz, hw) {            // 朝向相机的丝带宽度方向
+    if (tx * tx + ty * ty + tz * tz < 1e-10) { tx = 0; ty = 0; tz = 1; }
+    const cx = camera.position.x - px, cy = camera.position.y - py, cz = camera.position.z - pz;
+    let x = ty * cz - tz * cy, y = tz * cx - tx * cz, z = tx * cy - ty * cx;
+    const l = Math.sqrt(x * x + y * y + z * z) || 1, k = hw / l;
+    sv[0] = x * k; sv[1] = y * k; sv[2] = z * k;
+  }
+
+  /* ============================ ① 主尾迹丝带 ============================ */
+  const N = Math.ceil(o.lifetime * o.sampleRate) + 3, MAXV = N + 1;
+  const hx = new Float32Array(N), hy = new Float32Array(N), hz = new Float32Array(N), ht = new Float32Array(N), hi = new Float32Array(N);
+  let hHead = 0, hCount = 0;
+  const ribbon = new StripGeo(1, MAXV);
+  const ribbonMat = mkStripMat(1.25, CORE);
+  const ribbonMesh = new T.Mesh(ribbon.geo, ribbonMat); ribbonMesh.frustumCulled = false; ribbonMesh.renderOrder = 20; scene.add(ribbonMesh);
+  const rpx = new Float32Array(MAXV), rpy = new Float32Array(MAXV), rpz = new Float32Array(MAXV), rlf = new Float32Array(MAXV), rI = new Float32Array(MAXV), ru = new Float32Array(MAXV);
+
+  /* ============================ ② 闪电弧 ============================ */
+  const NP = 9, NB = o.bolts;
+  const boltGeo = new StripGeo(NB * 2, NP);
+  const boltMat = mkStripMat(1.7, WHITE);
+  const boltMesh = new T.Mesh(boltGeo.geo, boltMat); boltMesh.frustumCulled = false; boltMesh.renderOrder = 21; scene.add(boltMesh);
+  const bolts = [];
+  for (let i = 0; i < NB; i++) bolts.push({ on: false, age: 0, life: 1, tt: 0, shown: false, sx: 0, sy: 0, sz: 0, dx: 0, dy: 0, dz: 1, len: 1, amp: 0.1, bx: 0, by: 0, bz: 1, blen: 0.5, cur: new Float32Array(NP * 3 * 2), tgt: new Float32Array(NP * 3 * 2) });
+
+  function basis(dx, dy, dz) {
+    const ax = Math.abs(dy) < 0.9 ? 0 : 1, ay = Math.abs(dy) < 0.9 ? 1 : 0;
+    let ux = dy * 0 - dz * ay, uy = dz * ax - dx * 0, uz = dx * ay - dy * ax;
+    const l = Math.sqrt(ux * ux + uy * uy + uz * uz) || 1; ux /= l; uy /= l; uz /= l;
+    return [ux, uy, uz, dy * uz - dz * uy, dz * ux - dx * uz, dx * uy - dy * ux];
+  }
+  function genPath(arr, off, sx, sy, sz, dx, dy, dz, len, amp) {
+    const b = basis(dx, dy, dz);
+    for (let i = 0; i < NP; i++) {
+      const t = i / (NP - 1), w = Math.sin(PI * t) * amp * (i === 0 ? 0 : 1), r1 = rnd(-1, 1) * w, r2 = rnd(-1, 1) * w, k = (off + i) * 3;
+      arr[k] = sx + dx * len * t + b[0] * r1 + b[3] * r2;
+      arr[k + 1] = sy + dy * len * t + b[1] * r1 + b[4] * r2;
+      arr[k + 2] = sz + dz * len * t + b[2] * r1 + b[5] * r2;
+    }
+  }
+  function regen(b) {
+    genPath(b.tgt, 0, b.sx, b.sy, b.sz, b.dx, b.dy, b.dz, b.len, b.amp);
+    const k = 4 * 3; genPath(b.tgt, NP, b.tgt[k], b.tgt[k + 1], b.tgt[k + 2], b.bx, b.by, b.bz, b.blen, b.amp * 0.7);
+  }
+  function randDir(out, backX, backZ) {
+    let x = rnd(-1, 1), y = rnd(-0.6, 0.9), z = rnd(-1, 1);
+    x += backX * 0.9; z += backZ * 0.9;
+    const l = Math.sqrt(x * x + y * y + z * z) || 1; out[0] = x / l; out[1] = y / l; out[2] = z / l;
+  }
+  const dv = [0, 0, 0];
+  function spawnBolt() {
+    let b = null; for (let i = 0; i < NB; i++) if (!bolts[i].on) { b = bolts[i]; break; }
+    if (!b) return;
+    // 起点：贴着最近的尾迹 / 身体附近
+    let sx = org.x, sy = org.y, sz = org.z;
+    if (hCount > 2 && Math.random() < 0.6) { const idx = (hHead - 1 - ((Math.random() * Math.min(hCount, 18)) | 0) + N) % N; sx = hx[idx]; sy = hy[idx]; sz = hz[idx]; }
+    sx += rnd(-0.25, 0.25); sy += rnd(-0.3, 0.4); sz += rnd(-0.25, 0.25);
+    randDir(dv, -dir.x, -dir.z);
+    b.sx = sx; b.sy = sy; b.sz = sz; b.dx = dv[0]; b.dy = dv[1]; b.dz = dv[2];
+    b.len = rnd(0.7, 1.5); b.amp = rnd(0.10, 0.18);
+    randDir(dv, 0, 0); b.bx = dv[0]; b.by = dv[1]; b.bz = dv[2]; b.blen = b.len * rnd(0.35, 0.55);
+    b.age = 0; b.life = rnd(0.30, 0.52); b.tt = 0.09; b.on = true;
+    regen(b); b.cur.set(b.tgt);
+  }
+  function hideBolt(i) {
+    const b = bolts[i]; b.on = false;
+    if (!b.shown) return; b.shown = false;
+    for (let s = 0; s < 2; s++) for (let p = 0; p < NP; p++) boltGeo.set(i * 2 + s, p, 0, 0, 0, 0, 0, 0, 1, 0);
+  }
+  function updateBolts(dt) {
+    const kk = 1 - Math.exp(-dt * 16);
+    for (let i = 0; i < NB; i++) {
+      const b = bolts[i]; if (!b.on) continue;
+      b.age += dt; if (b.age >= b.life) { hideBolt(i); continue; }
+      b.shown = true;
+      b.tt -= dt; if (b.tt <= 0) { regen(b); b.tt = 0.09; }
+      const lf = b.age / b.life;
+      for (let j = 0; j < b.cur.length; j++) b.cur[j] += (b.tgt[j] - b.cur[j]) * kk;
+      for (let p = 0; p < 3; p++) b.cur[NP * 3 + p] = b.cur[4 * 3 + p];       // 分叉点始终接在主闪电上
+      for (let s = 0; s < 2; s++) {
+        const bw = s === 0 ? 0.050 : 0.030, off = s * NP;
+        for (let p = 0; p < NP; p++) {
+          const k = (off + p) * 3, a = Math.max(0, p - 1), c = Math.min(NP - 1, p + 1), ka = (off + a) * 3, kc = (off + c) * 3, t = p / (NP - 1);
+          const hw = 0.5 * bw * (0.35 + 0.65 * Math.sin(PI * (0.12 + 0.76 * t))) * (1 - lf * 0.4);
+          sideVec(b.cur[k], b.cur[k + 1], b.cur[k + 2], b.cur[ka] - b.cur[kc], b.cur[ka + 1] - b.cur[kc + 1], b.cur[ka + 2] - b.cur[kc + 2], hw);
+          boltGeo.set(i * 2 + s, p, b.cur[k], b.cur[k + 1], b.cur[k + 2], sv[0], sv[1], sv[2], lf, t * 3 + i);
+        }
+      }
+    }
+    boltGeo.flush();
+  }
+
+  /* ============================ ③ 火花 ============================ */
+  const NS = o.sparks;
+  const spPos = new Float32Array(NS * 3), spLife = new Float32Array(NS).fill(1), spSize = new Float32Array(NS);
+  const spVx = new Float32Array(NS), spVy = new Float32Array(NS), spVz = new Float32Array(NS), spAge = new Float32Array(NS), spLif = new Float32Array(NS), spS0 = new Float32Array(NS);
+  const spGeo = new T.BufferGeometry();
+  const spA = new T.BufferAttribute(spPos, 3), spB = new T.BufferAttribute(spLife, 1), spC = new T.BufferAttribute(spSize, 1);
+  spA.setUsage(T.DynamicDrawUsage); spB.setUsage(T.DynamicDrawUsage); spC.setUsage(T.DynamicDrawUsage);
+  spGeo.setAttribute('position', spA); spGeo.setAttribute('aLife', spB); spGeo.setAttribute('aSize', spC);
+  const spMat = new T.ShaderMaterial({
+    uniforms: { uScale: { value: 700 }, uColor: { value: GOLD }, uCore: { value: CORE }, uGain: { value: 1.3 } },
+    vertexShader: pointVS, fragmentShader: pointFS, transparent: true, depthWrite: false, blending: T.AdditiveBlending
+  });
+  const spMesh = new T.Points(spGeo, spMat); spMesh.frustumCulled = false; spMesh.renderOrder = 22; scene.add(spMesh);
+  let spPtr = 0;
+  function spawnSpark(speed) {
+    const i = spPtr++ % NS, a = rnd(0, PI * 2), r = Math.sqrt(Math.random()) * 0.6;
+    spPos[i * 3] = org.x + Math.cos(a) * r; spPos[i * 3 + 1] = org.y + rnd(-0.7, 0.8); spPos[i * 3 + 2] = org.z + Math.sin(a) * r;
+    const back = speed * 0.10 + rnd(0, 1.2);
+    spVx[i] = -dir.x * back + rnd(-1.1, 1.1); spVy[i] = rnd(-0.2, 1.1); spVz[i] = -dir.z * back + rnd(-1.1, 1.1);
+    spAge[i] = 0; spLif[i] = rnd(0.45, 1.0); spS0[i] = rnd(0.035, 0.10);
+  }
+  function updateSparks(dt) {
+    const drag = Math.max(0, 1 - dt * 1.6);
+    for (let i = 0; i < NS; i++) {
+      if (spAge[i] >= spLif[i]) { spSize[i] = 0; spLife[i] = 1; continue; }
+      spAge[i] += dt; const lf = clamp01(spAge[i] / spLif[i]);
+      spVx[i] *= drag; spVy[i] = spVy[i] * drag - 2.2 * dt; spVz[i] *= drag;
+      spPos[i * 3] += spVx[i] * dt; spPos[i * 3 + 1] += spVy[i] * dt; spPos[i * 3 + 2] += spVz[i] * dt;
+      spLife[i] = lf; spSize[i] = spS0[i] * (1 - 0.45 * lf) * (0.8 + 0.2 * Math.sin(time * 40 + i * 7.1));
+    }
+    spA.needsUpdate = true; spB.needsUpdate = true; spC.needsUpdate = true;
+  }
+  for (let i = 0; i < NS; i++) { spAge[i] = 9; spLif[i] = 1; }
+
+  /* ============================ ④ 屏幕边缘金光 ============================ */
+  let fx = null, fxLast = -1;
+  if (o.screenFX && typeof document !== 'undefined') {
+    fx = document.createElement('div');
+    fx.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;pointer-events:none;z-index:2;opacity:0;mix-blend-mode:screen;' +
+      'background:radial-gradient(ellipse at center, rgba(255,190,40,0) 54%, rgba(255,175,30,.20) 78%, rgba(255,140,10,.46) 100%)';
+    document.body.appendChild(fx);
+  }
+
+  /* ============================ 主循环 ============================ */
+  let time = 0, I = 0, acc = 0, inited = false, prevActive = false, boltAcc = 0, sparkAcc = 0;
+  const org = { x: 0, y: 0, z: 0 }, dir = { x: 0, z: -1 };
+
+  function pushSample() { hx[hHead] = org.x; hy[hHead] = org.y; hz[hHead] = org.z; ht[hHead] = time; hi[hHead] = I; hHead = (hHead + 1) % N; if (hCount < N) hCount++; }
+
+  function buildRibbon() {
+    let n = 0, dist = 0, lx = 0, ly = 0, lz = 0;
+    const add = (x, y, z, age, inten) => {
+      if (n > 0) dist += Math.sqrt((x - lx) * (x - lx) + (y - ly) * (y - ly) + (z - lz) * (z - lz));
+      lx = x; ly = y; lz = z;
+      const lf = Math.min(1, Math.max(age / o.lifetime, dist / o.maxLength));
+      rpx[n] = x; rpy[n] = y; rpz[n] = z; rlf[n] = lf; rI[n] = inten; ru[n] = dist; n++; return lf < 1;
+    };
+    if (I > 0.02) add(org.x, org.y, org.z, 0, I);
+    for (let k = 0; k < hCount && n < MAXV; k++) {
+      const idx = (hHead - 1 - k + N) % N, age = time - ht[idx];
+      if (age >= o.lifetime) break;
+      if (!add(hx[idx], hy[idx], hz[idx], age, hi[idx])) break;
+    }
+    if (n < 2) { ribbon.geo.setDrawRange(0, 0); return; }
+    for (let k = 0; k < n; k++) {
+      const a = Math.max(0, k - 1), c = Math.min(n - 1, k + 1), lf = rlf[k], inten = rI[k];
+      const shape = (0.4 + 0.6 * smooth(0, 0.1, lf)) * Math.pow(1 - lf, 0.9);
+      const hw = 0.5 * o.width * inten * shape;
+      sideVec(rpx[k], rpy[k], rpz[k], rpx[a] - rpx[c], rpy[a] - rpy[c], rpz[a] - rpz[c], hw);
+      const wig = Math.sin(time * 22 + k * 0.9) * 0.35 * lf * inten;                 // 越到尾部越"游动"
+      ribbon.set(0, k, rpx[k] + sv[0] * wig, rpy[k] + sv[1] * wig, rpz[k] + sv[2] * wig, sv[0], sv[1], sv[2], 1 - (1 - lf) * inten, ru[k]);
+    }
+    ribbon.geo.setDrawRange(0, (n - 1) * 6); ribbon.flush();
+  }
+
+  function burst() {
+    const sp = Math.max(o.minSpeed, 6);
+    for (let i = 0; i < 26; i++) spawnSpark(sp);
+    for (let i = 0; i < 4; i++) spawnBolt();
+  }
+
+  function update(dt, active, pos, vel) {
+    dt = Math.min(Math.max(dt || 0.016, 0.0001), 0.05); time += dt;
+    let vx = 0, vz = 0, vy = 0;
+    if (vel) { vx = vel.x || 0; vy = vel.y || 0; vz = vel.z || 0; }
+    const hs = Math.sqrt(vx * vx + vz * vz), speed = Math.sqrt(hs * hs + vy * vy);
+    if (hs > 0.5) { const k = 1 - Math.exp(-dt * 10); dir.x += (vx / hs - dir.x) * k; dir.z += (vz / hs - dir.z) * k; const l = Math.sqrt(dir.x * dir.x + dir.z * dir.z) || 1; dir.x /= l; dir.z /= l; }
+    // 强度平滑：开关/快慢都是渐变
+    const target = active ? (vel ? 0.4 + 0.6 * clamp01(speed / o.minSpeed) : 1) : 0;
+    I += (target - I) * (1 - Math.exp(-dt * (target > I ? 9 : 4.5)));
+    if (I < 0.003) I = 0;
+    if (active && !prevActive) burst();
+    prevActive = !!active;
+    // 发射点：身体中部、稍微靠后
+    if (pos) {
+      const nx = pos.x - dir.x * o.backOffset, ny = pos.y + o.offsetY, nz = pos.z - dir.z * o.backOffset;
+      if (inited && Math.abs(nx - org.x) + Math.abs(nz - org.z) > 4) hCount = 0;          // 瞬移：清掉旧尾迹
+      org.x = nx; org.y = ny; org.z = nz; inited = true;
+    }
+    if (inited) {
+      acc += dt; const step = 1 / o.sampleRate;
+      while (acc >= step) { acc -= step; if (I > 0.02) pushSample(); }
+      boltAcc += dt * o.boltRate * I; while (boltAcc >= 1) { boltAcc -= 1; spawnBolt(); }
+      sparkAcc += dt * o.sparkRate * I; while (sparkAcc >= 1) { sparkAcc -= 1; spawnSpark(speed); }
+    }
+    ribbonMat.uniforms.uTime.value = time; boltMat.uniforms.uTime.value = time;
+    const h = o.renderer ? o.renderer.domElement.height : (root.innerHeight || 720) * (root.devicePixelRatio || 1);
+    spMat.uniforms.uScale.value = h / (2 * Math.tan((camera.fov || 70) * PI / 360));
+    buildRibbon(); updateBolts(dt); updateSparks(dt);
+    if (fx) { const op = Math.round(I * 90) / 100; if (op !== fxLast) { fx.style.opacity = op; fxLast = op; } }
+  }
+
+  function dispose() {
+    [ribbonMesh, boltMesh, spMesh].forEach(m => { scene.remove(m); m.geometry.dispose(); m.material.dispose(); });
+    if (fx && fx.parentNode) fx.parentNode.removeChild(fx);
+  }
+
+  return { update: update, burst: burst, dispose: dispose, get intensity() { return I; } };
+}
+
+root.createSprintTrail = createSprintTrail;
+if (typeof module !== 'undefined' && module.exports) module.exports = createSprintTrail;
+})(typeof window !== 'undefined' ? window : globalThis);
+let flsTrail=null,flsVel={x:0,y:0,z:0};
 let flsUntil=0,flsCDUntil=0,flsBtnSec=-999,flsFxT=0,flsFov=0,flsHold=false,flsBlurEl=null,flsPx=0,flsPz=0;
 function flsBolt(x,y,z,ux,uz){
   const n=5,pts=[];
@@ -3777,11 +4107,13 @@ function stepFls(dt){
   }
   const tgt=on?8:0;flsFov+=(tgt-flsFov)*Math.min(1,dt*7);if(tgt===0&&Math.abs(flsFov)<0.02)flsFov=0;
   if(!flsBlurEl){flsBlurEl=document.createElement('div');flsBlurEl.style.cssText='position:fixed;inset:0;z-index:55;pointer-events:none;opacity:0;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);mask-image:radial-gradient(ellipse at center,transparent 40%,black 80%);-webkit-mask-image:radial-gradient(ellipse at center,transparent 40%,black 80%)';document.body.appendChild(flsBlurEl);}
-  flsBlurEl.style.opacity=(flsFov/8*0.95).toFixed(3);
+  flsBlurEl.style.opacity=0;
   const p=cam.position,dx=p.x-flsPx,dz=p.z-flsPz,d2=dx*dx+dz*dz;
+  if(!flsTrail){try{flsTrail=window.createSprintTrail(T,scene,cam,{renderer:renderer});}catch(e){flsTrail=null;}}
+  if(flsTrail){const _idt=1/Math.max(dt,0.001);flsVel.x=dx*_idt;flsVel.z=dz*_idt;flsVel.y=0;flsTrail.update(dt,on&&!dead,p,flsVel);}
   if(on&&!dead){
     for(const bt of bots){if(bt.dead||bt.id===curBodyId||(bt.teT||0)>0)continue;const _kx=bt.grp.position.x-p.x,_kz=bt.grp.position.z-p.z;if(_kx*_kx+_kz*_kz<1.56&&Math.abs(bt.grp.position.y+1-p.y)<2.2){hitBot(bt,bt.grp.position,99999,'雷驰冲撞');pop('雷驰撞杀');}}
-    if(d2>0.0009){flsFxT-=dt;if(flsFxT<=0){flsFxT=0.05;const dl=Math.sqrt(d2),ux=dx/dl,uz=dz/dl;flsBolt(p.x-ux*1.15,p.y-1.05+Math.random()*0.45,p.z-uz*1.15,ux,uz);if(Math.random()<.4)flsBolt(p.x-ux*0.7,p.y-0.6,p.z-uz*0.7,ux,uz);}}
+
   }
   flsPx=p.x;flsPz=p.z;
 }
