@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.131</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.132</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -1676,7 +1676,7 @@ function gMetalize(root){
   if(m.transparent&&m.map)continue;
   m.envMap=_envRT.texture;const _ma=Math.min(16,renderer.capabilities.getMaxAnisotropy());if(m.map)m.map.anisotropy=_ma;if(m.bumpMap)m.bumpMap.anisotropy=_ma;
   if(m.emissiveIntensity>1){m.envMapIntensity=0.4;}
-  else if(m.bumpMap){m.roughness=0.6;m.envMapIntensity=0.45;}
+  else if(m.bumpMap&&m.bumpScale>0.05){m.roughness=0.6;m.envMapIntensity=0.45;}
   else if(m.color&&(m.color.r+m.color.g+m.color.b)<0.05){m.envMapIntensity=0.3;}
   else{m.metalness=Math.max(m.metalness,0.9);m.roughness=0.52;m.roughnessMap=_brushTex;m.envMapIntensity=0.9;}
   m.needsUpdate=true;
