@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.140</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.141</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -152,7 +152,7 @@ body.touch #bheal{display:flex}
 <label>界面大小<input type="range" id="hsz" min="0.7" max="1.5" step="0.05"></label>
 <div class="row"><button class="b" id="hnw">切换下一把枪</button><button class="b" id="hall">全部显示</button><button class="b" id="hnone">全部隐藏</button><button class="b" id="hx">完成</button></div></div>
 <div id="set"><h3>设置</h3>
-<div class="sgroup"><div class="sgT">手部调节（实验）</div><button id="bhtuner" class="b" style="width:100%;padding:10px">打开手部调节面板</button><div style="font-size:11px;opacity:.75;margin-top:4px">拿着手枪时打开：逐节调右手的位置和角度，调好后点面板里的「复制给 AI」，把内容粘贴发给我，我写进代码。切枪后重新打开一次即可。</div></div>
+<div class="sgroup"><div class="sgT">手部调节（实验）</div><button id="bhtuner" class="b" style="width:100%;padding:10px">打开手部调节面板</button><div style="font-size:11px;opacity:.75;margin-top:4px">拿着手枪时打开：逐节调右手的位置、角度、大小和长度，调好后点面板里的「复制给 AI」，把内容粘贴发给我，我写进代码。切枪后重新打开一次即可。</div></div>
 <div class="sgroup"><div class="sgT">画面 / 环境</div>
 <label>画质档位<select id="sq"><option value="0">低</option><option value="1">标准</option><option value="2">高</option><option value="3">超高</option><option value="4">极致</option></select></label>
 <label>渲染距离（米）<input type="range" id="vdist" min="60" max="2500" step="20"><b id="vdistv"></b></label>
@@ -1178,6 +1178,11 @@ window.THREE=T;
       if (list.length < 2) { list.length = 0; used.clear(); root.traverse((o) => add(o.name, o)); }
     }
     const idx = new Map(list.map((j, i) => [j.obj, i]));
+    list.forEach((j) => {            // 长度轴: 子节点偏移的主轴 (长度缩放沿此轴)
+      let ax = 1; const ch = j.obj.children.find((c) => !isVisual(c)) || j.obj.children[0];
+      if (ch) { const p = ch.position; const a = [Math.abs(p.x), Math.abs(p.y), Math.abs(p.z)]; ax = a.indexOf(Math.max(...a)); }
+      j.lenA = ax;
+    });
     list.forEach((j) => {            // 最近的、也在列表里的祖先, 用来画骨架线
       let p = j.obj.parent; j.par = -1;
       while (p) { if (idx.has(p)) { j.par = idx.get(p); break; } p = p.parent; }
@@ -1197,7 +1202,7 @@ window.THREE=T;
     updateSkeleton(t);
   }
   const ensure = (t, j) => t.over[j.label] || (t.over[j.label] = {
-    p: j.obj.position.toArray(), r: [j.obj.rotation.x, j.obj.rotation.y, j.obj.rotation.z],
+    p: j.obj.position.toArray(), r: [j.obj.rotation.x, j.obj.rotation.y, j.obj.rotation.z], size: 1, len: 1,
   });
   let saveTimer = 0;
   function save(t) {
@@ -1254,6 +1259,38 @@ window.THREE=T;
     const j = cur.list[cur.sel], o = ensure(cur, j);
     if (kind === 'r') o.r[k] = val * D2R; else o.p[k] = val;
     applyJoint(cur, j); save(cur); refresh();
+  }
+  function composeScale(j, o) { const sz = (o && o.size != null) ? o.size : 1; const s = [sz, sz, sz]; s[(j.lenA == null ? 1 : j.lenA)] *= ((o && o.len != null) ? o.len : 1); return s; }
+  const fingerPrefix = (l) => ['拇指', '食指', '中指', '无名指', '小指'].find((f) => l.indexOf(f) === 0) || l;
+  function setScale(kind, val) {
+    if (!isFinite(val) || !cur) return;
+    val = Math.min(1.5, Math.max(0.5, val));
+    const j = cur.list[cur.sel], o = ensure(cur, j);
+    if (kind === 'size') o.size = val; else o.len = val;
+    o.s = composeScale(j, o); applyJoint(cur, j); save(cur); refresh();
+  }
+  function setScaleFinger(kind, val) {
+    if (!isFinite(val) || !cur) return;
+    val = Math.min(1.5, Math.max(0.5, val));
+    const pre = fingerPrefix(cur.list[cur.sel].label);
+    cur.list.forEach((j) => { if (fingerPrefix(j.label) === pre) { const o = ensure(cur, j); if (kind === 'size') o.size = val; else o.len = val; o.s = composeScale(j, o); applyJoint(cur, j); } });
+    save(cur); refresh();
+  }
+  const curScale = (kind) => { if (!cur) return 1; const o = cur.over[cur.list[cur.sel].label]; return o ? (kind === 'size' ? (o.size != null ? o.size : 1) : (o.len != null ? o.len : 1)) : 1; };
+  function mkScaleRow(parent, label, kind) {
+    const row = el('div', 'display:flex;align-items:center;gap:4px;margin:3px 0', null, parent);
+    el('span', 'width:30px;color:#8fe3c8;flex:none', label, row);
+    const minus = btn('−', row, 'width:30px;flex:none');
+    const range = el('input', 'flex:1;min-width:0;height:26px', null, row); range.type = 'range';
+    range.min = kind === 'size' ? 0.7 : 0.75; range.max = kind === 'size' ? 1.3 : 1.25; range.step = 0.005;
+    const plus = btn('+', row, 'width:30px;flex:none');
+    const num = el('input', 'width:62px;flex:none;background:#101820;color:#fff;border:1px solid #3a4a5a;border-radius:4px;font-size:12px;padding:2px', null, row);
+    num.type = 'number'; num.step = 'any';
+    range.addEventListener('input', () => setScale(kind, parseFloat(range.value)));
+    num.addEventListener('change', () => setScale(kind, parseFloat(num.value)));
+    minus.addEventListener('click', () => setScale(kind, curScale(kind) - 0.01));
+    plus.addEventListener('click', () => setScale(kind, curScale(kind) + 0.01));
+    return { range, num };
   }
 
   /* ---------------- 界面 ---------------- */
@@ -1317,6 +1354,12 @@ window.THREE=T;
     ['X', 'Y', 'Z'].forEach((a, k) => ui.rot.push(mkRow(ui.body, a, 'r', k)));
     el('div', 'color:#ffd27a;margin-top:6px', '位置 (模型单位, 以初始值为中心)', ui.body);
     ['X', 'Y', 'Z'].forEach((a, k) => ui.pos.push(mkRow(ui.body, a, 'p', k)));
+    el('div', 'color:#ffd27a;margin-top:6px', '大小 / 长度 (1 = 原样)', ui.body);
+    ui.sizeRow = mkScaleRow(ui.body, '大小', 'size');
+    ui.lenRow = mkScaleRow(ui.body, '长度', 'len');
+    const rf = el('div', 'display:flex;gap:4px;flex-wrap:wrap;margin:4px 0', null, ui.body);
+    const bf1 = btn('整指大小＝此值', rf); bf1.addEventListener('click', () => setScaleFinger('size', parseFloat(ui.sizeRow.num.value) || 1));
+    const bf2 = btn('整指长度＝此值', rf); bf2.addEventListener('click', () => setScaleFinger('len', parseFloat(ui.lenRow.num.value) || 1));
 
     const r1 = el('div', 'display:flex;gap:4px;flex-wrap:wrap;margin:8px 0 4px', null, ui.body);
     ui.stepBtn = btn('', r1);
@@ -1374,14 +1417,15 @@ window.THREE=T;
       const c = j.init.p[k], R = t.posRange;
       Object.assign(ui.pos[k].range, { min: c - R, max: c + R, step: R / 1000 }); ui.pos[k].range.value = pv; ui.pos[k].num.value = fmt(pv, 5);
     }
+    const ov2 = t.over[j.label];
+    if (ui.sizeRow) { const szv = ov2 && ov2.size != null ? ov2.size : 1; ui.sizeRow.range.value = szv; ui.sizeRow.num.value = fmt(szv, 3); }
+    if (ui.lenRow) { const lnv = ov2 && ov2.len != null ? ov2.len : 1; ui.lenRow.range.value = lnv; ui.lenRow.num.value = fmt(lnv, 3); }
     const s = o.scale, ws = o.getWorldScale(_v);
-    const bad = Math.abs(s.x - 1) > 1e-3 || Math.abs(s.y - 1) > 1e-3 || Math.abs(s.z - 1) > 1e-3;
-    const mx = Math.max(ws.x, ws.y, ws.z), mn = Math.min(ws.x, ws.y, ws.z), skew = mn > 0 && mx / mn > 1.01;
-    if (bad || skew) {
-      ui.warn.style.display = ''; ui.fixScale.style.display = bad ? '' : 'none';
-      ui.warn.textContent = bad
-        ? '⚠ 此节点 scale = (' + fmt(s.x, 3) + ', ' + fmt(s.y, 3) + ', ' + fmt(s.z, 3) + ') ≠ 1 —— 手指被拉长的常见原因'
-        : '⚠ 此节点的世界缩放不等比 (' + fmt(ws.x, 2) + ', ' + fmt(ws.y, 2) + ', ' + fmt(ws.z, 2) + ') —— 检查它的父级有没有非等比 scale';
+    const ax2 = ws.x / (s.x || 1), ay2 = ws.y / (s.y || 1), az2 = ws.z / (s.z || 1);
+    const mx = Math.max(ax2, ay2, az2), mn = Math.min(ax2, ay2, az2), skew = mn > 0 && mx / mn > 1.01;
+    if (skew) {
+      ui.warn.style.display = ''; ui.fixScale.style.display = 'none';
+      ui.warn.textContent = '⚠ 此节点的父级链有不等比缩放 (' + fmt(ax2, 2) + ', ' + fmt(ay2, 2) + ', ' + fmt(az2, 2) + ') —— 不是本节点的 scale 造成的';
     } else { ui.warn.style.display = 'none'; ui.fixScale.style.display = 'none'; }
     ui.stepBtn.textContent = '步进: ' + ['粗', '中', '细'][stepIdx];
     ui.skelBtn.textContent = '骨架线: ' + (t.showSkel ? '开' : '关');
@@ -1397,6 +1441,8 @@ window.THREE=T;
       const e = { p: o.p.map((v) => +v.toFixed(5)), r: o.r.map((v) => +(v * R2D).toFixed(3)) };
       if (j.obj.rotation.order !== 'XYZ') e.order = j.obj.rotation.order;
       if (o.s) e.s = o.s;
+      if (o.size != null && o.size !== 1) e.size = +o.size.toFixed(3);
+      if (o.len != null && o.len !== 1) e.len = +o.len.toFixed(3);
       joints[j.label] = e;
     }
     return { hand: t.name, rotationUnit: 'degrees', joints };
@@ -1410,7 +1456,7 @@ window.THREE=T;
     return '【手模调节结果 · ' + t.name + '】\n' +
       '这是我在游戏里用滑块实时调好的数值, 请原样写进代码:\n' +
       '- 只设置下面各节点的 position(模型单位)和 rotation(单位是度, 赋值前转成弧度)\n' +
-      '- 不要用 scale 去拉伸骨骼, 不要改变骨骼长度; 如果有 "s":[1,1,1], 说明该节点 scale 必须是 1\n' +
+      '- "s" 是该节点的 scale[x,y,z] (有就按它设置); "size" 是整体缩放倍数, "len" 是沿骨骼长度轴的缩放倍数, 两者已包含在 s 里\n' +
       '- 节点名对应代码里同名的 Object3D / Bone, 对不上的请告诉我, 不要自己猜\n\n' + prettyJSON(exportData(t));
   }
   function msg(s) { ui.msg.textContent = s; }
@@ -1430,6 +1476,8 @@ window.THREE=T;
         const e = d.joints[label];
         cur.over[label] = { p: e.p.slice(), r: e.r.map((v) => v * D2R) };
         if (e.s) cur.over[label].s = e.s.slice();
+        if (e.size != null) cur.over[label].size = e.size;
+        if (e.len != null) cur.over[label].len = e.len;
         applyJoint(cur, j); n.c++;
       });
       save(cur); refresh(); msg('已导入 ' + n.c + ' 个节点');
