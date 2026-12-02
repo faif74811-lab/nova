@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.143</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.144</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -927,7 +927,7 @@ else if(CW.id===8){revolverP();rt=.036;zEnd=-.25;r=.01;zs=-.02;zr=.065;zf=-.24;b
 else if(CW.knife){knifeP(CW.knife);two=false;bz=CW.knife==='fan'?0.045:(CW.knife==='kara'?0.095:0.055);}
 else{pistolP();A_('main',mP,bxg(.034,.1,.06),0,-.19,.088);A_('main',mB,cyg(.006,.2,8),.02,.02,.2);rt=.03;zEnd=-.17;r=.008;zs=-.03;zr=.06;zf=-.13;bz=0;two=false;}
 CS.sy=CW.knife?0.035:(CW.id===4?0.052:sightP(CS.sight,rt,zs,zr,zf));const end=muzzleP(CS.mz,zEnd,r);muz.position.z=end;flash.position.z=end-.115;if(CW.id!==4)attP(hz,hr,mbot,mz0,two);
-if(CW.knife){knifeHand(CW.knife);}else{const m23=CW.id===4;const c=Math.cos(m23?-0.20:-0.27),sn=Math.sin(m23?-0.20:-0.27);handYaw=m23?0.30:0.332;mkHand('rh',1,[new T3(0,c,sn),new T3(1,0,0),new T3(0,sn,-c)],new T3(.03,m23?-.029:-.075,m23?.022:.135),m23?[[-.15,.8,.9],[0,1.2,1.1],[-.02,1.12,.96],[-.05,1.1,.9]]:[[.253,.021,.476],[.12,1.38,1.28],[.16,1.48,1.32],[.22,1.58,1.38]],new T3(.35,-.45,.82),.5,m23?[[.0143,-.032,-.0151],[.0222,-.053,.0037],[.0215,-.057,.0303],[.0219,-.055,.0527],[.0322,-.054,.0731],[.0371,-.053,.0925]]:null);handYaw=0;
+if(CW.knife){knifeHand(CW.knife);}else{const m23=CW.id===4;const c=Math.cos(m23?-0.20:-0.27),sn=Math.sin(m23?-0.20:-0.27);handYaw=m23?0.30:0.332;mkHand('rh',1,m23?[new T3(0.0,0.98061,-0.19595),new T3(0.99993,0.00239,0.01198),new T3(0.01222,-0.19593,-0.98054)]:[new T3(0,c,sn),new T3(1,0,0),new T3(0,sn,-c)],new T3(.03,m23?-.029:-.075,m23?.022:.135),m23?[[-.15,.8,.9],[0,1.2,1.1],[-.02,1.12,.96],[-.05,1.1,.9]]:[[.253,.021,.476],[.12,1.38,1.28],[.16,1.48,1.32],[.22,1.58,1.38]],new T3(.35,-.45,.82),.5,m23?[[.0143,-.032,-.0151],[.0222,-.053,.0037],[.0215,-.057,.0303],[.0219,-.055,.0527],[.0322,-.054,.0731],[.0371,-.053,.0925]]:null);handYaw=0;
 if(two)mkHand('lh',-1,[new T3(0,0,1),new T3(0,-1,0),new T3(1,0,0)],new T3(-2*lhr,lhy,lhz),[[.2,.9,.9],[.2,1.25,1.2],[.2,1.3,1.2],[.2,1.3,1.25]],new T3(-.45,-.35,.82),.5);else mkHand('lh',-1,[new T3(0.974,-0.148,-0.022),new T3(-0.15,-0.97,-0.1),new T3(0,0.149,-0.989)],new T3(-0.008,CW.id===4?-0.098:-0.148,CW.id===4?0.02:0.13),[[.2,.9,.9],[.2,1.25,1.2],[.2,1.3,1.2],[.2,1.3,1.25]],new T3(-.45,-.35,.82),.5);}
 lhG.visible=two;lhTwo=two;bakeG(gun,GI.main);bakeG(magG,GI.mag);bakeG(boltG,GI.bolt);bakeG(rhG,GI.rh);bakeG(lhG,GI.lh);bakeG(brlG,GI.brl);boltG.position.z=bz;brlG.position.z=bz;CW.bz=bz;
 if(trgMesh){gun.remove(trgMesh);trgMesh.geometry.dispose();trgMesh=null;}
@@ -1053,6 +1053,8 @@ function gRebindMirror(){
   o.skeleton=new T.Skeleton(bones,o.skeleton.boneInverses.map(m=>m.clone()));
  }});
 }
+const BAKEX={"Index_Proximal_R":[0.020684,-0.163904,-0.040105,0.985447],"Index_Intermediate_R":[-0.040446,0.004636,-0.023554,0.998892],"Middle_Distal_R":[0.06603,0.378268,0.074035,0.92037],"Little_Proximal_R":[0.080063,-0.001279,0.000182,0.996787],"Little_Intermediate_R":[-0.44038,0.099012,-0.145514,0.880392],"Index_Metacarpal_R":[-0.012723,-0.000713,-0.006188,0.999901]};
+const BAKS={"Thumb_Metacarpal_R":[[0.00352,-0.01303,0.103],[-33,43.5,-49.6],[1.155,0.86625,1.155]],"Thumb_Proximal_R":[[-0.00368,0.04492,0],[5.2,57.1,51.2],[1.145,0.85875,1.145]],"Thumb_Distal_R":[[0.01688,0.06287,-0.01344],[-55.7,35,21.5],[1.11,0.8325,1.11]],"Thumb_Tip_R":[[-0.00496,0.01963,-0.00176],[-16.9,1.906,4.022],null],"Ring_Metacarpal_R":[[0.00424,0.06552,-0.00646],[19.5,3.4,6.2],[0.9,0.81,0.9]],"Ring_Tip_R":[null,[23.5,58.6,-14.535],null],"Index_Metacarpal_R":[null,null,[0.875,1.028125,0.875]],"Index_Proximal_R":[[0.00032,0.10501,0.00824],null,[1.065,1.049025,1.065]],"Index_Intermediate_R":[[-0.0028,0.03812,0],null,null],"Middle_Distal_R":[[0.00472,0.04538,0.00648],null,[0.96,0.72,0.96]]};
 function mkHandG(grp,th,bas,org,Ac,fdir,flen,tpO){
  const AD=gAdapt(grp),sfx=grp==='lh'?'_L':'_R';
  const root=new T.Group();root.userData.baked=true;
@@ -1081,17 +1083,20 @@ function mkHandG(grp,th,bas,org,Ac,fdir,flen,tpO){
   SEG.forEach((sg,j)=>{
    const bone=BN[f+sg+sfx],rn=f+sg+sfx,off=AD.off[fi][j],ipy=(fi===0&&j===0)?AD.ipy:0;
    const rot={};
-   Object.defineProperty(rot,'x',{set(v){if(!bone)return;_GQ.copy(REST[rn]);_GQx.setFromAxisAngle(_GX,v+off);_GQ.multiply(_GQx);if(ipy){_GQy.setFromAxisAngle(_GY,ipy);_GQ.multiply(_GQy);}bone.quaternion.copy(_GQ);}});
+   const bq=(grp==='rh'&&AD===GAD.pistol&&BAKEX[rn])?new T.Quaternion(BAKEX[rn][0],BAKEX[rn][1],BAKEX[rn][2],BAKEX[rn][3]):null;
+    Object.defineProperty(rot,'x',{set(v){if(!bone)return;_GQ.copy(REST[rn]);_GQx.setFromAxisAngle(_GX,v+off);_GQ.multiply(_GQx);if(ipy){_GQy.setFromAxisAngle(_GY,ipy);_GQ.multiply(_GQy);}if(bq)_GQ.multiply(bq);bone.quaternion.copy(_GQ);}});
    row.push({rotation:rot});
   });
   H.joints.push(row);
  });
  const metaB=BN['Index_Metacarpal'+sfx],metaX=Ac[0][0]*AD.metaF+AD.imb;
  const f0rot={};
- Object.defineProperty(f0rot,'y',{set(v){if(!metaB)return;_GQ.copy(REST['Index_Metacarpal'+sfx]);_GQx.setFromAxisAngle(_GX,metaX);_GQ.multiply(_GQx);_GQy.setFromAxisAngle(_GY,v+AD.iyaw);_GQ.multiply(_GQy);metaB.quaternion.copy(_GQ);}});
+ const bq0=(grp==='rh'&&AD===GAD.pistol&&BAKEX['Index_Metacarpal_R'])?new T.Quaternion(BAKEX['Index_Metacarpal_R'][0],BAKEX['Index_Metacarpal_R'][1],BAKEX['Index_Metacarpal_R'][2],BAKEX['Index_Metacarpal_R'][3]):null;
+ Object.defineProperty(f0rot,'y',{set(v){if(!metaB)return;_GQ.copy(REST['Index_Metacarpal'+sfx]);_GQx.setFromAxisAngle(_GX,metaX);_GQ.multiply(_GQx);_GQy.setFromAxisAngle(_GY,v+AD.iyaw);_GQ.multiply(_GQy);if(bq0)_GQ.multiply(bq0);metaB.quaternion.copy(_GQ);}});
  H.f0={rotation:f0rot};
  H.f0.rotation.y=handYaw;
  for(let f=0;f<4;f++)for(let j=0;j<3;j++)H.joints[f][j].rotation.x=Ac[f][j];
+ if(grp==='rh'&&AD===GAD.pistol){for(const n in BAKS){const b=BN[n];if(!b)continue;const e=BAKS[n];if(e[0])b.position.set(e[0][0],e[0][1],e[0][2]);if(e[1])b.quaternion.setFromEuler(new T.Euler(e[1][0]*0.017453292519943295,e[1][1]*0.017453292519943295,e[1][2]*0.017453292519943295));if(e[2])b.scale.set(e[2][0],e[2][1],e[2][2]);}}
 
  const fd=fdir.clone().normalize().applyQuaternion(root.quaternion.clone().invert());
  const prof=(ctrl)=>t=>{for(let i=0;i<ctrl.length-1;i++){const a=ctrl[i],b=ctrl[i+1];if(t<=b[0]){const u=(t-a[0])/(b[0]-a[0]),e=(1-Math.cos(u*Math.PI))/2;return a[1]+(b[1]-a[1])*e;}}return ctrl[ctrl.length-1][1];};
