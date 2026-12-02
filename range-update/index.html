@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.137</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.138</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -1024,7 +1024,7 @@ segM(wC.clone().addScaledVector(fd,0.095),wC.clone().addScaledVector(fd,0.14),0.
 // ===== 真手模型（Godot XR Tools 手，CC0）：手枪/扇子已逐姿标定，其余武器走默认适配；加载失败自动回退程序手 =====
 const GHAND={r:null,l:null};
 const GAD={
- pistol:{off:[[-0.45,0.48,0.72],[0.55,0.25,0.30],[0.55,0.20,0.25],[0.73,0,0.15]],metaF:0.35,mb:0.25,imb:0,ipy:0.15,iyaw:0.15,sp:{Middle:-0.13,Ring:0.12},th:[[0.85,0,-0.25],[0.30,0,0],[0.20,0,0]],thYaw:-1.3,thOff:[0.026,0.019,0.035],thRoll:-0.22},
+ pistol:{off:[[-0.45,0.48,0.72],[0.55,0.25,0.30],[0.55,0.20,0.25],[0.73,0,0.15]],metaF:0.35,mb:0.25,imb:0,ipy:0.15,iyaw:0.15,sp:{Middle:-0.13,Ring:0.12},th:[[0.85,0,-0.25],[0.30,0,0],[0.20,0,0]],thYaw:-1.3,thOff:[0.026,0.019,0.035],thRoll:-0.22,thBendZ:0.5,thSplayP:-0.2},
  fan:{off:[[0.3,0,0.1],[0.55,0,0.15],[0.55,0,0.15],[0.55,0,0.15]],metaF:0.35,mb:0.25,imb:0.25,ipy:0,iyaw:0,th:[[0.3,0,-0.4],[0.5,0,0],[0.3,0,0]]},
  defR:{off:[[0.55,0,0.15],[0.55,0,0.15],[0.55,0,0.15],[0.55,0,0.15]],metaF:0.35,mb:0.25,imb:0.25,ipy:0,iyaw:0,th:[[0.3,0,-0.4],[0.5,0,0],[0.3,0,0]]},
  defL:{off:[[0.55,0,0.15],[0.55,0,0.15],[0.55,0,0.15],[0.55,0,0.15]],metaF:0.35,mb:0.25,imb:0.25,ipy:0,iyaw:-0.15,th:[[0.3,0,0.4],[0.5,0,0],[0.3,0,0]]}
@@ -1074,6 +1074,7 @@ function mkHandG(grp,th,bas,org,Ac,fdir,flen,tpO){
  setB('Thumb_Distal'+sfx,AD.th[2][0],AD.th[2][1],AD.th[2][2]);
  if(AD.thOff||AD.thYaw){const _tb=BN['Thumb_Metacarpal'+sfx];if(_tb){if(AD.thOff){_tb.position.x+=AD.thOff[0];_tb.position.y+=AD.thOff[1];_tb.position.z+=AD.thOff[2];}if(AD.thYaw){const _gr=(grp==='rh'?rhG:lhG).parent;let _pq=new T.Quaternion(),_o=_tb.parent;while(_o&&_o!==_gr){_pq=_o.quaternion.clone().multiply(_pq);_o=_o.parent;}const _qw=new T.Quaternion().setFromAxisAngle(new T3(0,1,0),AD.thYaw);_tb.quaternion.premultiply(_pq.clone().invert().multiply(_qw).multiply(_pq));}}}
  if(AD.thRoll){const _tb2=BN['Thumb_Metacarpal'+sfx];if(_tb2)_tb2.quaternion.multiply(_GQz.setFromAxisAngle(_GZ,AD.thRoll));}
+ if(AD.thSplayP||AD.thBendZ){const _tp=BN['Thumb_Proximal'+sfx];if(_tp){if(AD.thSplayP){const _gr2=(grp==='rh'?rhG:lhG).parent;let _pq2=new T.Quaternion(),_o2=_tp.parent;while(_o2&&_o2!==_gr2){_pq2=_o2.quaternion.clone().multiply(_pq2);_o2=_o2.parent;}const _qw2=new T.Quaternion().setFromAxisAngle(new T3(0,1,0),AD.thSplayP);_tp.quaternion.premultiply(_pq2.clone().invert().multiply(_qw2).multiply(_pq2));}if(AD.thBendZ)_tp.quaternion.multiply(_GQz.setFromAxisAngle(_GZ,AD.thBendZ));}}
  FN.forEach((f,fi)=>{
   const row=[];
   SEG.forEach((sg,j)=>{
@@ -2221,7 +2222,7 @@ function stepEpiGlow(){
 $('bepi').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;if(gTime<meltUntil){meltPenalty();return;}toggleEpitaph();});
 $('epiLife').addEventListener('pointerdown',e=>{e.stopPropagation();epiPick(true);});
 $('epiDie').addEventListener('pointerdown',e=>{e.stopPropagation();epiPick(false);});
-$('bsd').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;castSimpleDomain();});$('bzap').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;castZap();});$('bfls').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;flsStart();});['pointerup','pointercancel','pointerleave'].forEach(ev=>$('bfls').addEventListener(ev,()=>{flsStop();}));[['blnL',1],['blnR',0]].forEach(a=>{const el=$(a[0]),isL=a[1]===1;const set=v=>{if(isL)leanBtnL=v;else leanBtnR=v;el.classList.toggle('on',v);};
+$('bsd').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;castSimpleDomain();});$('bzap').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;castZap();});$('bfls').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;flsId=e.pointerId;flsL={x:e.clientX,y:e.clientY};flsStart();});['pointerup','pointercancel'].forEach(ev=>$('bfls').addEventListener(ev,()=>{flsStop();}));[['blnL',1],['blnR',0]].forEach(a=>{const el=$(a[0]),isL=a[1]===1;const set=v=>{if(isL)leanBtnL=v;else leanBtnR=v;el.classList.toggle('on',v);};
 el.addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;
 if(S.leanTog){if(isL){const v=!leanBtnL;set(v);if(v){leanBtnR=false;$('blnR').classList.remove('on');}}else{const v=!leanBtnR;set(v);if(v){leanBtnL=false;$('blnL').classList.remove('on');}}}
 else set(true);});
@@ -2459,7 +2460,7 @@ addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;});
 document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===renderer.domElement;});
 document.addEventListener('mousemove',e=>{if(locked){yaw-=e.movementX*0.0022*S.look*(voidPen?0.1:1)*lameLF();pitch=Math.max(-1.5,Math.min(1.5,pitch-e.movementY*0.0022*S.look*(voidPen?0.1:1)*lameLF()*(S.inv?-1:1)));}});
 let joyId=null,joyC={x:0,y:0},lookId=null,lookL={x:0,y:0};const jb=$('jb'),jk=$('jk');
-let fireL={x:0,y:0},aimId=null,aimL={x:0,y:0};
+let fireL={x:0,y:0},aimId=null,aimL={x:0,y:0},flsId=null,flsL={x:0,y:0};
 $('bj').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;jumpBuf=0.15;});
 $('bs').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI||voidPen)return;firing=true;fireId=e.pointerId;fireL={x:e.clientX,y:e.clientY};});
 $('bsl').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI||voidPen)return;firing=true;fireId=e.pointerId;fireL={x:e.clientX,y:e.clientY};});
@@ -2480,8 +2481,8 @@ else if(lookId===null){lookId=e.pointerId;lookL={x:e.clientX,y:e.clientY};}
 addEventListener('onpointerrawupdate' in window?'pointerrawupdate':'pointermove',e=>{
 if(e.pointerId===joyId){moveJoy(e);}
 else if(e.pointerId===lookId){lookActT=performance.now()/1000;yaw-=(e.clientX-lookL.x)*0.0048*S.look*(voidPen?0.1:1)*lameLF();pitch=Math.max(-1.5,Math.min(1.5,pitch-(e.clientY-lookL.y)*0.0048*S.look*(voidPen?0.1:1)*lameLF()*(S.inv?-1:1)));lookL={x:e.clientX,y:e.clientY};}
-else if(!editUI&&(e.pointerId===fireId||e.pointerId===aimId)){const L=e.pointerId===fireId?fireL:aimL;yaw-=(e.clientX-L.x)*0.0048*S.look*(voidPen?0.1:1)*lameLF();pitch=Math.max(-1.5,Math.min(1.5,pitch-(e.clientY-L.y)*0.0048*S.look*(voidPen?0.1:1)*lameLF()*(S.inv?-1:1)));L.x=e.clientX;L.y=e.clientY;}});
-const up=e=>{if(e.pointerId===joyId){joyId=null;joy.x=joy.y=0;joy.on=false;jk.style.transform='translate(0,0)';if(!S.jm&&!editUI)jb.style.display='none';}if(e.pointerId===lookId)lookId=null;if(e.pointerId===aimId)aimId=null;if(e.pointerId===fireId){firing=false;fireId=null;}if(e.pointerType==='mouse'&&e.button===2)adsHold=false;};
+else if(!editUI&&(e.pointerId===fireId||e.pointerId===aimId||e.pointerId===flsId)){const L=e.pointerId===fireId?fireL:(e.pointerId===aimId?aimL:flsL);yaw-=(e.clientX-L.x)*0.0048*S.look*(voidPen?0.1:1)*lameLF();pitch=Math.max(-1.5,Math.min(1.5,pitch-(e.clientY-L.y)*0.0048*S.look*(voidPen?0.1:1)*lameLF()*(S.inv?-1:1)));L.x=e.clientX;L.y=e.clientY;}});
+const up=e=>{if(e.pointerId===joyId){joyId=null;joy.x=joy.y=0;joy.on=false;jk.style.transform='translate(0,0)';if(!S.jm&&!editUI)jb.style.display='none';}if(e.pointerId===lookId)lookId=null;if(e.pointerId===aimId)aimId=null;if(e.pointerId===flsId){flsId=null;flsStop();}if(e.pointerId===fireId){firing=false;fireId=null;}if(e.pointerType==='mouse'&&e.button===2)adsHold=false;};
 addEventListener('pointerup',up);addEventListener('pointercancel',up);
 addEventListener('contextmenu',e=>e.preventDefault());
 $('q').addEventListener('click',()=>{S.q=(S.q+1)%LV.length;save();applyQ();});
