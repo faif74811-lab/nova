@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.139</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.140</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -152,6 +152,7 @@ body.touch #bheal{display:flex}
 <label>界面大小<input type="range" id="hsz" min="0.7" max="1.5" step="0.05"></label>
 <div class="row"><button class="b" id="hnw">切换下一把枪</button><button class="b" id="hall">全部显示</button><button class="b" id="hnone">全部隐藏</button><button class="b" id="hx">完成</button></div></div>
 <div id="set"><h3>设置</h3>
+<div class="sgroup"><div class="sgT">手部调节（实验）</div><button id="bhtuner" class="b" style="width:100%;padding:10px">打开手部调节面板</button><div style="font-size:11px;opacity:.75;margin-top:4px">拿着手枪时打开：逐节调右手的位置和角度，调好后点面板里的「复制给 AI」，把内容粘贴发给我，我写进代码。切枪后重新打开一次即可。</div></div>
 <div class="sgroup"><div class="sgT">画面 / 环境</div>
 <label>画质档位<select id="sq"><option value="0">低</option><option value="1">标准</option><option value="2">高</option><option value="3">超高</option><option value="4">极致</option></select></label>
 <label>渲染距离（米）<input type="range" id="vdist" min="60" max="2500" step="20"><b id="vdistv"></b></label>
@@ -1122,6 +1123,355 @@ function gBootHand(side,b64){
 }
 gBootHand('r',GHAND_B64_R);gBootHand('l',GHAND_B64_L);
 
+window.THREE=T;
+/* hand-tuner.js —— 手模精细调节面板 (Three.js r128, 使用全局 THREE)
+ *
+ * 在游戏里实时调手: 每个关节(每根手指的每一节)都有 位置 xyz + 旋转 xyz 滑块,
+ * 你在手机上边看边调, 对上了就点"复制给AI", 把数值发给 Muse 写进代码。
+ *
+ * ── 接入 (两行) ─────────────────────────────────────────
+ *   [script hand-tuner.js]
+ *   HandTuner.attach({ name: '右手', root: rightHandGroup, renderer });
+ *   HandTuner.attach({ name: '左手', root: leftHandGroup,  renderer });   // 双持就接两次
+ *
+ *   root     : 整只手的根 Object3D (手掌+手指骨骼都在它下面)
+ *   renderer : 传入后, 面板会在每次渲染前把你的调整写回去, 所以游戏每帧重置手也不会冲掉
+ *   joints   : (可选) { '食指1': obj, '食指2': obj, ... } 自己指定节点和名字;
+ *              不传就自动收集 root 下所有骨骼/分组节点。
+ *   posRange : (可选) 位置滑块范围, 默认 ±0.1 (单位同你的模型)
+ * 不传 renderer 的话, 在每帧 render 之前自己调用一次 HandTuner.apply()。
+ */
+(function (global) {
+  'use strict';
+  const D2R = Math.PI / 180, R2D = 180 / Math.PI, AX = ['x', 'y', 'z'];
+  const tuners = [];
+  let cur = null, ui = null, panel = null, stepIdx = 1, marker = null, markerSize = 0.008;
+  const _v = new THREE.Vector3();
+
+  const el = (tag, css, text, parent) => {
+    const e = document.createElement(tag);
+    if (css) e.style.cssText = css;
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+  const fmt = (x, d) => (Math.abs(x) < 1e-9 ? 0 : x).toFixed(d);
+  const isVisual = (o) => o.isMesh || o.isLine || o.isPoints || o.isSprite || o.isLight;
+
+  /* ---------------- 收集关节 ---------------- */
+  function collect(root, given) {
+    const list = [], used = new Set();
+    const add = (label, obj) => {
+      const base = label || obj.type; let l = base, n = 2;
+      while (used.has(l)) l = base + '#' + n++;
+      used.add(l);
+      let depth = 0, p = obj; while (p !== root && p.parent) { depth++; p = p.parent; }
+      list.push({
+        label: l, obj, depth,
+        init: { p: obj.position.toArray(), r: [obj.rotation.x, obj.rotation.y, obj.rotation.z], s: obj.scale.toArray() },
+      });
+    };
+    if (given) {
+      Object.keys(given).forEach((k) => add(k, given[k]));
+    } else {
+      root.traverse((o) => { if (o === root || !isVisual(o) || o.children.length) add(o.name, o); });
+      if (list.length < 2) { list.length = 0; used.clear(); root.traverse((o) => add(o.name, o)); }
+    }
+    const idx = new Map(list.map((j, i) => [j.obj, i]));
+    list.forEach((j) => {            // 最近的、也在列表里的祖先, 用来画骨架线
+      let p = j.obj.parent; j.par = -1;
+      while (p) { if (idx.has(p)) { j.par = idx.get(p); break; } p = p.parent; }
+    });
+    return list;
+  }
+
+  /* ---------------- 应用 / 保存 ---------------- */
+  function applyJoint(t, j) {
+    const o = t.over[j.label]; if (!o) return;
+    j.obj.position.fromArray(o.p);
+    j.obj.rotation.set(o.r[0], o.r[1], o.r[2]);
+    if (o.s) j.obj.scale.fromArray(o.s);
+  }
+  function applyAll(t) {
+    for (const j of t.list) applyJoint(t, j);
+    updateSkeleton(t);
+  }
+  const ensure = (t, j) => t.over[j.label] || (t.over[j.label] = {
+    p: j.obj.position.toArray(), r: [j.obj.rotation.x, j.obj.rotation.y, j.obj.rotation.z],
+  });
+  let saveTimer = 0;
+  function save(t) {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => { try { localStorage.setItem('handTuner:' + t.name, JSON.stringify(t.over)); } catch (e) { } }, 300);
+  }
+
+  /* ---------------- 骨架线 + 选中标记 ---------------- */
+  function updateSkeleton(t) {
+    if (!t.showSkel) { if (t.lines) t.lines.visible = false; return; }
+    if (!t.lines) {
+      let top = t.root; while (top.parent) top = top.parent;
+      t.top = top;
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(t.list.length * 6), 3));
+      t.lines = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x00ffcc, depthTest: false, transparent: true }));
+      t.lines.frustumCulled = false; t.lines.renderOrder = 998;
+      top.add(t.lines);
+    }
+    t.lines.visible = true;
+    const arr = t.lines.geometry.attributes.position.array; let n = 0;
+    t.top.updateWorldMatrix(true, false);
+    for (const j of t.list) {
+      if (j.par < 0) continue;
+      t.list[j.par].obj.getWorldPosition(_v); t.top.worldToLocal(_v);
+      arr[n * 3] = _v.x; arr[n * 3 + 1] = _v.y; arr[n * 3 + 2] = _v.z; n++;
+      j.obj.getWorldPosition(_v); t.top.worldToLocal(_v);
+      arr[n * 3] = _v.x; arr[n * 3 + 1] = _v.y; arr[n * 3 + 2] = _v.z; n++;
+    }
+    t.lines.geometry.setDrawRange(0, n);
+    t.lines.geometry.attributes.position.needsUpdate = true;
+  }
+  function placeMarker() {
+    if (!marker) {
+      marker = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8),
+        new THREE.MeshBasicMaterial({ color: 0xff2d55, depthTest: false, transparent: true, opacity: 0.9 }));
+      marker.frustumCulled = false; marker.renderOrder = 999;
+    }
+    if (marker.parent) marker.parent.remove(marker);
+    if (!cur || panel.style.display === 'none' || ui.body.style.display === 'none') return;
+    const o = cur.list[cur.sel].obj;
+    o.add(marker);
+    marker.scale.setScalar(markerSize / (o.getWorldScale(_v).x || 1));
+  }
+
+  /* ---------------- 读写当前节点 ---------------- */
+  const stepOf = (kind) => kind === 'r' ? [5, 1, 0.1][stepIdx] : [cur.posRange / 20, cur.posRange / 100, cur.posRange / 1000][stepIdx];
+  function readVal(kind, k) {
+    const o = cur.list[cur.sel].obj;
+    return kind === 'r' ? o.rotation[AX[k]] * R2D : o.position[AX[k]];
+  }
+  function setVal(kind, k, val) {
+    if (!isFinite(val)) return;
+    const j = cur.list[cur.sel], o = ensure(cur, j);
+    if (kind === 'r') o.r[k] = val * D2R; else o.p[k] = val;
+    applyJoint(cur, j); save(cur); refresh();
+  }
+
+  /* ---------------- 界面 ---------------- */
+  function btn(text, parent, css) {
+    const b = el('button', 'min-height:30px;padding:2px 8px;border:1px solid #4a5a6a;border-radius:6px;background:#26323f;color:#e8f1f8;font-size:12px;touch-action:manipulation;' + (css || ''), text, parent);
+    return b;
+  }
+  function mkRow(parent, label, kind, k) {
+    const row = el('div', 'display:flex;align-items:center;gap:4px;margin:3px 0', null, parent);
+    el('span', 'width:30px;color:#8fe3c8;flex:none', label, row);
+    const minus = btn('−', row, 'width:30px;flex:none');
+    const range = el('input', 'flex:1;min-width:0;height:26px', null, row); range.type = 'range';
+    const plus = btn('+', row, 'width:30px;flex:none');
+    const num = el('input', 'width:62px;flex:none;background:#101820;color:#fff;border:1px solid #3a4a5a;border-radius:4px;font-size:12px;padding:2px', null, row);
+    num.type = 'number'; num.step = 'any';
+    range.addEventListener('input', () => setVal(kind, k, parseFloat(range.value)));
+    num.addEventListener('change', () => setVal(kind, k, parseFloat(num.value)));
+    minus.addEventListener('click', () => setVal(kind, k, readVal(kind, k) - stepOf(kind)));
+    plus.addEventListener('click', () => setVal(kind, k, readVal(kind, k) + stepOf(kind)));
+    return { range, num };
+  }
+
+  function buildPanel() {
+    panel = el('div', 'position:fixed;left:8px;top:8px;width:310px;max-width:92vw;max-height:94vh;overflow:auto;z-index:99999;background:rgba(12,18,26,.92);color:#e8f1f8;font:12px/1.4 system-ui,sans-serif;border:1px solid #3a4a5a;border-radius:10px;box-shadow:0 4px 24px rgba(0,0,0,.5);-webkit-user-select:none;user-select:none');
+    ui = { rot: [], pos: [] };
+    const head = el('div', 'display:flex;align-items:center;gap:4px;padding:6px;background:#1b2733;border-radius:10px 10px 0 0;position:sticky;top:0;z-index:1;touch-action:none;cursor:move', null, panel);
+    ui.tabs = el('div', 'display:flex;gap:4px;flex:1;flex-wrap:wrap', null, head);
+    const fold = btn('收起', head);
+    ui.body = el('div', 'padding:6px', null, panel);
+    fold.addEventListener('click', () => {
+      const hide = ui.body.style.display !== 'none';
+      ui.body.style.display = hide ? 'none' : ''; fold.textContent = hide ? '展开' : '收起';
+      if (hide) { marker && marker.parent && marker.parent.remove(marker); } else placeMarker();
+    });
+
+    // 拖动面板
+    let drag = null;
+    head.addEventListener('pointerdown', (e) => {
+      if (e.target.tagName === 'BUTTON') return;
+      drag = { dx: e.clientX - panel.offsetLeft, dy: e.clientY - panel.offsetTop }; head.setPointerCapture(e.pointerId);
+    });
+    head.addEventListener('pointermove', (e) => { if (drag) { panel.style.left = (e.clientX - drag.dx) + 'px'; panel.style.top = (e.clientY - drag.dy) + 'px'; } });
+    head.addEventListener('pointerup', () => { drag = null; });
+
+    // 选节点
+    const nav = el('div', 'display:flex;gap:4px;align-items:center;margin-bottom:4px', null, ui.body);
+    const prev = btn('◀', nav, 'width:34px;flex:none');
+    ui.select = el('select', 'flex:1;min-width:0;height:30px;background:#101820;color:#fff;border:1px solid #3a4a5a;border-radius:6px;font-size:12px', null, nav);
+    const next = btn('▶', nav, 'width:34px;flex:none');
+    const go = (d) => { const n = cur.list.length; cur.sel = (cur.sel + d + n) % n; refresh(); };
+    prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
+    ui.select.addEventListener('change', () => { cur.sel = +ui.select.value; refresh(); });
+
+    ui.warn = el('div', 'color:#ff8a8a;margin:2px 0;display:none', null, ui.body);
+    ui.fixScale = btn('把 scale 重置为 1', ui.body, 'display:none;margin-bottom:4px');
+    ui.fixScale.addEventListener('click', () => {
+      const j = cur.list[cur.sel], o = ensure(cur, j); o.s = [1, 1, 1]; applyJoint(cur, j); save(cur); refresh();
+    });
+
+    el('div', 'color:#ffd27a;margin-top:4px', '旋转 (度)', ui.body);
+    ['X', 'Y', 'Z'].forEach((a, k) => ui.rot.push(mkRow(ui.body, a, 'r', k)));
+    el('div', 'color:#ffd27a;margin-top:6px', '位置 (模型单位, 以初始值为中心)', ui.body);
+    ['X', 'Y', 'Z'].forEach((a, k) => ui.pos.push(mkRow(ui.body, a, 'p', k)));
+
+    const r1 = el('div', 'display:flex;gap:4px;flex-wrap:wrap;margin:8px 0 4px', null, ui.body);
+    ui.stepBtn = btn('', r1);
+    ui.stepBtn.addEventListener('click', () => { stepIdx = (stepIdx + 1) % 3; refresh(); });
+    const rj = btn('重置此节点', r1);
+    rj.addEventListener('click', () => resetJoint(cur, cur.list[cur.sel]));
+    const ra = btn('重置全部', r1);
+    ra.addEventListener('click', () => { cur.list.forEach((j) => resetJoint(cur, j, true)); cur.over = {}; save(cur); refresh(); });
+    ui.skelBtn = btn('骨架线: 关', r1);
+    ui.skelBtn.addEventListener('click', () => { cur.showSkel = !cur.showSkel; updateSkeleton(cur); refresh(); });
+
+    const r2 = el('div', 'display:flex;align-items:center;gap:6px;margin:4px 0', null, ui.body);
+    el('span', 'flex:none', '标记大小', r2);
+    ui.msize = el('input', 'flex:1;min-width:0', null, r2);
+    ui.msize.type = 'range'; ui.msize.min = 0.001; ui.msize.max = 0.05; ui.msize.step = 0.001; ui.msize.value = markerSize;
+    ui.msize.addEventListener('input', () => { markerSize = parseFloat(ui.msize.value); placeMarker(); });
+
+    const r3 = el('div', 'display:flex;gap:4px;flex-wrap:wrap;margin:6px 0 4px', null, ui.body);
+    const c1 = btn('复制改动 JSON', r3);
+    const c2 = btn('复制给 AI', r3, 'background:#1d5a45;border-color:#2f8f6f');
+    c1.addEventListener('click', () => copyText(prettyJSON(exportData(cur))));
+    c2.addEventListener('click', () => copyText(aiText(cur)));
+
+    ui.io = el('textarea', 'width:100%;box-sizing:border-box;height:56px;background:#101820;color:#cfe;border:1px solid #3a4a5a;border-radius:6px;font-size:11px;-webkit-user-select:text;user-select:text', null, ui.body);
+    ui.io.placeholder = '复制失败时数值会出现在这里, 长按全选复制; 也可把 JSON 粘贴到这里再点"导入"';
+    const imp = btn('导入框里的 JSON', ui.body, 'margin-top:4px');
+    imp.addEventListener('click', importJSON);
+    ui.msg = el('div', 'color:#9fd;margin-top:4px;min-height:16px', null, ui.body);
+
+    // 面板上的触摸/点击不要穿透到游戏 (否则会转视角/开枪)
+    ['touchstart', 'touchmove', 'touchend', 'touchcancel', 'pointerdown', 'pointermove', 'pointerup', 'mousedown', 'mousemove', 'mouseup', 'click', 'wheel', 'contextmenu']
+      .forEach((ev) => panel.addEventListener(ev, (e) => e.stopPropagation(), { passive: true }));
+    document.body.appendChild(panel);
+  }
+
+  function resetJoint(t, j, silent) {
+    const i = j.init;
+    j.obj.position.fromArray(i.p); j.obj.rotation.set(i.r[0], i.r[1], i.r[2]); j.obj.scale.fromArray(i.s);
+    delete t.over[j.label];
+    if (!silent) { save(t); refresh(); }
+  }
+
+  function refresh() {
+    if (!cur) return;
+    const t = cur, j = t.list[t.sel], o = j.obj;
+    ui.select.innerHTML = '';
+    t.list.forEach((x, i) => {
+      const op = el('option', null, '\u00a0\u00a0'.repeat(Math.min(x.depth, 5)) + (t.over[x.label] ? '● ' : '') + x.label, ui.select);
+      op.value = i;
+    });
+    ui.select.value = t.sel;
+    for (let k = 0; k < 3; k++) {
+      const rv = o.rotation[AX[k]] * R2D, pv = o.position[AX[k]];
+      Object.assign(ui.rot[k].range, { min: -180, max: 180, step: 0.1 }); ui.rot[k].range.value = rv; ui.rot[k].num.value = fmt(rv, 2);
+      const c = j.init.p[k], R = t.posRange;
+      Object.assign(ui.pos[k].range, { min: c - R, max: c + R, step: R / 1000 }); ui.pos[k].range.value = pv; ui.pos[k].num.value = fmt(pv, 5);
+    }
+    const s = o.scale, ws = o.getWorldScale(_v);
+    const bad = Math.abs(s.x - 1) > 1e-3 || Math.abs(s.y - 1) > 1e-3 || Math.abs(s.z - 1) > 1e-3;
+    const mx = Math.max(ws.x, ws.y, ws.z), mn = Math.min(ws.x, ws.y, ws.z), skew = mn > 0 && mx / mn > 1.01;
+    if (bad || skew) {
+      ui.warn.style.display = ''; ui.fixScale.style.display = bad ? '' : 'none';
+      ui.warn.textContent = bad
+        ? '⚠ 此节点 scale = (' + fmt(s.x, 3) + ', ' + fmt(s.y, 3) + ', ' + fmt(s.z, 3) + ') ≠ 1 —— 手指被拉长的常见原因'
+        : '⚠ 此节点的世界缩放不等比 (' + fmt(ws.x, 2) + ', ' + fmt(ws.y, 2) + ', ' + fmt(ws.z, 2) + ') —— 检查它的父级有没有非等比 scale';
+    } else { ui.warn.style.display = 'none'; ui.fixScale.style.display = 'none'; }
+    ui.stepBtn.textContent = '步进: ' + ['粗', '中', '细'][stepIdx];
+    ui.skelBtn.textContent = '骨架线: ' + (t.showSkel ? '开' : '关');
+    Array.from(ui.tabs.children).forEach((b) => { b.style.background = b.__t === t ? '#2f7fd0' : '#26323f'; });
+    placeMarker();
+  }
+
+  /* ---------------- 导出 / 导入 ---------------- */
+  function exportData(t) {
+    const joints = {};
+    for (const j of t.list) {
+      const o = t.over[j.label]; if (!o) continue;
+      const e = { p: o.p.map((v) => +v.toFixed(5)), r: o.r.map((v) => +(v * R2D).toFixed(3)) };
+      if (j.obj.rotation.order !== 'XYZ') e.order = j.obj.rotation.order;
+      if (o.s) e.s = o.s;
+      joints[j.label] = e;
+    }
+    return { hand: t.name, rotationUnit: 'degrees', joints };
+  }
+  function prettyJSON(d) {
+    const keys = Object.keys(d.joints);
+    return '{"hand":' + JSON.stringify(d.hand) + ',"rotationUnit":"degrees","joints":{\n' +
+      keys.map((k) => '  ' + JSON.stringify(k) + ':' + JSON.stringify(d.joints[k])).join(',\n') + '\n}}';
+  }
+  function aiText(t) {
+    return '【手模调节结果 · ' + t.name + '】\n' +
+      '这是我在游戏里用滑块实时调好的数值, 请原样写进代码:\n' +
+      '- 只设置下面各节点的 position(模型单位)和 rotation(单位是度, 赋值前转成弧度)\n' +
+      '- 不要用 scale 去拉伸骨骼, 不要改变骨骼长度; 如果有 "s":[1,1,1], 说明该节点 scale 必须是 1\n' +
+      '- 节点名对应代码里同名的 Object3D / Bone, 对不上的请告诉我, 不要自己猜\n\n' + prettyJSON(exportData(t));
+  }
+  function msg(s) { ui.msg.textContent = s; }
+  function copyText(text) {
+    if (!Object.keys(exportData(cur).joints).length) { msg('还没有改动过任何节点'); return; }
+    ui.io.value = text;
+    const fallback = () => { ui.io.focus(); ui.io.select(); msg('自动复制失败: 已把内容放进下面的框, 长按全选后复制'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => msg('已复制 ✔ (内容也在下面的框里)'), fallback);
+    } else fallback();
+  }
+  function importJSON() {
+    try {
+      const d = JSON.parse(ui.io.value), n = { c: 0 };
+      Object.keys(d.joints || {}).forEach((label) => {
+        const j = cur.list.find((x) => x.label === label); if (!j) return;
+        const e = d.joints[label];
+        cur.over[label] = { p: e.p.slice(), r: e.r.map((v) => v * D2R) };
+        if (e.s) cur.over[label].s = e.s.slice();
+        applyJoint(cur, j); n.c++;
+      });
+      save(cur); refresh(); msg('已导入 ' + n.c + ' 个节点');
+    } catch (err) { msg('JSON 解析失败: ' + err.message); }
+  }
+
+  /* ---------------- 对外接口 ---------------- */
+  function hook(renderer) {
+    if (!renderer || renderer.__handTunerHooked) return;
+    const orig = renderer.render.bind(renderer);
+    renderer.render = function (s, c) { for (const t of tuners) applyAll(t); return orig(s, c); };
+    renderer.__handTunerHooked = true;
+  }
+
+  function attach(cfg) {
+    if (!global.THREE || !cfg || !cfg.root) throw new Error('HandTuner.attach 需要 {root: Object3D}');
+    const t = {
+      name: cfg.name || ('手' + (tuners.length + 1)), root: cfg.root, posRange: cfg.posRange || 0.1,
+      list: collect(cfg.root, cfg.joints), over: {}, sel: 0, showSkel: false, lines: null,
+    };
+    try { // 载入上次保存的调整
+      const saved = JSON.parse(localStorage.getItem('handTuner:' + t.name) || '{}');
+      Object.keys(saved).forEach((l) => { if (t.list.some((j) => j.label === l)) t.over[l] = saved[l]; });
+    } catch (e) { }
+    tuners.push(t);
+    hook(cfg.renderer);
+    if (!panel) buildPanel();
+    const tab = btn(t.name, ui.tabs); tab.__t = t;
+    tab.addEventListener('click', () => { cur = t; refresh(); });
+    if (!cur) cur = t;
+    applyAll(t); refresh();
+    if (Object.keys(t.over).length) msg('已载入「' + t.name + '」上次保存的调整');
+    return t;
+  }
+
+  global.HandTuner = {
+    attach,
+    apply() { tuners.forEach(applyAll); },
+    open() { if (panel) { panel.style.display = ''; refresh(); } },
+    close() { if (panel) { panel.style.display = 'none'; placeMarker(); } },
+  };
+})(window);
 function handPose(grp,bas,org,Ac,dur,yaw){
 const H=HANDS[grp];if(!H||!H.root.parent)return;
 H.blend={t:0,dur:Math.max(0.02,dur),p0:H.root.position.clone(),q0:H.root.quaternion.clone(),a0:H.ac.map(r=>r.slice()),y0:H.yaw||0,y1:(yaw===undefined?(H.yaw||0):yaw),p1:org.clone(),q1:new T.Quaternion().setFromRotationMatrix(new M4().makeBasis(bas[0],bas[1],bas[2])),a1:Ac.map(r=>r.slice())};
@@ -4449,6 +4799,25 @@ on('si','change',()=>{S.inv=+$('si').value;save();});
 on('sgx','change',()=>{S.gx=+$('sgx').value;save();});
 on('st','click',()=>{if(document.exitPointerLock)document.exitPointerLock();$('set').style.display=setOpen()?'none':'flex';});
 on('sx','click',()=>{$('set').style.display='none';});
+let htRoot=null,htOn=false;
+function htToggle(){
+  if(!window.HandTuner)return;
+  if(htOn){window.HandTuner.close();htOn=false;$('bhtuner').textContent='打开手部调节面板';return;}
+  const H=HANDS.rh;
+  if(!H||!H.root){pop('先拿起武器再调手');return;}
+  if(htRoot!==H.root){
+    htRoot=H.root;
+    const BN={};H.root.traverse(o=>{if(o.isBone)BN[o.name]=o;});
+    const J={'整手':H.root};
+    const CN={Thumb:'拇指',Index:'食指',Middle:'中指',Ring:'无名指',Little:'小指'};
+    const SG={Metacarpal:'1',Proximal:'2',Intermediate:'3',Distal:'4',Tip:'5'};
+    for(const f in CN)for(const sg in SG){const b=BN[f+'_'+sg+'_R'];if(b)J[CN[f]+SG[sg]]=b;}
+    try{window.HandTuner.attach({name:'右手',root:H.root,renderer:renderer,joints:J,posRange:0.08});}catch(e){}
+  }
+  window.HandTuner.open();htOn=true;$('bhtuner').textContent='关闭手部调节面板';
+  $('set').style.display='none';
+}
+on('bhtuner','click',htToggle);
 let bindFor=null,editUI=false,selUI='bj',dragB=null;
 const KA=[['fwd','前进'],['back','后退'],['left','向左'],['right','向右'],['jump','跳跃'],['run','奔跑'],['reload','装弹'],['slide','滑铲／蹲'],['prone','趴下'],['ads','瞄准（按住）']];
 const kname=k=>k===' '?'空格':k==='shift'?'Shift':k.indexOf('arrow')===0?({arrowup:'↑',arrowdown:'↓',arrowleft:'←',arrowright:'→'})[k]:k.toUpperCase();
