@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.125</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.126</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -922,7 +922,7 @@ else if(CW.id===8){revolverP();rt=.036;zEnd=-.25;r=.01;zs=-.02;zr=.065;zf=-.24;b
 else if(CW.knife){knifeP(CW.knife);two=false;bz=CW.knife==='fan'?0.045:(CW.knife==='kara'?0.095:0.055);}
 else{pistolP();A_('main',mP,bxg(.034,.1,.06),0,-.19,.088);A_('main',mB,cyg(.006,.2,8),.02,.02,.2);rt=.03;zEnd=-.17;r=.008;zs=-.03;zr=.06;zf=-.13;bz=0;two=false;}
 CS.sy=CW.knife?0.035:(CW.id===4?0.052:sightP(CS.sight,rt,zs,zr,zf));const end=muzzleP(CS.mz,zEnd,r);muz.position.z=end;flash.position.z=end-.115;if(CW.id!==4)attP(hz,hr,mbot,mz0,two);
-if(CW.knife){knifeHand(CW.knife);}else{const m23=CW.id===4;const c=Math.cos(m23?-0.20:-0.27),sn=Math.sin(m23?-0.20:-0.27);handYaw=m23?0.41:0.332;mkHand('rh',1,[new T3(0,c,sn),new T3(1,0,0),new T3(0,sn,-c)],new T3(.03,m23?-.029:-.075,m23?.022:.135),m23?[[-.05,.32,.85],[0,1.2,1.1],[-.02,1.12,.96],[-.05,1.1,.9]]:[[.253,.021,.476],[.12,1.38,1.28],[.16,1.48,1.32],[.22,1.58,1.38]],new T3(.35,-.45,.82),.5,m23?[[.0254,-.01,-.0019],[.0132,-.059,.0096],[.0179,-.06,.0331],[.0339,-.058,.0717]]:null);handYaw=0;
+if(CW.knife){knifeHand(CW.knife);}else{const m23=CW.id===4;const c=Math.cos(m23?-0.20:-0.27),sn=Math.sin(m23?-0.20:-0.27);handYaw=m23?0.30:0.332;mkHand('rh',1,[new T3(0,c,sn),new T3(1,0,0),new T3(0,sn,-c)],new T3(.03,m23?-.029:-.075,m23?.022:.135),m23?[[-.15,.8,.9],[0,1.2,1.1],[-.02,1.12,.96],[-.05,1.1,.9]]:[[.253,.021,.476],[.12,1.38,1.28],[.16,1.48,1.32],[.22,1.58,1.38]],new T3(.35,-.45,.82),.5,m23?[[.0143,-.032,-.0151],[.0222,-.053,.0037],[.0215,-.057,.0303],[.0219,-.055,.0527],[.0322,-.054,.0731],[.0371,-.053,.0925]]:null);handYaw=0;
 if(two)mkHand('lh',-1,[new T3(0,0,1),new T3(0,-1,0),new T3(1,0,0)],new T3(-2*lhr,lhy,lhz),[[.2,.9,.9],[.2,1.25,1.2],[.2,1.3,1.2],[.2,1.3,1.25]],new T3(-.45,-.35,.82),.5);else mkHand('lh',-1,[new T3(0.974,-0.148,-0.022),new T3(-0.15,-0.97,-0.1),new T3(0,0.149,-0.989)],new T3(-0.008,CW.id===4?-0.098:-0.148,CW.id===4?0.02:0.13),[[.2,.9,.9],[.2,1.25,1.2],[.2,1.3,1.2],[.2,1.3,1.25]],new T3(-.45,-.35,.82),.5);}
 lhG.visible=two;lhTwo=two;bakeG(gun,GI.main);bakeG(magG,GI.mag);bakeG(boltG,GI.bolt);bakeG(rhG,GI.rh);bakeG(lhG,GI.lh);bakeG(brlG,GI.brl);boltG.position.z=bz;brlG.position.z=bz;CW.bz=bz;
 if(trgMesh){gun.remove(trgMesh);trgMesh.geometry.dispose();trgMesh=null;}
@@ -1172,7 +1172,7 @@ function buildHeilunGun(T, userOpts) {
   /* ---------- 材质 ---------- */
   const mat = (hex, o) => new T.MeshStandardMaterial(Object.assign({
     color: col(hex), metalness: opts.metalness, roughness: opts.roughness,
-    bumpMap: grain, bumpScale: 0.35, envMapIntensity: opts.envMapIntensity
+    bumpMap: grain, bumpScale: 0, envMapIntensity: opts.envMapIntensity
   }, o || {}));
   const M = {
     teal: mat(0x2db5c9, { roughness: 0.38 }),
@@ -1190,11 +1190,11 @@ function buildHeilunGun(T, userOpts) {
   };
   const pc = panelCanvases(), sc = stippleCanvases();
   const panelMat = new T.MeshStandardMaterial({
-    color: 0xffffff, map: tx(pc.color, { srgb: true }), bumpMap: tx(pc.bump), bumpScale: 1.3,
+    color: 0xffffff, map: tx(pc.color, { srgb: true }), bumpMap: tx(pc.bump), bumpScale: 0.45,
     metalness: opts.metalness, roughness: 0.36, envMapIntensity: opts.envMapIntensity
   });
   const stippleMat = new T.MeshStandardMaterial({
-    color: 0xffffff, map: tx(sc.color, { srgb: true }), bumpMap: tx(sc.bump), bumpScale: 1.3,
+    color: 0xffffff, map: tx(sc.color, { srgb: true }), bumpMap: tx(sc.bump), bumpScale: 0.45,
     metalness: opts.metalness, roughness: 0.36, envMapIntensity: opts.envMapIntensity
   });
   stippleMat.map.repeat.set(1.2, 2.2); stippleMat.bumpMap.repeat.set(1.2, 2.2);
@@ -1744,7 +1744,7 @@ H.joints[f][j].rotation.x=v;
 }
 function spinHand(on){
 if(on)handPose('rh',[new T3(0,0,1),new T3(1,0,0),new T3(0,1,0)],(CW.id===4&&!CW.knife)?new T3(.012,-.107,-.119):new T3(.012,-.142,-.0195),[[.06,.08,.06],[.25,1.15,1.1],[.3,1.25,1.15],[.35,1.2,1.1]],0.23,0);
-else{if(CW.id===4&&!CW.knife){const c=Math.cos(-0.20),sn=Math.sin(-0.20);handPose('rh',[new T3(0,c,sn),new T3(1,0,0),new T3(0,sn,-c)],new T3(.03,-.029,.022),[[-.05,.32,.85],[0,1.2,1.1],[-.02,1.12,.96],[-.05,1.1,.9]],0.22,0.41);}else{const c=Math.cos(-.27),sn=Math.sin(-.27);handPose('rh',[new T3(0,c,sn),new T3(1,0,0),new T3(0,sn,-c)],new T3(.03,-.075,.135),[[.253,.021,.476],[.12,1.38,1.28],[.16,1.48,1.32],[.22,1.58,1.38]],0.22,0.332);}}
+else{if(CW.id===4&&!CW.knife){const c=Math.cos(-0.20),sn=Math.sin(-0.20);handPose('rh',[new T3(0,c,sn),new T3(1,0,0),new T3(0,sn,-c)],new T3(.03,-.029,.022),[[-.15,.8,.9],[0,1.2,1.1],[-.02,1.12,.96],[-.05,1.1,.9]],0.22,0.30);}else{const c=Math.cos(-.27),sn=Math.sin(-.27);handPose('rh',[new T3(0,c,sn),new T3(1,0,0),new T3(0,sn,-c)],new T3(.03,-.075,.135),[[.253,.021,.476],[.12,1.38,1.28],[.16,1.48,1.32],[.22,1.58,1.38]],0.22,0.332);}}
 }
 function stepSpin(dt){
 if(spinT<0)return;
@@ -3578,7 +3578,7 @@ function stepSD(dt){
 }
 function sndZapOn(){if(!aOK())return;const t=AC.currentTime;nz(t,0.3,4200,900,'highpass',0.7,0.22);tn(t,0.28,160,760,0.16,'sawtooth');tn(t+0.02,0.16,2300,3500,0.09,'square');}
 function sndZapDash(){if(!aOK())return;const t=AC.currentTime;nz(t,0.35,2600,280,'bandpass',0.8,0.3);tn(t,0.3,150,38,0.22,'sawtooth');tn(t,0.15,3300,640,0.12,'square');}
-let zapUntil=0,zapCDUntil=0,zapBtnSec=-999,dashT=0,ddx=0,ddy=0,ddz=0,dashLeft=0,_cullT=0,zapFxT=0,zapFlashA=0;
+let zapUntil=0,zapCDUntil=0,zapRamUntil=0,zapBtnSec=-999,dashT=0,ddx=0,ddy=0,ddz=0,dashLeft=0,_cullT=0,zapFxT=0,zapFlashA=0;
 const zapBolts=[];let zapFlashEl=null;
 function zapBolt(x,y,z,big){
   const n=6,pts=[],ex=x+(Math.random()-.5)*.9,ez=z+(Math.random()-.5)*.9,y2=y-2.4;
@@ -3590,7 +3590,7 @@ function zapBolt(x,y,z,big){
 function castZap(){
   if(dead||teState===2)return;
   if(gTime<zapUntil){
-    zapUntil=0;zapCDUntil=gTime+skv('skZapCd',10);dashT=0.32;dashLeft=skv('skZapDist',13);{const _cp=Math.cos(pitch);ddx=-Math.sin(yaw)*_cp;ddy=Math.sin(pitch);ddz=-Math.cos(yaw)*_cp;}slideT=0;jmx=0;jmz=0;
+    zapUntil=0;zapCDUntil=gTime+skv('skZapCd',10);zapRamUntil=gTime+2.32;dashT=0.32;dashLeft=skv('skZapDist',13);{const _cp=Math.cos(pitch);ddx=-Math.sin(yaw)*_cp;ddy=Math.sin(pitch);ddz=-Math.cos(yaw)*_cp;}slideT=0;jmx=0;jmz=0;
     sndZapDash();zapFlashA=1;
     const p=cam.position;for(let i=0;i<5;i++)zapBolt(p.x,p.y+0.3,p.z,true);
     pop('雷冲！');return;
@@ -3609,7 +3609,7 @@ function stepZap(dt){
   if(!zapFlashEl){zapFlashEl=document.createElement('div');zapFlashEl.style.cssText='position:fixed;inset:0;z-index:57;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(160,210,255,0) 42%,rgba(150,205,255,.5) 78%,rgba(210,240,255,.85) 100%)';document.body.appendChild(zapFlashEl);}
   if(zapFlashA>0){zapFlashA=Math.max(0,zapFlashA-dt*4.5);zapFlashEl.style.opacity=(zapFlashA*0.8).toFixed(3);}
   const buff=gTime<zapUntil;
-  if(dashT>0&&!dead){for(const bt of bots){if(bt.dead||bt.id===curBodyId||(bt.teT||0)>0)continue;const _kx=bt.grp.position.x-cam.position.x,_kz=bt.grp.position.z-cam.position.z;if(_kx*_kx+_kz*_kz<1.56&&Math.abs(bt.grp.position.y+1-cam.position.y)<2.2)hitBot(bt,bt.grp.position,99999,'雷冲冲撞');}}
+  if((dashT>0||gTime<zapRamUntil)&&!dead){for(const bt of bots){if(bt.dead||bt.id===curBodyId||(bt.teT||0)>0)continue;const _kx=bt.grp.position.x-cam.position.x,_kz=bt.grp.position.z-cam.position.z;if(_kx*_kx+_kz*_kz<1.56&&Math.abs(bt.grp.position.y+1-cam.position.y)<2.2)hitBot(bt,bt.grp.position,99999,'雷冲冲撞');if(bt.dead&&zapCDUntil>gTime){zapCDUntil=0;pop('雷冲撞杀：冷却刷新');}}}
   if((buff||dashT>0)&&!dead){
     zapFxT-=dt;
     if(zapFxT<=0){zapFxT=dashT>0?0.03:0.09;const p=cam.position;zapBolt(p.x+(Math.random()-.5)*.5,p.y+0.35,p.z+(Math.random()-.5)*.5,dashT>0);if(dashT>0)zapBolt(p.x,p.y+0.35,p.z,true);}
