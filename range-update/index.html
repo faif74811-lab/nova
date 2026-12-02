@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.146</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.147</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -4854,7 +4854,7 @@ if(S.dual&&!CW.knife){_fbAlt^=1;if(_fbAlt){const pm=cam.worldToLocal(mp.clone())
 for(let pi=0;pi<CW.pel;pi++){const sp=(CW.spr+(CW.pel>1?0:hs*0.0006+rk*0.04))*(1-0.6*adsT)*((CS.sight==='scope'||CS.sight==='scope8')?0.6:1)+(slideT>0?0.004:0);
 const spL=sp*(aimLockOn&&CW.pel<=1?0.12:1);
 const v=ap.clone().sub(mp).normalize();v.x+=(rnd()*2-1)*spL;v.y+=(rnd()*2-1)*spL;v.z+=(rnd()*2-1)*spL;v.normalize().multiplyScalar(CW.muz);
-const m=new T.Mesh(tracerG,tracerM);m.scale.set(S.trThk||1,S.trThk||1,S.trLen||1.6);m.visible=S.trOn!==0;scene.add(m);bullets.push({p:mp.clone(),v:v,m:m,life:2.5,bm:CW.bm});}}
+const m=new T.Mesh(tracerG,tracerM);m.position.copy(mp);m.scale.set(S.trThk||1,S.trThk||1,0.05);m.visible=S.trOn!==0;m.lookAt(mp.x+v.x,mp.y+v.y,mp.z+v.z);scene.add(m);bullets.push({p:mp.clone(),v:v,m:m,life:2.5,bm:CW.bm,o:mp.clone()});}}
 function onHit(h,hp,dir,sp,bm){sndHit(h,hp);const n=new T.Vector3(h.normal.x,h.normal.y,h.normal.z),body=h.collider.parent(),dyn=body&&body.isDynamic();
 if(dyn){const I=bm*sp*0.6;body.applyImpulseAtPoint({x:dir.x*I,y:dir.y*I,z:dir.z*I},{x:hp.x,y:hp.y,z:hp.z},true);}
 const tg=tmap.get(h.collider.handle);if(tg){if(tg.bot){let _bd2=Math.round(25*((S.wo&&S.wo[WI]&&S.wo[WI].dmg)||1));const _ff=+S.dmgFall||0;if(_ff>0){const _fk=Math.max(0,Math.min(1,(cam.position.distanceTo(hp)-15)/65));_bd2=Math.max(1,Math.round(_bd2*(1-_ff/100*_fk)));}hitBot(tg,hp,_bd2,'枪击');}else hitTarget(tg,hp);}
@@ -4867,7 +4867,7 @@ if(world){if(!_rayB)_rayB=new RAPIER.Ray({x:0,y:0,z:0},{x:0,y:0,z:-1});_rayB.ori
 if(hit){const hp=b.p.clone().addScaledVector(dir,hit.toi);onHit(hit,hp,dir,sp,b.bm);scene.remove(b.m);bullets.splice(i,1);continue;}
 b.p.addScaledVector(dir,len);b.life-=dt;if(b.life<=0||b.p.y<-5){scene.remove(b.m);bullets.splice(i,1);continue;}
 if(b.bot){b.m.position.copy(b.p).addScaledVector(dir,-0.5);b.m.lookAt(b.p.x+dir.x,b.p.y+dir.y,b.p.z+dir.z);}
-else{b.m.visible=S.trOn!==0;b.m.position.copy(b.p).addScaledVector(dir,-len/2);b.m.scale.set(S.trThk||1,S.trThk||1,len+(S.trLen||1.6));b.m.lookAt(b.p.x,b.p.y,b.p.z);}}}
+else{const mm=b.m;mm.visible=S.trOn!==0;_bt.copy(b.p).addScaledVector(dir,(S.trLen||1.6)).sub(b.o);const L=_bt.length();mm.position.copy(b.o).addScaledVector(_bt,0.5);mm.scale.set(S.trThk||1,S.trThk||1,Math.max(L,0.05));mm.lookAt(b.p.x+dir.x,b.p.y+dir.y,b.p.z+dir.z);}}}
 function tryFire(){if(!world){if(!warned){warned=true;pop('物理引擎未加载，无法射击');}return false;}if(CW.knife)return meleeSwing();if(teState!==0)return false;if(reloadT>0||fireT>0)return false;if(ammo<=0){reload();return false;}
 if(heilunOn()&&!heilun.userData.fire())return false;ammo--;if(heilunOn()&&ammo<=0)heilun.userData.setSlideLock(true);fireT=CW.rate;fireBullet();if(!heilunOn())eject();startCyc();sndShot(CW.snd,wSup());sndCasing();kick=1;flashT=(wSup()||heilunOn())?0:0.05;rk+=CW.rec*S.rec;yaw+=(rnd()-.5)*0.004*S.rec;updHud();return true;}
 function reload(){if(CW.knife){if(!kAnim)startKnifeAnim('draw',Math.random()<0.5?0:1);return;}if(reloadT>0||ammo>=CW.mag)return;if(heilunOn()){const _m=CW.mag;if(heilun.userData.reload(()=>{AM[4]=_m;heilun.userData.setSlideLock(false);if(WI===4){ammo=_m;updHud();}}))reloadT=reloadDur=1.15;updHud();sndReload();return;}reloadT=reloadDur=CW.rl*0.65;updHud();sndReload();}
