@@ -169,6 +169,9 @@
   #updFill { height:100%; width:0%; background:linear-gradient(90deg, var(--brass), var(--brass2));
     box-shadow:0 0 8px rgba(184,67,58,.55); transition:width .18s ease; }
   #updPct { margin-top:8px; font-size:11px; letter-spacing:.26em; color:var(--mut); font-variant-numeric:tabular-nums; }
+  #updBar { height:6px; }
+  #updFill.indet { width:38% !important; transition:none; animation:updIndet 1.05s ease-in-out infinite alternate; }
+  @keyframes updIndet { from { margin-left:0; } to { margin-left:62%; } }
   #updBtns { display:flex; gap:10px; margin-top:20px; }
   #updGo { flex:1.4; height:48px; border:none; cursor:pointer; font-family:inherit; font-weight:700;
     font-size:15px; letter-spacing:.3em; text-indent:.3em; color:#FFF8F2;
@@ -259,7 +262,7 @@
 </style>
 
 <style>
-/* ---------- v6.149 精修：圆滑 / 精致 / 简洁 / 丝滑过场 ---------- */
+/* ---------- v6.150 精修：圆滑 / 精致 / 简洁 / 丝滑过场 ---------- */
 :root{ --ease:cubic-bezier(.22,.8,.24,1); --spring:cubic-bezier(.34,1.4,.64,1); }
 #frame{ border-color:rgba(46,49,56,.16); }
 #frame::before{ border-color:rgba(255,255,255,.22); }
@@ -294,7 +297,7 @@
 @keyframes gateUpBtn{ from{ opacity:0; transform:translateX(-50%) translateY(14px); } to{ opacity:1; transform:translateX(-50%) translateY(0); } }
 @keyframes gateRule{ from{ transform:scaleX(0); opacity:0; } to{ transform:scaleX(1); opacity:1; } }
 
-/* ---------- v6.149 开始页：去标题 / 按钮精修 / 转场 ---------- */
+/* ---------- v6.150 开始页：去标题 / 按钮精修 / 转场 ---------- */
 #gate .scrim{ background:linear-gradient(180deg,rgba(0,0,0,.16) 0%,transparent 24%,transparent 58%,rgba(0,0,0,.5) 100%); }
 #gate{ transition:opacity .8s var(--ease), transform .8s var(--ease), filter .8s var(--ease); }
 #gate.off{ transform:scale(1.06); filter:blur(7px) brightness(1.07); }
@@ -336,7 +339,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
     <div class="barRow"><span id="stage">正在加载资源</span><span id="pct">0%</span></div>
   </div>
   <div id="tip"></div>
-  <div class="ver">OBSIDIAN RANGE · v6.149 · 单机练习作品</div>
+  <div class="ver">OBSIDIAN RANGE · v6.150 · 单机练习作品</div>
 </div>
 
 <!-- 大厅 -->
@@ -356,7 +359,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
         <div class="pid">靶场新兵 · ID 10001</div>
       </div>
     </div>
-    <button class="verChip rise r2" id="updChip">v6.149 · 检查更新</button>
+    <button class="verChip rise r2" id="updChip">v6.150 · 检查更新</button>
       <button class="verChip rise r2" id="impChip" style="display:none">导入更新</button>
   </div>
   <div class="spacer"></div>
@@ -413,7 +416,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
       <circle cx="50" cy="50" r="4.2" fill="#B8433A"/>
     </svg>
     <h2>发现新版本</h2>
-    <div id="updVer">v6.149</div>
+    <div id="updVer">v6.150</div>
     <div id="updNotes"></div>
     <div id="updBarWrap">
       <div id="updBar"><div id="updFill"></div></div>
@@ -490,6 +493,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
 
   /* ---------- 更新弹窗（由 App 壳调用） ---------- */
   var updCode = 0, toastTimer = null;
+  var _updFailClose = false;
   function toast(msg) {
     var t = document.getElementById('toast');
     t.textContent = msg;
@@ -503,22 +507,30 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
     document.getElementById('updNotes').textContent = notes || '游戏内容有更新。';
     document.getElementById('updBarWrap').style.display = 'none';
     var go = document.getElementById('updGo');
-    go.disabled = false; go.textContent = '立即更新';
-    document.getElementById('updSkip').style.display = '';
+    go.disabled = false; go.textContent = '立即更新'; go.onclick = null;
+    _updFailClose = false;
+    var sk = document.getElementById('updSkip');
+    sk.style.display = ''; sk.textContent = '下次再说';
+    var fl = document.getElementById('updFill');
+    fl.classList.remove('indet'); fl.style.width = '0%';
     document.getElementById('upd').classList.add('open');
     var chip = document.getElementById('updChip');
     chip.textContent = '有新版本 · ' + (name || '');
     chip.classList.add('hasUpd');
   };
   window.__updProgress = function(pc) {
-    document.getElementById('updFill').style.width = pc + '%';
+    if (pc < 0) return;
+    var fl = document.getElementById('updFill');
+    fl.classList.remove('indet'); fl.style.width = pc + '%';
     document.getElementById('updPct').textContent = '正在下载 · ' + pc + '%';
   };
   window.__updProgress2 = function(pc, mb) {
+    var fl = document.getElementById('updFill');
     if (pc >= 0) {
-      document.getElementById('updFill').style.width = pc + '%';
+      fl.classList.remove('indet'); fl.style.width = pc + '%';
       document.getElementById('updPct').textContent = '正在下载 · ' + pc + '% · ' + mb + ' MB';
     } else {
+      fl.classList.add('indet');
       document.getElementById('updPct').textContent = '正在下载 · ' + mb + ' MB';
     }
   };
@@ -528,15 +540,17 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
       document.getElementById('updPct').textContent = '更新完成，正在刷新大厅';
       setTimeout(function(){ location.reload(); }, 1000);
     } else {
-      document.getElementById('updPct').textContent = '下载失败，已保留当前版本';
+      document.getElementById('updFill').classList.remove('indet');
+      document.getElementById('updPct').textContent = '下载失败，已保留当前版本 · 可以重试';
       var go = document.getElementById('updGo');
-      go.disabled = false; go.textContent = '关闭';
-      document.getElementById('updSkip').style.display = 'none';
-      go.onclick = function(){ document.getElementById('upd').classList.remove('open'); };
+      go.disabled = false; go.textContent = '重试'; go.onclick = null;
+      _updFailClose = true;
+      var sk = document.getElementById('updSkip');
+      sk.style.display = ''; sk.textContent = '关闭';
     }
   };
   window.__updLatest = function() { toast('已是最新版本'); };
-  var UPD_MY_CODE = 214, _updLastTry = 0;
+  var UPD_MY_CODE = 215, _updLastTry = 0;
   function updSelfCheck() {
     var now = Date.now(); if (now - _updLastTry < 60000) return; _updLastTry = now;
     try {
@@ -554,8 +568,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
       _tryFeed(0)
         .then(function(j){
           if (j && j.code > UPD_MY_CODE && window.AndroidBridge && AndroidBridge.checkUpdateManual) {
-            var key = 'updTried' + j.code;
-            try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (e) {}
+            if (document.getElementById('upd').classList.contains('open')) return;
             AndroidBridge.checkUpdateManual();
           }
         })
@@ -566,6 +579,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) updSelfCheck(); });
   document.getElementById('updGo').addEventListener('click', function(){
     var go = this;
+    _updFailClose = false;
     go.disabled = true; go.textContent = '正在更新';
     document.getElementById('updSkip').style.display = 'none';
     document.getElementById('updBarWrap').style.display = 'block';
@@ -574,6 +588,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
   });
   document.getElementById('updSkip').addEventListener('click', function(){
     document.getElementById('upd').classList.remove('open');
+    if (_updFailClose) { _updFailClose = false; return; }
     if (window.AndroidBridge && AndroidBridge.skipUpdate) AndroidBridge.skipUpdate(updCode);
   });
   document.getElementById('updChip').addEventListener('click', function(){
