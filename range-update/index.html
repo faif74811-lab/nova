@@ -4846,10 +4846,14 @@ casings.push(b);casingT.set(b,performance.now());if(casings.length>22){const o=c
 // 子弹：弹道（重力 + 空气阻力）+ 逐帧射线扫描 + 动量冲量
 const bullets=[],tracerG=new T.CylinderGeometry(0.012,0.012,1,6).rotateX(Math.PI/2),tracerM=new T.MeshBasicMaterial({color:new T.Color(8,5,1.5),transparent:true,opacity:0.9,blending:T.AdditiveBlending,depthWrite:false,fog:false});
 function applyTracer(){const c=new T.Color(S.trCol||'#ffa030'),b=(S.trBri==null?1:+S.trBri);tracerM.color.setRGB(c.r*8*b,c.g*8*b,c.b*8*b);tracerM.opacity=Math.min(1,0.9*b);}applyTracer();
+let _fbAlt=0;
 function fireBullet(){trgKick=1;cam.updateMatrixWorld(true);const d0=new T.Vector3(),mp=new T.Vector3(),cp=new T.Vector3();cam.getWorldDirection(d0);muz.getWorldPosition(mp);cam.getWorldPosition(cp);
-for(let pi=0;pi<CW.pel;pi++){const d=d0.clone(),sp=(CW.spr+(CW.pel>1?0:hs*0.0006+rk*0.04))*(1-0.6*adsT)*((CS.sight==='scope'||CS.sight==='scope8')?0.6:1)+(slideT>0?0.004:0);
-const spL=sp*(aimLockOn&&CW.pel<=1?0.12:1);d.x+=(rnd()*2-1)*spL;d.y+=(rnd()*2-1)*spL;d.z+=(rnd()*2-1)*spL;d.normalize();
-const v=cp.clone().addScaledVector(d,80).sub(mp).normalize().multiplyScalar(CW.muz);
+let ap=null;if(world){let hh=world.castRay(new RAPIER.Ray({x:cp.x,y:cp.y,z:cp.z},{x:d0.x,y:d0.y,z:d0.z}),120,true);if(hh&&hh.collider.parent()===pb){const h2=world.castRay(new RAPIER.Ray({x:cp.x+d0.x*0.7,y:cp.y+d0.y*0.7,z:cp.z+d0.z*0.7},{x:d0.x,y:d0.y,z:d0.z}),119.3,true);hh=h2;}if(hh)ap=cp.clone().addScaledVector(d0,hh.toi);}
+if(!ap)ap=cp.clone().addScaledVector(d0,80);
+if(S.dual&&!CW.knife){_fbAlt^=1;if(_fbAlt){const pm=cam.worldToLocal(mp.clone());pm.x*=-1;mp.copy(cam.localToWorld(pm));}}
+for(let pi=0;pi<CW.pel;pi++){const sp=(CW.spr+(CW.pel>1?0:hs*0.0006+rk*0.04))*(1-0.6*adsT)*((CS.sight==='scope'||CS.sight==='scope8')?0.6:1)+(slideT>0?0.004:0);
+const spL=sp*(aimLockOn&&CW.pel<=1?0.12:1);
+const v=ap.clone().sub(mp).normalize();v.x+=(rnd()*2-1)*spL;v.y+=(rnd()*2-1)*spL;v.z+=(rnd()*2-1)*spL;v.normalize().multiplyScalar(CW.muz);
 const m=new T.Mesh(tracerG,tracerM);m.scale.set(S.trThk||1,S.trThk||1,S.trLen||1.6);m.visible=S.trOn!==0;scene.add(m);bullets.push({p:mp.clone(),v:v,m:m,life:2.5,bm:CW.bm});}}
 function onHit(h,hp,dir,sp,bm){sndHit(h,hp);const n=new T.Vector3(h.normal.x,h.normal.y,h.normal.z),body=h.collider.parent(),dyn=body&&body.isDynamic();
 if(dyn){const I=bm*sp*0.6;body.applyImpulseAtPoint({x:dir.x*I,y:dir.y*I,z:dir.z*I},{x:hp.x,y:hp.y,z:hp.z},true);}
@@ -4862,7 +4866,8 @@ const sp=b.v.length(),len=sp*dt,dir=_bd.copy(b.v).divideScalar(sp);let hit=null;
 if(world){if(!_rayB)_rayB=new RAPIER.Ray({x:0,y:0,z:0},{x:0,y:0,z:-1});_rayB.origin.x=b.p.x;_rayB.origin.y=b.p.y;_rayB.origin.z=b.p.z;_rayB.dir.x=dir.x;_rayB.dir.y=dir.y;_rayB.dir.z=dir.z;hit=world.castRayAndGetNormal(_rayB,len,true);if(hit&&hit.collider.parent()===pb){if(b.bot){const _hp3=b.p.clone().addScaledVector(dir,hit.toi),_pt=pb.translation(),_zn2=hitZoneAt(_pt.y-0.98,_pt.x,_pt.z,_hp3);dmgHP(Math.max(1,Math.round((b.dmg||10)*_zn2[1])),{bot:1,who:'Muse',how:_zn2[0]==='头'?'爆头':'枪击'});scene.remove(b.m);bullets.splice(i,1);continue;}hit=null;}}
 if(hit){const hp=b.p.clone().addScaledVector(dir,hit.toi);onHit(hit,hp,dir,sp,b.bm);scene.remove(b.m);bullets.splice(i,1);continue;}
 b.p.addScaledVector(dir,len);b.life-=dt;if(b.life<=0||b.p.y<-5){scene.remove(b.m);bullets.splice(i,1);continue;}
-b.m.position.copy(b.p).addScaledVector(dir,-0.5);b.m.lookAt(b.p.x+dir.x,b.p.y+dir.y,b.p.z+dir.z);}}
+if(b.bot){b.m.position.copy(b.p).addScaledVector(dir,-0.5);b.m.lookAt(b.p.x+dir.x,b.p.y+dir.y,b.p.z+dir.z);}
+else{b.m.visible=S.trOn!==0;b.m.position.copy(b.p).addScaledVector(dir,-len/2);b.m.scale.set(S.trThk||1,S.trThk||1,len+(S.trLen||1.6));b.m.lookAt(b.p.x,b.p.y,b.p.z);}}}
 function tryFire(){if(!world){if(!warned){warned=true;pop('物理引擎未加载，无法射击');}return false;}if(CW.knife)return meleeSwing();if(teState!==0)return false;if(reloadT>0||fireT>0)return false;if(ammo<=0){reload();return false;}
 if(heilunOn()&&!heilun.userData.fire())return false;ammo--;if(heilunOn()&&ammo<=0)heilun.userData.setSlideLock(true);fireT=CW.rate;fireBullet();if(!heilunOn())eject();startCyc();sndShot(CW.snd,wSup());sndCasing();kick=1;flashT=(wSup()||heilunOn())?0:0.05;rk+=CW.rec*S.rec;yaw+=(rnd()-.5)*0.004*S.rec;updHud();return true;}
 function reload(){if(CW.knife){if(!kAnim)startKnifeAnim('draw',Math.random()<0.5?0:1);return;}if(reloadT>0||ammo>=CW.mag)return;if(heilunOn()){const _m=CW.mag;if(heilun.userData.reload(()=>{AM[4]=_m;heilun.userData.setSlideLock(false);if(WI===4){ammo=_m;updHud();}}))reloadT=reloadDur=1.15;updHud();sndReload();return;}reloadT=reloadDur=CW.rl*0.65;updHud();sndReload();}
@@ -5099,7 +5104,7 @@ lzDot.visible=lzBeam.visible=false;flS.visible=false;let LZS=1;function applyLz(
 function updAtt(){const lz=CS.under==='laser',fl=CS.under==='light';lzDot.visible=lzBeam.visible=lz&&!!world;const dualL=lz&&!!world&&S.dual&&!CW.knife&&!!gunL&&gunL.visible;lzDotL.visible=lzBeamL.visible=!!dualL;flS.visible=fl;if(!lz&&!fl)return;
 cam.updateMatrixWorld();const d=new T.Vector3(),p=new T.Vector3();muz.getWorldDirection(d);d.negate();muz.getWorldPosition(p);
 const castL=(o,dir,dot,beam)=>{let hh=world.castRay(new RAPIER.Ray({x:o.x,y:o.y,z:o.z},{x:dir.x,y:dir.y,z:dir.z}),100,true);let dist=hh?hh.toi:100;if(hh&&hh.collider.parent()===pb){const h2=world.castRay(new RAPIER.Ray({x:o.x+dir.x*0.7,y:o.y+dir.y*0.7,z:o.z+dir.z*0.7},{x:dir.x,y:dir.y,z:dir.z}),99.3,true);dist=h2?0.7+h2.toi:100;}const e=new T.Vector3(o.x+dir.x*dist,o.y+dir.y*dist,o.z+dir.z*dist);dot.position.copy(e);dot.scale.setScalar((.5+dist*.012)*LZS);beam.position.set(o.x+dir.x*dist/2,o.y+dir.y*dist/2,o.z+dir.z*dist/2);beam.scale.set(LZS,LZS,dist);beam.lookAt(e);};
-if(lz&&world){castL(p,d,lzDot,lzBeam);if(dualL){const pm=cam.worldToLocal(p.clone());pm.x*=-1;const pL=cam.localToWorld(pm);const qc=cam.getWorldQuaternion(new T.Quaternion());const dc=d.clone().applyQuaternion(qc.clone().invert());dc.x*=-1;castL(pL,dc.applyQuaternion(qc),lzDotL,lzBeamL);}}
+if(lz&&world){const cd=new T.Vector3(),co=new T.Vector3();cam.getWorldDirection(cd);cam.getWorldPosition(co);let hh=world.castRay(new RAPIER.Ray({x:co.x,y:co.y,z:co.z},{x:cd.x,y:cd.y,z:cd.z}),100,true);let dist=hh?hh.toi:100;if(hh&&hh.collider.parent()===pb){const h2=world.castRay(new RAPIER.Ray({x:co.x+cd.x*0.7,y:co.y+cd.y*0.7,z:co.z+cd.z*0.7},{x:cd.x,y:cd.y,z:cd.z}),99.3,true);dist=h2?0.7+h2.toi:100;}const e=new T.Vector3(co.x+cd.x*dist,co.y+cd.y*dist,co.z+cd.z*dist);lzDot.position.copy(e);lzDot.scale.setScalar((.5+dist*.012)*LZS);const putBeam=(o,beam)=>{const dd=new T.Vector3().subVectors(e,o),L=dd.length();beam.position.copy(o).addScaledVector(dd,0.5);beam.scale.set(LZS,LZS,L);beam.lookAt(e);};putBeam(p,lzBeam);if(dualL){const pm=cam.worldToLocal(p.clone());pm.x*=-1;const pL=cam.localToWorld(pm);lzDotL.position.copy(e);lzDotL.scale.copy(lzDot.scale);putBeam(pL,lzBeamL);}}
 if(fl){flS.position.copy(p);flS.intensity=4;flS.target.position.copy(p).addScaledVector(d,10);flS.target.updateMatrixWorld();}}
 function refreshW(){CW=effW(WI);if(ammo>CW.mag)ammo=CW.mag;spinReset();buildW();{const bz0=CW.bz;CW=effW(WI);CW.bz=bz0;}if(ammo>CW.mag)ammo=CW.mag;updHud();syncW();}
 // ---------- 枪械设置 ----------
@@ -5515,7 +5520,7 @@ function hackAimbot(dt) {
     cam.rotation.set(pitch+rk+meltCamX,yaw,sRoll+meltCamZ);
 }
 
-const _bd=new T.Vector3();let _rayG=null,_rayD=null,_rayB=null,_lastCO=-1,_lastSO=-1,_espR=0,_espTx='';
+const _bd=new T.Vector3(),_bt=new T.Vector3();let _rayG=null,_rayD=null,_rayB=null,_lastCO=-1,_lastSO=-1,_espR=0,_espTx='';
 // ---------- 主循环 ----------
 let acc=0,last=performance.now(),fN=0,fT=0,phase=0,hs=0,fc=0,fAcc=0,fCnt=0,hzEst=60,hzN=0,slideT=0,slideReq=false,stance=0,pgnd=1,sdx=0,sdz=0,slideSpd=9,adsT=0,adsHold=false,adsTog=false,swayX=0,swayY=0,prevYaw=0,prevPitch=0,gunSlideZ=0,eyeLow=0,tilt=0,lastFov=0,sprT=0,sRoll=0,jmx=0,jmz=0;const dts=[];
 let leanBtnL=false,leanBtnR=false,leanCur=0;
