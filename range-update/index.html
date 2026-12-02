@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.144</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.145</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -171,6 +171,15 @@ body.touch #bheal{display:flex}
 <label>陀螺仪左右反转<select id="sgx"><option value="0">否</option><option value="1">是</option></select></label>
 <label>上下反转<select id="si"><option value="0">否</option><option value="1">是</option></select></label>
 <label>探头方式<select id="lnmd"><option value="0">常按（按住探头）</option><option value="1">点击切换（点一下保持）</option></select></label><label>双枪<select id="sdw"><option value="0">关</option><option value="1">开（左手镜像一把枪）</option></select></label><label>双枪开镜倾角<input type="range" id="sdc" min="0" max="30" step="1"><b id="sdcv"></b></label>
+</div>
+<div class="sgroup"><div class="sgT">弹道 / 曳光（自己的枪）</div>
+<label>曳光弹道<select id="stron"><option value="1">开</option><option value="0">关</option></select></label>
+<label>弹道颜色<input type="color" id="strcol"></label>
+<label>曳光长度<input type="range" id="strlen" min="0.4" max="8" step="0.2"><b id="strlenv"></b></label>
+<label>曳光粗细<input type="range" id="strthk" min="0.5" max="3" step="0.1"><b id="strthkv"></b></label>
+<label>曳光亮度<input type="range" id="strbri" min="0.2" max="2.5" step="0.1"><b id="strbriv"></b></label>
+<label>下坠倍率<input type="range" id="strgrav" min="0" max="2" step="0.05"><b id="strgravv"></b></label>
+<div style="font-size:11px;opacity:.75;margin-top:2px">下坠倍率 0 = 没有下坠、指哪打哪；1 = 现在的下坠；2 = 下坠加倍。只影响你自己的子弹。</div>
 </div>
 <div class="sgroup"><div class="sgT">梵高主题</div><label>主题开关<select id="sthm"><option value="1">梵高麦田</option><option value="0">原版</option></select></label><label>麦田密度<input type="range" id="vgden" min="0.3" max="1" step="0.05"><b id="vgdenv"></b></label><label>乌鸦<select id="vgcrw"><option value="1">有</option><option value="0">无</option></select></label><label>天空分辨率<select id="vgres"><option value="0">2048</option><option value="1">4096</option><option value="2">6144</option><option value="3">8192</option></select></label><label>天空画质<select id="vgq"><option value="0">低</option><option value="1">中</option><option value="2">高</option><option value="3">极高</option></select></label><label>漩涡<select id="vgswirl"><option value="0">少</option><option value="1">中</option><option value="2">多</option></select></label><label>星光<select id="vgstar"><option value="0">暗</option><option value="1">中</option><option value="2">亮</option></select></label><label>月亮<select id="vgmoon"><option value="1">有</option><option value="0">无</option></select></label><label>村庄<select id="vgvillage"><option value="1">有</option><option value="0">无</option></select></label></div>
 <div class="sgroup"><div class="sgT">准心</div><label>准心开关<select id="xhon"><option value="1">开</option><option value="0">关</option></select></label><label>颜色<select id="xhcol"><option value="#ffffff">白色</option><option value="#00ff88">绿色</option><option value="#ff3355">红色</option><option value="#00ccff">青色</option><option value="#ffd21a">黄色</option><option value="#ff6bff">品红</option><option value="#000000">黑色</option></select></label><label>线长<input type="range" id="xhlen" min="4" max="26" step="1"><span id="xhlenv"></span></label><label>粗细<input type="range" id="xhthick" min="1" max="6" step="1"><span id="xhthickv"></span></label><label>间距<input type="range" id="xhgap" min="0" max="24" step="1"><span id="xhgapv"></span></label><label>中心点<select id="xhdot"><option value="1">开</option><option value="0">关</option></select></label><label>透明度<input type="range" id="xhop" min="5" max="200" step="1"><span id="xhopv"></span></label></div><div class="sgroup"><div class="sgT">技能设置</div><label>人机技能总开关<select id="skbot"><option value="1">开</option><option value="0">关</option></select></label><label>领域·蓝耗<input type="range" id="skdommp" min="0" max="100" step="5"><span id="skdommpv"></span></label><label>领域·持续秒<input type="range" id="skdomdur" min="5" max="60" step="1"><span id="skdomdurv"></span></label><label>简易领域·蓝耗<input type="range" id="sksdmp" min="0" max="100" step="5"><span id="sksdmpv"></span></label><label>简易领域·持续秒<input type="range" id="sksddur" min="2" max="20" step="1"><span id="sksddurv"></span></label><label>简易领域·冷却秒<input type="range" id="sksdcd" min="5" max="60" step="1"><span id="sksdcdv"></span></label><label>时删·蓝耗<input type="range" id="sktemp" min="0" max="100" step="5"><span id="sktempv"></span></label><label>时删·持续秒<input type="range" id="sktedur" min="3" max="20" step="1"><span id="sktedurv"></span></label><label>墓志铭·蓝耗<input type="range" id="skepimp" min="0" max="100" step="5"><span id="skepimpv"></span></label><label>墓志铭·效果秒<input type="range" id="skepidur" min="2" max="15" step="1"><span id="skepidurv"></span></label><label>治疗·蓝耗<input type="range" id="skhealmp" min="0" max="100" step="5"><span id="skhealmpv"></span></label><label>治疗·成功率%<input type="range" id="skhealch" min="5" max="95" step="5"><span id="skhealchv"></span></label><label>雷冲·蓝耗<input type="range" id="skzapmp" min="0" max="100" step="5"><span id="skzapmpv"></span></label><label>雷冲·加速秒<input type="range" id="skzapdur" min="3" max="30" step="1"><span id="skzapdurv"></span></label><label>雷冲·冷却秒<input type="range" id="skzapcd" min="0" max="30" step="1"><span id="skzapcdv"></span></label><label>雷冲·冲刺距离米<input type="range" id="skzapdist" min="6" max="24" step="1"><span id="skzapdistv"></span></label><label>雷驰·蓝耗<input type="range" id="skflsmp" min="0" max="100" step="5"><span id="skflsmpv"></span></label><label>雷驰·持续秒<input type="range" id="skflsdur" min="10" max="20" step="1"><span id="skflsdurv"></span></label><label>雷驰·冷却秒<input type="range" id="skflscd" min="0" max="30" step="1"><span id="skflscdv"></span></label><label>雷驰·速度%<input type="range" id="skflsmul" min="150" max="400" step="10"><span id="skflsmulv"></span></label><label>雷驰·免伤%<input type="range" id="skflsdr" min="0" max="90" step="5"><span id="skflsdrv"></span></label>
@@ -812,7 +821,7 @@ const W=[
 if(S.w===undefined)S.w=0;S.wc=S.wc||{};
 if(S.rec===undefined)S.rec=1;if(S.vx===undefined)S.vx=0;if(S.vy===undefined)S.vy=0;if(S.ax===undefined)S.ax=0;if(S.ay===undefined)S.ay=0;if(S.vz===undefined)S.vz=0;if(S.vs===undefined)S.vs=1;if(S.dcant===undefined)S.dcant=10;if(S.vg===undefined)S.vg=1;if(S.vgden===undefined)S.vgden=1;if(S.vgcrw===undefined)S.vgcrw=1;if(S.vgres===undefined)S.vgres=3;if(S.vgq===undefined)S.vgq=2;if(S.vgswirl===undefined)S.vgswirl=1;if(S.vgstar===undefined)S.vgstar=1;if(S.vgmoon===undefined)S.vgmoon=1;if(S.vgvillage===undefined)S.vgvillage=1;if(!S.vgMig){S.vgMig=1;S.vgres=3;}if(S.xh===undefined)S.xh=1;if(S.xhc===undefined)S.xhc='#ffffff';if(S.xhl===undefined)S.xhl=10;if(S.xht===undefined)S.xht=2;if(S.xhg===undefined)S.xhg=6;if(S.xhd===undefined)S.xhd=1;if(S.xho===undefined)S.xho=90;if(S.xhv===undefined){S.xhv=1;if(S.xho===90&&S.xht===2&&S.xhl===10){S.xho=100;S.xht=3;S.xhl=12;}}
 if(S.xhv===1){S.xhv=2;if(S.xho<100)S.xho=100;if(S.xht<4)S.xht=4;if(S.xhl<14)S.xhl=14;S.xhd=1;}if(S.skDomMp===undefined)S.skDomMp=50;if(S.skDomDur===undefined)S.skDomDur=25;if(S.skSdMp===undefined)S.skSdMp=25;if(S.skSdDur===undefined)S.skSdDur=6;if(S.skSdCd===undefined)S.skSdCd=20;if(S.skTeMp===undefined)S.skTeMp=30;if(S.skTeDur===undefined)S.skTeDur=9;if(S.skEpiMp===undefined)S.skEpiMp=20;if(S.skEpiDur===undefined)S.skEpiDur=5;if(S.skHealMp===undefined)S.skHealMp=20;if(S.skHealCh===undefined)S.skHealCh=40;if(S.skZapMp===undefined)S.skZapMp=20;if(S.skZapDur===undefined)S.skZapDur=10;if(S.skZapCd===undefined)S.skZapCd=10;if(S.skZapDist===undefined)S.skZapDist=13;if(S.skFlsMp===undefined)S.skFlsMp=30;if(S.skFlsDur===undefined)S.skFlsDur=15;if(S.skFlsCd===undefined)S.skFlsCd=12;if(S.skFlsMul===undefined)S.skFlsMul=260;if(S.skFlsDr===undefined)S.skFlsDr=30;if(S.botSk===undefined)S.botSk=1;
-if(S.dmgFall===undefined)S.dmgFall=0;if(S.lzCol===undefined)S.lzCol='ff2222';if(S.lzSize===undefined)S.lzSize=1;if(S.grassLn===undefined)S.grassLn=1;if(S.grassTh===undefined)S.grassTh=1;if(S.grassDn===undefined)S.grassDn=0.75;if(S.grassWnd===undefined)S.grassWnd=1;if(S.skRunMul===undefined)S.skRunMul=100;if(S.skSlideMul===undefined)S.skSlideMul=100;if(S.skJumpMul===undefined)S.skJumpMul=100;if(S.viewDist===undefined)S.viewDist=2500;function skv(k,d){const v=S[k];return v==null?d:+v;}function fogMul(){const v=+S.viewDist||2500;return Math.min(6,Math.pow(2500/Math.max(200,v),0.62));}function applyViewDist(){const v=+S.viewDist||2500;cam.far=Math.max(2000,Math.min(2500,v));cam.updateProjectionMatrix();const p=PRE[tp];if(p)scene.userData.fogT=p.fd*(Q?0.35:1)*fogMul();}
+if(S.dmgFall===undefined)S.dmgFall=0;if(S.trOn===undefined)S.trOn=1;if(S.trCol===undefined)S.trCol='#ffa030';if(S.trLen===undefined)S.trLen=1.6;if(S.trThk===undefined)S.trThk=1;if(S.trBri===undefined)S.trBri=1;if(S.trGrav===undefined)S.trGrav=1;if(S.lzCol===undefined)S.lzCol='ff2222';if(S.lzSize===undefined)S.lzSize=1;if(S.grassLn===undefined)S.grassLn=1;if(S.grassTh===undefined)S.grassTh=1;if(S.grassDn===undefined)S.grassDn=0.75;if(S.grassWnd===undefined)S.grassWnd=1;if(S.skRunMul===undefined)S.skRunMul=100;if(S.skSlideMul===undefined)S.skSlideMul=100;if(S.skJumpMul===undefined)S.skJumpMul=100;if(S.viewDist===undefined)S.viewDist=2500;function skv(k,d){const v=S[k];return v==null?d:+v;}function fogMul(){const v=+S.viewDist||2500;return Math.min(6,Math.pow(2500/Math.max(200,v),0.62));}function applyViewDist(){const v=+S.viewDist||2500;cam.far=Math.max(2000,Math.min(2500,v));cam.updateProjectionMatrix();const p=PRE[tp];if(p)scene.userData.fogT=p.fd*(Q?0.35:1)*fogMul();}
 function applyTrees(){const v=S.trees!==0&&!S.vg;for(const t of TM){t.w.visible=v;t.l.visible=v;}for(const tk of TRUNKS){if(tk.b){const t=tk.b.translation(),sunk=t.y<-100;if(!v&&!sunk)tk.b.setTranslation({x:t.x,y:t.y-600,z:t.z},true);else if(v&&sunk)tk.b.setTranslation({x:t.x,y:t.y+600,z:t.z},true);}}}
 if(S.wo===undefined)S.wo={};
 function effW(i){const o=S.wo[i]||{},b=W[i],u=S.wc[i]||{},m={rec:1,spr:1,mag:1,rl:1,muz:1,bm:1};
@@ -910,7 +919,7 @@ else if(u==='light'){A_('main',mB,cyg(.014,.08,14),hr+.016,0,hz-.02);A_('main',g
 else if(u==='bipod'){[-1,1].forEach(sg=>{A_('main',mB,cyg(.004,.075,8),sg*.016,-hr-.03,hz-.1);});A_('main',mB,bxg(.04,.012,.02),0,-hr-.006,hz-.07);}
 if(CS.magx==='ext')A_('mag',mP,bxg(.034,.06,.06),0,mbot-.028,mz0);else if(CS.magx==='fast')A_('mag',mR,bxg(.022,.014,.034),0,mbot-.012,mz0);}}
 function buildW(){wBuildN++;
-for(const g of [gun,magG,boltG,rhG,lhG,brlG])for(let i=g.children.length-1;i>=0;i--){const c=g.children[i];if(c.userData.baked){g.remove(c);c.traverse(o=>{if(o.geometry)o.geometry.dispose();});}}
+for(const g of [gun,magG,boltG,rhG,lhG,brlG])for(let i=g.children.length-1;i>=0;i--){const c=g.children[i];if(c.userData.baked){g.remove(c);if(!c.userData.hcache)c.traverse(o=>{if(o.geometry)o.geometry.dispose();});}}
 for(const k in GI)GI[k]=[];rhG.position.set(0,0,0);rhG.rotation.set(0,0,0);boltG.rotation.set(0,0,0);brlG.rotation.set(0,0,0);magG.rotation.set(0,0,0);magG.position.set(0,0,0);boltG.position.x=0;boltG.position.y=0;brlG.position.x=0;
 const u=S.wc[CW.id]||(S.wc[CW.id]={sight:CW.sight,mz:CW.mz,mode:CW.modes[0],grip:'none',under:CW.under||'none',magx:'std'});
 CS.sight=u.sight;CS.mz=u.mz;CS.grip=u.grip||'none';CS.under=u.under||'none';CS.magx=u.magx||'std';CS.mode=CW.modes.includes(u.mode)?u.mode:CW.modes[0];CS.zoom=SZ[CS.sight];
@@ -941,7 +950,7 @@ const nailH=PBR({color:0xf2d5c9,roughness:0.22,metalness:0});nailH.envMapIntensi
 const gloveH=PBR({color:0x1a1b1d,roughness:0.85,metalness:0});gloveH.envMapIntensity=0.5;
 const gloveSkin=gloveH.clone();gloveSkin.skinning=true;
 const sphH=new T.SphereGeometry(1,18,14);
-const HANDS={};
+const HANDS={};const HCACHE={};
 let handYaw=0;
 function mkHandP(grp,th,bas,org,Ac,fdir,flen,tpO){
 const root=new T.Group();root.userData.baked=true;
@@ -1057,7 +1066,10 @@ const BAKEX={"Index_Proximal_R":[0.020684,-0.163904,-0.040105,0.985447],"Index_I
 const BAKS={"Thumb_Metacarpal_R":[[0.00352,-0.01303,0.103],[-33,43.5,-49.6],[1.155,0.86625,1.155]],"Thumb_Proximal_R":[[-0.00368,0.04492,0],[5.2,57.1,51.2],[1.145,0.85875,1.145]],"Thumb_Distal_R":[[0.01688,0.06287,-0.01344],[-55.7,35,21.5],[1.11,0.8325,1.11]],"Thumb_Tip_R":[[-0.00496,0.01963,-0.00176],[-16.9,1.906,4.022],null],"Ring_Metacarpal_R":[[0.00424,0.06552,-0.00646],[19.5,3.4,6.2],[0.9,0.81,0.9]],"Ring_Tip_R":[null,[23.5,58.6,-14.535],null],"Index_Metacarpal_R":[null,null,[0.875,1.028125,0.875]],"Index_Proximal_R":[[0.00032,0.10501,0.00824],null,[1.065,1.049025,1.065]],"Index_Intermediate_R":[[-0.0028,0.03812,0],null,null],"Middle_Distal_R":[[0.00472,0.04538,0.00648],null,[0.96,0.72,0.96]]};
 function mkHandG(grp,th,bas,org,Ac,fdir,flen,tpO){
  const AD=gAdapt(grp),sfx=grp==='lh'?'_L':'_R';
- const root=new T.Group();root.userData.baked=true;
+ const _hk=grp+'|'+(AD===GAD.pistol?1:AD===GAD.fan?2:AD===GAD.defL?3:4)+'|'+th+'|'+handYaw+'|'+flen+'|'+(tpO?1:0)+'|'+JSON.stringify(Ac)+'|'+bas.map(v=>v.x+','+v.y+','+v.z).join(';')+'|'+org.x+','+org.y+','+org.z+'|'+fdir.x+','+fdir.y+','+fdir.z;
+ const _hc=HCACHE[_hk];
+ if(_hc){if(_hc.root.parent)_hc.root.parent.remove(_hc.root);(grp==='rh'?rhG:lhG).add(_hc.root);HANDS[grp]=_hc;_hc.__repos();return;}
+ const root=new T.Group();root.userData.baked=true;root.userData.hcache=true;
  const Bm=new M4().makeBasis(bas[0],bas[1],bas[2]);
  root.quaternion.setFromRotationMatrix(Bm);root.position.copy(org);
  (grp==='rh'?rhG:lhG).add(root);
@@ -1067,7 +1079,7 @@ function mkHandG(grp,th,bas,org,Ac,fdir,flen,tpO){
  holder.quaternion.setFromRotationMatrix(grp==='lh'?new M4().makeBasis(new T3(0,-1,0),new T3(-1,0,0),new T3(0,0,-1)):new M4().makeBasis(new T3(1,0,0),new T3(0,-1,0),new T3(0,0,-1)));
  holder.scale.setScalar(0.87);root.add(holder);
  holder.add(gCloneHand(grp==='lh'?GHAND.l:GHAND.r));
- const BN={},REST={};holder.traverse(o=>{if(o.isBone){BN[o.name]=o;REST[o.name]=o.quaternion.clone();}});
+ const BN={},REST={},RESTP={};holder.traverse(o=>{if(o.isBone){BN[o.name]=o;REST[o.name]=o.quaternion.clone();RESTP[o.name]=o.position.clone();}});
  const setB=(name,ax,ay,az)=>{const b=BN[name];if(!b)return;_GQ.copy(REST[name]);if(ax){_GQx.setFromAxisAngle(_GX,ax);_GQ.multiply(_GQx);}if(ay){_GQy.setFromAxisAngle(_GY,ay);_GQ.multiply(_GQy);}if(az){_GQz.setFromAxisAngle(_GZ,az);_GQ.multiply(_GQz);}b.quaternion.copy(_GQ);};
  const FN=['Index','Middle','Ring','Little'],SEG=['_Proximal','_Intermediate','_Distal'];
  FN.forEach((f,fi)=>{if(fi>0)setB(f+'_Metacarpal'+sfx,Ac[fi][0]*AD.metaF+AD.mb,0,0);});
@@ -1112,6 +1124,20 @@ function mkHandG(grp,th,bas,org,Ac,fdir,flen,tpO){
  sweep([new T3(0,-0.002,0.058),new T3(0,-0.003,-0.01),wC.clone(),wC.clone().addScaledVector(fd,0.055)],prof([[0,0.020],[0.4,0.0215],[1,0.0235]]),gloveH,prof([[0,0.62],[0.6,0.85],[1,0.97]]),18,12);
  sweep([wC.clone().addScaledVector(fd,0.005),wC.clone().addScaledVector(fd,0.10),wC.clone().addScaledVector(fd,0.24),wC.clone().addScaledVector(fd,Math.max(0.3,flen))],prof([[0,0.0195],[0.35,0.024],[1,0.034]]),armA,null,18,12);
  segM(wC.clone().addScaledVector(fd,0.095),wC.clone().addScaledVector(fd,0.14),0.0265,0.0275,armB);
+ H.__repos=()=>{for(const n in BN){const b=BN[n];b.quaternion.copy(REST[n]);b.position.copy(RESTP[n]);b.scale.set(1,1,1);}
+ root.quaternion.setFromRotationMatrix(new M4().makeBasis(bas[0],bas[1],bas[2]));root.position.copy(org);H.yaw=handYaw;H.blend=null;
+ FN.forEach((f,fi)=>{if(fi>0)setB(f+'_Metacarpal'+sfx,Ac[fi][0]*AD.metaF+AD.mb,0,0);});
+ if(AD.sp){const _gr=(grp==='rh'?rhG:lhG).parent;for(const _fn in AD.sp){const _sb=BN[_fn+'_Metacarpal'+sfx];if(!_sb)continue;let _pq=new T.Quaternion(),_o=_sb.parent;while(_o&&_o!==_gr){_pq=_o.quaternion.clone().multiply(_pq);_o=_o.parent;}const _qw=new T.Quaternion().setFromAxisAngle(new T3(0,1,0),AD.sp[_fn]);_sb.quaternion.premultiply(_pq.clone().invert().multiply(_qw).multiply(_pq));}}
+ setB('Thumb_Metacarpal'+sfx,AD.th[0][0],AD.th[0][1],AD.th[0][2]);
+ setB('Thumb_Proximal'+sfx,AD.th[1][0],AD.th[1][1],AD.th[1][2]);
+ setB('Thumb_Distal'+sfx,AD.th[2][0],AD.th[2][1],AD.th[2][2]);
+ if(AD.thOff||AD.thYaw){const _tb=BN['Thumb_Metacarpal'+sfx];if(_tb){if(AD.thOff){_tb.position.x+=AD.thOff[0];_tb.position.y+=AD.thOff[1];_tb.position.z+=AD.thOff[2];}if(AD.thYaw){const _gr=(grp==='rh'?rhG:lhG).parent;let _pq=new T.Quaternion(),_o=_tb.parent;while(_o&&_o!==_gr){_pq=_o.quaternion.clone().multiply(_pq);_o=_o.parent;}const _qw=new T.Quaternion().setFromAxisAngle(new T3(0,1,0),AD.thYaw);_tb.quaternion.premultiply(_pq.clone().invert().multiply(_qw).multiply(_pq));}}}
+ if(AD.thRoll){const _tb2=BN['Thumb_Metacarpal'+sfx];if(_tb2)_tb2.quaternion.multiply(_GQz.setFromAxisAngle(_GZ,AD.thRoll));}
+ if(AD.thSplayP||AD.thBendZ){const _tp=BN['Thumb_Proximal'+sfx];if(_tp){if(AD.thSplayP){const _gr2=(grp==='rh'?rhG:lhG).parent;let _pq2=new T.Quaternion(),_o2=_tp.parent;while(_o2&&_o2!==_gr2){_pq2=_o2.quaternion.clone().multiply(_pq2);_o2=_o2.parent;}const _qw2=new T.Quaternion().setFromAxisAngle(new T3(0,1,0),AD.thSplayP);_tp.quaternion.premultiply(_pq2.clone().invert().multiply(_qw2).multiply(_pq2));}if(AD.thBendZ)_tp.quaternion.multiply(_GQz.setFromAxisAngle(_GZ,AD.thBendZ));}}
+ H.f0.rotation.y=handYaw;
+ for(let f=0;f<4;f++)for(let j=0;j<3;j++)H.joints[f][j].rotation.x=Ac[f][j];
+ if(grp==='rh'&&AD===GAD.pistol){for(const n in BAKS){const b=BN[n];if(!b)continue;const e=BAKS[n];if(e[0])b.position.set(e[0][0],e[0][1],e[0][2]);if(e[1])b.quaternion.setFromEuler(new T.Euler(e[1][0]*0.017453292519943295,e[1][1]*0.017453292519943295,e[1][2]*0.017453292519943295));if(e[2])b.scale.set(e[2][0],e[2][1],e[2][2]);}}};
+ HCACHE[_hk]=H;
 }
 function mkHand(grp,th,bas,org,Ac,fdir,flen,tpO){
  if(GHAND.r&&GHAND.l){try{mkHandG(grp,th,bas,org,Ac,fdir,flen,tpO);return;}catch(e){}}
@@ -1969,12 +1995,13 @@ function buildHeilunGun(T, userOpts) {
   }
   function trigCurve(t) { if (t < 0.02) return t / 0.02; if (t < 0.08) return 1; if (t < 0.16) return 1 - sm((t - 0.08) / 0.08); return 0; }
   function reloadPose(t) {
-    const tilt = sm(cl(t / 0.25)) * (1 - sm(cl((t - 1.5) / 0.4)));
+    const tilt = sm(cl(t / 0.12)) * (1 - sm(cl((t - 0.98) / 0.17)));
     let magY = 0, vis = true, slideK = 0;
-    if (t >= 0.28 && t < 0.50) magY = -0.22 * Math.pow(cl((t - 0.28) / 0.22), 2);
-    else if (t >= 0.50 && t < 0.85) { vis = false; magY = -0.22; }
-    else if (t >= 0.85 && t < 1.12) magY = -0.22 * (1 - sm(cl((t - 0.85) / 0.27)));
-    if (t >= 1.12 && t < 1.42) { const u = (t - 1.12) / 0.30; slideK = u < 0.4 ? sm(u / 0.4) : 1 - sm((u - 0.4) / 0.6); }
+    if (t >= 0.10 && t < 0.26) magY = -0.26 * Math.pow(cl((t - 0.10) / 0.16), 1.6);
+    else if (t >= 0.26 && t < 0.44) { vis = false; magY = -0.26; }
+    else if (t >= 0.44 && t < 0.62) { const u = cl((t - 0.44) / 0.18); magY = -0.26 * (1 - Math.pow(u, 2.5)); }
+    else if (t >= 0.62 && t < 0.70) magY = 0.012 * Math.sin(PI * (t - 0.62) / 0.08);
+    if (t >= 0.66 && t < 0.92) { const u = (t - 0.66) / 0.26; slideK = u < 0.45 ? sm(u / 0.45) : 1 - Math.pow(cl((u - 0.45) / 0.55), 0.5); }
     return { tilt: tilt, magY: magY, vis: vis, slide: slideK };
   }
 
@@ -1986,8 +2013,10 @@ function buildHeilunGun(T, userOpts) {
     sk = Math.max(sk, S.lockK);
     let tilt = 0, magY = 0, vis = true;
     if (S.rl !== null) {
-      S.rl += dt; const p = reloadPose(S.rl); tilt = p.tilt; magY = p.magY; vis = p.vis; sk = Math.max(sk, p.slide);
-      if (S.rl >= 1.9) { S.rl = null; const cb = S.rlCb; S.rlCb = null; if (cb) cb(); }
+      const _prl = S.rl; S.rl += dt; const p = reloadPose(S.rl); tilt = p.tilt; magY = p.magY; vis = p.vis; sk = Math.max(sk, p.slide);
+      if (_prl < 0.62 && S.rl >= 0.62) { sp.vz += 0.30; sp.vp += 1.5; }
+      if (_prl < 0.84 && S.rl >= 0.84) { sp.vz += 0.45; sp.vp += 2.1; }
+      if (S.rl >= 1.15) { S.rl = null; const cb = S.rlCb; S.rlCb = null; if (cb) cb(); }
     }
     slide.position.z = sk * opts.recoilDist;
     trigger.rotation.x = -0.34 * tk;
@@ -2892,7 +2921,7 @@ $('q').addEventListener('click',()=>{S.q=(S.q+1)%LV.length;save();applyQ();});
 $('tm').addEventListener('click',()=>{tp=(tp+1)%PRE.length;setTime(tp);$('wth').value=tp;});
 
 // ---------- 射击 ----------
-let ammo=CW.mag,reserve=Infinity,reloadT=0,fireT=0,firing=false,fireId=null,score=0,kills=0,kick=0,flashT=0,rk=0,warned=false;
+let ammo=CW.mag,reserve=Infinity,reloadT=0,reloadDur=1,fireT=0,firing=false,fireId=null,score=0,kills=0,kick=0,flashT=0,rk=0,warned=false;
 const updHud=()=>{updSbar();$('am').textContent=CW.knife?'冷兵器':(reloadT>0?'装弹中…':'弹药 '+ammo);$('a1').textContent=CW.knife?'---':String(ammo).padStart(3,'0');$('a2').textContent=reloadT>0?' 装弹中…':' / ∞';$('wn').textContent=CW.knife?W[lastGun].name:CW.name;$('wm').textContent=CW.knife?'':({auto:'全自动',semi:'半自动',burst:'三连发'})[CS.mode]+' · '+({dot:'红点',holo:'全息',scope:'4倍镜',scope8:'8倍镜',mini:'微型红点',iron:'机瞄'})[CS.sight];$('sc').textContent='得分 '+score;};
 const pop=t=>{const h=$('hint');h.textContent=t;h.style.opacity=1;clearTimeout(pop.tm);pop.tm=setTimeout(()=>{h.style.opacity=0;},900);};
 // 火花 / 尘土粒子
@@ -4816,18 +4845,19 @@ b.setLinvel({x:(r.x*(2+rnd())+u.x*1.2)*vs,y:(r.y*(2+rnd())+u.y*1.2)*vs+0.8,z:(r.
 casings.push(b);casingT.set(b,performance.now());if(casings.length>22){const o=casings.shift(),i=dynList.findIndex(a=>a[1]===o);if(i>=0){scene.remove(dynList[i][0]);dynList.splice(i,1);}world.removeRigidBody(o);}}
 // 子弹：弹道（重力 + 空气阻力）+ 逐帧射线扫描 + 动量冲量
 const bullets=[],tracerG=new T.CylinderGeometry(0.012,0.012,1,6).rotateX(Math.PI/2),tracerM=new T.MeshBasicMaterial({color:new T.Color(8,5,1.5),transparent:true,opacity:0.9,blending:T.AdditiveBlending,depthWrite:false,fog:false});
+function applyTracer(){const c=new T.Color(S.trCol||'#ffa030'),b=(S.trBri==null?1:+S.trBri);tracerM.color.setRGB(c.r*8*b,c.g*8*b,c.b*8*b);tracerM.opacity=Math.min(1,0.9*b);}applyTracer();
 function fireBullet(){trgKick=1;cam.updateMatrixWorld(true);const d0=new T.Vector3(),mp=new T.Vector3(),cp=new T.Vector3();cam.getWorldDirection(d0);muz.getWorldPosition(mp);cam.getWorldPosition(cp);
 for(let pi=0;pi<CW.pel;pi++){const d=d0.clone(),sp=(CW.spr+(CW.pel>1?0:hs*0.0006+rk*0.04))*(1-0.6*adsT)*((CS.sight==='scope'||CS.sight==='scope8')?0.6:1)+(slideT>0?0.004:0);
 const spL=sp*(aimLockOn&&CW.pel<=1?0.12:1);d.x+=(rnd()*2-1)*spL;d.y+=(rnd()*2-1)*spL;d.z+=(rnd()*2-1)*spL;d.normalize();
 const v=cp.clone().addScaledVector(d,80).sub(mp).normalize().multiplyScalar(CW.muz);
-const m=new T.Mesh(tracerG,tracerM);m.scale.z=1.6;scene.add(m);bullets.push({p:mp.clone(),v:v,m:m,life:2.5,bm:CW.bm});}}
+const m=new T.Mesh(tracerG,tracerM);m.scale.set(S.trThk||1,S.trThk||1,S.trLen||1.6);m.visible=S.trOn!==0;scene.add(m);bullets.push({p:mp.clone(),v:v,m:m,life:2.5,bm:CW.bm});}}
 function onHit(h,hp,dir,sp,bm){sndHit(h,hp);const n=new T.Vector3(h.normal.x,h.normal.y,h.normal.z),body=h.collider.parent(),dyn=body&&body.isDynamic();
 if(dyn){const I=bm*sp*0.6;body.applyImpulseAtPoint({x:dir.x*I,y:dir.y*I,z:dir.z*I},{x:hp.x,y:hp.y,z:hp.z},true);}
 const tg=tmap.get(h.collider.handle);if(tg){if(tg.bot){let _bd2=Math.round(25*((S.wo&&S.wo[WI]&&S.wo[WI].dmg)||1));const _ff=+S.dmgFall||0;if(_ff>0){const _fk=Math.max(0,Math.min(1,(cam.position.distanceTo(hp)-15)/65));_bd2=Math.max(1,Math.round(_bd2*(1-_ff/100*_fk)));}hitBot(tg,hp,_bd2,'枪击');}else hitTarget(tg,hp);}
 if(!dyn&&!tg)decal(hp,n);
 if(n.y>0.9&&!dyn)burst(hp,n,[0.5,0.42,0.3],2.2,10);else burst(hp,n,[3,1.9,0.6],4,12);}
 function stepBullets(dt){for(let i=bullets.length-1;i>=0;i--){const b=bullets[i];
-b.v.y-=9.81*dt;const sp0=b.v.length();b.v.multiplyScalar(Math.max(0,1-0.0009*sp0*dt));
+b.v.y-=9.81*(S.trGrav==null?1:S.trGrav)*dt;const sp0=b.v.length();b.v.multiplyScalar(Math.max(0,1-0.0009*sp0*dt));
 const sp=b.v.length(),len=sp*dt,dir=_bd.copy(b.v).divideScalar(sp);let hit=null;
 if(world){if(!_rayB)_rayB=new RAPIER.Ray({x:0,y:0,z:0},{x:0,y:0,z:-1});_rayB.origin.x=b.p.x;_rayB.origin.y=b.p.y;_rayB.origin.z=b.p.z;_rayB.dir.x=dir.x;_rayB.dir.y=dir.y;_rayB.dir.z=dir.z;hit=world.castRayAndGetNormal(_rayB,len,true);if(hit&&hit.collider.parent()===pb){if(b.bot){const _hp3=b.p.clone().addScaledVector(dir,hit.toi),_pt=pb.translation(),_zn2=hitZoneAt(_pt.y-0.98,_pt.x,_pt.z,_hp3);dmgHP(Math.max(1,Math.round((b.dmg||10)*_zn2[1])),{bot:1,who:'Muse',how:_zn2[0]==='头'?'爆头':'枪击'});scene.remove(b.m);bullets.splice(i,1);continue;}hit=null;}}
 if(hit){const hp=b.p.clone().addScaledVector(dir,hit.toi);onHit(hit,hp,dir,sp,b.bm);scene.remove(b.m);bullets.splice(i,1);continue;}
@@ -4835,12 +4865,12 @@ b.p.addScaledVector(dir,len);b.life-=dt;if(b.life<=0||b.p.y<-5){scene.remove(b.m
 b.m.position.copy(b.p).addScaledVector(dir,-0.5);b.m.lookAt(b.p.x+dir.x,b.p.y+dir.y,b.p.z+dir.z);}}
 function tryFire(){if(!world){if(!warned){warned=true;pop('物理引擎未加载，无法射击');}return false;}if(CW.knife)return meleeSwing();if(teState!==0)return false;if(reloadT>0||fireT>0)return false;if(ammo<=0){reload();return false;}
 if(heilunOn()&&!heilun.userData.fire())return false;ammo--;if(heilunOn()&&ammo<=0)heilun.userData.setSlideLock(true);fireT=CW.rate;fireBullet();if(!heilunOn())eject();startCyc();sndShot(CW.snd,wSup());sndCasing();kick=1;flashT=(wSup()||heilunOn())?0:0.05;rk+=CW.rec*S.rec;yaw+=(rnd()-.5)*0.004*S.rec;updHud();return true;}
-function reload(){if(CW.knife){if(!kAnim)startKnifeAnim('draw',Math.random()<0.5?0:1);return;}if(reloadT>0||ammo>=CW.mag)return;if(heilunOn()){const _m=CW.mag;if(heilun.userData.reload(()=>{AM[4]=_m;heilun.userData.setSlideLock(false);if(WI===4){ammo=_m;updHud();}}))reloadT=1.9;updHud();sndReload();return;}reloadT=CW.rl;updHud();sndReload();}
+function reload(){if(CW.knife){if(!kAnim)startKnifeAnim('draw',Math.random()<0.5?0:1);return;}if(reloadT>0||ammo>=CW.mag)return;if(heilunOn()){const _m=CW.mag;if(heilun.userData.reload(()=>{AM[4]=_m;heilun.userData.setSlideLock(false);if(WI===4){ammo=_m;updHud();}}))reloadT=reloadDur=1.15;updHud();sndReload();return;}reloadT=reloadDur=CW.rl*0.65;updHud();sndReload();}
 function setWeapon(i){if(i===WI||!W[i])return;AM[WI]=ammo;WI=i;CW=effW(i);S.w=i;save();ammo=AM[i]!==undefined?AM[i]:CW.mag;reloadT=0;burstN=0;cycT=0;cycLock=false;lockBack=false;if(spinHandOn){spinHandOn=false;spinHand(false);}spinReset();buildW();{const bz0=CW.bz;CW=effW(WI);CW.bz=bz0;if(AM[i]===undefined)ammo=CW.mag;}updHud();sndSwap();syncW();if(CW.knife)lastKnife=WI;else lastGun=WI;updWbar();if(CW.knife){kStage=0;kBuf=false;spinT=-1;startKnifeAnim('draw',Math.random()<0.5?0:1);}else{kAnim=null;spinT=(Math.random()<(WI===4?0.6:([0,1,8,9].indexOf(WI)>=0?0.35:0)))?0:-1;if(spinT===0)spinKind=Math.random()<0.5?0:1;spinHandOn=false;}}
 
 // ---------- 设置面板 / 全屏横屏 / 陀螺仪 ----------
 function syncUI(){$('sq').value=S.q;$('sr').value=S.res;$('srv').textContent=S.res+'%';$('sf').value=S.fov;$('sfv').textContent=S.fov+'°';$('ss').value=S.shadow;
-$('st1').value=S.look;$('st1v').textContent=(+S.look).toFixed(1);$('sg').value=S.gyro;$('sg1').value=S.gs;$('sg1v').textContent=(+S.gs).toFixed(1);$('si').value=S.inv;$('sgx').value=S.gx;$('stf').value=S.tf;}
+$('st1').value=S.look;$('st1v').textContent=(+S.look).toFixed(1);$('sg').value=S.gyro;$('sg1').value=S.gs;$('sg1v').textContent=(+S.gs).toFixed(1);$('si').value=S.inv;$('sgx').value=S.gx;$('stf').value=S.tf;$('stron').value=S.trOn;$('strcol').value=S.trCol;$('strlen').value=S.trLen;$('strlenv').textContent=(+S.trLen).toFixed(1);$('strthk').value=S.trThk;$('strthkv').textContent=(+S.trThk).toFixed(1);$('strbri').value=S.trBri;$('strbriv').textContent=(+S.trBri).toFixed(1);$('strgrav').value=S.trGrav;$('strgravv').textContent=(+S.trGrav).toFixed(2);}
 const on=(id,ev,f)=>$(id).addEventListener(ev,f),setOpen=()=>$('set').style.display==='flex'||$('set').style.display==='block';
 on('sq','change',()=>{S.q=+$('sq').value;save();applyQ();});
 on('sr','input',()=>{S.res=+$('sr').value;save();fit();syncUI();});
@@ -4852,6 +4882,12 @@ on('si','change',()=>{S.inv=+$('si').value;save();});
 on('sgx','change',()=>{S.gx=+$('sgx').value;save();});
 on('st','click',()=>{if(document.exitPointerLock)document.exitPointerLock();$('set').style.display=setOpen()?'none':'flex';});
 on('sx','click',()=>{$('set').style.display='none';});
+on('stron','change',()=>{S.trOn=+$('stron').value;save();});
+on('strcol','input',()=>{S.trCol=$('strcol').value;save();applyTracer();});
+on('strlen','input',()=>{S.trLen=+$('strlen').value;save();syncUI();});
+on('strthk','input',()=>{S.trThk=+$('strthk').value;save();syncUI();});
+on('strbri','input',()=>{S.trBri=+$('strbri').value;save();syncUI();applyTracer();});
+on('strgrav','input',()=>{S.trGrav=+$('strgrav').value;save();syncUI();});
 let htRoot=null,htOn=false;
 function htToggle(){
   if(!window.HandTuner)return;
@@ -5535,7 +5571,7 @@ fireT-=dt;if(firing&&!setOpen()){if(CS.mode==='auto')tryFire();else if(!heldF){h
 if(burstN>0&&fireT<=0&&reloadT<=0){if(tryFire())burstN--;else if(ammo<=0||reloadT>0)burstN=0;}
 if(reloadT>0){reloadT-=dt;if(reloadT<=0){ammo=CW.mag;updHud();if(lockBack){lockBack=false;const cy4=CYC[WI];cycT=cy4?cy4.dur*.3:0;}}}heilun.userData.update(dt);
 rk-=rk*Math.min(1,dt*7);kick=Math.max(0,kick-dt*9);if(cycT>0){const cy3=CYC[WI];if(cy3){if(cycLock&&(1-cycT/cy3.dur)>=.5){lockBack=true;cycLock=false;cycT=0;}else cycT=Math.max(0,cycT-dt);}}flashT-=dt;
-const rp=reloadT>0?(CW.rl-reloadT)/CW.rl:0,rl=reloadT>0?Math.sin(rp*Math.PI):0;
+const rp=reloadT>0?(reloadDur-reloadT)/reloadDur:0,rl=reloadT>0?Math.sin(rp*Math.PI):0;
 sprT+=(((hs>6.5&&grounded&&adsT<0.1&&slideT<=0&&reloadT<=0)?1:0)-sprT)*(1-Math.exp(-dt*11));
 const vsc=S.vs*CW.vs*1.15;gun.scale.setScalar(vsc);{let dyv=yaw-prevYaw;if(dyv>3)dyv-=6.283;else if(dyv<-3)dyv+=6.283;const dpv=pitch-prevPitch;prevYaw=yaw;prevPitch=pitch;swayX+=((-dyv*1.4)-swayX)*Math.min(1,dt*10);swayY+=((-dpv*1.1)-swayY)*Math.min(1,dt*10);swayX=Math.max(-0.05,Math.min(0.05,swayX));swayY=Math.max(-0.04,Math.min(0.04,swayY));}gunSlideZ+=((slideT>0?0.3:0)-gunSlideZ)*Math.min(1,dt*9);const swF=1-adsT*0.75;gun.position.set((0.19+S.vx)*(1-adsT)+(S.ax||0)*adsT-0.03*sprT+swayX*swF,(-0.2+S.vy)*(1-adsT)+(S.ay||0)*adsT-CS.sy*vsc*adsT+bob*0.5*(1-adsT)-rl*0.2+0.07*sprT+swayY*swF,-0.36+S.vz+0.04*sprT+kick*0.06*(1-0.5*adsT));
 gun.rotation.set(kick*0.4*(1-0.6*adsT)+rl*0.6+1.02*sprT+swayY*1.6*swF,0.22*sprT+swayX*1.8*swF,-rl*0.5+gunSlideZ+0.08*sprT+swayX*0.9*swF);if(sprT>0.01){const _gk=1-Math.exp(-10*dt);_gsxS+=(Math.sin(phase)-_gsxS)*_gk;_gsyS+=(Math.sin(phase*2)-_gsyS)*_gk;const _swp=_gsxS;gun.position.x+=_swp*0.016*sprT;gun.position.y-=Math.abs(_swp)*0.016*sprT;gun.rotation.z+=_swp*0.035*sprT;gun.rotation.x+=_gsyS*0.022*sprT;gun.rotation.y+=_swp*0.012*sprT;}gun.rotation.z+=leanCur*0.06*(1-adsT);gun.position.x-=leanCur*0.025*(1-adsT);stepKnife(dt);stepSpin(dt);stepHands(dt);stepTrigger(dt);
