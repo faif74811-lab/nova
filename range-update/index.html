@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.142</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.143</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -1092,13 +1092,7 @@ function mkHandG(grp,th,bas,org,Ac,fdir,flen,tpO){
  H.f0={rotation:f0rot};
  H.f0.rotation.y=handYaw;
  for(let f=0;f<4;f++)for(let j=0;j<3;j++)H.joints[f][j].rotation.x=Ac[f][j];
- const cap=new T.Mesh(sphH,gloveH);cap.position.set(0,0.002,0.026);cap.scale.set(0.024,0.0115,0.024);holder.add(cap);
- {const prof=[[0.020,0.000],[0.0265,0.018],[0.028,0.048],[0.031,0.078],[0.030,0.100],[0.0345,0.112],[0.033,0.126]];
- const curve=new T.CatmullRomCurve3(prof.map(p=>new T3(p[0],p[1],0)));
- const pts=[];for(let i=0;i<=28;i++){const p=curve.getPoint(i/28);pts.push(new T.Vector2(Math.max(0.004,p.x),p.y));}
- const sleeve=new T.Mesh(new T.LatheGeometry(pts,22),gloveH);
- sleeve.rotation.x=Math.PI/2;sleeve.scale.set(1,1,0.55);sleeve.position.set(0,0.002,0.014);
- holder.add(sleeve);H.wrist=sleeve;}
+
  const fd=fdir.clone().normalize().applyQuaternion(root.quaternion.clone().invert());
  const prof=(ctrl)=>t=>{for(let i=0;i<ctrl.length-1;i++){const a=ctrl[i],b=ctrl[i+1];if(t<=b[0]){const u=(t-a[0])/(b[0]-a[0]),e=(1-Math.cos(u*Math.PI))/2;return a[1]+(b[1]-a[1])*e;}}return ctrl[ctrl.length-1][1];};
  const sweep=(pts,rFn,mat,ovFn,SEG2,RS)=>{
@@ -1110,7 +1104,7 @@ function mkHandG(grp,th,bas,org,Ac,fdir,flen,tpO){
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(Nr,3));g.setIndex(IDX);g.computeVertexNormals();
  root.add(new T.Mesh(g,mat));};
  const wC=new T3(0,0.002,-0.09);
- sweep([new T3(0,-0.002,0.03),new T3(0,-0.003,-0.035),wC.clone(),wC.clone().addScaledVector(fd,0.055)],prof([[0,0.0165],[0.45,0.0205],[1,0.0225]]),gloveH,prof([[0,0.78],[0.6,0.88],[1,0.97]]),18,12);
+ sweep([new T3(0,-0.002,0.058),new T3(0,-0.003,-0.01),wC.clone(),wC.clone().addScaledVector(fd,0.055)],prof([[0,0.020],[0.4,0.0215],[1,0.0235]]),gloveH,prof([[0,0.62],[0.6,0.85],[1,0.97]]),18,12);
  sweep([wC.clone().addScaledVector(fd,0.005),wC.clone().addScaledVector(fd,0.10),wC.clone().addScaledVector(fd,0.24),wC.clone().addScaledVector(fd,Math.max(0.3,flen))],prof([[0,0.0195],[0.35,0.024],[1,0.034]]),armA,null,18,12);
  segM(wC.clone().addScaledVector(fd,0.095),wC.clone().addScaledVector(fd,0.14),0.0265,0.0275,armB);
 }
