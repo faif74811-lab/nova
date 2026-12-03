@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.155</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.156</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -156,7 +156,7 @@ body.touch #bheal{display:flex}
 <div class="sgroup"><div class="sgT">画面 / 环境</div>
 <label>画质档位<select id="sq"><option value="0">低</option><option value="1">标准</option><option value="2">高</option><option value="3">超高</option><option value="4">极致</option></select></label>
 <label>渲染距离（米）<input type="range" id="vdist" min="60" max="2500" step="20"><b id="vdistv"></b></label>
-<label class="chk"><input type="checkbox" id="trees"> 显示树木</label><label>草长度<input type="range" id="gln" min="0.5" max="2" step="0.05"><b id="glnv"></b></label><label>草粗细<input type="range" id="gth" min="0.5" max="2.5" step="0.05"><b id="gthv"></b></label><label>草密度<input type="range" id="gdn" min="0.25" max="1" step="0.05"><b id="gdnv"></b></label><label>风力<input type="range" id="gwnd" min="0" max="2" step="0.1"><b id="gwndv"></b></label><label>草分辨率<input type="range" id="gres" min="0.5" max="1.25" step="0.05"><b id="gresv"></b></label><div class="sgT" style="margin-top:12px">花海（主题切到「花海」时生效）</div><label>花密度<input type="range" id="fdn" min="0.25" max="5" step="0.05"><b id="fdnv"></b></label><label>花大小<input type="range" id="fsz" min="0.6" max="1.8" step="0.05"><b id="fszv"></b></label><label>花发光<input type="range" id="fglow" min="0" max="1.6" step="0.05"><b id="fglowv"></b></label><label>花摆动<input type="range" id="fwnd" min="0" max="2" step="0.1"><b id="fwndv"></b></label><label>花海精度<input type="range" id="fres" min="0.5" max="1.5" step="0.1"><b id="fresv"></b></label>
+<label class="chk"><input type="checkbox" id="trees"> 显示树木</label><label>草长度<input type="range" id="gln" min="0.5" max="2" step="0.05"><b id="glnv"></b></label><label>草粗细<input type="range" id="gth" min="0.5" max="2.5" step="0.05"><b id="gthv"></b></label><label>草密度<input type="range" id="gdn" min="0.25" max="1" step="0.05"><b id="gdnv"></b></label><label>风力<input type="range" id="gwnd" min="0" max="2" step="0.1"><b id="gwndv"></b></label><label>草分辨率<input type="range" id="gres" min="0.5" max="1.25" step="0.05"><b id="gresv"></b></label><div class="sgT" style="margin-top:12px">花海（主题切到「花海」时生效）</div><label>花密度<input type="range" id="fdn" min="0.5" max="6" step="0.25"><b id="fdnv"></b></label><label>花大小<input type="range" id="fsz" min="0.6" max="1.8" step="0.05"><b id="fszv"></b></label><label>花发光<input type="range" id="fglow" min="0" max="1.6" step="0.05"><b id="fglowv"></b></label><label>花摆动<input type="range" id="fwnd" min="0" max="2" step="0.1"><b id="fwndv"></b></label><label>花亮度<input type="range" id="famb" min="0" max="1" step="0.05"><b id="fambv"></b></label><label>铺花距离<input type="range" id="frng" min="36" max="80" step="2"><b id="frngv"></b></label>
 <label>渲染精度<input type="range" id="sr" min="50" max="150" step="5"><b id="srv"></b></label>
 <label>视野 FOV<input type="range" id="sf" min="60" max="100" step="1"><b id="sfv"></b></label>
 <label>实时阴影<select id="ss"><option value="1">开</option><option value="0">关</option></select></label>
@@ -1295,15 +1295,11 @@ g.userData.full=N;g.userData.base=Math.round(N/1.25);g.receiveShadow=false;g.fru
 const GL=[mkGrass(40,206250,4,1,1.18,.25,.9,16,20),mkGrass(110,187500,4,1.3,1.3,15,19,78,88),mkGrass(260,112500,2,1.9,1.15,70,85,185,200)];
 const GEO_G={4:bladeGeo(4),2:bladeGeo(2)},GEO_W={4:bladeGeoW(4),2:bladeGeoW(2)};
 GL.forEach((m,li)=>{const cnt=[206250,187500,112500][li],arr=new Float32Array(cnt*3);for(let i=0;i<cnt;i++){col.setHSL(0.115+rnd()*0.03,0.42+rnd()*0.2,0.7+rnd()*0.25);arr[i*3]=col.r;arr[i*3+1]=col.g;arr[i*3+2]=col.b;}m.userData.cG=m.instanceColor;m.userData.cW=new T.InstancedBufferAttribute(arr,3);m.userData.seg=li<2?4:2;});
-// ===== 蓝星花海（FL 模块 + 环绕平铺整合层） =====
-/* ============ 花模块（拷进游戏只需这一段）============
-   FL.build(variant 0|1|2, lod 0|1|2|3) -> BufferGeometry（单位：花高=1，花冠直径≈0.25）
-   FL.mat(variant) -> ShaderMaterial（支持 InstancedMesh；风、发光、雾都在着色器里）
-   每朵花=1 个 InstancedMesh（共 3 个 draw call）。务必 mesh.frustumCulled=false，并按区块分块。
-   LOD0 近景细节 / LOD1 中近 / LOD2 中远 / LOD3 远景（约 26 面） */
-const FL={};
+// ===== 蓝花海（NF 流式铺花：近处真花三档 LOD + 远处地面蓝点，区块流式生成/回收） =====
+const NF={};
 (function(){
 const T=THREE,V3=T.Vector3;
+let sd=1;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};
 class B{
  constructor(){this.p=[];this.n=[];this.uv=[];this.k=[];this.i=[];this.m=new T.Matrix4();}
  grid(fn,nu,nv,kind){
@@ -1319,128 +1315,169 @@ class B{
   }
   for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const a=b+i*(nv+1)+j,d=nv+1;this.i.push(a,a+d,a+1,a+1,a+d,a+d+1);}
  }
- geo(){
-  const g=new T.BufferGeometry();
+ geo(){const g=new T.BufferGeometry();
   g.setAttribute('position',new T.Float32BufferAttribute(this.p,3));
   g.setAttribute('normal',new T.Float32BufferAttribute(this.n,3));
   g.setAttribute('aUV',new T.Float32BufferAttribute(this.uv,2));
   g.setAttribute('aKind',new T.Float32BufferAttribute(this.k,1));
-  g.setIndex(this.i);return g;
- }
+  g.setIndex(this.i);return g;}
 }
-/* 花瓣/叶片曲面：尖头星形，中肋凹槽，杯状，边缘波纹，微旋 */
 const petal=o=>{o=Object.assign({y:0,sw:0,rp:0,cup:0,l0:0,l1:0},o);
  const c=Math.cos(o.f),s=Math.sin(o.f);
  return(u,v)=>{
-  const w=Math.max(o.W*Math.pow(u,.4)*Math.pow(1-u,.9)/.449,.0015);
-  const r=o.L*u, t=v*w+o.sw*o.L*u*u;
-  const y=o.y+o.L*(o.l0*u+o.l1*u*u)+o.cup*v*v*w-.12*w*Math.exp(-v*v*40)+o.rp*w*Math.sin(u*11+o.f*2)*v*v;
-  return new V3(c*r-s*t,y,s*r+c*t);
- };};
-const PET=[
- {L:.12,W:.075,l0:.12,l1:-.1,cup:.25,sw:.06,rp:.05},
- {L:.11,W:.07,l0:.5,l1:-.28,cup:.6,sw:.12,rp:.03},
- {L:.125,W:.06,l0:.1,l1:-.08,cup:.15,sw:.1,rp:.06}];
-FL.build=function(vi,lod){
- lod=lod|0;const b=new B();
- const nu=[12,6,3,1][lod],nv=[10,4,2,2][lod],ns=[16,5,2,1][lod],nr=[8,4,3,3][lod];
- const bend=[.10,.16,.06][vi],sc=u=>new V3(bend*u*u,u,bend*.4*u*u*u),top=sc(1);
- const tube=(cv,rf)=>(u,v)=>{const c=cv(u),a=v*Math.PI,r=rf(u);return new V3(c.x+Math.cos(a)*r,c.y,c.z+Math.sin(a)*r);};
- b.m.identity();
- b.grid(tube(sc,u=>.011*(1-.45*u)),ns,nr,1);                         // 花茎
- if(lod<2)[[.16,.5],[.34,3.6]].forEach(([h,f])=>{                     // 叶
-  b.m.identity().setPosition(sc(h));
-  b.grid(petal({f,L:.2,W:.055,l0:.4,l1:-.55,cup:.1,sw:.05,rp:.08}),nu,nv,1);});
- if(vi==1&&lod<2)[[.52,.9],[.7,-2.2]].forEach(([h,f])=>{              // 侧枝+花苞
-  const o=sc(h),cf=Math.cos(f),sf=Math.sin(f);
-  const cv=u=>new V3(o.x+cf*.1*u,o.y+.11*u-.02*u*u,o.z+sf*.1*u);
-  b.m.identity();b.grid(tube(cv,()=>.0035),ns,nr,1);
-  const q=new T.Quaternion().setFromUnitVectors(new V3(0,1,0),new V3(cf*.35,1,sf*.35).normalize());
-  b.m.compose(cv(1),q,new V3(1,1,1));
-  b.grid((u,v)=>{const a=v*Math.PI+u*1.2,R=.028*Math.sin(Math.PI*Math.pow(u,.75))*(1+.15*Math.sin(a*5+u*4));
-   return new V3(Math.cos(a)*R,u*.1,Math.sin(a)*R);},nu,nr+4,3);});
- b.m.makeRotationFromEuler(new T.Euler(.12,0,-bend*2.2)).setPosition(top); // 花头
- const P=PET[vi];
- for(let k=0;k<5;k++)b.grid(petal(Object.assign({f:k*1.2566+vi*.3},P)),nu,nv,0);
- if(vi==2&&lod==0)for(let k=0;k<5;k++)                                 // 内层花瓣
-  b.grid(petal({f:k*1.2566+.628,L:.08,W:.05,l0:.5,l1:-.3,cup:.5,sw:.08,rp:.03,y:.004}),nu,nv,0);
- if(lod<2)for(let k=0;k<5;k++)                                         // 副冠
-  b.grid(petal({f:k*1.2566+.628,L:.032,W:.02,l0:1.2,l1:-.9,y:.004}),4,3,2);
- if(lod==0)for(let k=0;k<5;k++){const f=k*1.2566+.3;                    // 雄蕊
-  b.grid(tube(u=>new V3(Math.cos(f)*.028*u,.012+.05*u-.035*u*u,Math.sin(f)*.028*u),u=>.002+.004*Math.pow(u,12)),6,4,2);}
- return b.geo();
-};
-/* 共享 uniform：改一次，3 种花全部生效 */
-FL.U={uTime:{value:0},uGlow:{value:.8},uAmb:{value:.35},uWind:{value:.6},
- uLD:{value:new V3(.4,.8,.3).normalize()},uLC:{value:new V3(.55,.65,.9)},
- uFog:{value:new T.Color(.02,.03,.07)},uFogD:{value:.012}};
-const PAL=[
- [[.75,.95,1],[.25,.7,1],[.1,.35,.95]],      // 0 天蓝：青白→天蓝→钴蓝
- [[.55,.75,1],[.15,.4,1],[.22,.12,.85]],     // 1 宝石蓝：半开+花苞，瓣尖偏紫
- [[.8,1,.98],[.2,.85,.95],[.35,.45,1]]];     // 2 冰青：双层花瓣，瓣尖偏蓝紫
-const VS=`attribute vec2 aUV;attribute float aKind;uniform float uTime,uWind;
-varying vec3 vN,vVP;varying vec2 vUV;varying float vK,vR;
+  const w=Math.max(o.W*Math.pow(Math.sin(Math.PI*Math.pow(u,.7)),.6),.002);
+  const t=v*w+o.sw*o.L*u*u,r=o.L*u*(1-.12*v*v*u);
+  const y=o.y+o.L*(o.l0*u+o.l1*u*u)+o.cup*v*v*w*(.4+u)+o.rp*w*Math.sin(u*7+o.f*3+v*2)*v*v;
+  return new V3(c*r-s*t,y,s*r+c*t);};};
+const PB=[{L:.26,W:.115,l0:.2,l1:.32,cup:.5,sw:.08,rp:.05},
+          {L:.24,W:.11,l0:.28,l1:.34,cup:.6,sw:.1,rp:.05},
+          {L:.27,W:.12,l0:.08,l1:.14,cup:.28,sw:.08,rp:.06}];
+const LODS=[{nu:4,nv:3,ln:3,lw:2,ns:3,nr:4,nl:5,ct:1},
+            {nu:3,nv:2,ln:2,lw:1,ns:2,nr:3,nl:3,ct:0},
+            {nu:2,nv:2,ln:2,lw:1,ns:1,nr:2,nl:0,ct:0}];
+NF.build=function(vi,lod){
+ sd=11+vi*7;const b=new B(),c=LODS[lod],P=PB[vi];
+ const stem=t=>{b.m.identity();
+  b.grid((u,v)=>{const a=v*Math.PI,r=.012*(1-.3*u);return new V3(t.x*u*u+Math.cos(a)*r,t.y*u,t.z*u*u+Math.sin(a)*r);},c.ns,c.nr,1);};
+ const bloom=(t,s)=>{
+  const q=new T.Quaternion().setFromEuler(new T.Euler(t.z*1.8,0,-t.x*1.8));
+  b.m.compose(t,q,new V3(s,s,s));
+  for(let k=0;k<5;k++)b.grid(petal(Object.assign({f:k*1.2566+(rnd()-.5)*.25},P,{L:P.L*(.92+rnd()*.16),cup:P.cup*(.85+rnd()*.3)})),c.nu,c.nv,0);
+  if(c.ct)b.grid((u,v)=>{const a=v*Math.PI,r=.045*u;return new V3(Math.cos(a)*r,.012+.03*u*u,Math.sin(a)*r);},2,5,2);};
+ for(let i=0;i<c.nl;i++){
+  b.m.identity().setPosition(0,.01,0);
+  b.grid(petal({f:i*6.283/c.nl+rnd()*.5,L:.26+rnd()*.1,W:.07,l0:.12,l1:-.3,cup:.2,sw:.1,rp:.1}),c.ln,c.lw,1);}
+ const tops=[[new V3(.05,.5,.02)],
+  [new V3(.14,.5,.06),new V3(-.16,.4,.12),new V3(.04,.33,-.17)],
+  [new V3(-.04,.46,.05)]][vi];
+ const sc=[[1],[1,.85,.72],[1]][vi];
+ tops.forEach((t,i)=>{if(lod==2&&i>0)return;stem(t);bloom(t,sc[i]);});
+ if(vi==2&&lod<2){const t=new V3(.16,.3,-.04);stem(t);
+  b.m.compose(t,new T.Quaternion().setFromEuler(new T.Euler(-.3,0,-.5)),new V3(1,1,1));
+  b.grid((u,v)=>{const a=v*Math.PI+u*1.2,R=.05*Math.pow(Math.sin(Math.PI*Math.pow(u,.8)),.8);return new V3(Math.cos(a)*R,u*.13,Math.sin(a)*R);},3,4,3);}
+ return b.geo();};
+NF.U={uTime:{value:0},uGlow:{value:.5},uAmb:{value:.4},uWind:{value:.6},
+ uLD:{value:new V3(.4,.8,.3).normalize()},uLC:{value:new V3(.6,.7,.95)},
+ uFog:{value:new T.Color(.02,.03,.07)},uFogD:{value:.014},
+ uCam:{value:new V3()},uGrow:{value:new T.Vector2(38,56)}};
+const PAL=[[[.95,.98,1],[.62,.8,1],[.22,.46,.98]],
+           [[.92,.97,1],[.5,.72,1],[.18,.36,.95]],
+           [[.85,.97,1],[.55,.85,1],[.3,.5,1]]];
+const VS=`attribute vec2 aUV;attribute float aKind;uniform float uTime,uWind;uniform vec3 uCam;uniform vec2 uGrow;
+varying vec3 vN,vVP;varying vec2 vUV;varying float vK,vR,vH;
 float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 void main(){
- mat4 M=modelMatrix*instanceMatrix;vec4 wp=M*vec4(position,1.);
- float r=hs(M[3].xz),sw=position.y*position.y,sc=length(M[0].xyz);
- float t=uTime*1.7+M[3].x*.31+M[3].z*.23+r*6.283;
- wp.x+=sin(t)*uWind*.07*sw*sc;wp.z+=cos(t*.83)*uWind*.05*sw*sc;
+ mat4 M=modelMatrix*instanceMatrix;
+ float gr=1.-smoothstep(uGrow.x,uGrow.y,distance(M[3].xyz,uCam));   // 远处边缘：由小渐渐长大
+ vec4 wp=M*vec4(position*gr,1.);
+ float r=hs(M[3].xz),h=position.y*gr,sw=h*h,sc=length(M[0].xyz);
+ float t=uTime*1.5+M[3].x*.37+M[3].z*.29+r*6.283;
+ wp.x+=(sin(t)*uWind*.18+(r-.5)*.5)*sw*sc*1.6;wp.z+=(cos(t*.8)*uWind*.14+(hs(M[3].zx)-.5)*.5)*sw*sc*1.6;
  vec4 vp=viewMatrix*wp;
- vN=mat3(viewMatrix)*normalize(mat3(M)*normal);vVP=vp.xyz;vUV=aUV;vK=aKind;vR=r;
+ vN=mat3(viewMatrix)*normalize(mat3(M)*normal);vVP=vp.xyz;vUV=aUV;vK=aKind;vR=r;vH=position.y;
  gl_Position=projectionMatrix*vp;}`;
 const FS=`uniform vec3 uA,uB,uC,uLf,uLD,uLC,uFog;uniform float uGlow,uAmb,uFogD;
-varying vec3 vN,vVP;varying vec2 vUV;varying float vK,vR;
+varying vec3 vN,vVP;varying vec2 vUV;varying float vK,vR,vH;
 void main(){
  vec3 N=normalize(vN);if(!gl_FrontFacing)N=-N;vec3 V=normalize(-vVP);
  float u=vUV.x,v=vUV.y,av=abs(v);
- float s=abs(sin(v*9.42478));
- float vein=(1.-smoothstep(.12,.5,s))*smoothstep(.03,.15,u)*(1.-smoothstep(.55,.98,u));
- float fres=pow(1.-clamp(dot(N,V),0.,1.),2.5);
+ float s=abs(sin(v*7.854));float vein=(1.-smoothstep(.1,.45,s))*smoothstep(.05,.2,u)*(1.-smoothstep(.7,1.,u));
+ float fres=pow(1.-clamp(dot(N,V),0.,1.),2.2);
  vec3 al;float em;
  if(vK<.5){
-  al=mix(uA,uB,smoothstep(0.,.4,u));al=mix(al,uC,smoothstep(.45,1.,u));
-  al=mix(al,min(al*1.45+.1,vec3(1.)),vein*.65);
-  al*=.65+.35*smoothstep(0.,.18,u);
-  em=.30+.35*pow(1.-u,2.)+vein*.22+smoothstep(.7,1.,av)*.28+fres*.25;
- }else if(vK<1.5){al=uLf*(.8+.4*vein);em=.05+vein*.12;}
- else if(vK<2.5){al=mix(vec3(.9,1.,1.),uA,u);em=.75;}
- else{al=mix(uLf*1.3,uB,smoothstep(.15,.75,u));em=.12+.4*smoothstep(.4,1.,u);}
+  al=mix(uA,uB,smoothstep(.05,.45,u));al=mix(al,uC,smoothstep(.55,1.,u));
+  al=mix(al,uC*.8,vein*.4);al=mix(al,uA,smoothstep(.85,1.,av)*.15);al*=.88+.2*vR;
+  em=.22+.25*(1.-u)+vein*.1+fres*.3;
+ }else if(vK<1.5){al=uLf*(.7+.6*smoothstep(0.,.3,vH))*(.8+.4*vein);em=.04;}
+ else if(vK<2.5){al=vec3(1.,.97,.8);em=.6;}
+ else{al=mix(uLf*1.4,uB,smoothstep(.2,.8,u));em=.15+.25*smoothstep(.4,1.,u);}
  float dif=uAmb+(1.-uAmb)*clamp(dot(N,uLD)*.5+.5,0.,1.);
  float tr=pow(clamp(dot(V,-uLD),0.,1.),3.)*.35;
  float g=uGlow*(.85+.3*vR);
- vec3 col=al*uLC*dif*.55+al*(em*g+tr*.4);
- col=1.-exp(-col*1.25);
+ vec3 col=al*uLC*dif*.6+al*(em*g+tr*.4);
+ col=1.-exp(-col*1.3);
  float d=length(vVP);col=mix(uFog,col,exp(-uFogD*uFogD*d*d));
  gl_FragColor=vec4(col,1.);}`;
-FL.mat=vi=>new T.ShaderMaterial({side:T.DoubleSide,vertexShader:VS,fragmentShader:FS,
+NF.mat=vi=>new T.ShaderMaterial({side:T.DoubleSide,vertexShader:VS,fragmentShader:FS,
  uniforms:Object.assign({uA:{value:new T.Color(...PAL[vi][0])},uB:{value:new T.Color(...PAL[vi][1])},
-  uC:{value:new T.Color(...PAL[vi][2])},uLf:{value:new T.Color(.05,.25,.3)}},FL.U)});
+  uC:{value:new T.Color(...PAL[vi][2])},uLf:{value:new T.Color(.05,.2,.14)}},NF.U)});
+/* 远处地面：蓝点按世界坐标画，越远越并成一片均匀的蓝绿色，不闪烁；让它跟着相机走就铺到天边 */
+NF.groundMat=()=>new T.ShaderMaterial({uniforms:{uFog:NF.U.uFog,uFogD:NF.U.uFogD,uGlow:NF.U.uGlow},
+ vertexShader:'varying vec3 vW;varying float vD;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vec4 v=viewMatrix*w;vD=length(v.xyz);gl_Position=projectionMatrix*v;}',
+ fragmentShader:`uniform vec3 uFog;uniform float uFogD,uGlow;varying vec3 vW;varying float vD;
+ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ void main(){vec2 g=vW.xz*6.,id=floor(g),f=fract(g)-.5;
+  vec2 o=(vec2(h(id+3.),h(id+7.))-.5)*.5;
+  float sp=step(.35,h(id))*smoothstep(.3,.08,length(f-o));
+  vec3 base=mix(vec3(.02,.07,.05),vec3(.04,.12,.08),h(floor(vW.xz*.7)));
+  vec3 bl=vec3(.3,.55,1.)*(.55+uGlow*.5);
+  vec3 col=mix(base,bl,sp*.8);
+  col=mix(col,mix(base,bl,.2),smoothstep(35.,110.,vD));
+  col=mix(uFog,col,exp(-uFogD*uFogD*vD*vD));gl_FragColor=vec4(col,1.);}`});
+/* 流式铺花：只保留相机周围一圈区块；走远的区块回收复用，新区块按“近的先来”每帧只生成几块，不卡顿。
+   区块内容由 (区块坐标) 决定，同一个地方回来还是同样的花 */
+NF.stream=function(scene,o){
+ o=Object.assign({chunk:16,density:4,lods:[12,30,56],scale:[.12,.2],budget:3,exclude:null,heightAt:null},o);
+ const CH=o.chunk,per=Math.round(o.density*CH*CH/3),rr=Math.ceil((o.lods[2]+CH)/CH);
+ NF.U.uGrow.value.set(o.lods[2]-18,o.lods[2]);
+ const G=[0,1,2].map(v=>[0,1,2].map(l=>NF.build(v,l))),Mt=[0,1,2].map(NF.mat);
+ const pool=[],act=new Map(),m4=new T.Matrix4(),q=new T.Quaternion(),UP=new V3(0,1,0);
+ const fr=new T.Frustum(),pm=new T.Matrix4(),rad=CH*.75,sph=new T.Sphere(new V3(),rad+1.5);
+ const hash=(a,b,c)=>{let h=Math.imul(a,73856093)^Math.imul(b,19349663)^Math.imul(c,83492791);h=Math.imul(h^(h>>>13),1274126177);return(h^(h>>>16))>>>0;};
+ function make(){const ms=[0,1,2].map(vi=>{const m=new T.InstancedMesh(G[vi][2],Mt[vi],per);
+  m.frustumCulled=false;m.visible=false;m.instanceMatrix.setUsage(T.DynamicDrawUsage);scene.add(m);return m;});
+  return{ms,c:new V3(),cx:0,cz:0};}
+ function fill(ch,cx,cz){ch.cx=cx;ch.cz=cz;ch.c.set((cx+.5)*CH,.3,(cz+.5)*CH);
+  ch.ms.forEach((m,vi)=>{let s=hash(cx,cz,vi+1)%2147483646+1;const R=()=>{s=(s*16807)%2147483647;return s/2147483647;};
+   let k=0;
+   for(let i=0;i<per;i++){const x=cx*CH+R()*CH,z=cz*CH+R()*CH,sc=o.scale[0]+R()*(o.scale[1]-o.scale[0]),ry=R()*6.283;
+    if(o.exclude&&o.exclude(x,z))continue;
+    m4.compose(new V3(x,o.heightAt?o.heightAt(x,z):0,z),q.setFromAxisAngle(UP,ry),new V3(sc,sc,sc));m.setMatrixAt(k++,m4);}
+   m.count=k;m.instanceMatrix.needsUpdate=true;m.userData.lod=-1;});}
+ return{
+  get active(){return act.size;},
+  update(cam){
+   cam.updateMatrixWorld();NF.U.uCam.value.copy(cam.position);
+   pm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);fr.setFromProjectionMatrix(pm);
+   const ccx=Math.floor(cam.position.x/CH),ccz=Math.floor(cam.position.z/CH);
+   for(const[k,ch]of act)if(Math.abs(ch.cx-ccx)>rr||Math.abs(ch.cz-ccz)>rr){ch.ms.forEach(m=>m.visible=false);pool.push(ch);act.delete(k);}
+   const need=[];
+   for(let dx=-rr;dx<=rr;dx++)for(let dz=-rr;dz<=rr;dz++){const k=(ccx+dx)+','+(ccz+dz);if(!act.has(k))need.push([dx*dx+dz*dz,ccx+dx,ccz+dz,k]);}
+   if(need.length){need.sort((a,b)=>a[0]-b[0]);
+    for(let i=0;i<Math.min(o.budget,need.length);i++){const[,cx,cz,k]=need[i];const ch=pool.pop()||make();fill(ch,cx,cz);act.set(k,ch);}}
+   for(const ch of act.values()){const d=Math.max(0,cam.position.distanceTo(ch.c)-rad);
+    const lod=d<o.lods[0]?0:d<o.lods[1]?1:d<o.lods[2]?2:-1;
+    sph.center.copy(ch.c);const vis=lod>=0&&fr.intersectsSphere(sph);
+    ch.ms.forEach((m,vi)=>{m.visible=vis;if(vis&&m.userData.lod!==lod){m.geometry=G[vi][lod];m.userData.lod=lod;}});}}};
+};
 })();
-/* ============ 花模块结束 ============ */
-const FLW_VS=`attribute vec2 aUV;attribute float aKind;uniform float uTime,uWind;
-varying vec3 vN,vVP;varying vec2 vUV;varying float vK,vR;
-float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-uniform vec2 uP;uniform float uTile;uniform vec4 uFade;uniform vec3 uEx[8];\nvoid main(){
- mat4 M=modelMatrix*instanceMatrix;vec2 fc=mod(M[3].xz-uP+uTile*.5,uTile)-uTile*.5+uP;float fd=length(fc-uP);float fa=smoothstep(uFade.x,uFade.y,fd)*(1.-smoothstep(uFade.z,uFade.w,fd));for(int i=0;i<8;i++){if(uEx[i].z>0.&&length(fc-uEx[i].xy)<uEx[i].z){fa=0.;break;}}vec3 pp=position*fa;vec4 wp=M*vec4(pp,1.);wp.xz+=fc-M[3].xz;
- float r=hs(fc),sw=pp.y*pp.y,sc=length(M[0].xyz);
- float t=uTime*1.7+fc.x*.31+fc.y*.23+r*6.283;
- wp.x+=sin(t)*uWind*.07*sw*sc;wp.z+=cos(t*.83)*uWind*.05*sw*sc;
- vec4 vp=viewMatrix*wp;
- vN=mat3(viewMatrix)*normalize(mat3(M)*normal);vVP=vp.xyz;vUV=aUV;vK=aKind;vR=r;
- gl_Position=projectionMatrix*vp;}`;
-const FLW={layers:[],ready:false,ex:{value:[new T.Vector3(40,-55,5.9),new T.Vector3(62,10,6.4),new T.Vector3(-45,40,6.8),new T.Vector3(-70,-10,5.3),new T.Vector3(25,55,5),new T.Vector3(0,-85,7.7),new T.Vector3(-58,-63.5,9),new T.Vector3(0,0,0)]},
-build(){const defs=[[1,15,700,.3,.9,6.4,7.4],[2,40,5200,.35,1.1,24,32],[3,480,5200,20,30,300,380]];
-for(const df of defs){const lod=df[0],tile=df[1],cnt=Math.round(df[2]*7.5);
-for(let vi=0;vi<3;vi++){const mt=FL.mat(vi);mt.vertexShader=FLW_VS;mt.uniforms.uP=gUni.p;mt.uniforms.uTile={value:tile};mt.uniforms.uFade={value:new T.Vector4(df[3],df[4],df[5],df[6])};mt.uniforms.uEx=FLW.ex;
-const m=new T.InstancedMesh(FL.build(vi,lod),mt,cnt);m.frustumCulled=false;m.visible=false;
-const dat=new Float32Array(cnt*4);for(let i=0;i<cnt;i++){dat[i*4]=rnd()*tile;dat[i*4+1]=rnd()*tile;dat[i*4+2]=.3+rnd()*.32;dat[i*4+3]=rnd()*6.283;}
-m.userData.dat=dat;m.userData.full=cnt;m.userData.base=df[2];FLW.setMats(m);scene.add(m);FLW.layers.push(m);}}
-FLW.ready=true;},
-setMats(m){const dat=m.userData.dat,cnt=m.userData.full,sz=S.flSz||1,M4=new T.Matrix4(),Q=new T.Quaternion(),UP=new T.Vector3(0,1,0),PV=new T.Vector3(),SV=new T.Vector3();
-for(let i=0;i<cnt;i++){const sc=dat[i*4+2]*sz;PV.set(dat[i*4],0,dat[i*4+1]);Q.setFromAxisAngle(UP,dat[i*4+3]);SV.set(sc,sc*(0.92+((i*37)%10)*0.016),sc);M4.compose(PV,Q,SV);m.setMatrixAt(i,M4);}m.instanceMatrix.needsUpdate=true;},
-apply(){if(!FLW.ready)return;const on=S.vg===2;for(const m of FLW.layers){m.visible=on;m.count=Math.max(50,Math.min(m.userData.full,Math.floor(m.userData.base*(S.flDn||1)*(S.flRes||1))));}FL.U.uGlow.value=S.flGlow;FL.U.uWind.value=S.flWnd;},
-tick(t){FL.U.uTime.value=t;if(S.vg===2&&scene.fog)scene.fog.color.setHex(0x14301f);if(scene.fog){FL.U.uFog.value.copy(scene.fog.color);if(scene.fog.density!==undefined)FL.U.uFogD.value=scene.fog.density;}}};
+
+const FLW={ready:false,kids:[],strm:null,gnd:null,
+ex:[[40,-55,5.9],[62,10,6.4],[-45,40,6.8],[-70,-10,5.3],[25,55,5],[0,-85,7.7],[-58,-63.5,9]],
+build(){if(FLW.ready)return;FLW.ready=true;NF.U.uFog.value.setHex(0x14301f);
+FLW.gnd=new T.Mesh(new T.PlaneGeometry(760,760).rotateX(-Math.PI/2),NF.groundMat());
+FLW.gnd.position.y=0.02;FLW.gnd.frustumCulled=false;FLW.gnd.visible=false;scene.add(FLW.gnd);
+FLW.rebuild();},
+rebuild(){if(!FLW.ready)return;
+const geos=new Set(),mats=new Set();
+for(const m of FLW.kids){scene.remove(m);if(m.geometry)geos.add(m.geometry);if(m.material)mats.add(m.material);}
+geos.forEach(g=>g.dispose());mats.forEach(m=>m.dispose());FLW.kids.length=0;
+const proxy={add:m=>{scene.add(m);FLW.kids.push(m);}};
+const sz=S.flSz||1;
+FLW.strm=NF.stream(proxy,{chunk:16,density:(S.flDn||2.2),lods:[11,26,(S.flRng||50)],scale:[0.13*sz,0.21*sz],budget:4,
+exclude:(x,z)=>{if(Math.abs(x)>78||Math.abs(z)>78)return true;for(const e of FLW.ex){const dx=x-e[0],dz=z-e[1];if(dx*dx+dz*dz<e[2]*e[2])return true;}return false;}});
+FLW.apply();},
+apply(){if(!FLW.ready)return;const on=S.vg===2;
+if(FLW.gnd)FLW.gnd.visible=on;
+if(!on)for(const m of FLW.kids)m.visible=false;
+NF.U.uGlow.value=(S.flGlow==null?0.9:S.flGlow);
+NF.U.uWind.value=(S.flWnd==null?0.6:S.flWnd);
+NF.U.uAmb.value=(S.flAmb==null?0.4:S.flAmb);},
+tick(t){NF.U.uTime.value=t;
+if(S.vg===2&&scene.fog)scene.fog.color.setHex(0x14301f);
+if(scene.fog){NF.U.uFog.value.copy(scene.fog.color);if(scene.fog.density!==undefined)NF.U.uFogD.value=scene.fog.density;}
+if(S.vg===2&&FLW.strm){FLW.strm.update(cam);if(FLW.gnd)FLW.gnd.position.set(cam.position.x,0.02,cam.position.z);}}};
+
 
 const CRW=[];let crwT=0;
 {const cm=new T.MeshBasicMaterial({color:0x0b0b14,side:T.DoubleSide});
@@ -5935,7 +5972,8 @@ applyTrees();
 function applyGrass(){gUni.ln.value=S.grassLn;gUni.th.value=S.grassTh;gUni.wnd.value=S.grassWnd;for(const m of GL)if(m.userData.full)m.count=Math.max(1000,Math.min(m.userData.full,Math.floor((m.userData.base||m.userData.full)*S.grassDn*(S.grassRes||1))));}
 applyGrass();
 [['gln','grassLn','glnv'],['gth','grassTh','gthv'],['gdn','grassDn','gdnv'],['gwnd','grassWnd','gwndv'],['gres','grassRes','gresv']].forEach(([id,k,vid])=>{const e=$(id);if(!e)return;e.value=S[k];const lb=$(vid);const show=()=>{if(lb)lb.textContent=Math.round(e.value*100)+'%';};show();e.addEventListener('input',()=>{S[k]=+e.value;show();applyGrass();});e.addEventListener('change',()=>{S[k]=+e.value;show();applyGrass();save();});});
-[['fdn','flDn','fdnv'],['fsz','flSz','fszv'],['fglow','flGlow','fglowv'],['fwnd','flWnd','fwndv'],['fres','flRes','fresv']].forEach(([id,k,vid])=>{const e=$(id);if(!e)return;e.value=S[k];const lb=$(vid);const show=()=>{if(lb)lb.textContent=Math.round(e.value*100)+'%';};show();const ap=()=>{if(k==='flSz'){if(FLW.ready)for(const m of FLW.layers)FLW.setMats(m);}else if(FLW.ready)FLW.apply();};e.addEventListener('input',()=>{S[k]=+e.value;show();ap();});e.addEventListener('change',()=>{S[k]=+e.value;show();ap();save();});});
+if(S.flVer!==2){S.flVer=2;S.flDn=2.2;S.flSz=1;S.flGlow=0.9;S.flWnd=0.6;S.flAmb=0.4;S.flRng=50;save();}
+[['fdn','flDn','fdnv',1],['fsz','flSz','fszv',1],['fglow','flGlow','fglowv',0],['fwnd','flWnd','fwndv',0],['famb','flAmb','fambv',0],['frng','flRng','frngv',1]].forEach(([id,k,vid,rb])=>{const e=$(id);if(!e)return;e.value=S[k];const lb=$(vid);const show=()=>{if(lb)lb.textContent=k==='flDn'?e.value+'/㎡':k==='flRng'?e.value+'m':Math.round(e.value*100)+'%';};show();e.addEventListener('input',()=>{S[k]=+e.value;show();if(!rb&&FLW.ready)FLW.apply();});e.addEventListener('change',()=>{S[k]=+e.value;show();if(FLW.ready){if(rb)FLW.rebuild();else FLW.apply();}save();});});
 // ---------- 自瞄（开火时平滑锁定准星最近的靶子，设置里可开关） ----------
 let AIM_ON=(S.ab==null?true:+S.ab!==0);
 {const el=$('absw');if(el){el.value=AIM_ON?'1':'0';el.addEventListener('change',()=>{AIM_ON=el.value!=='0';S.ab=AIM_ON?1:0;save();});}}
