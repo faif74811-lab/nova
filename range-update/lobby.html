@@ -262,7 +262,7 @@
 </style>
 
 <style>
-/* ---------- v6.172 精修：圆滑 / 精致 / 简洁 / 丝滑过场 ---------- */
+/* ---------- v6.173 精修：圆滑 / 精致 / 简洁 / 丝滑过场 ---------- */
 :root{ --ease:cubic-bezier(.22,.8,.24,1); --spring:cubic-bezier(.34,1.4,.64,1); }
 #frame{ border-color:rgba(46,49,56,.16); }
 #frame::before{ border-color:rgba(255,255,255,.22); }
@@ -297,7 +297,7 @@
 @keyframes gateUpBtn{ from{ opacity:0; transform:translateX(-50%) translateY(14px); } to{ opacity:1; transform:translateX(-50%) translateY(0); } }
 @keyframes gateRule{ from{ transform:scaleX(0); opacity:0; } to{ transform:scaleX(1); opacity:1; } }
 
-/* ---------- v6.172 开始页：去标题 / 按钮精修 / 转场 ---------- */
+/* ---------- v6.173 开始页：去标题 / 按钮精修 / 转场 ---------- */
 #gate .scrim{ background:linear-gradient(180deg,rgba(0,0,0,.16) 0%,transparent 24%,transparent 58%,rgba(0,0,0,.5) 100%); }
 #gate{ transition:opacity .8s var(--ease), transform .8s var(--ease), filter .8s var(--ease); }
 #gate.off{ transform:scale(1.06); filter:blur(7px) brightness(1.07); }
@@ -339,7 +339,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
     <div class="barRow"><span id="stage">正在加载资源</span><span id="pct">0%</span></div>
   </div>
   <div id="tip"></div>
-  <div class="ver">无限进步 · v6.172 · 单机练习作品</div>
+  <div class="ver">无限进步 · v6.173 · 单机练习作品</div>
 </div>
 
 <!-- 大厅 -->
@@ -354,7 +354,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
         <div class="pid">靶场新兵 · ID 10001</div>
       </div>
     </div>
-    <button class="verChip rise r2" id="updChip">v6.172 · 检查更新</button>
+    <button class="verChip rise r2" id="updChip">v6.173 · 检查更新</button>
       <button class="verChip rise r2" id="impChip" style="display:none">导入更新</button>
   </div>
   <div class="spacer"></div>
@@ -431,7 +431,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
       <circle cx="50" cy="50" r="4.2" fill="#B8433A"/>
     </svg>
     <h2>发现新版本</h2>
-    <div id="updVer">v6.172</div>
+    <div id="updVer">v6.173</div>
     <div id="updNotes"></div>
     <div id="updBarWrap">
       <div id="updBar"><div id="updFill"></div></div>
@@ -570,7 +570,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
     }
   };
   window.__updLatest = function() { toast('已是最新版本'); };
-  var UPD_MY_CODE = 237, _updLastTry = 0;
+  var UPD_MY_CODE = 238, _updLastTry = 0;
   function updSelfCheck() {
     var now = Date.now(); if (now - _updLastTry < 60000) return; _updLastTry = now;
     try {
@@ -597,6 +597,107 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
   }
   window.addEventListener('load', function(){ setTimeout(updSelfCheck, 1200); });
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) updSelfCheck(); });
+  function jsUpdPatch(code){
+    if (!window.crypto || !crypto.subtle || !window.TextEncoder) return Promise.resolve(false);
+    var bases = [
+      'https://raw.githubusercontent.com/faif74811-lab/nova/main/range-update/',
+      'https://ghfast.top/https://raw.githubusercontent.com/faif74811-lab/nova/main/range-update/',
+      'https://cdn.jsdelivr.net/gh/faif74811-lab/nova@main/range-update/',
+      'https://gcore.jsdelivr.net/gh/faif74811-lab/nova@main/range-update/',
+      'https://testingcf.jsdelivr.net/gh/faif74811-lab/nova@main/range-update/',
+      'https://fastly.jsdelivr.net/gh/faif74811-lab/nova@main/range-update/'
+    ];
+    function sha256hex(text){
+      return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function(buf){
+        var v = new Uint8Array(buf), h = '';
+        for (var i = 0; i < v.length; i++) h += ('0' + v[i].toString(16)).slice(-2);
+        return h;
+      });
+    }
+    function applyOps(text, ops){
+      for (var i = 0; i < ops.length; i++){
+        var a = ops[i][0], b = ops[i][1], f = text.indexOf(a);
+        if (f < 0 || text.indexOf(a, f + 1) >= 0) return null;
+        text = text.slice(0, f) + b + text.slice(f + a.length);
+      }
+      return text;
+    }
+    function fetchText(url){
+      return fetch(url, {cache: 'no-store'}).then(function(r){ if (!r.ok) throw new Error('nf'); return r.text(); });
+    }
+    function b64(blob){
+      return new Promise(function(res, rej){
+        var fr = new FileReader();
+        fr.onload = function(){ res(String(fr.result).split(',')[1]); };
+        fr.onerror = rej;
+        fr.readAsDataURL(blob);
+      });
+    }
+    var totals = { 'lobby.html': 0, 'index.html': 0 }, dones = { 'lobby.html': 0, 'index.html': 0 };
+    function updProg(){
+      var t = totals['lobby.html'] + totals['index.html'], d = dones['lobby.html'] + dones['index.html'];
+      if (t > 0 && window.__updProgress2) window.__updProgress2(Math.min(99, Math.floor(d * 100 / t)), (d / 1048576).toFixed(1));
+    }
+    function sendText(name, text){
+      var blob = new Blob([text], {type: 'text/html'});
+      totals[name] = blob.size;
+      AndroidBridge.updBegin(name);
+      var off = 0, CH = 262144;
+      function step(){
+        if (off >= blob.size) { dones[name] = blob.size; updProg(); return Promise.resolve(); }
+        var slice = blob.slice(off, off + CH); off += CH;
+        return b64(slice).then(function(s){
+          AndroidBridge.updChunk(name, s);
+          dones[name] = Math.min(off, blob.size); updProg();
+          return step();
+        });
+      }
+      return step();
+    }
+    function tryBase(bi, local){
+      if (bi >= bases.length) return Promise.resolve(false);
+      var base = bases[bi], cur = UPD_MY_CODE, texts = {};
+      for (var k in local) texts[k] = local[k];
+      var step = function(){
+        if (cur >= code) return Promise.resolve(true);
+        return fetchText(base + 'patch-' + (cur + 1) + '.json?t=' + Date.now()).then(function(pt){
+          var pj = JSON.parse(pt);
+          if (!pj || pj.code !== cur + 1 || pj.from !== cur || !pj.files || !pj.files['lobby.html'] || !pj.files['index.html']) throw new Error('patch gate');
+          var names = Object.keys(pj.files), chain = Promise.resolve();
+          names.forEach(function(nm){
+            chain = chain.then(function(){
+              var spec = pj.files[nm];
+              if (typeof texts[nm] !== 'string' || !spec || !spec.ops) throw new Error('patch spec');
+              var out = applyOps(texts[nm], spec.ops);
+              if (out === null) throw new Error('patch anchor');
+              return sha256hex(out).then(function(h){
+                if (h !== spec.sha) throw new Error('patch sha');
+                texts[nm] = out;
+              });
+            });
+          });
+          return chain.then(function(){ cur++; return step(); });
+        });
+      };
+      return step().then(function(){
+        return sendText('lobby.html', texts['lobby.html']).then(function(){
+          return sendText('index.html', texts['index.html']);
+        }).then(function(){
+          var res = AndroidBridge.updCommit(code);
+          if (res === 'ok') { window.__updDone(true); return true; }
+          throw new Error('commit ' + res);
+        });
+      }).catch(function(){ return tryBase(bi + 1, local); });
+    }
+    var local = {};
+    return fetchText('lobby.html?t=' + Date.now()).then(function(t){
+      local['lobby.html'] = t;
+      return fetchText('index.html?t=' + Date.now());
+    }).then(function(t){
+      local['index.html'] = t;
+      return tryBase(0, local);
+    }).catch(function(){ return false; });
+  }
   function jsUpd(code){
     var bases = [
       'https://raw.githubusercontent.com/faif74811-lab/nova/main/range-update/',
@@ -671,7 +772,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
       if (window.AndroidBridge && AndroidBridge.startUpdate) AndroidBridge.startUpdate(updCode);
       return;
     }
-    jsUpd(updCode).then(function(ok){
+    jsUpdPatch(updCode).then(function(ok){ return ok ? true : jsUpd(updCode); }).then(function(ok){
       if (!ok && window.AndroidBridge && AndroidBridge.startUpdate) {
         window.__updProgress(0);
         AndroidBridge.startUpdate(updCode);
@@ -806,7 +907,7 @@ paint();});
 </script>
 
 <style>
-/* ===== Liquid Glass (v6.172) ===== */
+/* ===== Liquid Glass (v6.173) ===== */
 #upd .card, #help .card{
   background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.48) 45%,rgba(255,255,255,.62))!important;
   backdrop-filter:blur(22px) saturate(1.8) brightness(1.05);-webkit-backdrop-filter:blur(22px) saturate(1.8) brightness(1.05);
