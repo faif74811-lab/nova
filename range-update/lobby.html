@@ -262,7 +262,7 @@
 </style>
 
 <style>
-/* ---------- v6.158 精修：圆滑 / 精致 / 简洁 / 丝滑过场 ---------- */
+/* ---------- v6.159 精修：圆滑 / 精致 / 简洁 / 丝滑过场 ---------- */
 :root{ --ease:cubic-bezier(.22,.8,.24,1); --spring:cubic-bezier(.34,1.4,.64,1); }
 #frame{ border-color:rgba(46,49,56,.16); }
 #frame::before{ border-color:rgba(255,255,255,.22); }
@@ -297,7 +297,7 @@
 @keyframes gateUpBtn{ from{ opacity:0; transform:translateX(-50%) translateY(14px); } to{ opacity:1; transform:translateX(-50%) translateY(0); } }
 @keyframes gateRule{ from{ transform:scaleX(0); opacity:0; } to{ transform:scaleX(1); opacity:1; } }
 
-/* ---------- v6.158 开始页：去标题 / 按钮精修 / 转场 ---------- */
+/* ---------- v6.159 开始页：去标题 / 按钮精修 / 转场 ---------- */
 #gate .scrim{ background:linear-gradient(180deg,rgba(0,0,0,.16) 0%,transparent 24%,transparent 58%,rgba(0,0,0,.5) 100%); }
 #gate{ transition:opacity .8s var(--ease), transform .8s var(--ease), filter .8s var(--ease); }
 #gate.off{ transform:scale(1.06); filter:blur(7px) brightness(1.07); }
@@ -339,7 +339,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
     <div class="barRow"><span id="stage">正在加载资源</span><span id="pct">0%</span></div>
   </div>
   <div id="tip"></div>
-  <div class="ver">无限进步 · v6.158 · 单机练习作品</div>
+  <div class="ver">无限进步 · v6.159 · 单机练习作品</div>
 </div>
 
 <!-- 大厅 -->
@@ -354,7 +354,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
         <div class="pid">靶场新兵 · ID 10001</div>
       </div>
     </div>
-    <button class="verChip rise r2" id="updChip">v6.158 · 检查更新</button>
+    <button class="verChip rise r2" id="updChip">v6.159 · 检查更新</button>
       <button class="verChip rise r2" id="impChip" style="display:none">导入更新</button>
   </div>
   <div class="spacer"></div>
@@ -407,7 +407,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
       <circle cx="50" cy="50" r="4.2" fill="#B8433A"/>
     </svg>
     <h2>发现新版本</h2>
-    <div id="updVer">v6.158</div>
+    <div id="updVer">v6.159</div>
     <div id="updNotes"></div>
     <div id="updBarWrap">
       <div id="updBar"><div id="updFill"></div></div>
@@ -529,7 +529,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
       document.getElementById('updPct').textContent = '正在下载 · ' + mb + ' MB';
     }
   };
-  window.__updDone = function(ok) {
+  window.__updDone = function(ok, why) {
     if (window._updWd) { clearInterval(window._updWd); window._updWd = null; }
     if (ok) {
       document.getElementById('updFill').style.width = '100%';
@@ -537,7 +537,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
       setTimeout(function(){ location.reload(); }, 1000);
     } else {
       document.getElementById('updFill').classList.remove('indet');
-      document.getElementById('updPct').textContent = '下载失败，已保留当前版本 · 可以重试';
+      document.getElementById('updPct').textContent = '下载失败' + (why ? '（' + why + '）' : '') + '，已保留当前版本 · 可以重试';
       var go = document.getElementById('updGo');
       go.disabled = false; go.textContent = '重试'; go.onclick = null;
       _updFailClose = true;
@@ -546,7 +546,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
     }
   };
   window.__updLatest = function() { toast('已是最新版本'); };
-  var UPD_MY_CODE = 223, _updLastTry = 0;
+  var UPD_MY_CODE = 224, _updLastTry = 0;
   function updSelfCheck() {
     var now = Date.now(); if (now - _updLastTry < 60000) return; _updLastTry = now;
     try {
@@ -573,6 +573,67 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
   }
   window.addEventListener('load', function(){ setTimeout(updSelfCheck, 1200); });
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) updSelfCheck(); });
+  function jsUpd(code){
+    var bases = [
+      'https://raw.githubusercontent.com/faif74811-lab/nova/main/range-update/',
+      'https://ghfast.top/https://raw.githubusercontent.com/faif74811-lab/nova/main/range-update/',
+      'https://cdn.jsdelivr.net/gh/faif74811-lab/nova@main/range-update/',
+      'https://gcore.jsdelivr.net/gh/faif74811-lab/nova@main/range-update/',
+      'https://testingcf.jsdelivr.net/gh/faif74811-lab/nova@main/range-update/',
+      'https://fastly.jsdelivr.net/gh/faif74811-lab/nova@main/range-update/'
+    ];
+    var totals = { 'lobby.html': 0, 'index.html': 0 }, dones = { 'lobby.html': 0, 'index.html': 0 };
+    function updProg(){
+      var t = totals['lobby.html'] + totals['index.html'], d = dones['lobby.html'] + dones['index.html'];
+      if (t > 0) window.__updProgress2(Math.min(99, Math.floor(d * 100 / t)), (d / 1048576).toFixed(1));
+    }
+    function b64(blob){
+      return new Promise(function(res, rej){
+        var fr = new FileReader();
+        fr.onload = function(){ res(String(fr.result).split(',')[1]); };
+        fr.onerror = rej;
+        fr.readAsDataURL(blob);
+      });
+    }
+    function sendFile(name, blob){
+      AndroidBridge.updBegin(name);
+      var off = 0, CH = 262144;
+      function step(){
+        if (off >= blob.size) { dones[name] = blob.size; updProg(); return Promise.resolve(); }
+        var slice = blob.slice(off, off + CH); off += CH;
+        return b64(slice).then(function(s){
+          AndroidBridge.updChunk(name, s);
+          dones[name] = Math.min(off, blob.size); updProg();
+          return step();
+        });
+      }
+      return step();
+    }
+    function getFile(base, name){
+      return fetch(base + name + '?t=' + Date.now(), {cache: 'no-store'})
+        .then(function(r){ if (!r.ok) throw new Error('dl ' + name); return r.blob(); })
+        .then(function(b){ totals[name] = b.size; return sendFile(name, b); });
+    }
+    function tryBase(bi){
+      if (bi >= bases.length) return Promise.resolve(false);
+      var base = bases[bi];
+      return fetch(base + 'version.json?t=' + Date.now(), {cache: 'no-store'})
+        .then(function(r){ return r.json(); })
+        .then(function(j){
+          if (!j || j.code !== code) throw new Error('gate');
+          dones['lobby.html'] = 0; dones['index.html'] = 0;
+          return getFile(base, 'lobby.html')
+            .then(function(){ return getFile(base, 'index.html'); })
+            .then(function(){
+              var res = AndroidBridge.updCommit(code);
+              if (res === 'ok') { window.__updDone(true); return true; }
+              throw new Error('commit ' + res);
+            });
+        })
+        .catch(function(){ return tryBase(bi + 1); });
+    }
+    return tryBase(0);
+  }
   document.getElementById('updGo').addEventListener('click', function(){
     var go = this;
     _updFailClose = false;
@@ -580,8 +641,18 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
     document.getElementById('updSkip').style.display = 'none';
     document.getElementById('updBarWrap').style.display = 'block';
     window.__updProgress(0);
-    if (window.AndroidBridge && AndroidBridge.startUpdate) AndroidBridge.startUpdate(updCode);
     window._updWdT0 = Date.now(); if (window._updWd) clearInterval(window._updWd); window._updWd = setInterval(function(){ if (Date.now() - window._updWdT0 > 240000) { clearInterval(window._updWd); window._updWd = null; if (window.__updDone) window.__updDone(false); } }, 5000);
+    var canJs = window.AndroidBridge && AndroidBridge.updBegin && AndroidBridge.updCommit;
+    if (!canJs) {
+      if (window.AndroidBridge && AndroidBridge.startUpdate) AndroidBridge.startUpdate(updCode);
+      return;
+    }
+    jsUpd(updCode).then(function(ok){
+      if (!ok && window.AndroidBridge && AndroidBridge.startUpdate) {
+        window.__updProgress(0);
+        AndroidBridge.startUpdate(updCode);
+      }
+    });
   });
   document.getElementById('updSkip').addEventListener('click', function(){
     document.getElementById('upd').classList.remove('open');
