@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.163</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.164</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -152,7 +152,7 @@ body.touch #bheal{display:flex}
 <label>界面大小<input type="range" id="hsz" min="0.7" max="1.5" step="0.05"></label>
 <div class="row"><button class="b" id="hnw">切换下一把枪</button><button class="b" id="hall">全部显示</button><button class="b" id="hnone">全部隐藏</button><button class="b" id="hx">完成</button></div></div>
 <style>#set input[type=range]{touch-action:none}</style><div id="set"><h3>设置</h3> <div class="sgroup"><div class="sgT">配装 / 护甲</div><label class="chk"><input type="checkbox" id="armOn"> 启用护甲减伤（装备在大厅「配装」里更换）</label><div style="font-size:11px;opacity:.75;margin-top:4px">当前装备：<b id="armInfo">—</b></div></div> 
-<div class="sgroup"><div class="sgT">血条 HUD（新）</div><label>使用新血条<select id="hudNew"><option value="1">开（心脏血条）</option><option value="0">关（旧血条）</option></select></label><label>血条大小<input type="range" id="hudSize" min="70" max="180" step="5"><b id="hudSizev"></b></label><label>血条位置<select id="hudPos"><option value="0">左下</option><option value="1">左上</option><option value="2">右下</option><option value="3">右上</option></select></label><label>血量数字<select id="hudNum"><option value="1">显示</option><option value="0">隐藏</option></select></label><label>护甲圆弧<select id="hudArc"><option value="1">显示</option><option value="0">隐藏</option></select></label><label>蓝量珠子<select id="hudBeads"><option value="1">显示</option><option value="0">隐藏</option></select></label></div> <div class="sgroup"><div class="sgT">手部调节（实验）</div><button id="bhtuner" class="b" style="width:100%;padding:10px">打开手部调节面板</button><div style="font-size:11px;opacity:.75;margin-top:4px">拿着手枪时打开：逐节调右手的位置、角度、大小和长度，调好后点面板里的「复制给 AI」，把内容粘贴发给我，我写进代码。切枪后重新打开一次即可。</div></div>
+<div class="sgroup"><div class="sgT">血条 HUD（新）</div><label>使用新血条<select id="hudNew"><option value="1">开（心脏血条）</option><option value="0">关（旧血条）</option></select></label><label>血条大小<input type="range" id="hudSize" min="36" max="180" step="5"><b id="hudSizev"></b></label><label>血条位置<select id="hudPos"><option value="0">左下</option><option value="1">左上</option><option value="2">右下</option><option value="3">右上</option></select></label><label>血量数字<select id="hudNum"><option value="1">显示</option><option value="0">隐藏</option></select></label><label>护甲圆弧<select id="hudArc"><option value="1">显示</option><option value="0">隐藏</option></select></label><label>蓝量珠子<select id="hudBeads"><option value="1">显示</option><option value="0">隐藏</option></select></label></div> <div class="sgroup"><div class="sgT">手部调节（实验）</div><button id="bhtuner" class="b" style="width:100%;padding:10px">打开手部调节面板</button><div style="font-size:11px;opacity:.75;margin-top:4px">拿着手枪时打开：逐节调右手的位置、角度、大小和长度，调好后点面板里的「复制给 AI」，把内容粘贴发给我，我写进代码。切枪后重新打开一次即可。</div></div>
 <div class="sgroup"><div class="sgT">画面 / 环境</div>
 <label>画质档位<select id="sq"><option value="0">低</option><option value="1">标准</option><option value="2">高</option><option value="3">超高</option><option value="4">极致</option></select></label>
 <label>渲染距离（米）<input type="range" id="vdist" min="60" max="2500" step="20"><b id="vdistv"></b></label>
@@ -909,21 +909,45 @@ function hudSync(){
     const nm = document.createElement('div'); nm.id = 'hudNumTxt';
     nm.style.cssText = 'position:fixed;z-index:31;pointer-events:none;font-size:13px;font-weight:700;color:#ffe9ec;text-shadow:0 1px 4px rgba(0,0,0,.75);text-align:center;letter-spacing:.5px';
     document.body.appendChild(nm); GHUD._num = nm;
+    const gbox = GHUD.el;
+    gbox.style.outline = '';
+    let gDrag = false;
+    const moveG = e => {
+      S.hudCx = Math.min(.97, Math.max(.03, e.clientX / innerWidth));
+      S.hudCy = Math.min(.97, Math.max(.03, e.clientY / innerHeight));
+      ghApplied = ''; hudSync();
+    };
+    gbox.addEventListener('pointerdown', e => {
+      if (!editUI) return;
+      e.preventDefault(); e.stopPropagation(); gDrag = true;
+      try { gbox.setPointerCapture(e.pointerId); } catch(_){}
+      moveG(e);
+    });
+    gbox.addEventListener('pointermove', e => { if (gDrag) moveG(e); });
+    gbox.addEventListener('pointerup', () => { if (gDrag) { gDrag = false; save(); } });
+
   }
   GHUD.show(true);
-  const key = [S.hudSize || 120, S.hudPos || 0, S.hudArc !== 0, S.hudBeads !== 0, S.hudNum !== 0].join('|');
+  const key = [S.hudSize || 120, S.hudPos || 0, S.hudArc !== 0, S.hudBeads !== 0, S.hudNum !== 0, S.hudCx || 0, S.hudCy || 0, editUI ? 1 : 0].join('|');
   if (key !== ghApplied) {
     ghApplied = key;
     GHUD.setSize(S.hudSize || 120);
-    const P = [{left:24, bottom:118}, {left:16, top:16}, {right:24, bottom:118}, {right:16, top:16}][S.hudPos || 0];
     GHUD.setPosition({ left: null, top: null, right: null, bottom: null });
-    GHUD.setPosition(P);
+    if (S.hudCx != null && S.hudCy != null) {
+      const sz = S.hudSize || 120;
+      GHUD.setPosition({ left: Math.round(S.hudCx * innerWidth - sz / 2), top: Math.round(S.hudCy * innerHeight - sz * .475) });
+    } else {
+      const P = [{left:24, bottom:118}, {left:16, top:16}, {right:24, bottom:118}, {right:16, top:16}][S.hudPos || 0];
+      GHUD.setPosition(P);
+    }
     const gs = GHUD.el.querySelectorAll('svg > g');
     if (gs[0]) gs[0].style.display = S.hudArc !== 0 ? '' : 'none';
     if (gs[2]) gs[2].style.display = S.hudBeads !== 0 ? '' : 'none';
     const nm = GHUD._num;
     if (nm) { const r = GHUD.el.getBoundingClientRect();
       nm.style.left = r.left + 'px'; nm.style.top = (r.bottom + 1) + 'px'; nm.style.width = r.width + 'px'; }
+    GHUD.el.style.pointerEvents = editUI ? 'auto' : 'none';
+    GHUD.el.style.outline = editUI ? '1.5px dashed rgba(120,200,255,.85)' : '';
   }
   GHUD.set({ hp: HP, maxHp: hpMax(), armor: ARM.val, mana: MP, maxMana: mpMax() });
   if (GHUD._num) { GHUD._num.style.display = S.hudNum !== 0 ? '' : 'none';
@@ -1757,7 +1781,52 @@ if(u==='laser'){A_('main',mB,bxg(.022,.026,.06),hr+.014,0,hz-.02);A_('main',dotM
 else if(u==='light'){A_('main',mB,cyg(.014,.08,14),hr+.016,0,hz-.02);A_('main',glM,new T.CircleGeometry(.012,14),hr+.016,0,hz-.062);}
 else if(u==='bipod'){[-1,1].forEach(sg=>{A_('main',mB,cyg(.004,.075,8),sg*.016,-hr-.03,hz-.1);});A_('main',mB,bxg(.04,.012,.02),0,-hr-.006,hz-.07);}
 if(CS.magx==='ext')A_('mag',mP,bxg(.034,.06,.06),0,mbot-.028,mz0);else if(CS.magx==='fast')A_('mag',mR,bxg(.022,.014,.034),0,mbot-.012,mz0);}}
-function buildW(){wBuildN++;
+
+const wCache = { key: null, gi: null, held: new Map() };
+function wKey(){ return CW.id + '|' + JSON.stringify(S.wc[CW.id] || {}); }
+function wGroups(){ return [gun, magG, boltG, rhG, lhG, brlG]; }
+function wCacheNote(){
+  wCache.key = wKey();
+  const gi = {}; for (const k in GI) gi[k] = GI[k].slice();
+  wCache.gi = gi;
+}
+function wStash(){
+  if (!wCache.key) return;
+  const hold = {};
+  for (const g of wGroups()) {
+    const h = new T.Group();
+    for (let i = g.children.length - 1; i >= 0; i--) { const c = g.children[i]; if (c.userData.baked) h.add(c); }
+    hold[g.uuid] = h;
+  }
+  const gi = {}; for (const k in GI) gi[k] = GI[k].slice();
+  wCache.held.set(wCache.key, { hold, gi });
+  wCache.key = null; wCache.gi = null;
+}
+function wRestore(key){
+  if (!wCache.held.has(key)) return false;
+  const ent = wCache.held.get(key); wCache.held.delete(key);
+  for (const g of wGroups()) {
+    const h = ent.hold[g.uuid]; if (!h) continue;
+    const cs = h.children.slice();
+    for (const c of cs) g.add(c);
+  }
+  for (const k in GI) GI[k] = (ent.gi[k] || []).slice();
+  rhG.position.set(0,0,0); rhG.rotation.set(0,0,0); boltG.rotation.set(0,0,0);
+  brlG.rotation.set(0,0,0); magG.rotation.set(0,0,0); magG.position.set(0,0,0);
+  boltG.position.x = 0; boltG.position.y = 0; brlG.position.x = 0;
+  wCache.key = key; wCache.gi = ent.gi;
+  return true;
+}
+function buildW(sw){
+  if (sw) {
+    const key = wKey();
+    if (key === wCache.key) return;
+    if (wCache.key) wStash();
+    if (wRestore(key)) return;
+  }
+  buildWRaw(); wCacheNote();
+}
+function buildWRaw(){wBuildN++;
 for(const g of [gun,magG,boltG,rhG,lhG,brlG])for(let i=g.children.length-1;i>=0;i--){const c=g.children[i];if(c.userData.baked){g.remove(c);if(!c.userData.hcache)c.traverse(o=>{if(o.geometry)o.geometry.dispose();});}}
 for(const k in GI)GI[k]=[];rhG.position.set(0,0,0);rhG.rotation.set(0,0,0);boltG.rotation.set(0,0,0);brlG.rotation.set(0,0,0);magG.rotation.set(0,0,0);magG.position.set(0,0,0);boltG.position.x=0;boltG.position.y=0;brlG.position.x=0;
 const u=S.wc[CW.id]||(S.wc[CW.id]={sight:CW.sight,mz:CW.mz,mode:CW.modes[0],grip:'none',under:CW.under||'none',magx:'std'});
@@ -5737,7 +5806,7 @@ else{const mm=b.m;mm.visible=S.trOn!==0;_bt.copy(b.p).addScaledVector(dir,(S.trL
 function tryFire(){if(!world){if(!warned){warned=true;pop('物理引擎未加载，无法射击');}return false;}if(CW.knife)return meleeSwing();if(teState!==0)return false;if(reloadT>0||fireT>0)return false;if(ammo<=0){reload();return false;}
 if(heilunOn()&&!heilun.userData.fire())return false;ammo--;if(heilunOn()&&ammo<=0)heilun.userData.setSlideLock(true);fireT=CW.rate;fireBullet();if(!heilunOn())eject();startCyc();sndShot(CW.snd,wSup());sndCasing();kick=1;flashT=(wSup()||heilunOn())?0:0.05;rk+=CW.rec*S.rec;yaw+=(rnd()-.5)*0.004*S.rec;updHud();return true;}
 function reload(){if(CW.knife){if(!kAnim)startKnifeAnim('draw',Math.random()<0.5?0:1);return;}if(reloadT>0||ammo>=CW.mag)return;if(heilunOn()){const _m=CW.mag;if(heilun.userData.reload(()=>{AM[4]=_m;heilun.userData.setSlideLock(false);if(WI===4){ammo=_m;updHud();}}))reloadT=reloadDur=1.15;updHud();sndReload();return;}reloadT=reloadDur=CW.rl*0.65;updHud();sndReload();}
-function setWeapon(i){if(i===WI||!W[i])return;AM[WI]=ammo;WI=i;CW=effW(i);S.w=i;save();ammo=AM[i]!==undefined?AM[i]:CW.mag;reloadT=0;burstN=0;cycT=0;cycLock=false;lockBack=false;if(spinHandOn){spinHandOn=false;spinHand(false);}spinReset();buildW();{const bz0=CW.bz;CW=effW(WI);CW.bz=bz0;if(AM[i]===undefined)ammo=CW.mag;}updHud();sndSwap();syncW();if(CW.knife)lastKnife=WI;else lastGun=WI;updWbar();if(CW.knife){kStage=0;kBuf=false;spinT=-1;startKnifeAnim('draw',Math.random()<0.5?0:1);}else{kAnim=null;spinT=(Math.random()<(WI===4?0.6:([0,1,8,9].indexOf(WI)>=0?0.35:0)))?0:-1;if(spinT===0)spinKind=Math.random()<0.5?0:1;spinHandOn=false;}}
+function setWeapon(i){if(i===WI||!W[i])return;AM[WI]=ammo;WI=i;CW=effW(i);S.w=i;save();ammo=AM[i]!==undefined?AM[i]:CW.mag;reloadT=0;burstN=0;cycT=0;cycLock=false;lockBack=false;if(spinHandOn){spinHandOn=false;spinHand(false);}spinReset();buildW(1);{const bz0=CW.bz;CW=effW(WI);CW.bz=bz0;if(AM[i]===undefined)ammo=CW.mag;}updHud();sndSwap();syncW();if(CW.knife)lastKnife=WI;else lastGun=WI;updWbar();if(CW.knife){kStage=0;kBuf=false;spinT=-1;startKnifeAnim('draw',Math.random()<0.5?0:1);}else{kAnim=null;spinT=(Math.random()<(WI===4?0.6:([0,1,8,9].indexOf(WI)>=0?0.35:0)))?0:-1;if(spinT===0)spinKind=Math.random()<0.5?0:1;spinHandOn=false;}}
 
 // ---------- 设置面板 / 全屏横屏 / 陀螺仪 ----------
 function syncUI(){$('sq').value=S.q;$('sr').value=S.res;$('srv').textContent=S.res+'%';$('sf').value=S.fov;$('sfv').textContent=S.fov+'°';$('ss').value=S.shadow;
@@ -5797,8 +5866,8 @@ on('usz','input',()=>{const hu=HUDU[selUI];if(hu){S.hud[hu[0]]=+$('usz').value/1
 on('uop','input',()=>{const hu=HUDU[selUI];if(hu){S.hud[hu[1]]=+$('uop').value;save();applyHUD();syncU();return;}U[selUI].o=+$('uop').value;save();applyUI();syncU();});
 on('ujm','change',()=>{S.jm=+$('ujm').value;save();applyUI();});
 on('urs','click',()=>{Object.assign(U,JSON.parse(JSON.stringify(UD)));['kfx','kfy','sbx','sby','wbx','wby'].forEach(k=>delete S.hud[k]);save();applyUI();applyHUD();syncU();});
-on('ued','click',()=>{editUI=true;$('set').style.display='none';$('eb').style.display='flex';applyUI();applyHUD();});
-on('edone','click',()=>{editUI=false;$('eb').style.display='none';save();applyUI();applyHUD();});
+on('ued','click',()=>{editUI=true;$('set').style.display='none';$('eb').style.display='flex';applyUI();applyHUD();hudSync();});
+on('edone','click',()=>{editUI=false;$('eb').style.display='none';save();applyUI();applyHUD();hudSync();});
 on('esm','click',()=>{const hu=HUDU[selUI];if(hu){S.hud[hu[0]]=Math.max(0.4,(S.hud[hu[0]]==null?1:S.hud[hu[0]])-0.06);save();applyHUD();syncU();return;}U[selUI].s=Math.max(selUI==='hpw'?120:40,U[selUI].s-6);save();applyUI();syncU();});
 on('epl','click',()=>{const hu=HUDU[selUI];if(hu){S.hud[hu[0]]=Math.min(1.8,(S.hud[hu[0]]==null?1:S.hud[hu[0]])+0.06);save();applyHUD();syncU();return;}U[selUI].s=Math.min(selUI==='hpw'?360:180,U[selUI].s+6);save();applyUI();syncU();});
 [['bj','bj'],['bs','bs'],['bsl','bsl'],['br','br'],['bl','bl'],['bp','bp'],['ba','ba'],['bdm','bdm'],['bepi','bepi'],['bte','bte'],['bheal','bheal'],['bsd','bsd'],['bswap','bswap'],['blnL','blnL'],['blnR','blnR'],['bzap','bzap'],['bfls','bfls'],['jb','jk']].forEach(a=>{const el=$(a[0]),key=a[1];
@@ -6052,7 +6121,8 @@ const cfE = $('cdFx'); if (cfE) { cfE.value = S.cdFx === 0 ? '0' : '1'; cfE.addE
   const sel = (id, key, dft) => { const e = $(id); if (!e) return;
     e.value = String(S[key] == null ? dft : S[key]);
     e.addEventListener('change', () => { S[key] = +e.value; save(); ghApplied = ''; hudSync(); }); };
-  sel('hudNew', 'hudNew', 1); sel('hudPos', 'hudPos', 0); sel('hudNum', 'hudNum', 1);
+  sel('hudNew', 'hudNew', 1); sel('hudNum', 'hudNum', 1);
+  const hpE = $('hudPos'); if (hpE) { hpE.value = String(S.hudPos || 0); hpE.addEventListener('change', () => { S.hudPos = +hpE.value; delete S.hudCx; delete S.hudCy; save(); ghApplied = ''; hudSync(); }); }
   sel('hudArc', 'hudArc', 1); sel('hudBeads', 'hudBeads', 1);
   const rs = $('hudSize'), rv = $('hudSizev');
   if (rs) { rs.value = S.hudSize || 120; if (rv) rv.textContent = rs.value;
@@ -7034,6 +7104,7 @@ lgScroll(document.getElementById('setNav'));
 
     function frame(now) {
       raf = requestAnimationFrame(frame);
+      if ((frame._s = (frame._s || 0) + 1) & 1) { last = now; return; }
       const dt = Math.min(.05, (now - last) / 1e3); last = now; time += dt;
       const sH = ratio('hp'), sA = ratio('armor'), sM = ratio('mana');
 
