@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.174</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.175</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -4353,8 +4353,13 @@ openDomainNow();
 armBotClash();
 msClashRoll();
 }
-let NR_HOUSES=null,domScnOff=false,domScnSave=null;
+let NR_HOUSES=null,domScnOff=false,domScnSave=null;let envClean=null,envWasClean=true;
 function stepDomain(dt){
+{const _cln=domState===0&&!(typeof MS!=='undefined'&&MS&&MS.active);
+if(_cln){ if(!envClean){envClean={fogC:scene.fog.color.clone(),sunI:sun.intensity,bg:scene.background};}
+else if(!envWasClean){ if(scene.fog.color.distanceTo(envClean.fogC)>0.02||Math.abs(sun.intensity-envClean.sunI)>0.02){scene.fog.color.copy(envClean.fogC);sun.intensity=envClean.sunI;scene.background=envClean.bg;} }
+else { envClean.fogC.copy(scene.fog.color); envClean.sunI=sun.intensity; envClean.bg=scene.background; } }
+envWasClean=_cln;}
 {const _dOn=domState!==0;
 if(_dOn!==domScnOff){domScnOff=_dOn;
 if(_dOn){if(!NR_HOUSES){NR_HOUSES=[];try{scene.traverse(o=>{if(o.isMesh&&(o.material===nrHouseMat||o.material===nrGlowMat||o.material===nrDark))NR_HOUSES.push(o);});}catch(e){}}
