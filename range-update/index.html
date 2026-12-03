@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.156</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.157</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -123,7 +123,7 @@ body.touch #bheal{display:flex}
 <div class="meltGhost" id="mg1"></div>
 <div class="meltGhost" id="mg2"></div>
 <div class="meltGhost" id="mg3"></div>
-<style>#load{flex-direction:column;gap:10px}#load .mDraw{width:min(210px,52vw);height:auto;overflow:visible;filter:drop-shadow(0 0 7px rgba(46,124,246,.45))}#load .mDraw path{stroke:url(#mGrad);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;animation:mDrawIn .5s cubic-bezier(.45,.02,.35,1) forwards}#load .mDraw path:nth-of-type(1){animation-duration:0.50s;animation-delay:0.12s}#load .mDraw path:nth-of-type(2){animation-duration:0.50s;animation-delay:0.57s}#load .mDraw path:nth-of-type(3){animation-duration:0.55s;animation-delay:1.02s}#load .mDraw path:nth-of-type(4){animation-duration:0.55s;animation-delay:1.52s}#load .mDraw path:nth-of-type(5){animation-duration:0.55s;animation-delay:2.02s}#load .mDraw path:nth-of-type(6){animation-duration:0.50s;animation-delay:2.52s}#load .mDraw path:nth-of-type(7){animation-duration:0.50s;animation-delay:2.97s}@keyframes mDrawIn{to{stroke-dashoffset:0}}#load .loadT{font-size:19px;letter-spacing:.3em;text-indent:.3em;color:#eaf3ff}#load .loadS{font-size:12.5px}</style><div id="load"><svg class="mDraw" viewBox="0 0 240 140" fill="none" aria-hidden="true"><defs><linearGradient id="mGrad" x1="0" y1="0" x2="240" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6FC3FF"/><stop offset=".5" stop-color="#2E7CF6"/><stop offset="1" stop-color="#1D5FDB"/></linearGradient></defs><path pathLength="100" d="M8,84 Q18,64 30,56"/><path pathLength="100" d="M30,56 Q44,30 58,22"/><path pathLength="100" d="M58,22 Q76,64 96,118"/><path pathLength="100" d="M96,118 Q114,58 134,22"/><path pathLength="100" d="M134,22 Q152,64 172,118"/><path pathLength="100" d="M172,118 Q188,52 204,26"/><path pathLength="100" d="M204,26 Q218,52 232,80"/></svg><div class="loadT">Muse 无限进步</div><div class="loadS">正在加载光影与物理引擎…</div></div>
+<style>#load{flex-direction:column;gap:10px}#load .mDraw{width:min(210px,52vw);height:auto;overflow:visible;filter:drop-shadow(0 0 7px rgba(46,124,246,.45))}#load .mDraw path{stroke:url(#mGrad);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;animation:mDrawIn .5s cubic-bezier(.45,.02,.35,1) forwards}#load .mDraw path:nth-of-type(1){animation-duration:0.50s;animation-delay:0.12s}#load .mDraw path:nth-of-type(2){animation-duration:0.50s;animation-delay:0.57s}#load .mDraw path:nth-of-type(3){animation-duration:0.55s;animation-delay:1.02s}#load .mDraw path:nth-of-type(4){animation-duration:0.55s;animation-delay:1.52s}#load .mDraw path:nth-of-type(5){animation-duration:0.55s;animation-delay:2.02s}#load .mDraw path:nth-of-type(6){animation-duration:0.50s;animation-delay:2.52s}#load .mDraw path:nth-of-type(7){animation-duration:0.50s;animation-delay:2.97s}@keyframes mDrawIn{to{stroke-dashoffset:0}}#load .loadT{font-size:19px;letter-spacing:.3em;text-indent:.3em;color:#eaf3ff}#load .loadS{font-size:12.5px}</style><style>#hud,#sbar,#kfeed{opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s}body.live #hud,body.live #sbar,body.live #kfeed{opacity:1;visibility:visible;transition:opacity .5s ease}body.live #sbar{animation:hudPop .5s cubic-bezier(.3,1.5,.4,1)}body.live #wbar{animation:hudPop .5s cubic-bezier(.3,1.5,.4,1) .06s backwards}body.live #am{animation:hudPop .5s cubic-bezier(.3,1.5,.4,1) .12s backwards}@keyframes hudPop{from{transform:scale(.9) translateY(6px);opacity:0}}</style><div id="load"><svg class="mDraw" viewBox="0 0 240 140" fill="none" aria-hidden="true"><defs><linearGradient id="mGrad" x1="0" y1="0" x2="240" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6FC3FF"/><stop offset=".5" stop-color="#2E7CF6"/><stop offset="1" stop-color="#1D5FDB"/></linearGradient></defs><path pathLength="100" d="M18,92 C20,68 26,50 38,40"/><path pathLength="100" d="M38,40 C48,31 62,27 74,33"/><path pathLength="100" d="M74,33 C88,40 94,72 100,110"/><path pathLength="100" d="M100,110 C106,74 114,40 130,31"/><path pathLength="100" d="M130,31 C144,25 158,31 166,44"/><path pathLength="100" d="M166,44 C174,58 176,84 178,110"/><path pathLength="100" d="M178,110 C192,104 208,88 222,62"/></svg><div class="loadT">Muse 无限进步</div><div class="loadS">正在加载光影与物理引擎…</div></div>
 <div id="rot">横屏体验更好<br>若应用内无法旋转，请用 Chrome 直接打开</div>
 <div id="eb" style="position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:45;display:none;gap:8px;align-items:center;background:rgba(10,18,32,.92);padding:8px 12px;border-radius:12px;font-size:13px">拖动控件到想要的位置<button id="esm">－</button><button id="epl">＋</button><button id="edone">完成</button></div>
 <div id="sbar">击杀 <b id="sbKills">0</b><span class="sbDot">·</span>得分 <b id="sbScore">0</b></div>
@@ -156,7 +156,7 @@ body.touch #bheal{display:flex}
 <div class="sgroup"><div class="sgT">画面 / 环境</div>
 <label>画质档位<select id="sq"><option value="0">低</option><option value="1">标准</option><option value="2">高</option><option value="3">超高</option><option value="4">极致</option></select></label>
 <label>渲染距离（米）<input type="range" id="vdist" min="60" max="2500" step="20"><b id="vdistv"></b></label>
-<label class="chk"><input type="checkbox" id="trees"> 显示树木</label><label>草长度<input type="range" id="gln" min="0.5" max="2" step="0.05"><b id="glnv"></b></label><label>草粗细<input type="range" id="gth" min="0.5" max="2.5" step="0.05"><b id="gthv"></b></label><label>草密度<input type="range" id="gdn" min="0.25" max="1" step="0.05"><b id="gdnv"></b></label><label>风力<input type="range" id="gwnd" min="0" max="2" step="0.1"><b id="gwndv"></b></label><label>草分辨率<input type="range" id="gres" min="0.5" max="1.25" step="0.05"><b id="gresv"></b></label><div class="sgT" style="margin-top:12px">花海（主题切到「花海」时生效）</div><label>花密度<input type="range" id="fdn" min="0.5" max="6" step="0.25"><b id="fdnv"></b></label><label>花大小<input type="range" id="fsz" min="0.6" max="1.8" step="0.05"><b id="fszv"></b></label><label>花发光<input type="range" id="fglow" min="0" max="1.6" step="0.05"><b id="fglowv"></b></label><label>花摆动<input type="range" id="fwnd" min="0" max="2" step="0.1"><b id="fwndv"></b></label><label>花亮度<input type="range" id="famb" min="0" max="1" step="0.05"><b id="fambv"></b></label><label>铺花距离<input type="range" id="frng" min="36" max="80" step="2"><b id="frngv"></b></label>
+<label class="chk"><input type="checkbox" id="trees"> 显示树木</label><label>草长度<input type="range" id="gln" min="0.5" max="2" step="0.05"><b id="glnv"></b></label><label>草粗细<input type="range" id="gth" min="0.5" max="2.5" step="0.05"><b id="gthv"></b></label><label>草密度<input type="range" id="gdn" min="0.25" max="1" step="0.05"><b id="gdnv"></b></label><label>风力<input type="range" id="gwnd" min="0" max="2" step="0.1"><b id="gwndv"></b></label><label>草分辨率<input type="range" id="gres" min="0.5" max="1.25" step="0.05"><b id="gresv"></b></label><div class="sgT" style="margin-top:12px">花海（主题切到「花海」时生效）</div><label>花密度<input type="range" id="fdn" min="0.5" max="30" step="0.5"><b id="fdnv"></b></label><label>花大小<input type="range" id="fsz" min="0.6" max="3" step="0.05"><b id="fszv"></b></label><label>花发光<input type="range" id="fglow" min="0" max="3" step="0.05"><b id="fglowv"></b></label><label>花摆动<input type="range" id="fwnd" min="0" max="4" step="0.1"><b id="fwndv"></b></label><label>摆动速度<input type="range" id="fspd" min="0.2" max="3" step="0.1"><b id="fspdv"></b></label><label>花亮度<input type="range" id="famb" min="0" max="2" step="0.05"><b id="fambv"></b></label><label>地面蓝点<input type="range" id="fspk" min="0" max="2.5" step="0.1"><b id="fspkv"></b></label><label>铺花距离<input type="range" id="frng" min="36" max="120" step="2"><b id="frngv"></b></label><label>精细范围<input type="range" id="fld0" min="6" max="24" step="1"><b id="fld0v"></b></label><label>过渡范围<input type="range" id="fld1" min="16" max="60" step="1"><b id="fld1v"></b></label><label>生长带宽<input type="range" id="fgrw" min="4" max="40" step="1"><b id="fgrwv"></b></label>
 <label>渲染精度<input type="range" id="sr" min="50" max="150" step="5"><b id="srv"></b></label>
 <label>视野 FOV<input type="range" id="sf" min="60" max="100" step="1"><b id="sfv"></b></label>
 <label>实时阴影<select id="ss"><option value="1">开</option><option value="0">关</option></select></label>
@@ -1359,11 +1359,11 @@ NF.build=function(vi,lod){
 NF.U={uTime:{value:0},uGlow:{value:.5},uAmb:{value:.4},uWind:{value:.6},
  uLD:{value:new V3(.4,.8,.3).normalize()},uLC:{value:new V3(.6,.7,.95)},
  uFog:{value:new T.Color(.02,.03,.07)},uFogD:{value:.014},
- uCam:{value:new V3()},uGrow:{value:new T.Vector2(38,56)}};
+ uCam:{value:new V3()},uGrow:{value:new T.Vector2(38,56)},uSpd:{value:1},uSpk:{value:1.2}};
 const PAL=[[[.95,.98,1],[.62,.8,1],[.22,.46,.98]],
            [[.92,.97,1],[.5,.72,1],[.18,.36,.95]],
            [[.85,.97,1],[.55,.85,1],[.3,.5,1]]];
-const VS=`attribute vec2 aUV;attribute float aKind;uniform float uTime,uWind;uniform vec3 uCam;uniform vec2 uGrow;
+const VS=`attribute vec2 aUV;attribute float aKind;uniform float uTime,uWind,uSpd;uniform vec3 uCam;uniform vec2 uGrow;
 varying vec3 vN,vVP;varying vec2 vUV;varying float vK,vR,vH;
 float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 void main(){
@@ -1371,7 +1371,7 @@ void main(){
  float gr=1.-smoothstep(uGrow.x,uGrow.y,distance(M[3].xyz,uCam));   // 远处边缘：由小渐渐长大
  vec4 wp=M*vec4(position*gr,1.);
  float r=hs(M[3].xz),h=position.y*gr,sw=h*h,sc=length(M[0].xyz);
- float t=uTime*1.5+M[3].x*.37+M[3].z*.29+r*6.283;
+ float t=uTime*1.5*uSpd+M[3].x*.37+M[3].z*.29+r*6.283;
  wp.x+=(sin(t)*uWind*.18+(r-.5)*.5)*sw*sc*1.6;wp.z+=(cos(t*.8)*uWind*.14+(hs(M[3].zx)-.5)*.5)*sw*sc*1.6;
  vec4 vp=viewMatrix*wp;
  vN=mat3(viewMatrix)*normalize(mat3(M)*normal);vVP=vp.xyz;vUV=aUV;vK=aKind;vR=r;vH=position.y;
@@ -1402,15 +1402,15 @@ NF.mat=vi=>new T.ShaderMaterial({side:T.DoubleSide,vertexShader:VS,fragmentShade
  uniforms:Object.assign({uA:{value:new T.Color(...PAL[vi][0])},uB:{value:new T.Color(...PAL[vi][1])},
   uC:{value:new T.Color(...PAL[vi][2])},uLf:{value:new T.Color(.05,.2,.14)}},NF.U)});
 /* 远处地面：蓝点按世界坐标画，越远越并成一片均匀的蓝绿色，不闪烁；让它跟着相机走就铺到天边 */
-NF.groundMat=()=>new T.ShaderMaterial({uniforms:{uFog:NF.U.uFog,uFogD:NF.U.uFogD,uGlow:NF.U.uGlow},
+NF.groundMat=()=>new T.ShaderMaterial({uniforms:{uFog:NF.U.uFog,uFogD:NF.U.uFogD,uGlow:NF.U.uGlow,uSpk:NF.U.uSpk},
  vertexShader:'varying vec3 vW;varying float vD;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vec4 v=viewMatrix*w;vD=length(v.xyz);gl_Position=projectionMatrix*v;}',
- fragmentShader:`uniform vec3 uFog;uniform float uFogD,uGlow;varying vec3 vW;varying float vD;
+ fragmentShader:`uniform vec3 uFog;uniform float uFogD,uGlow,uSpk;varying vec3 vW;varying float vD;
  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
  void main(){vec2 g=vW.xz*6.,id=floor(g),f=fract(g)-.5;
   vec2 o=(vec2(h(id+3.),h(id+7.))-.5)*.5;
   float sp=step(.35,h(id))*smoothstep(.3,.08,length(f-o));
   vec3 base=mix(vec3(.02,.07,.05),vec3(.04,.12,.08),h(floor(vW.xz*.7)));
-  vec3 bl=vec3(.3,.55,1.)*(.55+uGlow*.5);
+  vec3 bl=vec3(.3,.55,1.)*(.55+uGlow*.5)*uSpk;
   vec3 col=mix(base,bl,sp*.8);
   col=mix(col,mix(base,bl,.2),smoothstep(35.,110.,vD));
   col=mix(uFog,col,exp(-uFogD*uFogD*vD*vD));gl_FragColor=vec4(col,1.);}`});
@@ -1464,15 +1464,18 @@ for(const m of FLW.kids){scene.remove(m);if(m.geometry)geos.add(m.geometry);if(m
 geos.forEach(g=>g.dispose());mats.forEach(m=>m.dispose());FLW.kids.length=0;
 const proxy={add:m=>{scene.add(m);FLW.kids.push(m);}};
 const sz=S.flSz||1;
-FLW.strm=NF.stream(proxy,{chunk:16,density:(S.flDn||2.2),lods:[11,26,(S.flRng||50)],scale:[0.13*sz,0.21*sz],budget:4,
-exclude:(x,z)=>{if(Math.abs(x)>78||Math.abs(z)>78)return true;for(const e of FLW.ex){const dx=x-e[0],dz=z-e[1];if(dx*dx+dz*dz<e[2]*e[2])return true;}return false;}});
+FLW.strm=NF.stream(proxy,{chunk:16,density:(S.flDn||4),lods:[(S.flLod0||11),Math.max((S.flLod1||26),(S.flLod0||11)+4),Math.max((S.flRng||50),(S.flLod1||26)+6)],scale:[0.13*sz,0.21*sz],budget:6,
+exclude:(x,z)=>{for(const e of FLW.ex){const dx=x-e[0],dz=z-e[1];if(dx*dx+dz*dz<e[2]*e[2])return true;}return false;}});
 FLW.apply();},
 apply(){if(!FLW.ready)return;const on=S.vg===2;
 if(FLW.gnd)FLW.gnd.visible=on;
 if(!on)for(const m of FLW.kids)m.visible=false;
 NF.U.uGlow.value=(S.flGlow==null?0.9:S.flGlow);
 NF.U.uWind.value=(S.flWnd==null?0.6:S.flWnd);
-NF.U.uAmb.value=(S.flAmb==null?0.4:S.flAmb);},
+NF.U.uAmb.value=(S.flAmb==null?0.4:S.flAmb);
+NF.U.uSpd.value=(S.flSpd==null?1:S.flSpd);
+NF.U.uSpk.value=(S.flSpk==null?1.2:S.flSpk);
+const l2=Math.max((S.flRng||50),(S.flLod1||26)+6);NF.U.uGrow.value.set(l2-((S.flGrow==null?18:S.flGrow)),l2);},
 tick(t){NF.U.uTime.value=t;
 if(S.vg===2&&scene.fog)scene.fog.color.setHex(0x14301f);
 if(scene.fog){NF.U.uFog.value.copy(scene.fog.color);if(scene.fog.density!==undefined)NF.U.uFogD.value=scene.fog.density;}
@@ -5972,8 +5975,8 @@ applyTrees();
 function applyGrass(){gUni.ln.value=S.grassLn;gUni.th.value=S.grassTh;gUni.wnd.value=S.grassWnd;for(const m of GL)if(m.userData.full)m.count=Math.max(1000,Math.min(m.userData.full,Math.floor((m.userData.base||m.userData.full)*S.grassDn*(S.grassRes||1))));}
 applyGrass();
 [['gln','grassLn','glnv'],['gth','grassTh','gthv'],['gdn','grassDn','gdnv'],['gwnd','grassWnd','gwndv'],['gres','grassRes','gresv']].forEach(([id,k,vid])=>{const e=$(id);if(!e)return;e.value=S[k];const lb=$(vid);const show=()=>{if(lb)lb.textContent=Math.round(e.value*100)+'%';};show();e.addEventListener('input',()=>{S[k]=+e.value;show();applyGrass();});e.addEventListener('change',()=>{S[k]=+e.value;show();applyGrass();save();});});
-if(S.flVer!==2){S.flVer=2;S.flDn=2.2;S.flSz=1;S.flGlow=0.9;S.flWnd=0.6;S.flAmb=0.4;S.flRng=50;save();}
-[['fdn','flDn','fdnv',1],['fsz','flSz','fszv',1],['fglow','flGlow','fglowv',0],['fwnd','flWnd','fwndv',0],['famb','flAmb','fambv',0],['frng','flRng','frngv',1]].forEach(([id,k,vid,rb])=>{const e=$(id);if(!e)return;e.value=S[k];const lb=$(vid);const show=()=>{if(lb)lb.textContent=k==='flDn'?e.value+'/㎡':k==='flRng'?e.value+'m':Math.round(e.value*100)+'%';};show();e.addEventListener('input',()=>{S[k]=+e.value;show();if(!rb&&FLW.ready)FLW.apply();});e.addEventListener('change',()=>{S[k]=+e.value;show();if(FLW.ready){if(rb)FLW.rebuild();else FLW.apply();}save();});});
+if(S.flVer!==3){S.flVer=3;if(S.flDn==null||S.flDn===2.2)S.flDn=4;if(S.flLod0==null)S.flLod0=11;if(S.flLod1==null)S.flLod1=26;if(S.flGrow==null)S.flGrow=18;if(S.flSpk==null)S.flSpk=1.2;if(S.flSpd==null)S.flSpd=1;save();}
+[['fdn','flDn','fdnv',1],['fsz','flSz','fszv',1],['fglow','flGlow','fglowv',0],['fwnd','flWnd','fwndv',0],['famb','flAmb','fambv',0],['frng','flRng','frngv',1],['fld0','flLod0','fld0v',1],['fld1','flLod1','fld1v',1],['fgrw','flGrow','fgrwv',0],['fspk','flSpk','fspkv',0],['fspd','flSpd','fspdv',0]].forEach(([id,k,vid,rb])=>{const e=$(id);if(!e)return;e.value=S[k];const lb=$(vid);const show=()=>{if(lb)lb.textContent=k==='flDn'?e.value+'/㎡':(k==='flRng'||k==='flLod0'||k==='flLod1'||k==='flGrow')?e.value+'m':Math.round(e.value*100)+'%';};show();e.addEventListener('input',()=>{S[k]=+e.value;show();if(!rb&&FLW.ready)FLW.apply();});e.addEventListener('change',()=>{S[k]=+e.value;show();if(FLW.ready){if(rb)FLW.rebuild();else FLW.apply();}save();});});
 // ---------- 自瞄（开火时平滑锁定准星最近的靶子，设置里可开关） ----------
 let AIM_ON=(S.ab==null?true:+S.ab!==0);
 {const el=$('absw');if(el){el.value=AIM_ON?'1':'0';el.addEventListener('change',()=>{AIM_ON=el.value!=='0';S.ab=AIM_ON?1:0;save();});}}
@@ -6412,7 +6415,7 @@ if(!setOpen()||(fc&1)===0)composer.render();if(shErr&&fxN++<40)failFX(shErr);}ca
 recTick();
 }
 applyTheme();setTime(0);applyQ();gyroCheck();updHud();syncW();syncFX();applyHUD();syncHUD();
-$('load').style.opacity=0;setTimeout(()=>{$('load').style.display='none';},950);
+$('load').style.opacity=0;document.body.classList.add('live');setTimeout(()=>{$('load').style.display='none';},950);
 if(location.hash.indexOf('settings')>=0)setTimeout(()=>{const b=$('st');if(b)b.click();},1000);
 setTimeout(()=>{$('hint').style.opacity=0;},12000);
 requestAnimationFrame(frame);
