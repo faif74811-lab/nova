@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.166</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.167</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -182,7 +182,7 @@ body.touch #bheal{display:flex}
 <div style="font-size:11px;opacity:.75;margin-top:2px">下坠倍率 0 = 没有下坠、指哪打哪；1 = 现在的下坠；2 = 下坠加倍。只影响你自己的子弹。</div>
 </div>
 <div class="sgroup"><div class="sgT">梵高主题</div><label>主题开关<select id="sthm"><option value="1">梵高麦田</option><option value="0">原版</option><option value="2">花海</option></select></label><label>麦田密度<input type="range" id="vgden" min="0.3" max="1" step="0.05"><b id="vgdenv"></b></label><label>乌鸦<select id="vgcrw"><option value="1">有</option><option value="0">无</option></select></label><label>天空分辨率<select id="vgres"><option value="0">2048</option><option value="1">4096</option><option value="2">6144</option><option value="3">8192</option></select></label><label>天空画质<select id="vgq"><option value="0">低</option><option value="1">中</option><option value="2">高</option><option value="3">极高</option></select></label><label>漩涡<select id="vgswirl"><option value="0">少</option><option value="1">中</option><option value="2">多</option></select></label><label>星光<select id="vgstar"><option value="0">暗</option><option value="1">中</option><option value="2">亮</option></select></label><label>天空清晰度<input type="range" id="skscan" min="0.3" max="1" step="0.05"><b id="skscanv"></b></label><label>天空流动<input type="range" id="skflow" min="0" max="0.3" step="0.01"><b id="skflowv"></b></label><label>月亮<select id="vgmoon"><option value="1">有</option><option value="0">无</option></select></label><label>村庄<select id="vgvillage"><option value="1">有</option><option value="0">无</option></select></label></div>
-<div class="sgroup"><div class="sgT">准心</div><label>准心开关<select id="xhon"><option value="1">开</option><option value="0">关</option></select></label><label>颜色<select id="xhcol"><option value="#ffffff">白色</option><option value="#00ff88">绿色</option><option value="#ff3355">红色</option><option value="#00ccff">青色</option><option value="#ffd21a">黄色</option><option value="#ff6bff">品红</option><option value="#000000">黑色</option></select></label><label>线长<input type="range" id="xhlen" min="4" max="26" step="1"><span id="xhlenv"></span></label><label>粗细<input type="range" id="xhthick" min="1" max="6" step="1"><span id="xhthickv"></span></label><label>间距<input type="range" id="xhgap" min="0" max="24" step="1"><span id="xhgapv"></span></label><label>中心点<select id="xhdot"><option value="1">开</option><option value="0">关</option></select></label><label>透明度<input type="range" id="xhop" min="5" max="200" step="1"><span id="xhopv"></span></label></div><div class="sgroup"><div class="sgT">技能设置</div><label>人机技能总开关<select id="skbot"><option value="1">开</option><option value="0">关</option></select></label><label>领域·蓝耗<input type="range" id="skdommp" min="0" max="100" step="5"><span id="skdommpv"></span></label><label>领域·持续秒<input type="range" id="skdomdur" min="5" max="60" step="1"><span id="skdomdurv"></span></label><label>简易领域·蓝耗<input type="range" id="sksdmp" min="0" max="100" step="5"><span id="sksdmpv"></span></label><label>简易领域·持续秒<input type="range" id="sksddur" min="2" max="20" step="1"><span id="sksddurv"></span></label><label>简易领域·冷却秒<input type="range" id="sksdcd" min="5" max="60" step="1"><span id="sksdcdv"></span></label><label>时删·蓝耗<input type="range" id="sktemp" min="0" max="100" step="5"><span id="sktempv"></span></label><label>时删·持续秒<input type="range" id="sktedur" min="3" max="20" step="1"><span id="sktedurv"></span></label><label>墓志铭·蓝耗<input type="range" id="skepimp" min="0" max="100" step="5"><span id="skepimpv"></span></label><label>墓志铭·效果秒<input type="range" id="skepidur" min="2" max="15" step="1"><span id="skepidurv"></span></label><label>治疗·蓝耗<input type="range" id="skhealmp" min="0" max="100" step="5"><span id="skhealmpv"></span></label><label>治疗·成功率%<input type="range" id="skhealch" min="5" max="95" step="5"><span id="skhealchv"></span></label><label>冷却扫过动画<select id="cdFx"><option value="1">开</option><option value="0">关</option></select></label><label>雷冲·蓝耗<input type="range" id="skzapmp" min="0" max="100" step="5"><span id="skzapmpv"></span></label><label>雷冲·加速秒<input type="range" id="skzapdur" min="3" max="30" step="1"><span id="skzapdurv"></span></label><label>雷冲·冷却秒<input type="range" id="skzapcd" min="0" max="30" step="1"><span id="skzapcdv"></span></label><label>雷冲·冲刺距离米<input type="range" id="skzapdist" min="6" max="24" step="1"><span id="skzapdistv"></span></label><label>雷驰·蓝耗<input type="range" id="skflsmp" min="0" max="100" step="5"><span id="skflsmpv"></span></label><label>雷驰·持续秒<input type="range" id="skflsdur" min="10" max="20" step="1"><span id="skflsdurv"></span></label><label>雷驰·冷却秒<input type="range" id="skflscd" min="0" max="30" step="1"><span id="skflscdv"></span></label><label>雷驰·速度%<input type="range" id="skflsmul" min="150" max="400" step="10"><span id="skflsmulv"></span></label><label>雷驰·免伤%<input type="range" id="skflsdr" min="0" max="90" step="5"><span id="skflsdrv"></span></label>
+<div class="sgroup"><div class="sgT">准心</div><label>准心开关<select id="xhon"><option value="1">开</option><option value="0">关</option></select></label><label>颜色<select id="xhcol"><option value="#ffffff">白色</option><option value="#00ff88">绿色</option><option value="#ff3355">红色</option><option value="#00ccff">青色</option><option value="#ffd21a">黄色</option><option value="#ff6bff">品红</option><option value="#000000">黑色</option></select></label><label>线长<input type="range" id="xhlen" min="4" max="26" step="1"><span id="xhlenv"></span></label><label>粗细<input type="range" id="xhthick" min="1" max="6" step="1"><span id="xhthickv"></span></label><label>间距<input type="range" id="xhgap" min="0" max="24" step="1"><span id="xhgapv"></span></label><label>中心点<select id="xhdot"><option value="1">开</option><option value="0">关</option></select></label><label>透明度<input type="range" id="xhop" min="5" max="200" step="1"><span id="xhopv"></span></label></div><div class="sgroup"><div class="sgT">技能设置</div><label>领域·蓝耗<input type="range" id="skdommp" min="0" max="100" step="5"><span id="skdommpv"></span></label><label>领域·持续秒<input type="range" id="skdomdur" min="5" max="60" step="1"><span id="skdomdurv"></span></label><label>简易领域·蓝耗<input type="range" id="sksdmp" min="0" max="100" step="5"><span id="sksdmpv"></span></label><label>简易领域·持续秒<input type="range" id="sksddur" min="2" max="20" step="1"><span id="sksddurv"></span></label><label>简易领域·冷却秒<input type="range" id="sksdcd" min="5" max="60" step="1"><span id="sksdcdv"></span></label><label>时删·蓝耗<input type="range" id="sktemp" min="0" max="100" step="5"><span id="sktempv"></span></label><label>时删·持续秒<input type="range" id="sktedur" min="3" max="20" step="1"><span id="sktedurv"></span></label><label>墓志铭·蓝耗<input type="range" id="skepimp" min="0" max="100" step="5"><span id="skepimpv"></span></label><label>墓志铭·效果秒<input type="range" id="skepidur" min="2" max="15" step="1"><span id="skepidurv"></span></label><label>治疗·蓝耗<input type="range" id="skhealmp" min="0" max="100" step="5"><span id="skhealmpv"></span></label><label>治疗·成功率%<input type="range" id="skhealch" min="5" max="95" step="5"><span id="skhealchv"></span></label><label>冷却扫过动画<select id="cdFx"><option value="1">开</option><option value="0">关</option></select></label><label>雷冲·蓝耗<input type="range" id="skzapmp" min="0" max="100" step="5"><span id="skzapmpv"></span></label><label>雷冲·加速秒<input type="range" id="skzapdur" min="3" max="30" step="1"><span id="skzapdurv"></span></label><label>雷冲·冷却秒<input type="range" id="skzapcd" min="0" max="30" step="1"><span id="skzapcdv"></span></label><label>雷冲·冲刺距离米<input type="range" id="skzapdist" min="6" max="24" step="1"><span id="skzapdistv"></span></label><label>雷驰·蓝耗<input type="range" id="skflsmp" min="0" max="100" step="5"><span id="skflsmpv"></span></label><label>雷驰·持续秒<input type="range" id="skflsdur" min="10" max="20" step="1"><span id="skflsdurv"></span></label><label>雷驰·冷却秒<input type="range" id="skflscd" min="0" max="30" step="1"><span id="skflscdv"></span></label><label>雷驰·速度%<input type="range" id="skflsmul" min="150" max="400" step="10"><span id="skflsmulv"></span></label><label>雷驰·免伤%<input type="range" id="skflsdr" min="0" max="90" step="5"><span id="skflsdrv"></span></label>
 <label>奔跑加速%<input type="range" id="skrun" min="50" max="250" step="5"><span id="skrunv"></span></label>
 <label>滑铲加速%<input type="range" id="skslide" min="50" max="250" step="5"><span id="skslidev"></span></label>
 <label>跳跃加速%<input type="range" id="skjump" min="50" max="250" step="5"><span id="skjumpv"></span></label></div>
@@ -236,9 +236,8 @@ body.touch #bheal{display:flex}
 <div class="sgroup"><div class="sgT">Muse</div>
 <label>人机数量<input id="botn" type="number" min="0" max="8" step="1" value="3"></label>
 <label>人机血量<input id="bothp" type="number" min="1" max="999" step="10" value="100"></label>
-<label>人机移动<select id="botmv"><option value="0">静止</option><option value="1">走路</option><option value="2">奔跑</option></select></label>
+<label>人机总开关<select id="boton"><option value="0">关</option><option value="1">开（动+开火+技能）</option></select></label>
 <label>人机速度<input id="botsp" type="range" min="0.5" max="2" step="0.1" value="1"></label>
-<label>人机开火<select id="botgun"><option value="0">关</option><option value="1">开</option></select></label>
 <label>人机识别距离<input id="botrng" type="number" min="10" max="300" step="10" value="120"></label>
 <label>人机枪法<input id="botacc" type="range" min="0" max="100" step="5" value="60"></label> <label>人机远距离枪法<input id="botaccf" type="range" min="0" max="100" step="5" value="60"></label> <label>人机技能积极性<input id="botagg" type="range" min="20" max="200" step="10" value="100"></label>
 <label>人机单发伤害<input id="botdmg" type="number" min="1" max="50" step="1" value="10"></label>
@@ -4348,7 +4347,15 @@ if(MP<skv('skDomMp',50)){pop('蓝量不足，无法展开领域');return;}MP-=sk
 openDomainNow();
 armBotClash();
 }
+let NR_HOUSES=null,domScnOff=false,domScnSave=null;
 function stepDomain(dt){
+{const _dOn=domState!==0;
+if(_dOn!==domScnOff){domScnOff=_dOn;
+if(_dOn){if(!NR_HOUSES){NR_HOUSES=[];try{scene.traverse(o=>{if(o.isMesh&&(o.material===nrHouseMat||o.material===nrGlowMat||o.material===nrDark))NR_HOUSES.push(o);});}catch(e){}}
+domScnSave=[];const _sv=o=>{if(o){domScnSave.push([o,o.visible]);o.visible=false;}};
+try{_sv(NRH.mesh);}catch(e){} try{_sv(vgDome);}catch(e){} try{if(typeof sky!=='undefined')_sv(sky);}catch(e){}
+if(NR_HOUSES)for(const m of NR_HOUSES)_sv(m);
+}else if(domScnSave){for(const pr of domScnSave)pr[0].visible=pr[1];domScnSave=null;}}}
 if(domState===0&&clashOpenAfter){clashOpenAfter=false;openDomainNow();}else if(domState===0&&clashBotOpenId!=null){const _cb=bots.find(b=>b.id===clashBotOpenId);clashBotOpenId=null;if(_cb&&!_cb.dead&&_cb.grp){const _cp=_cb.grp.position;openDomainNowAt(_cp.x,_cp.z,_cb.id,Math.sin(_cb.face||0),Math.cos(_cb.face||0),false);}}
 if(domState===0)return;
 const now=performance.now()/1000;
@@ -4408,6 +4415,8 @@ else if(domTeHid){domTeHid=false;if(domState!==0){domBH.visible=domBH2.visible=d
 
 
 // ---------- 人机（与玩家同模型，可调数量/血量/移动） ----------
+if(S.botOn==null)S.botOn=(((S.botmv==null?1:+S.botmv)>0)||((S.botgun==null?1:+S.botgun)>0))?1:0;
+S.botmv=S.botOn?2:0;S.botgun=S.botOn?1:0;
 let BOT_N=(S.botn==null?3:+S.botn),BOT_HP=(S.bothp==null?100:+S.bothp),BOT_MV=(S.botmv==null?1:+S.botmv),BOT_SP=(S.botsp==null?1:+S.botsp);
 let BOT_GUN=(S.botgun==null?1:+S.botgun),BOT_RNG=(S.botrng==null?120:+S.botrng),BOT_ACC=(S.botacc==null?60:+S.botacc),BOT_DMG=(S.botdmg==null?10:+S.botdmg),BOT_DOM=(S.botdom==null?1:+S.botdom),BOT_ACCF=(S.botaccf==null?60:+S.botaccf),BOT_AGG=(S.botagg==null?100:+S.botagg);
 let domBotCast=false;
@@ -4598,7 +4607,7 @@ function hitBot(bt,pos,dmg,how){
     if(bt.body)bt.body.setTranslation({x:bt.grp.position.x,y:-60,z:bt.grp.position.z},true);
     kills++;feedPush('你','Muse',false,_zn[0]==='头'?'爆头':(how||'枪击'));spawnKillFX({g:bt.grp},pos);spawnKillMark(pos);killConfirm(10);spawnKillEmblem(pos);
   }
-  if(S.botSk!==0&&!bt.dead&&dmg<9000&&gTime>=(bt.reactCD||0)&&(bt.teT||0)<=0){bt.reactCD=gTime+0.7;const _r=Math.random(),_px=cam.position.x-bt.grp.position.x,_pz=cam.position.z-bt.grp.position.z,_pl=Math.hypot(_px,_pz)||1,_sx=-_pz/_pl,_sz=_px/_pl,_sd=Math.random()<0.5?-1:1;if(_r<0.34){bt.slideT=0.5;bt.sldX=_sx*_sd;bt.sldZ=_sz*_sd;if(bt.crch)botCrouchCol(bt,false);botSlideCol(bt,true);}else if(_r<0.58&&(bt.yOff||0)<=0){bt.vy=5.4;if(bt.crch)botCrouchCol(bt,false);}else if(_r<0.78&&!bt.crch){botCrouchCol(bt,true);bt.crchT=gTime+0.7;}}
+  if(S.botSk!==0&&S.botOn!==0&&!bt.dead&&dmg<9000&&gTime>=(bt.reactCD||0)&&(bt.teT||0)<=0){bt.reactCD=gTime+0.7;const _r=Math.random(),_px=cam.position.x-bt.grp.position.x,_pz=cam.position.z-bt.grp.position.z,_pl=Math.hypot(_px,_pz)||1,_sx=-_pz/_pl,_sz=_px/_pl,_sd=Math.random()<0.5?-1:1;if(_r<0.34){bt.slideT=0.5;bt.sldX=_sx*_sd;bt.sldZ=_sz*_sd;if(bt.crch)botCrouchCol(bt,false);botSlideCol(bt,true);}else if(_r<0.58&&(bt.yOff||0)<=0){bt.vy=5.4;if(bt.crch)botCrouchCol(bt,false);}else if(_r<0.78&&!bt.crch){botCrouchCol(bt,true);bt.crchT=gTime+0.7;}}
   drawBotBar(bt);
 }
 
@@ -4758,7 +4767,7 @@ function stepBotSkills(bt,dt){
   if(gTime<(bt.flsUntil||0)){bt.flsFxT=(bt.flsFxT||0)-dt;if(bt.flsFxT<=0){bt.flsFxT=0.1;zapBolt(p.x+(Math.random()-.5)*.6,p.y+1.1,p.z+(Math.random()-.5)*.6,true);}}
 
   bt.skillT=(bt.skillT||0)-dt;if(bt.skillT>0)return;bt.skillT=0.35;
-  if(S.botSk===0)return;
+  if(S.botSk===0||S.botOn===0)return;
   const dxp=cam.position.x-p.x,dzp=cam.position.z-p.z,distP=Math.hypot(dxp,dzp)||1;
   const anyEpi=bots.some(b=>gTime<(b.epiLifeUntil||0)||gTime<(b.epiDeathUntil||0));
   const anyTE=bots.some(b=>(b.teT||0)>0);
@@ -4778,7 +4787,9 @@ function stepBotSkills(bt,dt){
     pop('Muse 删去了时间！');return;
   }
   if((bt.zapCD||0)<=gTime&&!(bt.zapUntil&&gTime<bt.zapUntil)&&bt.mp>=skv('skZapMp',20)&&bt.see&&distP>8&&distP<32&&((bt.follow==='zap'&&gTime<(bt.followUntil||0))||Math.random()<0.4*(BOT_AGG/100))){
-    bt.mp-=skv('skZapMp',20);bt.zapUntil=gTime+skv('skZapDur',10);bt.zapDashed=false;sndZapOn();
+    bt.mp-=skv('skZapMp',20);
+    if((bt.yOff||0)<=0&&Math.random()<0.35){bt.vy=Math.sqrt(2*12.5*skv('skZapDist',13));bt.zapCD=gTime+skv('skZapCd',10);sndZapDash();for(let i=0;i<3;i++)zapBolt(p.x,p.y+1.4,p.z,true);return;}
+    bt.zapUntil=gTime+skv('skZapDur',10);bt.zapDashed=false;sndZapOn();
     for(let i=0;i<3;i++)zapBolt(p.x,p.y+1.4,p.z,true);
     return;
   }
@@ -4904,7 +4915,7 @@ if(S.botSk!==0&&!bt.dead&&bt.id!==curBodyId&&(bt.sdT||0)<=0&&(bt.sdCD||0)<=0&&(b
     else if(evMove)botSetAct(bt,'run',evSpd/5.6);
     else botSetAct(bt,'idle',1);
     bt.mix.update(fdt);if(bt.shadowRig&&bt.shadowRig!==bt.visRig)bt.shadowRig.mix.update(fdt);
-    if(bt.see&&fdt>0&&(bt.teT||0)<=0){
+    if(bt.see&&fdt>0&&(bt.teT||0)<=0&&gTime>=(bt.flsUntil||0)){
       botAimPose(bt);
       const _pen=domState!==0&&bt.id!==domCasterBody&&(gTime-domCastClock>1.5)&&!((bt.sdT||0)>0)&&gTime>(bt.clashGraceUntil||0)&&((p.x-domCX)*(p.x-domCX)+(p.z-domCZ)*(p.z-domCZ)<domR*domR);
       bt.fireT=(bt.fireT==null?0.4+Math.random()*0.6:bt.fireT)-fdt;
@@ -4915,6 +4926,11 @@ if(S.botSk!==0&&!bt.dead&&bt.id!==curBodyId&&(bt.sdT||0)<=0&&(bt.sdCD||0)<=0&&(b
         else bt.fireT=0.11*((bt.meltT>0)?1.5:1);
       }
     }
+    if(!bt.dead&&!dead&&(gTime<(bt.flsUntil||0)||(bt.dashT||0)>0)&&!bt.ramDone){
+      const _rdx=cam.position.x-p.x,_rdz=cam.position.z-p.z;
+      if(_rdx*_rdx+_rdz*_rdz<2.1&&Math.abs((p.y||0)+1.6-cam.position.y)<2.4){bt.ramDone=true;dmgHP(99999,{how:(bt.dashT||0)>0?'雷冲冲撞':'雷驰冲撞'});}
+    }
+    if(gTime>=(bt.flsUntil||0)&&(bt.dashT||0)<=0)bt.ramDone=false;
     p.y=(bt.yOff||0)-(bt.sliding?0.32:0)-(bt.crch?0.42:0);
     if(bt.body&&(bt.teT||0)<=0)bt.body.setNextKinematicTranslation({x:p.x,y:0.9+(bt.yOff||0)-(bt.sliding?0.3:0)-(bt.crch?0.4:0),z:p.z});
   }
@@ -4924,7 +4940,7 @@ if(S.botSk!==0&&!bt.dead&&bt.id!==curBodyId&&(bt.sdT||0)<=0&&(bt.sdCD||0)<=0&&(b
  const e2=$('bothp');if(e2){e2.value=String(BOT_HP);e2.addEventListener('change',()=>{BOT_HP=Math.max(1,Math.min(999,+e2.value||100));e2.value=String(BOT_HP);S.bothp=BOT_HP;save();for(const bt of bots){bt.maxHp=BOT_HP;bt.hp=BOT_HP;drawBotBar(bt);}});}
  const e3=$('botmv');if(e3){e3.value=String(BOT_MV);e3.addEventListener('change',()=>{BOT_MV=+e3.value;S.botmv=BOT_MV;save();});}
  const e4=$('botsp');if(e4){e4.value=String(BOT_SP);e4.addEventListener('input',()=>{BOT_SP=+e4.value;S.botsp=BOT_SP;save();});}
- const e5=$('botgun');if(e5){e5.value=String(BOT_GUN);e5.addEventListener('change',()=>{BOT_GUN=+e5.value;S.botgun=BOT_GUN;save();});}
+ const eOn=$('boton');if(eOn){eOn.value=String(S.botOn?1:0);eOn.addEventListener('change',()=>{const on=+eOn.value;S.botOn=on;BOT_MV=on?2:0;BOT_GUN=on?1:0;S.botmv=BOT_MV;S.botgun=BOT_GUN;save();pop(on?'人机总开关：开':'人机总开关：关');});}
  const e6=$('botrng');if(e6){e6.value=String(BOT_RNG);e6.addEventListener('change',()=>{BOT_RNG=Math.max(10,Math.min(300,+e6.value||120));e6.value=String(BOT_RNG);S.botrng=BOT_RNG;save();});}
  const e7=$('botacc');if(e7){e7.value=String(BOT_ACC);e7.addEventListener('input',()=>{BOT_ACC=+e7.value;S.botacc=BOT_ACC;save();});}
 const e7b=$('botaccf');if(e7b){e7b.value=String(BOT_ACCF);e7b.addEventListener('input',()=>{BOT_ACCF=+e7b.value;S.botaccf=BOT_ACCF;save();});}
