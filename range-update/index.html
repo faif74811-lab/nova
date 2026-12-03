@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.160</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.161</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -151,7 +151,7 @@ body.touch #bheal{display:flex}
 <label>界面透明度<input type="range" id="hop" min="0.2" max="1" step="0.05"></label>
 <label>界面大小<input type="range" id="hsz" min="0.7" max="1.5" step="0.05"></label>
 <div class="row"><button class="b" id="hnw">切换下一把枪</button><button class="b" id="hall">全部显示</button><button class="b" id="hnone">全部隐藏</button><button class="b" id="hx">完成</button></div></div>
-<style>#set input[type=range]{touch-action:none}</style><div id="set"><h3>设置</h3>
+<style>#set input[type=range]{touch-action:none}</style><div id="set"><h3>设置</h3> <div class="sgroup"><div class="sgT">配装 / 护甲</div><label class="chk"><input type="checkbox" id="armOn"> 启用护甲减伤（装备在大厅「配装」里更换）</label><div style="font-size:11px;opacity:.75;margin-top:4px">当前装备：<b id="armInfo">—</b></div></div> 
 <div class="sgroup"><div class="sgT">手部调节（实验）</div><button id="bhtuner" class="b" style="width:100%;padding:10px">打开手部调节面板</button><div style="font-size:11px;opacity:.75;margin-top:4px">拿着手枪时打开：逐节调右手的位置、角度、大小和长度，调好后点面板里的「复制给 AI」，把内容粘贴发给我，我写进代码。切枪后重新打开一次即可。</div></div>
 <div class="sgroup"><div class="sgT">画面 / 环境</div>
 <label>画质档位<select id="sq"><option value="0">低</option><option value="1">标准</option><option value="2">高</option><option value="3">超高</option><option value="4">极致</option></select></label>
@@ -890,6 +890,15 @@ const LV=[{n:'低',pr:1,sh:1024,post:0,vig:0,bl:0},{n:'标准',pr:1.25,sh:1024,p
 const S={q:2,res:100,fov:75,shadow:1,look:1,gyro:0,gs:1,inv:0,gx:0,tf:-1,leanTog:0,dual:0};
 try{Object.assign(S,JSON.parse(localStorage.getItem('fps3d_set')||'{}'));}catch(e){}
 if(S.v!==3){S.v=3;S.tf=-1;S.q=2;S.res=100;}
+const ARM = (() => {
+  let h = 0, a = 0;
+  try { const o = JSON.parse(localStorage.getItem('fps3d_loadout') || '{}'); if (o) { h = o.h|0; a = o.a|0; } } catch(e) {}
+  const HR = [0,.10,.20,.30], AR = [0,.15,.25,.40], HV = [0,20,40,60], AV = [0,30,55,80];
+  const HN = ['无头盔','一级头盔','二级头盔','三级头盔'], AN = ['无护甲','一级护甲','二级护甲','三级护甲'];
+  return { h, a, mul: (1-HR[h])*(1-AR[a]), red: 1-(1-HR[h])*(1-AR[a]), val: HV[h]+AV[a],
+           label: HN[h] + ' + ' + AN[a] };
+})();
+
 const BKD={fwd:'w',back:'s',left:'a',right:'d',jump:' ',run:'shift',reload:'r',slide:'c',ads:'v',prone:'z'},UD={bj:{x:.9,y:.8,s:76,o:.85},bs:{x:.9,y:.58,s:76,o:.85},bsl:{x:.22,y:.42,s:76,o:.85},br:{x:.79,y:.82,s:64,o:.85},bl:{x:.7,y:.82,s:64,o:.85},bp:{x:.61,y:.82,s:64,o:.85},ba:{x:.79,y:.58,s:64,o:.85},bdm:{x:.08,y:.36,s:84,o:.95},bepi:{x:.08,y:.485,s:84,o:.95},bte:{x:.08,y:.63,s:84,o:.95},bheal:{x:.08,y:.775,s:84,o:.95},bsd:{x:.08,y:.75,s:84,o:.95},bzap:{x:.17,y:.75,s:64,o:.85},bfls:{x:.17,y:.63,s:64,o:.85},bswap:{x:.925,y:.485,s:84,o:.95},blnL:{x:.60,y:.58,s:64,o:.85},blnR:{x:.695,y:.58,s:64,o:.85},jk:{x:.14,y:.74,s:120,o:.8},hpw:{x:.051,y:.894,s:208,o:1}};
 S.bk=Object.assign({},BKD,S.bk||{});S.ui=Object.assign(JSON.parse(JSON.stringify(UD)),S.ui||{});if(!S.hud)S.hud={};if(S.jm===undefined)S.jm=0;
 const BK=S.bk,U=S.ui;
@@ -5977,6 +5986,9 @@ syncXH();
 {const el=$('vdist');if(el){el.value=S.viewDist;const lb=$('vdistv');if(lb)lb.textContent=S.viewDist;el.addEventListener('input',()=>{S.viewDist=+el.value;if(lb)lb.textContent=el.value;save();applyViewDist();});applyViewDist();}}
 const dfE=$('dmgfall');if(dfE){dfE.value=S.dmgFall;const dfV=$('dmgfallv');if(dfV)dfV.textContent=S.dmgFall+'%';dfE.addEventListener('input',()=>{S.dmgFall=+dfE.value;if(dfV)dfV.textContent=S.dmgFall+'%';save();});}
 const trE=$('trees');if(trE){trE.checked=S.trees!==0;trE.addEventListener('change',()=>{S.trees=trE.checked?1:0;save();applyTrees();});}
+const arE = $('armOn'); if (arE) { arE.checked = S.armOn !== 0; arE.addEventListener('change', () => { S.armOn = arE.checked ? 1 : 0; save(); }); }
+const aiE = $('armInfo'); if (aiE) aiE.textContent = ARM.label + '（护甲值 ' + ARM.val + ' · 减伤 ' + Math.round(ARM.red*100) + '%）';
+
 applyTrees();
 function applySky(){try{const u=NRH.mesh&&NRH.mesh.material&&NRH.mesh.material.uniforms;if(!u)return;if(u.uScan)u.uScan.value=(S.skyScan==null?1:S.skyScan);if(u.uFlow)u.uFlow.value=(S.skyFlow==null?0.11:S.skyFlow);}catch(e){}}
 [['skscan','skyScan',1,'%'],['skflow','skyFlow',0.11,'']].forEach(([id,k,def,suf])=>{const e=$(id);if(!e)return;if(S[k]==null)S[k]=def;e.value=S[k];const v=$(id+'v');if(v)v.textContent=Math.round(S[k]*100)+suf;e.addEventListener('input',()=>{S[k]=+e.value;applySky();const v2=$(id+'v');if(v2)v2.textContent=Math.round(S[k]*100)+suf;});e.addEventListener('change',()=>{S[k]=+e.value;applySky();save();});});
@@ -6225,6 +6237,11 @@ const hpStyle=document.createElement('style');hpStyle.textContent='@keyframes hp
 const hpWrap=document.createElement('div');hpWrap.id='hpw';hpWrap.style.cssText='position:fixed;left:24px;bottom:118px;width:238px;z-index:31;pointer-events:none;font-family:Georgia,"Times New Roman",serif';
 hpWrap.innerHTML='<div style="display:flex;align-items:center;gap:7px"><div style="flex:1;padding:1px;background:linear-gradient(90deg,rgba(216,188,114,.95),rgba(146,116,54,.6),rgba(216,188,114,.95));clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);box-shadow:0 2px 10px rgba(0,0,0,.45)"><div style="background:rgba(5,5,9,.85);padding:3px 4px"><div style="position:relative;height:7px;background:rgba(255,255,255,.05)"><div id="hpGhost" style="position:absolute;left:0;top:0;bottom:0;width:100%;background:rgba(255,116,104,.45)"></div><div id="hpFill" style="position:absolute;left:0;top:0;bottom:0;width:100%;background:linear-gradient(90deg,#f6ecd0,#dcb95e 55%,#a37f2c)"></div><div style="position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,rgba(255,255,255,.35),rgba(255,255,255,0))"></div></div><div style="height:1px;background:linear-gradient(90deg,rgba(216,188,114,.5),rgba(110,160,255,.5));margin:2px 0"></div><div style="height:5px;background:rgba(255,255,255,.04)"><div id="mpFill" style="height:100%;width:100%;background:linear-gradient(90deg,#3f8cff,#9fd0ff);transition:width .18s"></div></div></div></div><div style="display:flex;flex-direction:column;justify-content:center;line-height:1.1;text-align:right;font-style:italic"><span id="hpNum" style="color:#f2e7c8;font-size:14px;text-shadow:0 1px 3px rgba(0,0,0,.8)">100</span><span id="mpNum" style="color:#cfe6ff;font-size:11px;text-shadow:0 1px 3px rgba(0,0,0,.8)">100</span></div></div>';
 document.body.appendChild(hpWrap);
+if (ARM.val > 0) { const ar = document.createElement('div'); ar.id = 'armRow';
+  ar.style.cssText = 'font-size:11px;color:#bcd7ff;text-shadow:0 1px 3px rgba(0,0,0,.8);letter-spacing:.5px;padding:0 2px 3px';
+  ar.textContent = '护甲 ' + ARM.val + ' · 减伤 ' + Math.round(ARM.red*100) + '%';
+  hpWrap.prepend(ar); }
+
 
 const hpFillEl=document.getElementById('hpFill'),hpGhostEl=document.getElementById('hpGhost'),hpNumEl=document.getElementById('hpNum');
 applyUI();
@@ -6232,8 +6249,9 @@ const dmgVEl=document.createElement('div');dmgVEl.style.cssText='position:fixed;
 const lidTEl=document.createElement('div');lidTEl.style.cssText='position:fixed;left:0;right:0;top:0;height:0;background:#000;z-index:80;pointer-events:none';document.body.appendChild(lidTEl);
 const lidBEl=document.createElement('div');lidBEl.style.cssText='position:fixed;left:0;right:0;bottom:0;height:0;background:#000;z-index:80;pointer-events:none';document.body.appendChild(lidBEl);
 function updHPBar(){const _w=Math.round(HP/hpMax()*1000),_n=Math.ceil(HP);if(_w!==updHPBar._w||_n!==updHPBar._n){updHPBar._w=_w;updHPBar._n=_n;hpFillEl.style.width=(HP/hpMax()*100)+'%';hpNumEl.textContent=_n;}if(HPG<HP){HPG=HP;hpGhostEl.style.width=(HPG/hpMax()*100)+'%';}const low=HP<hpMax()*0.3;if(low!==updHPBar._l){updHPBar._l=low;hpFillEl.style.background=low?'linear-gradient(90deg,#f0b1a2,#d8402c 55%,#7e130c)':'linear-gradient(90deg,#f6ecd0,#dcb95e 55%,#a37f2c)';hpWrap.style.animation=low?'hpPulse 1.1s ease-in-out infinite':'none';}}
+
 let lastHitBy=null;
-function dmgHP(n,src){if(dead||n<=0||teState===2||gTime<spawnProtUntil)return;if(voidSeq===1&&!(src&&src.bot))return;if(gTime<epiDeathUntil&&n<9000)n=Math.min(n,Math.max(0,HP-1));if(gTime<flsUntil)n=n*(1-skv('skFlsDr',30)/100);HP=Math.max(0,HP-n);lastDmgT=gTime;dmgVinA=Math.min(0.85,0.3+n/55);if(src)lastHitBy={who:src.who||'',how:src.how||'',t:gTime};updHPBar();if(HP<=0)startDeath();}
+function dmgHP(n,src){if(dead||n<=0||teState===2||gTime<spawnProtUntil)return;if(n<9000&&S.armOn!==0&&ARM.val>0)n*=ARM.mul;if(voidSeq===1&&!(src&&src.bot))return;if(gTime<epiDeathUntil&&n<9000)n=Math.min(n,Math.max(0,HP-1));if(gTime<flsUntil)n=n*(1-skv('skFlsDr',30)/100);HP=Math.max(0,HP-n);lastDmgT=gTime;dmgVinA=Math.min(0.85,0.3+n/55);if(src)lastHitBy={who:src.who||'',how:src.how||'',t:gTime};updHPBar();if(HP<=0)startDeath();}
 function startDeath(){applyResDeferred();if(dead)return;dead=true;deadT=0;firing=false;{const dst=domHit[curBodyId];if(dst&&dst.serial===domSerial)dst.done=true;}respawnShown=true;respawnBtn.style.display='block';
 if(voidSeq===1){const ost=domHit[curBodyId];if(ost&&ost.serial===domSerial){ost.t=voidSeqT;if(voidSeqT>=3.0+voidFlashDur+1.6)ost.done=true;}voidSeq=0;voidFxC.style.display='none';voidFxC.style.opacity='1';}
 if(clashFx||clashCover){clashFx=null;clashCover=null;clashHideAll();}botClashPend=null;clashBotOpenId=null;
@@ -6531,6 +6549,70 @@ function lgScroll(el){
 <script>
 lgDrag(document.getElementById('set'));
 lgScroll(document.getElementById('setNav'));
+</script>
+
+<style>
+#setNav button{will-change:transform}
+#setNav button.on{transform:scale(1.05)}
+#setNav.scrubbing{border-color:rgba(150,200,255,.5)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 0 1px rgba(120,180,255,.25),0 8px 22px rgba(30,90,200,.18)!important}
+#setNav.scrubbing button{transition:all .12s ease!important}
+</style>
+<script>
+(function(){
+  var tries = 0;
+  var iv = setInterval(function(){
+    var nav = document.getElementById('setNav');
+    if (!nav) { if (++tries > 80) clearInterval(iv); return; }
+    clearInterval(iv);
+    if (nav._scrub) return; nav._scrub = 1;
+    wireScrub(nav);
+  }, 250);
+  function wireScrub(nav){
+  var down = false, scrub = false, timer = null, sx = 0, sy = 0, lastBtn = null, pid = null;
+  function btnAt(x, y){
+    var el = document.elementFromPoint(x, y);
+    if (!el || !el.closest) return null;
+    return el.closest('#setNav button');
+  }
+  nav.addEventListener('pointerdown', function(e){
+    var b = e.target.closest ? e.target.closest('#setNav button') : null;
+    if (!b) return;
+    down = true; scrub = false; lastBtn = null; sx = e.clientX; sy = e.clientY; pid = e.pointerId;
+    clearTimeout(timer);
+    timer = setTimeout(function(){
+      if (!down) return;
+      scrub = true; lastBtn = b;
+      nav.classList.add('scrubbing');
+      nav.style.touchAction = 'none';
+      try { nav.setPointerCapture(pid); } catch(_){}
+    }, 240);
+  });
+  nav.addEventListener('pointermove', function(e){
+    if (!down) return;
+    if (!scrub) {
+      if (Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy) > 12) { clearTimeout(timer); down = false; }
+      return;
+    }
+    var r = nav.getBoundingClientRect();
+    if (e.clientY < r.top + 30) nav.scrollTop -= 5;
+    else if (e.clientY > r.bottom - 30) nav.scrollTop += 5;
+    var b = btnAt(e.clientX, e.clientY);
+    if (b && b !== lastBtn) { lastBtn = b; b.click(); }
+    e.preventDefault();
+  });
+  function up(){
+    clearTimeout(timer);
+    if (scrub) {
+      nav.classList.remove('scrubbing');
+      nav.style.touchAction = '';
+      nav.addEventListener('click', function(ev){ ev.stopPropagation(); ev.preventDefault(); }, {capture:true, once:true});
+    }
+    down = false; scrub = false;
+  }
+  nav.addEventListener('pointerup', up);
+  nav.addEventListener('pointercancel', up);
+  }
+})();
 </script>
 </body>
 </html>
