@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.165</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.166</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -3367,7 +3367,7 @@ for(const s of ['R','L']){const b=charBones['upperarm.'+s]||charBones['upperarm'
 
 // ---------- 绯红之王：墓志铭 + 时间删除 ----------
 let charMeshEl=null;
-let teState=0,teT=0,teDur=0,teCDUntil=0,epiOn=false,epiT=0,epiCDUntil=0,epiUpdT=0,teBtnSec=-1,epiBtnSec=-1;
+let teState=0,teT=0,teDur=0,teCDUntil=0,epiOn=false,epiT=0,epiCDUntil=0,epiUpdT=0,teBtnSec=-1,epiBtnSec=-1,teFlickT=0;
 let epiLines=null,epiGhost5=null,epiGhost10=null,teAura=null,teLight=null;
 function epiPredict(o,tau,out){
   let x=o.x,y=o.h,z=o.z;
@@ -3513,6 +3513,7 @@ function stepEpi2(dt){
   if(epiDeathUntil>0&&gTime>=epiDeathUntil){epiDeathUntil=0;if(!dead&&HP>=50){dmgHP(99999,{how:'墓志铭'});}else if(!dead){pop('墓志铭：死里逃生');epiEndSkill();}}
 }
 function toggleTimeErase(){   if(voidPen)return;
+  if(teState===2){teEnd();return;}
   if(dead||teState!==0||gTime<teCDUntil)return;
   if(MP<skv('skTeMp',30)){pop('蓝量不足');return;}MP-=skv('skTeMp',30);updMPBar();teState=1;teT=0;epiUpdT=0;sndTE(true);teDrawCracks();epiUpdate();epiShow(true);
   $('bte').classList.add('on');
@@ -3545,12 +3546,14 @@ function stepEpiGlow(){
     teT+=dt;epiUpdT-=dt;if(epiUpdT<=0){epiUpdT=0.12;epiUpdate();}
     if(teT>=0.9){teState=2;teT=0;teDur=skv('skTeDur',9);
       if(!teAura)teBuildAura();teAura.visible=true;
-      if(charMeshEl){const mm=charMeshEl.material;mm.transparent=true;mm.opacity=0.35;mm.depthWrite=false;mm.color.setHex(0xb9a0ff);mm.needsUpdate=true;charMeshEl.castShadow=false;}
+      teFlickT=1+Math.random()*1.5;
+      if(charMeshEl){const mm=charMeshEl.material;mm.transparent=true;mm.opacity=0;mm.depthWrite=false;mm.color.setHex(0xffffff);mm.needsUpdate=true;charMeshEl.castShadow=false;}
       if(!epiOn)epiShow(false);
     }
   } else if(teState===2){
     teT+=dt;teAuraStep(dt,gTime);if(teLight)teLight.intensity=1.1+0.5*Math.sin(gTime*7);
     const left=Math.ceil(teDur-teT);if(left!==teBtnSec){teBtnSec=left;$('bte').textContent='时删 '+Math.max(0,left);}
+    if(charMeshEl){teFlickT-=dt;if(teFlickT<=-0.13)teFlickT=1.1+Math.random()*1.7;const _fo=teFlickT<=0?0.5:0;const mm2=charMeshEl.material;if(mm2.opacity!==_fo){mm2.opacity=_fo;mm2.needsUpdate=true;}}
     if(teT>=teDur)teEnd();
   } else {
     const left=Math.ceil(teCDUntil-gTime);
@@ -3598,15 +3601,8 @@ function teObsSet(off){
   }
 }
 function teVoidStep(){
-  if(teState===2){
-    if(!teVoid)teBuildVoid();
-    teVoid.visible=true;teVoid.position.copy(cam.position);
-    if(domState===0){ gm.visible=false; peb.visible=false; for(const r of GL)r.visible=false; teObsSet(true); }
-  } else if(teVoid&&teVoid.visible){
-    teVoid.visible=false;
-    if(domState===0){ gm.visible=true; peb.visible=true; for(const r of GL)r.visible=true; teObsSet(false); }
-  }
-  if(teState!==2&&teObsOff&&domState===0)teObsSet(false);
+  if(teVoid&&teVoid.visible)teVoid.visible=false;
+  if(teObsOff)teObsSet(false);
 }
 let meltInst=null;
 function startMeltdown(){
