@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.164</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.165</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -4747,7 +4747,7 @@ function stepBotSkills(bt,dt){
   if(!bt.epiShell&&bt.grp){try{bt.epiShell=new T.Mesh(epiGeoS,epiMatW);bt.epiShell.position.y=.95;bt.epiShell.scale.set(1.1,1.85,1.1);bt.epiShell.renderOrder=6;bt.epiShell.visible=false;bt.epiShell.frustumCulled=false;bt.grp.add(bt.epiShell);}catch(e){}}
   if(bt.epiShell){const lf=gTime<(bt.epiLifeUntil||0),df=gTime<(bt.epiDeathUntil||0);bt.epiShell.visible=!bt.dead&&(lf||df);if(bt.epiShell.visible)bt.epiShell.material=lf?epiMatW:epiMatB;}
   if(bt.dead){if((bt.teT||0)>0){bt.teT=0;bt.grp.visible=true;if(bt.visRig&&bt.visRig.wrap)bt.visRig.wrap.visible=true;if(bt.shadowRig&&bt.shadowRig!==bt.visRig&&bt.shadowRig.wrap)bt.shadowRig.wrap.visible=true;}return;}
-  if(bt.zapUntil&&gTime>=bt.zapUntil){bt.zapUntil=0;bt.zapCD=gTime+10;}
+  if(bt.zapUntil&&gTime>=bt.zapUntil){bt.zapUntil=0;bt.zapCD=gTime+skv('skZapCd',10);}
   const frz=(teState===2)||((domState!==0&&domCasterBody!==bt.id&&(bt.sdT||0)<=0)?domFrz(p.x,p.z)<=0.02:false);
   if((bt.teT||0)>0){
     if(bt.id===curBodyId)bt.teT=0;
@@ -4756,22 +4756,24 @@ function stepBotSkills(bt,dt){
     if(bt.teT<=0){bt.teT=0;bt.grp.visible=true;if(bt.visRig&&bt.visRig.wrap)bt.visRig.wrap.visible=true;if(bt.shadowRig&&bt.shadowRig!==bt.visRig&&bt.shadowRig.wrap)bt.shadowRig.wrap.visible=true;if(bt.body)bt.body.setTranslation({x:p.x,y:.9,z:p.z},true);for(let i=0;i<3;i++)zapBolt(p.x,p.y+1.2,p.z,true);}
     return;
   }
-  if(!frz&&bt.id!==curBodyId&&(bt.meltT||0)>3&&(bt.healCD||0)<=gTime&&bt.mp>=20&&Math.random()<dt*1.2*(BOT_AGG/100)){bt.mp-=20;bt.healCD=gTime+15;if(Math.random()<0.4){bt.meltT=0;feedPush(null,'Muse',false,'修复熔断成功');}else{bt.hp=0;bt.dead=true;bt.deadT=0;botSetAct(bt,'idle',1);if(bt.body)bt.body.setTranslation({x:p.x,y:-60,z:p.z},true);drawBotBar(bt);feedPush(null,'Muse',true,'修复术士熔断');}return;}
+  if(!frz&&bt.id!==curBodyId&&(bt.meltT||0)>3&&(bt.healCD||0)<=gTime&&bt.mp>=20&&Math.random()<dt*1.2*(BOT_AGG/100)){bt.mp-=skv('skHealMp',20);bt.healCD=gTime+15;if(Math.random()<skv('skHealCh',40)/100){bt.meltT=0;feedPush(null,'Muse',false,'修复熔断成功');}else{bt.hp=0;bt.dead=true;bt.deadT=0;botSetAct(bt,'idle',1);if(bt.body)bt.body.setTranslation({x:p.x,y:-60,z:p.z},true);drawBotBar(bt);feedPush(null,'Muse',true,'修复术士熔断');}return;}
   if(bt.id===curBodyId||frz||(bt.stunT||0)>0||(bt.meltT||0)>0)return;
   if(gTime<(bt.zapUntil||0)){bt.zapFxT=(bt.zapFxT||0)-dt;if(bt.zapFxT<=0){bt.zapFxT=0.12;zapBolt(p.x+(Math.random()-.5)*.5,p.y+1.5,p.z+(Math.random()-.5)*.5,false);}}
+  if(gTime<(bt.flsUntil||0)){bt.flsFxT=(bt.flsFxT||0)-dt;if(bt.flsFxT<=0){bt.flsFxT=0.1;zapBolt(p.x+(Math.random()-.5)*.6,p.y+1.1,p.z+(Math.random()-.5)*.6,true);}}
+
   bt.skillT=(bt.skillT||0)-dt;if(bt.skillT>0)return;bt.skillT=0.35;
   if(S.botSk===0)return;
   const dxp=cam.position.x-p.x,dzp=cam.position.z-p.z,distP=Math.hypot(dxp,dzp)||1;
   const anyEpi=bots.some(b=>gTime<(b.epiLifeUntil||0)||gTime<(b.epiDeathUntil||0));
   const anyTE=bots.some(b=>(b.teT||0)>0);
-  if(!anyEpi&&(bt.epiCD||0)<=gTime&&bt.mp>=20&&bt.see&&distP<42&&Math.random()<0.30*(BOT_AGG/100)){
-    bt.mp-=20;bt.epiCD=gTime+30;
+  if(!anyEpi&&(bt.epiCD||0)<=gTime&&bt.mp>=skv('skEpiMp',20)&&bt.see&&distP<42&&((bt.follow==='epi'&&gTime<(bt.followUntil||0))||Math.random()<0.30*(BOT_AGG/100))){
+    bt.mp-=skv('skEpiMp',20);bt.epiCD=gTime+cdLen();bt.follow='te';bt.followUntil=gTime+1.6;
     const life=bt.hp>bt.maxHp*0.6?true:(bt.hp<bt.maxHp*0.45?false:Math.random()<0.5);
     if(life)bt.epiLifeUntil=gTime+5;else bt.epiDeathUntil=gTime+5;
     feedPush(null,'Muse',false,life?'墓志铭·生':'墓志铭·死');return;
   }
-  if(!anyTE&&(bt.teCD||0)<=gTime&&bt.mp>=30&&bt.see&&distP>6&&distP<30&&Math.random()<0.30*(BOT_AGG/100)){
-    bt.mp-=30;bt.teCD=gTime+32;bt.teT=2.2;
+  if(!anyTE&&(bt.teCD||0)<=gTime&&bt.mp>=skv('skTeMp',30)&&bt.see&&distP>6&&distP<30&&((bt.follow==='te'&&gTime<(bt.followUntil||0))||Math.random()<0.30*(BOT_AGG/100))){
+    bt.mp-=skv('skTeMp',30);bt.teCD=gTime+cdLen();bt.teT=2.2;bt.follow='zap';bt.followUntil=gTime+1.6;
     const fx=dxp/distP,fz=dzp/distP,sd2=Math.random()<0.5?-1:1,sx=-fz*sd2,sz=fx*sd2;
     bt.teWP={x:p.x+fx*distP*0.55+sx*(6+Math.random()*4),z:p.z+fz*distP*0.55+sz*(6+Math.random()*4)};
     bt.grp.visible=false;if(bt.visRig&&bt.visRig.wrap)bt.visRig.wrap.visible=false;if(bt.shadowRig&&bt.shadowRig!==bt.visRig&&bt.shadowRig.wrap)bt.shadowRig.wrap.visible=false;
@@ -4779,16 +4781,21 @@ function stepBotSkills(bt,dt){
     if(bt.crch)botCrouchCol(bt,false);
     pop('Muse 删去了时间！');return;
   }
-  if((bt.zapCD||0)<=gTime&&!(bt.zapUntil&&gTime<bt.zapUntil)&&bt.mp>=20&&bt.see&&distP>8&&distP<32&&Math.random()<0.4*(BOT_AGG/100)){
-    bt.mp-=20;bt.zapUntil=gTime+10;bt.zapDashed=false;sndZapOn();
+  if((bt.zapCD||0)<=gTime&&!(bt.zapUntil&&gTime<bt.zapUntil)&&bt.mp>=skv('skZapMp',20)&&bt.see&&distP>8&&distP<32&&((bt.follow==='zap'&&gTime<(bt.followUntil||0))||Math.random()<0.4*(BOT_AGG/100))){
+    bt.mp-=skv('skZapMp',20);bt.zapUntil=gTime+skv('skZapDur',10);bt.zapDashed=false;sndZapOn();
     for(let i=0;i<3;i++)zapBolt(p.x,p.y+1.4,p.z,true);
     return;
   }
   if(gTime<(bt.zapUntil||0)&&!bt.zapDashed&&(bt.dashT||0)<=0){
-    if(distP>6.5&&distP<17){bt.dashT=0.32;bt.dshX=dxp/distP;bt.dshZ=dzp/distP;bt.zapDashed=true;bt.zapUntil=0;bt.zapCD=gTime+10;sndZapDash();}
-    else if(distP<=6.5){const sd3=Math.random()<0.5?-1:1;bt.dashT=0.3;bt.dshX=-dzp/distP*sd3;bt.dshZ=dxp/distP*sd3;bt.zapDashed=true;bt.zapUntil=0;bt.zapCD=gTime+10;sndZapDash();}
+    if(distP>6.5&&distP<17){bt.dashT=0.32;bt.dshX=dxp/distP;bt.dshZ=dzp/distP;bt.zapDashed=true;bt.follow='epi';bt.followUntil=gTime+2.5;bt.zapUntil=0;bt.zapCD=gTime+skv('skZapCd',10);sndZapDash();}
+    else if(distP<=6.5){const sd3=Math.random()<0.5?-1:1;bt.dashT=0.3;bt.dshX=-dzp/distP*sd3;bt.dshZ=dxp/distP*sd3;bt.zapDashed=true;bt.follow='epi';bt.followUntil=gTime+2.5;bt.zapUntil=0;bt.zapCD=gTime+skv('skZapCd',10);sndZapDash();}
   }
-  if((bt.zapCD||0)<=gTime&&bt.mp>=20&&bt.hp<bt.maxHp*0.25&&bt.see&&distP<9&&Math.random()<0.5*(BOT_AGG/100)){bt.mp-=20;bt.dashT=0.32;bt.dshX=-dxp/distP;bt.dshZ=-dzp/distP;bt.zapCD=gTime+10;sndZapDash();}
+  if((bt.zapCD||0)<=gTime&&bt.mp>=skv('skZapMp',20)&&bt.hp<bt.maxHp*0.25&&bt.see&&distP<9&&Math.random()<0.5*(BOT_AGG/100)){bt.mp-=skv('skZapMp',20);bt.dashT=0.32;bt.dshX=-dxp/distP;bt.dshZ=-dzp/distP;bt.zapCD=gTime+skv('skZapCd',10);sndZapDash();}
+
+  if((bt.flsCD||0)<=gTime&&bt.mp>=skv('skFlsMp',30)&&bt.see&&distP>9&&distP<38&&Math.random()<0.35*(BOT_AGG/100)){
+    bt.mp-=skv('skFlsMp',30);bt.flsUntil=gTime+skv('skFlsDur',15);bt.flsCD=gTime+skv('skFlsDur',15)+skv('skFlsCd',12);
+    sndZapOn();for(let i=0;i<3;i++)zapBolt(p.x,p.y+1.3,p.z,true);return;
+  }
 }
 function stepBots(dt){
   for(const bt of bots){
@@ -4800,8 +4807,8 @@ if(botClashPend&&gTime>botClashPend.at+2)botClashPend=null;
 bt.sdCD=Math.max(0,(bt.sdCD||0)-dt);
 if((bt.sdT||0)>0){bt.sdT-=dt;if(!bt.sdMesh){bt.sdMesh=sdMesh.clone();bt.sdMesh.material=sdMesh.material.clone();bt.sdMesh.visible=false;scene.add(bt.sdMesh);}bt.sdMesh.visible=bt.sdT>0&&!bt.dead;if(bt.sdMesh.visible){const sp=bt.grp.position;bt.sdMesh.position.set(sp.x,sp.y+1.35,sp.z);bt.sdMesh.material.uniforms.uA.value=(bt.sdT<0.8?Math.max(0,bt.sdT/0.8):1)*(0.9+0.1*Math.sin(gTime*3));}}
 else if(bt.sdMesh)bt.sdMesh.visible=false;
-if(S.botSk!==0&&!bt.dead&&bt.id!==curBodyId&&(bt.sdT||0)<=0&&(bt.sdCD||0)<=0&&(bt.stunT||0)<=0&&(bt.mp==null||bt.mp>=25)&&domState===2&&domCasterBody!==bt.id&&!clashFx&&gTime-domCastClock>1.5){const sp2=bt.grp.position;if(Math.hypot(sp2.x-domCX,sp2.z-domCZ)<domR){bt.sdRollT=(bt.sdRollT||0)-dt;if(bt.sdRollT<=0){bt.sdRollT=0.8;if(Math.random()<0.3){bt.mp=Math.max(0,(bt.mp==null?mpMax():bt.mp)-25);bt.sdT=6;bt.sdCD=20;sndSD();}}}}
-    if(bt.sdPend){bt.sdPend-=dt;if(bt.sdPend<=0)bt.sdPend=0;else if(S.botSk!==0&&!bt.dead&&(bt.sdCD||0)<=0&&(bt.sdT||0)<=0&&(bt.mp==null||bt.mp>=25)&&domState!==0&&domCasterBody!==bt.id&&bt.id!==curBodyId){const sp=bt.grp.position;if(Math.hypot(sp.x-domCX,sp.z-domCZ)<domR){bt.mp=Math.max(0,(bt.mp==null?mpMax():bt.mp)-25);bt.sdT=6;bt.sdCD=20;bt.sdPend=0;sndSD();}}}
+if(S.botSk!==0&&!bt.dead&&bt.id!==curBodyId&&(bt.sdT||0)<=0&&(bt.sdCD||0)<=0&&(bt.stunT||0)<=0&&(bt.mp==null||bt.mp>=25)&&domState===2&&domCasterBody!==bt.id&&!clashFx&&gTime-domCastClock>1.5){const sp2=bt.grp.position;if(Math.hypot(sp2.x-domCX,sp2.z-domCZ)<domR){bt.sdRollT=(bt.sdRollT||0)-dt;if(bt.sdRollT<=0){bt.sdRollT=0.8;if(Math.random()<0.3){bt.mp=Math.max(0,(bt.mp==null?mpMax():bt.mp)-skv('skSdMp',25));bt.sdT=skv('skSdDur',6);bt.sdCD=skv('skSdCd',20);sndSD();}}}}
+    if(bt.sdPend){bt.sdPend-=dt;if(bt.sdPend<=0)bt.sdPend=0;else if(S.botSk!==0&&!bt.dead&&(bt.sdCD||0)<=0&&(bt.sdT||0)<=0&&(bt.mp==null||bt.mp>=25)&&domState!==0&&domCasterBody!==bt.id&&bt.id!==curBodyId){const sp=bt.grp.position;if(Math.hypot(sp.x-domCX,sp.z-domCZ)<domR){bt.mp=Math.max(0,(bt.mp==null?mpMax():bt.mp)-skv('skSdMp',25));bt.sdT=skv('skSdDur',6);bt.sdCD=skv('skSdCd',20);bt.sdPend=0;sndSD();}}}
     if(bt.meltT>0&&!bt.dead){bt.meltT-=dt;bt.hp-=2*dt;if(bt.hp<=0){bt.hp=0;bt.dead=true;bt.deadT=0;botSetAct(bt,'idle',1);if(bt.body)bt.body.setTranslation({x:p.x,y:-60,z:p.z},true);drawBotBar(bt);feedPush(null,'Muse',true,'术士熔断');}else{if((bt._mb|0)!==(bt.hp|0)){bt._mb=bt.hp;drawBotBar(bt);}
       if(S.botSk!==0&&bt.meltT<25){bt.healT=(bt.healT||0)-dt;if(bt.healT<=0){bt.healT=1;if(Math.random()<0.15){if(Math.random()<0.4){bt.meltT=0;}else{bt.hp=0;bt.dead=true;bt.deadT=0;botSetAct(bt,'idle',1);if(bt.body)bt.body.setTranslation({x:p.x,y:-60,z:p.z},true);drawBotBar(bt);feedPush(null,'Muse',true,'修复术士熔断');}}}}}}
     bt.domT=(bt.domT||0)-dt;
@@ -4810,7 +4817,7 @@ if(S.botSk!==0&&!bt.dead&&bt.id!==curBodyId&&(bt.sdT||0)<=0&&(bt.sdCD||0)<=0&&(b
       bt.castLog=(bt.castLog||[]).filter(t=>gTime-t<60);
       botDomHist=botDomHist.filter(t=>gTime-t<90);
       const _ddx=cam.position.x-p.x,_ddz=cam.position.z-p.z;
-      if(_ddx*_ddx+_ddz*_ddz<4900&&(!BOT_GUN||bt.see)&&botDomHist.length<1&&bt.castLog.length<2&&Math.random()<0.12*(BOT_AGG/100)){bt.mp-=50;bt.domT=40;bt.castLog.push(gTime);botDomHist.push(gTime);openDomainNowAt(p.x,p.z,bt.id,Math.sin(bt.face),Math.cos(bt.face),false);}
+      if(_ddx*_ddx+_ddz*_ddz<4900&&(!BOT_GUN||bt.see)&&botDomHist.length<1&&bt.castLog.length<2&&Math.random()<0.12*(BOT_AGG/100)){bt.mp-=skv('skDomMp',50);bt.domT=40;bt.castLog.push(gTime);botDomHist.push(gTime);openDomainNowAt(p.x,p.z,bt.id,Math.sin(bt.face),Math.cos(bt.face),false);}
     }
     stepBotSkills(bt,dt);
     bt.lodT=(bt.lodT||0)+dt;if(bt.lameT>0)bt.lameT-=dt;
@@ -4837,7 +4844,7 @@ if(S.botSk!==0&&!bt.dead&&bt.id!==curBodyId&&(bt.sdT||0)<=0&&(bt.sdCD||0)<=0&&(b
     const fdt=dt*f;
     if(fdt>0&&(bt.vy||bt.yOff>0)){bt.vy=(bt.vy||0)-12.5*fdt;bt.yOff=(bt.yOff||0)+bt.vy*fdt;if(bt.yOff<=0){bt.yOff=0;bt.vy=0;}}
     if(fdt>0&&bt.slideT>0){bt.slideT-=fdt;p.x+=(bt.sldX||0)*9.2*fdt;p.z+=(bt.sldZ||0)*9.2*fdt;if(bt.slideT<=0){botSlideCol(bt,false);if(Math.random()<0.25&&(bt.yOff||0)<=0&&(bt.teT||0)<=0)bt.vy=5.2;}}
-    if(fdt>0&&(bt.dashT||0)>0){bt.dashT-=fdt;p.x+=(bt.dshX||0)*30*fdt;p.z+=(bt.dshZ||0)*30*fdt;if(Math.random()<0.55)zapBolt(p.x,p.y+1.3,p.z,true);}
+    if(fdt>0&&(bt.dashT||0)>0){bt.dashT-=fdt;p.x+=(bt.dshX||0)*(skv('skZapDist',13)/0.32)*fdt;p.z+=(bt.dshZ||0)*(skv('skZapDist',13)/0.32)*fdt;if(Math.random()<0.55)zapBolt(p.x,p.y+1.3,p.z,true);}
     if(BOT_GUN&&!bt.dead){
       bt.losT=(bt.losT||0)-dt;
       if(bt.losT<=0){bt.losT=0.15;
@@ -4855,7 +4862,7 @@ if(S.botSk!==0&&!bt.dead&&bt.id!==curBodyId&&(bt.sdT||0)<=0&&(bt.sdCD||0)<=0&&(b
         const dx=bt.wp.x-p.x,dz=bt.wp.z-p.z,dl=Math.hypot(dx,dz);
         if(dl<0.8){bt.wp=null;bt.waitT=0.6+Math.random()*1.4;}
         else{
-          spd=(BOT_MV===2?5.6:2.3)*BOT_SP*((bt.lameT||0)>0?0.45:1)*((bt.meltT>0)?0.7:1);
+          spd=(BOT_MV===2?5.6:2.3)*BOT_SP*((bt.lameT||0)>0?0.45:1)*((bt.meltT>0)?0.7:1)*(gTime<(bt.flsUntil||0)?skv('skFlsMul',260)/100:1);
           p.x+=dx/dl*spd*fdt;p.z+=dz/dl*spd*fdt;moving=true;
           const want=Math.atan2(dx,dz);
           let da=want-bt.face;while(da>Math.PI)da-=Math.PI*2;while(da<-Math.PI)da+=Math.PI*2;
@@ -4887,7 +4894,7 @@ if(S.botSk!==0&&!bt.dead&&bt.id!==curBodyId&&(bt.sdT||0)<=0&&(bt.sdCD||0)<=0&&(b
       else if(_md==='slide'){if(!(bt.slideT>0)&&bt.yOff<=0)bt.sldCD=Math.min(bt.sldCD==null?0:bt.sldCD,0.1);}
       else if(_md==='crouch'){_mvx*=0.5;_mvz*=0.5;}
       else if(_md==='feint'&&bt.mvPh<0.32){_mvx=0;_mvz=0;}
-      if(gTime<(bt.zapUntil||0)){_mvx*=1.5;_mvz*=1.5;}
+      if(gTime<(bt.zapUntil||0)){_mvx*=1.5;_mvz*=1.5;}if(gTime<(bt.flsUntil||0)){const _fm=skv('skFlsMul',260)/100;_mvx*=_fm;_mvz*=_fm;}
       if(!(bt.slideT>0)){p.x+=_mvx*fdt;p.z+=_mvz*fdt;const _sp=Math.hypot(_mvx,_mvz);if(_sp>0.1){evMove=true;evSpd=_sp;}}
       const _wantCr=(_md==='crouch')&&(Math.floor(bt.mvPh/0.5)%2===0)&&bt.yOff<=0&&!(bt.slideT>0);
       if(_wantCr&&!bt.crch)botCrouchCol(bt,true);else if(!_wantCr&&bt.crch&&gTime>(bt.crchT||0))botCrouchCol(bt,false);
