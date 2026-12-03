@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.161</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.162</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -182,7 +182,7 @@ body.touch #bheal{display:flex}
 <div style="font-size:11px;opacity:.75;margin-top:2px">下坠倍率 0 = 没有下坠、指哪打哪；1 = 现在的下坠；2 = 下坠加倍。只影响你自己的子弹。</div>
 </div>
 <div class="sgroup"><div class="sgT">梵高主题</div><label>主题开关<select id="sthm"><option value="1">梵高麦田</option><option value="0">原版</option><option value="2">花海</option></select></label><label>麦田密度<input type="range" id="vgden" min="0.3" max="1" step="0.05"><b id="vgdenv"></b></label><label>乌鸦<select id="vgcrw"><option value="1">有</option><option value="0">无</option></select></label><label>天空分辨率<select id="vgres"><option value="0">2048</option><option value="1">4096</option><option value="2">6144</option><option value="3">8192</option></select></label><label>天空画质<select id="vgq"><option value="0">低</option><option value="1">中</option><option value="2">高</option><option value="3">极高</option></select></label><label>漩涡<select id="vgswirl"><option value="0">少</option><option value="1">中</option><option value="2">多</option></select></label><label>星光<select id="vgstar"><option value="0">暗</option><option value="1">中</option><option value="2">亮</option></select></label><label>天空清晰度<input type="range" id="skscan" min="0.3" max="1" step="0.05"><b id="skscanv"></b></label><label>天空流动<input type="range" id="skflow" min="0" max="0.3" step="0.01"><b id="skflowv"></b></label><label>月亮<select id="vgmoon"><option value="1">有</option><option value="0">无</option></select></label><label>村庄<select id="vgvillage"><option value="1">有</option><option value="0">无</option></select></label></div>
-<div class="sgroup"><div class="sgT">准心</div><label>准心开关<select id="xhon"><option value="1">开</option><option value="0">关</option></select></label><label>颜色<select id="xhcol"><option value="#ffffff">白色</option><option value="#00ff88">绿色</option><option value="#ff3355">红色</option><option value="#00ccff">青色</option><option value="#ffd21a">黄色</option><option value="#ff6bff">品红</option><option value="#000000">黑色</option></select></label><label>线长<input type="range" id="xhlen" min="4" max="26" step="1"><span id="xhlenv"></span></label><label>粗细<input type="range" id="xhthick" min="1" max="6" step="1"><span id="xhthickv"></span></label><label>间距<input type="range" id="xhgap" min="0" max="24" step="1"><span id="xhgapv"></span></label><label>中心点<select id="xhdot"><option value="1">开</option><option value="0">关</option></select></label><label>透明度<input type="range" id="xhop" min="5" max="200" step="1"><span id="xhopv"></span></label></div><div class="sgroup"><div class="sgT">技能设置</div><label>人机技能总开关<select id="skbot"><option value="1">开</option><option value="0">关</option></select></label><label>领域·蓝耗<input type="range" id="skdommp" min="0" max="100" step="5"><span id="skdommpv"></span></label><label>领域·持续秒<input type="range" id="skdomdur" min="5" max="60" step="1"><span id="skdomdurv"></span></label><label>简易领域·蓝耗<input type="range" id="sksdmp" min="0" max="100" step="5"><span id="sksdmpv"></span></label><label>简易领域·持续秒<input type="range" id="sksddur" min="2" max="20" step="1"><span id="sksddurv"></span></label><label>简易领域·冷却秒<input type="range" id="sksdcd" min="5" max="60" step="1"><span id="sksdcdv"></span></label><label>时删·蓝耗<input type="range" id="sktemp" min="0" max="100" step="5"><span id="sktempv"></span></label><label>时删·持续秒<input type="range" id="sktedur" min="3" max="20" step="1"><span id="sktedurv"></span></label><label>墓志铭·蓝耗<input type="range" id="skepimp" min="0" max="100" step="5"><span id="skepimpv"></span></label><label>墓志铭·效果秒<input type="range" id="skepidur" min="2" max="15" step="1"><span id="skepidurv"></span></label><label>治疗·蓝耗<input type="range" id="skhealmp" min="0" max="100" step="5"><span id="skhealmpv"></span></label><label>治疗·成功率%<input type="range" id="skhealch" min="5" max="95" step="5"><span id="skhealchv"></span></label><label>雷冲·蓝耗<input type="range" id="skzapmp" min="0" max="100" step="5"><span id="skzapmpv"></span></label><label>雷冲·加速秒<input type="range" id="skzapdur" min="3" max="30" step="1"><span id="skzapdurv"></span></label><label>雷冲·冷却秒<input type="range" id="skzapcd" min="0" max="30" step="1"><span id="skzapcdv"></span></label><label>雷冲·冲刺距离米<input type="range" id="skzapdist" min="6" max="24" step="1"><span id="skzapdistv"></span></label><label>雷驰·蓝耗<input type="range" id="skflsmp" min="0" max="100" step="5"><span id="skflsmpv"></span></label><label>雷驰·持续秒<input type="range" id="skflsdur" min="10" max="20" step="1"><span id="skflsdurv"></span></label><label>雷驰·冷却秒<input type="range" id="skflscd" min="0" max="30" step="1"><span id="skflscdv"></span></label><label>雷驰·速度%<input type="range" id="skflsmul" min="150" max="400" step="10"><span id="skflsmulv"></span></label><label>雷驰·免伤%<input type="range" id="skflsdr" min="0" max="90" step="5"><span id="skflsdrv"></span></label>
+<div class="sgroup"><div class="sgT">准心</div><label>准心开关<select id="xhon"><option value="1">开</option><option value="0">关</option></select></label><label>颜色<select id="xhcol"><option value="#ffffff">白色</option><option value="#00ff88">绿色</option><option value="#ff3355">红色</option><option value="#00ccff">青色</option><option value="#ffd21a">黄色</option><option value="#ff6bff">品红</option><option value="#000000">黑色</option></select></label><label>线长<input type="range" id="xhlen" min="4" max="26" step="1"><span id="xhlenv"></span></label><label>粗细<input type="range" id="xhthick" min="1" max="6" step="1"><span id="xhthickv"></span></label><label>间距<input type="range" id="xhgap" min="0" max="24" step="1"><span id="xhgapv"></span></label><label>中心点<select id="xhdot"><option value="1">开</option><option value="0">关</option></select></label><label>透明度<input type="range" id="xhop" min="5" max="200" step="1"><span id="xhopv"></span></label></div><div class="sgroup"><div class="sgT">技能设置</div><label>人机技能总开关<select id="skbot"><option value="1">开</option><option value="0">关</option></select></label><label>领域·蓝耗<input type="range" id="skdommp" min="0" max="100" step="5"><span id="skdommpv"></span></label><label>领域·持续秒<input type="range" id="skdomdur" min="5" max="60" step="1"><span id="skdomdurv"></span></label><label>简易领域·蓝耗<input type="range" id="sksdmp" min="0" max="100" step="5"><span id="sksdmpv"></span></label><label>简易领域·持续秒<input type="range" id="sksddur" min="2" max="20" step="1"><span id="sksddurv"></span></label><label>简易领域·冷却秒<input type="range" id="sksdcd" min="5" max="60" step="1"><span id="sksdcdv"></span></label><label>时删·蓝耗<input type="range" id="sktemp" min="0" max="100" step="5"><span id="sktempv"></span></label><label>时删·持续秒<input type="range" id="sktedur" min="3" max="20" step="1"><span id="sktedurv"></span></label><label>墓志铭·蓝耗<input type="range" id="skepimp" min="0" max="100" step="5"><span id="skepimpv"></span></label><label>墓志铭·效果秒<input type="range" id="skepidur" min="2" max="15" step="1"><span id="skepidurv"></span></label><label>治疗·蓝耗<input type="range" id="skhealmp" min="0" max="100" step="5"><span id="skhealmpv"></span></label><label>治疗·成功率%<input type="range" id="skhealch" min="5" max="95" step="5"><span id="skhealchv"></span></label><label>冷却扫过动画<select id="cdFx"><option value="1">开</option><option value="0">关</option></select></label><label>雷冲·蓝耗<input type="range" id="skzapmp" min="0" max="100" step="5"><span id="skzapmpv"></span></label><label>雷冲·加速秒<input type="range" id="skzapdur" min="3" max="30" step="1"><span id="skzapdurv"></span></label><label>雷冲·冷却秒<input type="range" id="skzapcd" min="0" max="30" step="1"><span id="skzapcdv"></span></label><label>雷冲·冲刺距离米<input type="range" id="skzapdist" min="6" max="24" step="1"><span id="skzapdistv"></span></label><label>雷驰·蓝耗<input type="range" id="skflsmp" min="0" max="100" step="5"><span id="skflsmpv"></span></label><label>雷驰·持续秒<input type="range" id="skflsdur" min="10" max="20" step="1"><span id="skflsdurv"></span></label><label>雷驰·冷却秒<input type="range" id="skflscd" min="0" max="30" step="1"><span id="skflscdv"></span></label><label>雷驰·速度%<input type="range" id="skflsmul" min="150" max="400" step="10"><span id="skflsmulv"></span></label><label>雷驰·免伤%<input type="range" id="skflsdr" min="0" max="90" step="5"><span id="skflsdrv"></span></label>
 <label>奔跑加速%<input type="range" id="skrun" min="50" max="250" step="5"><span id="skrunv"></span></label>
 <label>滑铲加速%<input type="range" id="skslide" min="50" max="250" step="5"><span id="skslidev"></span></label>
 <label>跳跃加速%<input type="range" id="skjump" min="50" max="250" step="5"><span id="skjumpv"></span></label></div>
@@ -3456,7 +3456,7 @@ function stepEpiGlow(){
     if(teCDUntil>gTime&&left!==teBtnSec){teBtnSec=left;$('bte').textContent='时删 '+left;}
     else if(teCDUntil<=gTime&&teBtnSec!==-1){teBtnSec=-1;$('bte').textContent='时删';}
   }
-  stepMeltdown(dt);teVoidStep();stepSD(dt);stepZap(dt);stepFls(dt);stepXH();stepVoid(dt);stepMP(dt);stepClash(dt);
+  stepMeltdown(dt);teVoidStep();stepSD(dt);stepZap(dt);stepFls(dt);stepCD();stepXH();stepVoid(dt);stepMP(dt);stepClash(dt);
 }
 $('bepi').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;if(gTime<meltUntil){meltPenalty();return;}toggleEpitaph();});
 $('epiLife').addEventListener('pointerdown',e=>{e.stopPropagation();epiPick(true);});
@@ -4972,6 +4972,33 @@ function castZap(){
   if(MP<skv('skZapMp',20)){pop('蓝量不足');return;}
   MP-=skv('skZapMp',20);updMPBar();zapUntil=gTime+skv('skZapDur',10);sndZapOn();zapFlashA=0.45;pop('疾雷 '+skv('skZapDur',10)+' 秒：再点雷冲向前冲刺');
 }
+
+const CDW = [['bzap',()=>zapCDUntil],['bfls',()=>flsCDUntil],['bsd',()=>sdCDUntil],['bte',()=>teCDUntil],['bepi',()=>epiCDUntil]];
+const cdTrk = {};
+function stepCD(){
+  if (S.cdFx === 0) {
+    if (!cdTrk._off) { cdTrk._off = 1;
+      for (const [id] of CDW) { const b = $(id); if (b) { b.classList.remove('cd'); b.style.removeProperty('--cdf'); } }
+      for (const k in cdTrk) if (k !== '_off') delete cdTrk[k];
+    }
+    return;
+  }
+  delete cdTrk._off;
+  for (const [id, getU] of CDW) {
+    const b = $(id); if (!b) continue;
+    const u = getU(); let t = cdTrk[id];
+    if (u > gTime) {
+      if (!t || t.u !== u) t = cdTrk[id] = { u, tot: Math.max(0.1, u - gTime) };
+      const f = Math.min(1, Math.max(0, (u - gTime) / t.tot));
+      b.style.setProperty('--cdf', f.toFixed(3));
+      if (!b.classList.contains('cd')) b.classList.add('cd');
+    } else if (t) {
+      delete cdTrk[id]; b.classList.remove('cd'); b.style.removeProperty('--cdf');
+      b.classList.remove('rdy'); void b.offsetWidth; b.classList.add('rdy');
+      setTimeout(() => b.classList.remove('rdy'), 620);
+    }
+  }
+}
 function stepZap(dt){
   const b=$('bzap');
   if(b){
@@ -5988,6 +6015,8 @@ const dfE=$('dmgfall');if(dfE){dfE.value=S.dmgFall;const dfV=$('dmgfallv');if(df
 const trE=$('trees');if(trE){trE.checked=S.trees!==0;trE.addEventListener('change',()=>{S.trees=trE.checked?1:0;save();applyTrees();});}
 const arE = $('armOn'); if (arE) { arE.checked = S.armOn !== 0; arE.addEventListener('change', () => { S.armOn = arE.checked ? 1 : 0; save(); }); }
 const aiE = $('armInfo'); if (aiE) aiE.textContent = ARM.label + '（护甲值 ' + ARM.val + ' · 减伤 ' + Math.round(ARM.red*100) + '%）';
+const cfE = $('cdFx'); if (cfE) { cfE.value = S.cdFx === 0 ? '0' : '1'; cfE.addEventListener('change', () => { S.cdFx = cfE.value === '0' ? 0 : 1; save(); }); }
+
 
 applyTrees();
 function applySky(){try{const u=NRH.mesh&&NRH.mesh.material&&NRH.mesh.material.uniforms;if(!u)return;if(u.uScan)u.uScan.value=(S.skyScan==null?1:S.skyScan);if(u.uFlow)u.uFlow.value=(S.skyFlow==null?0.11:S.skyFlow);}catch(e){}}
@@ -6611,6 +6640,228 @@ lgScroll(document.getElementById('setNav'));
   }
   nav.addEventListener('pointerup', up);
   nav.addEventListener('pointercancel', up);
+  }
+})();
+</script>
+
+<style>
+.btn{--cdf:0}
+.btn.cd::after{content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;
+ background:
+  conic-gradient(from -90deg, rgba(0,0,0,0) calc(var(--cdf)*1turn - 16deg), rgba(150,215,255,.95) calc(var(--cdf)*1turn - 3deg), rgba(255,255,255,.98) calc(var(--cdf)*1turn), rgba(0,0,0,0) calc(var(--cdf)*1turn + 1deg)),
+  conic-gradient(from -90deg, rgba(4,8,16,.8) calc(var(--cdf)*1turn), rgba(4,8,16,0) calc(var(--cdf)*1turn));}
+.btn.rdy{animation:cdRdy .6s ease-out}
+@keyframes cdRdy{0%{box-shadow:0 0 0 0 rgba(140,210,255,.85)}100%{box-shadow:0 0 0 17px rgba(140,210,255,0)}}
+#setNav button{position:relative;z-index:1}
+#setNav.lgon button.on{background:transparent!important;box-shadow:none!important;border-color:rgba(255,255,255,.16)!important}
+</style>
+<script>
+/* ============================================================
+ * LiquidGlass 液态玻璃模块（纯 JS，零依赖，直接粘进游戏脚本即可）
+ * 效果：滑动选中的液态玻璃胶囊——边缘折射、RGB 色散、高光描边、弹簧拉伸、按压放大、可拖动、松手吸附
+ * 原理：DOM 层盖在游戏 canvas 上，用 backdrop-filter + SVG 位移图折射下面的画面。仅 Chrome 内核有折射，
+ *       其它浏览器自动退化成毛玻璃。不碰 Three.js，不影响渲染循环；静止时自己停掉动画，不占帧。
+ *
+ * 用法一：滑动选中胶囊（底部 Tab / 武器切换 / 菜单）
+ *   const lg = LiquidGlass.createSlider({
+ *     items:[{label:'功能',icon:'<svg …>'},{label:'高级',icon:'…'},{label:'我的',icon:'…'}], // icon 可省略
+ *     width:420, height:66, bottom:14,         // 容器：fixed 定位，水平居中
+ *     onChange:i=>{ /* 切换页面 *\/ }
+ *   });
+ *   lg.select(2)  lg.getIndex()  lg.setPerf('low'|'high')  lg.destroy()
+ *   性能不够的机器传 perf:'low'：不做折射，只留毛玻璃+高光+弹簧动画，几乎零开销。
+ *
+ * 用法二：给任意已有按钮/面板套上液态玻璃外观（胶囊形）
+ *   LiquidGlass.glass(document.querySelector('#btn'), {perf:'high'});
+ *
+ * 注意：滑块容器会拦截自己区域内的触摸事件（stopPropagation），不会触发游戏的视角/射击。
+ * ============================================================ */
+(function (G) {
+  'use strict';
+  let uid = 0, cssDone = false, defs = null;
+
+  const CSS = `
+.lg-dock{position:fixed;left:50%;transform:translateX(-50%);touch-action:none;user-select:none;-webkit-user-select:none}
+.lg-bar{position:absolute;inset:0;border-radius:999px;background:rgba(255,255,255,.6);backdrop-filter:blur(2.5px) saturate(1.5);-webkit-backdrop-filter:blur(2.5px) saturate(1.5);
+ box-shadow:0 10px 30px -8px rgba(30,40,70,.22),0 1px 0 rgba(255,255,255,.9) inset,0 0 0 .5px rgba(0,0,0,.06);display:flex}
+.lg-t{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:500 12px/1.2 -apple-system,"PingFang SC","HarmonyOS Sans SC","Noto Sans SC",sans-serif;color:var(--lg-text,#14161b)}
+.lg-t svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.lg-sel{position:absolute;left:0;display:flex;pointer-events:none}
+.lg-sel .lg-t{color:var(--lg-color,#0a74ff)}
+.lg-pill,.lg-glass{border-radius:999px;--a:200deg;
+ backdrop-filter:blur(6px) saturate(1.5);-webkit-backdrop-filter:blur(6px) saturate(1.5);
+ background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0) 42%,rgba(120,125,140,.07)),rgba(196,199,208,.2);
+ box-shadow:0 12px 26px -8px rgba(20,30,60,.34),0 2px 6px rgba(0,0,0,.08),inset 0 1px 1px rgba(255,255,255,.95),inset 0 -2px 5px rgba(255,255,255,.55),inset 0 9px 14px -9px rgba(255,255,255,.8),inset 0 -12px 16px -10px rgba(40,50,80,.16)}
+.lg-pill{position:absolute;left:0;overflow:hidden;will-change:transform}
+.lg-pill::after,.lg-glass::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.6px;pointer-events:none;
+ background:conic-gradient(from var(--a),rgba(255,255,255,.98),rgba(255,255,255,.12) 16%,rgba(255,255,255,.75) 50%,rgba(255,255,255,.12) 66%,rgba(255,255,255,.98));
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.lg-glass{position:relative}
+.lg-defs{position:absolute;width:0;height:0;overflow:hidden}`;
+
+  function init() {
+    if (cssDone) return; cssDone = true;
+    const s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s);
+    defs = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    defs.setAttribute('class', 'lg-defs'); defs.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(defs);
+  }
+
+  /* 折射位移图：胶囊边缘向内取样，中间无畸变（RG 通道编码位移，128=0） */
+  function genMap(W, H) {
+    const k = 2, w = Math.max(2, Math.round(W * k)), h = Math.max(2, Math.round(H * k));
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const g = c.getContext('2d'), im = g.createImageData(w, h), d = im.data, r = h / 2, bw = r * .95;
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+      const px = i + .5, py = j + .5, nx = Math.min(Math.max(px, r), w - r), dx = px - nx, dy = py - r;
+      const dist = Math.hypot(dx, dy), dd = r - dist; let vx = 0, vy = 0;
+      if (dd > 0 && dd < bw) { const t = dd / bw, m = Math.pow(1 - t, 2.4), len = dist || 1; vx = -dx / len * m; vy = -dy / len * m; }
+      const o = (j * w + i) * 4; d[o] = 128 + 127 * vx; d[o + 1] = 128 + 127 * vy; d[o + 2] = 128; d[o + 3] = 255;
+    }
+    g.putImageData(im, 0, 0); return c.toDataURL();
+  }
+
+  /* 生成并注册一个滤镜（R/G/B 三个通道用不同位移强度 => 色散），返回要写进 backdrop-filter 的字符串或 null */
+  function makeFilter(id, W, H) {
+    init();
+    const old = defs.querySelector('#' + id); if (old) old.remove();
+    const S = H * .5 * .95 * 1.7, url = genMap(W, H);
+    const ch = (n, sc, m) => `<feDisplacementMap in="SourceGraphic" in2="m" scale="${sc}" xChannelSelector="R" yChannelSelector="G" result="d${n}"/><feColorMatrix in="d${n}" type="matrix" values="${m}" result="c${n}"/>`;
+    defs.insertAdjacentHTML('beforeend',
+      `<filter id="${id}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB" xmlns="http://www.w3.org/2000/svg">
+       <feImage href="${url}" preserveAspectRatio="none" result="m"/>
+       ${ch(0, S, '1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0')}${ch(1, S * .9, '0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0')}${ch(2, S * .8, '0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0')}
+       <feBlend in="c0" in2="c1" mode="screen" result="rg"/><feBlend in="rg" in2="c2" mode="screen"/></filter>`);
+    const f = `url(#${id}) blur(.35px) brightness(.95) saturate(1.35)`;
+    const sup = window.CSS && window.CSS.supports;
+    return (sup && (window.CSS.supports('backdrop-filter', f) || window.CSS.supports('-webkit-backdrop-filter', f))) ? f : null;
+  }
+  const setBF = (el, f) => { el.style.backdropFilter = el.style.webkitBackdropFilter = f || ''; };
+
+  /* ---------------- 滑动选中胶囊 ---------------- */
+  function createSlider(o) {
+    o = Object.assign({ parent: document.body, items: [], width: 440, height: 66, bottom: 14, zIndex: 1000,
+      color: '#0a74ff', textColor: '#14161b', initial: 0, perf: 'high', onChange() {} }, o);
+    init();
+    const id = 'lgf' + (++uid), n = o.items.length || 1;
+    const dock = document.createElement('div'); dock.className = 'lg-dock';
+    dock.style.cssText = `bottom:max(${o.bottom}px,env(safe-area-inset-bottom));height:${o.height}px;z-index:${o.zIndex};--lg-color:${o.color};--lg-text:${o.textColor}`;
+    const cell = it => `<div class="lg-t">${it.icon || ''}<span>${it.label || ''}</span></div>`;
+    dock.innerHTML = `<div class="lg-bar">${o.items.map(cell).join('')}</div><div class="lg-pill"><div class="lg-sel">${o.items.map(cell).join('')}</div></div>`;
+    o.parent.appendChild(dock);
+    const pill = dock.querySelector('.lg-pill'), sel = dock.querySelector('.lg-sel'), dark = [...dock.querySelectorAll('.lg-bar .lg-t')];
+    const PH = o.height - 10; let perf = o.perf, barW = 0, tabW = 0, pillW = 0, raf = 0, last = 0;
+    const Q = { x: 0, v: 0, tx: 0, sc: 1, sv: 0, ts: 1, idx: o.initial, drag: false, off: 0 };
+    const pos = i => i * tabW + tabW / 2 - pillW / 2;
+    const clampX = x => Math.min(Math.max(x, -6), barW - pillW + 6);
+
+    function layout() {
+      barW = Math.min(innerWidth - 28, o.width); tabW = barW / n; pillW = Math.round(tabW * 1.1);
+      dock.style.width = barW + 'px'; pill.style.width = pillW + 'px'; pill.style.height = PH + 'px'; pill.style.top = '5px';
+      sel.style.width = barW + 'px'; sel.style.height = o.height + 'px'; sel.style.top = '-5px';
+      setBF(pill, perf === 'high' ? makeFilter(id, pillW, PH) : null);
+      Q.tx = pos(Q.idx); if (!raf && !Q.drag) Q.x = Q.tx; render(); kick();
+    }
+    function render() {
+      const av = Math.abs(Q.v), sx = Q.sc * (1 + Math.min(av / 2600, .3)), sy = Q.sc * (1 - Math.min(av / 7000, .1));
+      pill.style.transform = `translate3d(${Q.x}px,0,0) scale(${sx},${sy})`;
+      sel.style.transform = `translate3d(${-Q.x}px,0,0)`;
+      pill.style.setProperty('--a', (200 + Q.x / barW * 150 - Q.v * .02) + 'deg');
+      const pc = Q.x + pillW / 2;
+      dark.forEach((t, i) => { const d = Math.abs(pc - (i * tabW + tabW / 2)) / (tabW * .62); t.style.opacity = Math.min(1, Math.max(0, d - .25) * 1.4); });
+    }
+    function tick(now) {
+      const dt = Math.min(.033, (now - last) / 1e3); last = now;
+      const k = Q.drag ? 620 : 230, c = Q.drag ? 44 : 22;
+      Q.v += (k * (Q.tx - Q.x) - c * Q.v) * dt; Q.x += Q.v * dt;
+      Q.sv += (340 * (Q.ts - Q.sc) - 23 * Q.sv) * dt; Q.sc += Q.sv * dt;
+      const rest = !Q.drag && Math.abs(Q.v) < .02 && Math.abs(Q.tx - Q.x) < .05 && Math.abs(Q.ts - Q.sc) < .001 && Math.abs(Q.sv) < .01;
+      if (rest) { Q.x = Q.tx; Q.sc = Q.ts; Q.v = Q.sv = 0; render(); raf = 0; return; }   // 静止：停掉动画，不占帧
+      render(); raf = requestAnimationFrame(tick);
+    }
+    function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }
+    function setIdx(i, silent) {
+      if (i === Q.idx) return; Q.idx = i;
+      if (!silent) { navigator.vibrate && navigator.vibrate(8); o.onChange(i); }
+    }
+    const rx = e => e.clientX - dock.getBoundingClientRect().left;
+    const stop = e => e.stopPropagation();
+    dock.addEventListener('pointerdown', e => {
+      stop(e); dock.setPointerCapture(e.pointerId); const px = rx(e);
+      Q.drag = true; Q.ts = 1.16; Q.off = (px >= Q.x && px <= Q.x + pillW) ? px - Q.x : pillW / 2; Q.tx = clampX(px - Q.off); kick();
+    });
+    dock.addEventListener('pointermove', e => { stop(e); if (Q.drag) { Q.tx = clampX(rx(e) - Q.off); kick(); } });
+    const up = e => {
+      stop(e); if (!Q.drag) return; Q.drag = false; Q.ts = 1;
+      const i = Math.min(n - 1, Math.max(0, Math.floor((Q.tx + pillW / 2) / tabW))); setIdx(i); Q.tx = pos(i); kick();
+    };
+    dock.addEventListener('pointerup', up); dock.addEventListener('pointercancel', up);
+    ['touchstart', 'touchmove', 'touchend', 'mousedown', 'click'].forEach(t => dock.addEventListener(t, stop));
+    addEventListener('resize', layout); layout();
+
+    return {
+      el: dock,
+      getIndex: () => Q.idx,
+      select(i, instant) { setIdx(Math.min(n - 1, Math.max(0, i)), false); Q.tx = pos(Q.idx); if (instant) Q.x = Q.tx; kick(); },
+      setPerf(p) { perf = p; layout(); },
+      destroy() { removeEventListener('resize', layout); cancelAnimationFrame(raf); dock.remove(); const f = defs.querySelector('#' + id); f && f.remove(); }
+    };
+  }
+
+  /* ---------------- 给现有元素套液态玻璃外观 ---------------- */
+  function glass(el, o) {
+    o = Object.assign({ perf: 'high' }, o); init();
+    const id = 'lgg' + (++uid); el.classList.add('lg-glass');
+    const apply = () => { const r = el.getBoundingClientRect(); if (r.width < 4) return;
+      el.style.borderRadius = '999px'; setBF(el, o.perf === 'high' ? makeFilter(id, r.width, r.height) : null); };
+    apply(); if (window.ResizeObserver) new ResizeObserver(apply).observe(el);
+    return { refresh: apply, remove() { el.classList.remove('lg-glass'); setBF(el, null); const f = defs.querySelector('#' + id); f && f.remove(); } };
+  }
+
+  G.LiquidGlass = { createSlider, glass };
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+<script>
+(function(){
+  var tries = 0;
+  var iv = setInterval(function(){
+    var nav = document.getElementById('setNav');
+    if (!nav) { if (++tries > 80) clearInterval(iv); return; }
+    clearInterval(iv); wirePill(nav);
+  }, 250);
+  function wirePill(nav){
+    if (nav._pill) return; nav._pill = 1;
+    var setEl = document.getElementById('set');
+    nav.style.position = 'relative';
+    var pill = document.createElement('div');
+    pill.id = 'lgPill';
+    pill.style.cssText = 'position:absolute;left:2px;right:12px;height:36px;top:0;pointer-events:none;z-index:0;opacity:0;transition:opacity .25s';
+    nav.insertBefore(pill, nav.firstChild);
+    try { if (window.LiquidGlass) LiquidGlass.glass(pill, {perf:'high'}); } catch(e) {}
+    nav.classList.add('lgon');
+    var y = 0, v = 0, ty = 0, raf = 0, last = 0, cur = null, idleT = 0;
+    function target(){
+      var b = nav.querySelector('button.on');
+      if (!b) { pill.style.opacity = 0; cur = null; return false; }
+      ty = b.offsetTop;
+      if (cur !== b) { cur = b; pill.style.height = b.offsetHeight + 'px'; pill.style.opacity = 1; if (!raf) { y = ty; v = 0; } }
+      return true;
+    }
+    function tick(now){
+      var dt = Math.min(.033, (now - last) / 1e3); last = now;
+      var open = setEl && setEl.style.display !== 'none' && setEl.offsetParent !== null;
+      if (open && target()) {
+        v += (300 * (ty - y) - 24 * v) * dt; y += v * dt;
+        var st = 1 + Math.min(Math.abs(v) / 2600, .22);
+        pill.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0) scaleY(' + st.toFixed(3) + ')';
+        if (Math.abs(v) < .02 && Math.abs(ty - y) < .1) { if (++idleT > 20) { raf = 0; return; } } else idleT = 0;
+      }
+      raf = requestAnimationFrame(tick);
+    }
+    setInterval(function(){
+      if (!raf && setEl && setEl.style.display !== 'none') { last = performance.now(); raf = requestAnimationFrame(tick); }
+    }, 450);
   }
 })();
 </script>
