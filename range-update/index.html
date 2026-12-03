@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.162</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.163</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -152,7 +152,7 @@ body.touch #bheal{display:flex}
 <label>界面大小<input type="range" id="hsz" min="0.7" max="1.5" step="0.05"></label>
 <div class="row"><button class="b" id="hnw">切换下一把枪</button><button class="b" id="hall">全部显示</button><button class="b" id="hnone">全部隐藏</button><button class="b" id="hx">完成</button></div></div>
 <style>#set input[type=range]{touch-action:none}</style><div id="set"><h3>设置</h3> <div class="sgroup"><div class="sgT">配装 / 护甲</div><label class="chk"><input type="checkbox" id="armOn"> 启用护甲减伤（装备在大厅「配装」里更换）</label><div style="font-size:11px;opacity:.75;margin-top:4px">当前装备：<b id="armInfo">—</b></div></div> 
-<div class="sgroup"><div class="sgT">手部调节（实验）</div><button id="bhtuner" class="b" style="width:100%;padding:10px">打开手部调节面板</button><div style="font-size:11px;opacity:.75;margin-top:4px">拿着手枪时打开：逐节调右手的位置、角度、大小和长度，调好后点面板里的「复制给 AI」，把内容粘贴发给我，我写进代码。切枪后重新打开一次即可。</div></div>
+<div class="sgroup"><div class="sgT">血条 HUD（新）</div><label>使用新血条<select id="hudNew"><option value="1">开（心脏血条）</option><option value="0">关（旧血条）</option></select></label><label>血条大小<input type="range" id="hudSize" min="70" max="180" step="5"><b id="hudSizev"></b></label><label>血条位置<select id="hudPos"><option value="0">左下</option><option value="1">左上</option><option value="2">右下</option><option value="3">右上</option></select></label><label>血量数字<select id="hudNum"><option value="1">显示</option><option value="0">隐藏</option></select></label><label>护甲圆弧<select id="hudArc"><option value="1">显示</option><option value="0">隐藏</option></select></label><label>蓝量珠子<select id="hudBeads"><option value="1">显示</option><option value="0">隐藏</option></select></label></div> <div class="sgroup"><div class="sgT">手部调节（实验）</div><button id="bhtuner" class="b" style="width:100%;padding:10px">打开手部调节面板</button><div style="font-size:11px;opacity:.75;margin-top:4px">拿着手枪时打开：逐节调右手的位置、角度、大小和长度，调好后点面板里的「复制给 AI」，把内容粘贴发给我，我写进代码。切枪后重新打开一次即可。</div></div>
 <div class="sgroup"><div class="sgT">画面 / 环境</div>
 <label>画质档位<select id="sq"><option value="0">低</option><option value="1">标准</option><option value="2">高</option><option value="3">超高</option><option value="4">极致</option></select></label>
 <label>渲染距离（米）<input type="range" id="vdist" min="60" max="2500" step="20"><b id="vdistv"></b></label>
@@ -898,6 +898,38 @@ const ARM = (() => {
   return { h, a, mul: (1-HR[h])*(1-AR[a]), red: 1-(1-HR[h])*(1-AR[a]), val: HV[h]+AV[a],
            label: HN[h] + ' + ' + AN[a] };
 })();
+
+let GHUD = null, ghApplied = '';
+function hudSync(){
+  if (S.hudNew === 0) { if (GHUD) GHUD.show(false); if (hpWrap) hpWrap.style.display = ''; return; }
+  if (hpWrap) hpWrap.style.display = 'none';
+  if (!GHUD) {
+    if (!window.GameHUD) return;
+    GHUD = GameHUD.create({ parent: document.body, size: S.hudSize || 120, maxHp: hpMax(), maxArmor: 140, maxMana: mpMax(), zIndex: 31 });
+    const nm = document.createElement('div'); nm.id = 'hudNumTxt';
+    nm.style.cssText = 'position:fixed;z-index:31;pointer-events:none;font-size:13px;font-weight:700;color:#ffe9ec;text-shadow:0 1px 4px rgba(0,0,0,.75);text-align:center;letter-spacing:.5px';
+    document.body.appendChild(nm); GHUD._num = nm;
+  }
+  GHUD.show(true);
+  const key = [S.hudSize || 120, S.hudPos || 0, S.hudArc !== 0, S.hudBeads !== 0, S.hudNum !== 0].join('|');
+  if (key !== ghApplied) {
+    ghApplied = key;
+    GHUD.setSize(S.hudSize || 120);
+    const P = [{left:24, bottom:118}, {left:16, top:16}, {right:24, bottom:118}, {right:16, top:16}][S.hudPos || 0];
+    GHUD.setPosition({ left: null, top: null, right: null, bottom: null });
+    GHUD.setPosition(P);
+    const gs = GHUD.el.querySelectorAll('svg > g');
+    if (gs[0]) gs[0].style.display = S.hudArc !== 0 ? '' : 'none';
+    if (gs[2]) gs[2].style.display = S.hudBeads !== 0 ? '' : 'none';
+    const nm = GHUD._num;
+    if (nm) { const r = GHUD.el.getBoundingClientRect();
+      nm.style.left = r.left + 'px'; nm.style.top = (r.bottom + 1) + 'px'; nm.style.width = r.width + 'px'; }
+  }
+  GHUD.set({ hp: HP, maxHp: hpMax(), armor: ARM.val, mana: MP, maxMana: mpMax() });
+  if (GHUD._num) { GHUD._num.style.display = S.hudNum !== 0 ? '' : 'none';
+    GHUD._num.textContent = Math.ceil(HP) + ' / ' + hpMax(); }
+}
+
 
 const BKD={fwd:'w',back:'s',left:'a',right:'d',jump:' ',run:'shift',reload:'r',slide:'c',ads:'v',prone:'z'},UD={bj:{x:.9,y:.8,s:76,o:.85},bs:{x:.9,y:.58,s:76,o:.85},bsl:{x:.22,y:.42,s:76,o:.85},br:{x:.79,y:.82,s:64,o:.85},bl:{x:.7,y:.82,s:64,o:.85},bp:{x:.61,y:.82,s:64,o:.85},ba:{x:.79,y:.58,s:64,o:.85},bdm:{x:.08,y:.36,s:84,o:.95},bepi:{x:.08,y:.485,s:84,o:.95},bte:{x:.08,y:.63,s:84,o:.95},bheal:{x:.08,y:.775,s:84,o:.95},bsd:{x:.08,y:.75,s:84,o:.95},bzap:{x:.17,y:.75,s:64,o:.85},bfls:{x:.17,y:.63,s:64,o:.85},bswap:{x:.925,y:.485,s:84,o:.95},blnL:{x:.60,y:.58,s:64,o:.85},blnR:{x:.695,y:.58,s:64,o:.85},jk:{x:.14,y:.74,s:120,o:.8},hpw:{x:.051,y:.894,s:208,o:1}};
 S.bk=Object.assign({},BKD,S.bk||{});S.ui=Object.assign(JSON.parse(JSON.stringify(UD)),S.ui||{});if(!S.hud)S.hud={};if(S.jm===undefined)S.jm=0;
@@ -5448,7 +5480,7 @@ function cdLen(){return (domState!==0&&domDurMul===2)?30:15;}
 function mpMax(){return S.mpmax==null?100:Math.max(1,+S.mpmax);}
 function hpMax(){return S.hpmax==null?100:Math.max(1,+S.hpmax);}
 function mpReg(){return S.mpreg==null?4:+S.mpreg;}
-function updMPBar(){const f=document.getElementById('mpFill'),n=document.getElementById('mpNum');if(!f||!n)return;const mx=mpMax(),_w=Math.round(Math.max(0,Math.min(100,MP/mx*100))*2),_n=Math.floor(MP);if(_w!==updMPBar._w){updMPBar._w=_w;f.style.width=(_w/2)+'%';}if(_n!==updMPBar._n){updMPBar._n=_n;n.textContent=_n;}}
+function updMPBar(){hudSync();const f=document.getElementById('mpFill'),n=document.getElementById('mpNum');if(!f||!n)return;const mx=mpMax(),_w=Math.round(Math.max(0,Math.min(100,MP/mx*100))*2),_n=Math.floor(MP);if(_w!==updMPBar._w){updMPBar._w=_w;f.style.width=(_w/2)+'%';}if(_n!==updMPBar._n){updMPBar._n=_n;n.textContent=_n;}}
 function stepMP(dt){const mx=mpMax();const draining=(domState===1||domState===2)&&domCasterBody===curBodyId;if(draining){MP=Math.max(0,MP-1*dt);}else if(MP<mx)MP=Math.min(mx,MP+mpReg()*dt);const ii=Math.floor(MP);if(ii!==mpLastInt){mpLastInt=ii;updMPBar();}}
 function identStats(id){if(id===curBodyId)return{hp:HP,mp:MP};const b=bots.find(b=>b.id===id);if(b)return{hp:b.hp,mp:(b.mp==null?mpMax():b.mp)};return{hp:100,mp:0};}
 function stunIdentity(id,sec){const b=bots.find(b=>b.id===id);if(b)b.stunT=Math.max(b.stunT||0,sec);}
@@ -6016,6 +6048,18 @@ const trE=$('trees');if(trE){trE.checked=S.trees!==0;trE.addEventListener('chang
 const arE = $('armOn'); if (arE) { arE.checked = S.armOn !== 0; arE.addEventListener('change', () => { S.armOn = arE.checked ? 1 : 0; save(); }); }
 const aiE = $('armInfo'); if (aiE) aiE.textContent = ARM.label + '（护甲值 ' + ARM.val + ' · 减伤 ' + Math.round(ARM.red*100) + '%）';
 const cfE = $('cdFx'); if (cfE) { cfE.value = S.cdFx === 0 ? '0' : '1'; cfE.addEventListener('change', () => { S.cdFx = cfE.value === '0' ? 0 : 1; save(); }); }
+(function(){
+  const sel = (id, key, dft) => { const e = $(id); if (!e) return;
+    e.value = String(S[key] == null ? dft : S[key]);
+    e.addEventListener('change', () => { S[key] = +e.value; save(); ghApplied = ''; hudSync(); }); };
+  sel('hudNew', 'hudNew', 1); sel('hudPos', 'hudPos', 0); sel('hudNum', 'hudNum', 1);
+  sel('hudArc', 'hudArc', 1); sel('hudBeads', 'hudBeads', 1);
+  const rs = $('hudSize'), rv = $('hudSizev');
+  if (rs) { rs.value = S.hudSize || 120; if (rv) rv.textContent = rs.value;
+    rs.addEventListener('input', () => { S.hudSize = +rs.value; if (rv) rv.textContent = rs.value; ghApplied = ''; hudSync(); });
+    rs.addEventListener('change', () => save()); }
+})();
+
 
 
 applyTrees();
@@ -6277,7 +6321,7 @@ applyUI();
 const dmgVEl=document.createElement('div');dmgVEl.style.cssText='position:fixed;inset:0;z-index:24;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,transparent 52%,rgba(196,12,22,.5) 100%)';document.body.appendChild(dmgVEl);
 const lidTEl=document.createElement('div');lidTEl.style.cssText='position:fixed;left:0;right:0;top:0;height:0;background:#000;z-index:80;pointer-events:none';document.body.appendChild(lidTEl);
 const lidBEl=document.createElement('div');lidBEl.style.cssText='position:fixed;left:0;right:0;bottom:0;height:0;background:#000;z-index:80;pointer-events:none';document.body.appendChild(lidBEl);
-function updHPBar(){const _w=Math.round(HP/hpMax()*1000),_n=Math.ceil(HP);if(_w!==updHPBar._w||_n!==updHPBar._n){updHPBar._w=_w;updHPBar._n=_n;hpFillEl.style.width=(HP/hpMax()*100)+'%';hpNumEl.textContent=_n;}if(HPG<HP){HPG=HP;hpGhostEl.style.width=(HPG/hpMax()*100)+'%';}const low=HP<hpMax()*0.3;if(low!==updHPBar._l){updHPBar._l=low;hpFillEl.style.background=low?'linear-gradient(90deg,#f0b1a2,#d8402c 55%,#7e130c)':'linear-gradient(90deg,#f6ecd0,#dcb95e 55%,#a37f2c)';hpWrap.style.animation=low?'hpPulse 1.1s ease-in-out infinite':'none';}}
+function updHPBar(){hudSync();const _w=Math.round(HP/hpMax()*1000),_n=Math.ceil(HP);if(_w!==updHPBar._w||_n!==updHPBar._n){updHPBar._w=_w;updHPBar._n=_n;hpFillEl.style.width=(HP/hpMax()*100)+'%';hpNumEl.textContent=_n;}if(HPG<HP){HPG=HP;hpGhostEl.style.width=(HPG/hpMax()*100)+'%';}const low=HP<hpMax()*0.3;if(low!==updHPBar._l){updHPBar._l=low;hpFillEl.style.background=low?'linear-gradient(90deg,#f0b1a2,#d8402c 55%,#7e130c)':'linear-gradient(90deg,#f6ecd0,#dcb95e 55%,#a37f2c)';hpWrap.style.animation=low?'hpPulse 1.1s ease-in-out infinite':'none';}}
 
 let lastHitBy=null;
 function dmgHP(n,src){if(dead||n<=0||teState===2||gTime<spawnProtUntil)return;if(n<9000&&S.armOn!==0&&ARM.val>0)n*=ARM.mul;if(voidSeq===1&&!(src&&src.bot))return;if(gTime<epiDeathUntil&&n<9000)n=Math.min(n,Math.max(0,HP-1));if(gTime<flsUntil)n=n*(1-skv('skFlsDr',30)/100);HP=Math.max(0,HP-n);lastDmgT=gTime;dmgVinA=Math.min(0.85,0.3+n/55);if(src)lastHitBy={who:src.who||'',how:src.how||'',t:gTime};updHPBar();if(HP<=0)startDeath();}
@@ -6865,5 +6909,186 @@ lgScroll(document.getElementById('setNav'));
   }
 })();
 </script>
-</body>
+<script>
+/* ============================================================
+ * GameHUD 血量 / 护甲 / 蓝量（纯 JS，零依赖，整段粘进游戏脚本即可）
+ * 布局仿参考图：上方圆弧 = 护甲；中间精致小心脏 = 血量；下方 4 颗珠子 = 蓝量
+ *
+ * 规则
+ *  - 血量：掉多少扣多少。心脏里的“血液”液面按比例连续下降，带水波；被扣掉的那一截先留一层浅色残影，再慢慢消退。
+ *  - 护甲：掉多少扣多少。圆弧按比例从右端往左缩短，同样有残影。
+ *  - 蓝量：不是放一次技能扣一颗。4 颗珠子各代表 25% 蓝量，只有蓝量跨过阈值（≤75% / ≤50% / ≤25% / 0）才少一颗，
+ *          少的是最右边那颗；蓝量回升跨回阈值，珠子按顺序弹回来。
+ *
+ * 用法
+ *   const hud = GameHUD.create({ parent: document.body, size: 110, left: 16, top: 16,
+ *                                maxHp: 100, maxArmor: 100, maxMana: 100 });
+ *   hud.setHP(63);  hud.setArmor(40);  hud.setMana(55);          // 传当前值（最大值用 create 时的，或第二个参数覆盖）
+ *   hud.set({ hp: 63, armor: 40, mana: 55, maxHp: 120 });         // 一次设多个
+ *   hud.setPosition({ right: 16, bottom: 120 });  hud.setSize(96);  hud.show(false);  hud.destroy();
+ *   游戏里只要在血量/护甲/蓝量变化时调用对应 set 函数；不用每帧调用，动画由它自己跑。
+ * HUD 容器 pointer-events:none，不会挡住游戏触控。
+ * ============================================================ */
+(function (G) {
+  'use strict';
+  let uid = 0;
+  const NS = 'http://www.w3.org/2000/svg';
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+
+  const HEART = 'M50 88 C20 66 6 48 6 30 C6 14 18 6 30 6 C39 6 46 11 50 18 C54 11 61 6 70 6 C82 6 94 14 94 30 C94 48 80 66 50 88Z';
+  const CX = 100, CY = 98, R = 72, GAP = 58 * Math.PI / 180;       // 圆弧中心 / 半径 / 底部开口半角
+  const arc = r => {
+    const sx = CX - r * Math.sin(GAP), sy = CY + r * Math.cos(GAP), ex = CX + r * Math.sin(GAP);
+    return `M${sx.toFixed(2)} ${sy.toFixed(2)} A${r} ${r} 0 1 1 ${ex.toFixed(2)} ${sy.toFixed(2)}`;
+  };
+  const DOTS = [[-34.5, 58], [-11.5, 67], [11.5, 67], [34.5, 58]];   // 蓝量珠相对圆心的位置（微笑形弧线）
+
+  function create(o) {
+    o = Object.assign({ parent: document.body, size: 110, left: 16, top: 16, zIndex: 900,
+      maxHp: 100, maxArmor: 100, maxMana: 100, hp: null, armor: null, mana: null }, o);
+    const id = 'gh' + (++uid), u = s => `url(#${id}${s})`;
+    const box = document.createElement('div');
+    box.style.cssText = `position:fixed;pointer-events:none;z-index:${o.zIndex};filter:drop-shadow(0 2px 5px rgba(0,0,0,.55));` +
+      `padding-top:env(safe-area-inset-top)`;
+    box.innerHTML = `
+<svg xmlns="${NS}" viewBox="0 0 200 190" style="display:block;width:100%;height:100%;overflow:visible">
+ <defs>
+  <radialGradient id="${id}hf" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#ff9aa6"/><stop offset=".34" stop-color="#f23550"/><stop offset=".7" stop-color="#b30f2e"/><stop offset="1" stop-color="#5a0617"/></radialGradient>
+  <linearGradient id="${id}hb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b7e"/><stop offset="1" stop-color="#8d0c26"/></linearGradient>
+  <linearGradient id="${id}hs" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#2a0008" stop-opacity="0"/><stop offset="1" stop-color="#2a0008" stop-opacity=".5"/></linearGradient>
+  <linearGradient id="${id}ho" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3e7"/><stop offset=".5" stop-color="#e0324d"/><stop offset="1" stop-color="#6b0a1f"/></linearGradient>
+  <linearGradient id="${id}gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="${id}ar" gradientUnits="userSpaceOnUse" x1="30" y1="40" x2="170" y2="140"><stop offset="0" stop-color="#f4f9ff"/><stop offset=".5" stop-color="#9cc4ff"/><stop offset="1" stop-color="#4a82e6"/></linearGradient>
+  <radialGradient id="${id}or" cx=".38" cy=".32" r=".78" fx=".33" fy=".25"><stop offset="0" stop-color="#eefcff"/><stop offset=".3" stop-color="#6fd6ff"/><stop offset=".68" stop-color="#2b6dff"/><stop offset="1" stop-color="#0d2a8e"/></radialGradient>
+  <radialGradient id="${id}gw"><stop offset="0" stop-color="#5ab4ff" stop-opacity=".5"/><stop offset="1" stop-color="#5ab4ff" stop-opacity="0"/></radialGradient>
+  <clipPath id="${id}hc"><path d="${HEART}"/></clipPath>
+  <clipPath id="${id}w1"><path id="${id}w1p" d=""/></clipPath>
+  <clipPath id="${id}w2"><path id="${id}w2p" d=""/></clipPath>
+ </defs>
+ <g id="${id}A">
+  <path d="${arc(R)}" pathLength="100" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="9" stroke-linecap="round"/>
+  <path id="${id}ag" d="${arc(R)}" pathLength="100" fill="none" stroke="#e8f3ff" stroke-opacity=".8" stroke-width="9" stroke-linecap="round"/>
+  <path id="${id}af" d="${arc(R)}" pathLength="100" fill="none" stroke="${u('ar')}" stroke-width="9" stroke-linecap="round"/>
+  <path id="${id}ah" d="${arc(R - 2.3)}" pathLength="100" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="${arc(R)}" pathLength="100" fill="none" stroke="rgba(10,18,40,.55)" stroke-width="9.4" stroke-dasharray=".7 9.3" stroke-dashoffset="-.35"/>
+  <path d="${arc(R + 4.7)}" pathLength="100" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".8"/>
+ </g>
+ <g id="${id}H">
+  <path d="${HEART}" fill="#1c0b10" fill-opacity=".78" stroke="rgba(255,255,255,.22)" stroke-width="1.4"/>
+  <g clip-path="${u('hc')}">
+   <rect id="${id}hg" x="0" width="100" fill="#ffe0e5" fill-opacity=".85"/>
+   <g clip-path="${u('w2')}"><rect width="100" height="100" fill="${u('hb')}" opacity=".7"/></g>
+   <g clip-path="${u('w1')}"><rect width="100" height="100" fill="${u('hf')}"/></g>
+   <rect width="100" height="100" fill="${u('hs')}"/>
+  </g>
+  <path d="${HEART}" transform="translate(7.5 7) scale(.85)" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1"/>
+  <path d="${HEART}" fill="none" stroke="${u('ho')}" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M13 27C12 16 20 9.5 29 11 22 13.5 17.5 19 17 28 16 28 14 28 13 27Z" fill="${u('gl')}"/>
+  <ellipse cx="23" cy="16.5" rx="2.2" ry="1.5" fill="#fff" opacity=".95" transform="rotate(-35 23 16.5)"/>
+  <path d="M80 14C86 17 89 23 88.5 29" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>
+  <path id="${id}hv" d="${HEART}" fill="#ff3b4f" opacity="0"/>
+ </g>
+ <g id="${id}M"></g>
+</svg>`;
+    o.parent.appendChild(box);
+    const $ = s => box.querySelector('#' + id + s), svg = box.firstElementChild;
+    const E = { A: $('A'), H: $('H'), ag: $('ag'), af: $('af'), ah: $('ah'), hg: $('hg'), hv: $('hv'), w1: $('w1p'), w2: $('w2p'), M: $('M') };
+
+    /* 蓝量珠 */
+    const dots = DOTS.map(([dx, dy], i) => {
+      const g = document.createElementNS(NS, 'g'), x = CX + dx, y = CY + dy;
+      g.innerHTML = `<circle cx="${x}" cy="${y}" r="6.8" fill="rgba(0,0,0,.28)" stroke="rgba(255,255,255,.3)" stroke-width="1"/>
+        <circle class="bu" cx="${x}" cy="${y}" r="6.8" fill="none" stroke="#bfe6ff" stroke-width="1.2" opacity="0"/>
+        <g class="o"><circle r="12" fill="${u('gw')}"/><circle r="6.8" fill="${u('or')}"/>
+         <circle r="6.5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".7"/>
+         <ellipse cx="-2.3" cy="-2.6" rx="2.2" ry="1.4" fill="#fff" opacity=".92" transform="rotate(-32 -2.3 -2.6)"/>
+         <path d="M-3.6 3.2A4.8 4.8 0 0 0 3.6 3.2" fill="none" stroke="#bfeaff" stroke-opacity=".5" stroke-width=".9" stroke-linecap="round"/></g>`;
+      E.M.appendChild(g);
+      return { o: g.querySelector('.o'), bu: g.querySelector('.bu'), x, y, s: 1, v: 0, on: true, b: 0 };
+    });
+
+    /* 状态 */
+    const mx = { hp: o.maxHp, armor: o.maxArmor, mana: o.maxMana };
+    const cur = { hp: o.hp == null ? o.maxHp : o.hp, armor: o.armor == null ? o.maxArmor : o.armor, mana: o.mana == null ? o.maxMana : o.mana };
+    const ratio = k => mx[k] > 0 ? clamp(cur[k] / mx[k], 0, 1) : 0;
+    const D = { h: ratio('hp'), gh: ratio('hp'), ghD: 0, a: ratio('armor'), ga: ratio('armor'), gaD: 0, hurtH: 0, hurtA: 0, bp: 0 };
+    let time = 0, last = performance.now(), raf = 0, paused = false;
+
+    function setSize(px) { box.style.width = px + 'px'; box.style.height = (px * .95) + 'px'; }
+    function setPosition(p) { ['left', 'top', 'right', 'bottom'].forEach(k => box.style[k] = p[k] == null ? '' : (typeof p[k] === 'number' ? p[k] + 'px' : p[k])); }
+    setSize(o.size); setPosition({ left: o.left, top: o.top, right: o.right, bottom: o.bottom });
+
+    function api_set(k, v, m) {
+      if (m != null) mx[k] = m;
+      v = clamp(v, 0, mx[k]);
+      const old = cur[k]; cur[k] = v;
+      if (k === 'hp') { if (v < old) { D.hurtH = 1; E.hv.setAttribute('fill', '#ff3b4f'); D.ghD = .45; } else if (v > old) { D.hurtH = .55; E.hv.setAttribute('fill', '#c9ffd8'); } }
+      if (k === 'armor') { if (v < old) { D.hurtA = 1; D.gaD = .45; } else if (v > old) D.hurtA = .4; }
+    }
+
+    function wave(el, level, amp, ph, f, off) {
+      let d = 'M-10 100L-10 ' + (level + amp * Math.sin(-10 * f + ph + off)).toFixed(2);
+      for (let x = -5; x <= 110; x += 5) d += 'L' + x + ' ' + (level + amp * Math.sin(x * f + ph + off)).toFixed(2);
+      el.setAttribute('d', d + 'L110 100Z');
+    }
+
+    function frame(now) {
+      raf = requestAnimationFrame(frame);
+      const dt = Math.min(.05, (now - last) / 1e3); last = now; time += dt;
+      const sH = ratio('hp'), sA = ratio('armor'), sM = ratio('mana');
+
+      /* 血量 */
+      D.h += (sH - D.h) * (1 - Math.exp(-dt * (sH < D.h ? 18 : 6)));
+      if (D.gh < D.h) D.gh = D.h; else if (D.ghD > 0) D.ghD -= dt; else D.gh = Math.max(D.h, D.gh - dt * .45);
+      const lv = 90 - 92 * D.h, amp = 2.3 * Math.min(1, D.h * 8, (1 - D.h) * 8 + .35);
+      wave(E.w1, lv, amp, time * 3.2, .11, 0); wave(E.w2, lv - 1.2, amp * .8, time * 2.4, .09, 1.7);
+      const gl = 90 - 92 * D.gh; E.hg.setAttribute('y', gl.toFixed(2)); E.hg.setAttribute('height', Math.max(0, 100 - gl).toFixed(2));
+      D.hurtH = Math.max(0, D.hurtH - dt * 2.2); E.hv.setAttribute('opacity', (D.hurtH * .6).toFixed(3));
+      const P = .6 + .9 * sH; D.bp = (D.bp + dt / P) % 1;
+      const gs = (c, w) => Math.exp(-(((D.bp - c) / w) ** 2));
+      const beat = 1 + .07 * (gs(0, .05) + .6 * gs(.22, .06)) * (sH > 0 ? 1 : 0);
+      const shx = Math.sin(time * 90) * D.hurtH * 2;
+      E.H.setAttribute('transform', `translate(${(CX + shx).toFixed(2)} ${CY + 1}) scale(${(.62 * beat).toFixed(4)}) translate(-50 -47)`);
+
+      /* 护甲 */
+      D.a += (sA - D.a) * (1 - Math.exp(-dt * (sA < D.a ? 18 : 6)));
+      if (D.ga < D.a) D.ga = D.a; else if (D.gaD > 0) D.gaD -= dt; else D.ga = Math.max(D.a, D.ga - dt * .45);
+      const vis = v => v * 100 < .35 ? '0 100' : (v * 100).toFixed(2) + ' 100';
+      E.af.setAttribute('stroke-dasharray', vis(D.a)); E.ah.setAttribute('stroke-dasharray', vis(D.a));
+      E.ag.setAttribute('stroke-dasharray', vis(D.ga));
+      D.hurtA = Math.max(0, D.hurtA - dt * 2.4);
+      E.A.setAttribute('transform', `translate(${(Math.sin(time * 80) * D.hurtA * 1.6).toFixed(2)} 0)`);
+      E.af.setAttribute('stroke-opacity', (1 - D.hurtA * .35 * (Math.sin(time * 60) > 0 ? 1 : 0)).toFixed(2));
+
+      /* 蓝量：4 颗各 25%，只在跨过阈值时才少一颗（最右边先少） */
+      const n = Math.ceil(sM * dots.length - 1e-9);
+      dots.forEach((d, i) => {
+        const on = i < n;
+        if (d.on && !on) d.b = 1; d.on = on;
+        const t = on ? 1 : 0;
+        d.v += (300 * (t - d.s) - (on ? 17 : 30) * d.v) * dt; d.s = Math.max(0, d.s + d.v * dt);
+        const bob = on ? Math.sin(time * 2 + i * 1.3) * .5 : 0;
+        d.o.setAttribute('transform', `translate(${d.x} ${(d.y + bob).toFixed(2)}) scale(${d.s.toFixed(3)})`);
+        d.b = Math.max(0, d.b - dt * 2.6);
+        d.bu.setAttribute('r', (6.8 + 9 * (1 - d.b)).toFixed(2)); d.bu.setAttribute('opacity', (d.b * .8).toFixed(2));
+      });
+    }
+
+    const api = {
+      el: box,
+      setHP: (v, m) => api_set('hp', v, m), setArmor: (v, m) => api_set('armor', v, m), setMana: (v, m) => api_set('mana', v, m),
+      set(p) { ['hp', 'armor', 'mana'].forEach(k => { const M = 'max' + k[0].toUpperCase() + k.slice(1);
+        if (p[M] != null) mx[k] = p[M]; if (p[k] != null) api_set(k, p[k]); }); },
+      get: () => ({ hp: cur.hp, armor: cur.armor, mana: cur.mana, maxHp: mx.hp, maxArmor: mx.armor, maxMana: mx.mana }),
+      setSize, setPosition,
+      show(v) { box.style.display = v === false ? 'none' : ''; if (v === false) { cancelAnimationFrame(raf); raf = 0; } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } },
+      destroy() { cancelAnimationFrame(raf); raf = 0; box.remove(); }
+    };
+    raf = requestAnimationFrame(frame);
+    return api;
+  }
+  G.GameHUD = { create };
+})(typeof window !== 'undefined' ? window : this);
+
+</script></body>
 </html>
