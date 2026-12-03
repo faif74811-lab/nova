@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.173</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.174</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -958,6 +958,7 @@ const BKD={fwd:'w',back:'s',left:'a',right:'d',jump:' ',run:'shift',reload:'r',s
 S.bk=Object.assign({},BKD,S.bk||{});S.ui=Object.assign(JSON.parse(JSON.stringify(UD)),S.ui||{});if(!S.hud)S.hud={};if(S.jm===undefined)S.jm=0;
 const BK=S.bk,U=S.ui;
 const save=()=>{try{localStorage.setItem('fps3d_set',JSON.stringify(S));}catch(e){}};
+window.addEventListener('pagehide',()=>{try{save();}catch(e){}});document.addEventListener('visibilitychange',()=>{if(document.hidden){try{save();}catch(e){}}});
 const lv=()=>LV[S.q]||LV[2];
 let Q=0,composer=null,bloom=null,finalPass=null,rays=null,bhRays=null,EXPO=0.42,resA=1,resPend=false;let chainN=null,chainD=null,chainCur=null;
 S.fx=Object.assign({ao:1,gi:1,fog:1,dof:1,rt:1,rays:1,dust:1,taa:1,fogd:.4,dofa:.4,sharp:.35},S.fx||{});if(S.v2!==1){S.v2=1;S.fx.fogd=.4;S.fx.dofa=.4;}if(S.v3!==1){S.v3=1;S.fx.sharp=.35;S.fx.taa=1;}if(S.v4!==1){S.v4=1;S.fx.dof=0;}if(S.v5!==1){S.v5=1;S.fx.sharp=.5;}
@@ -4957,7 +4958,7 @@ if(S.botSk!==0&&!bt.dead&&bt.id!==curBodyId&&(bt.sdT||0)<=0&&(bt.sdCD||0)<=0&&(b
 const e7b=$('botaccf');if(e7b){e7b.value=String(BOT_ACCF);e7b.addEventListener('input',()=>{BOT_ACCF=+e7b.value;S.botaccf=BOT_ACCF;save();});}
 const e7c=$('botagg');if(e7c){e7c.value=String(BOT_AGG);e7c.addEventListener('input',()=>{BOT_AGG=+e7c.value;S.botagg=BOT_AGG;save();});}
 const lzc=$('lzcol');if(lzc){lzc.value=S.lzCol||'ff2222';lzc.addEventListener('change',()=>{S.lzCol=lzc.value;save();applyLz();});}
-const lzs=$('lzsz');if(lzs){lzs.value=S.lzSize||1;const lzv=$('lzszv');const lzShow=()=>{if(lzv)lzv.textContent=Math.round((+lzs.value)*100)+'%';};lzShow();lzs.addEventListener('input',()=>{S.lzSize=+lzs.value;lzShow();applyLz();});lzs.addEventListener('change',save);}
+const lzs=$('lzsz');if(lzs){lzs.value=S.lzSize||1;const lzv=$('lzszv');const lzShow=()=>{if(lzv)lzv.textContent=Math.round((+lzs.value)*100)+'%';};lzShow();lzs.addEventListener('input',()=>{S.lzSize=+lzs.value;lzShow();applyLz();save();});lzs.addEventListener('change',save);}
  const e8=$('botdmg');if(e8){e8.value=String(BOT_DMG);e8.addEventListener('change',()=>{BOT_DMG=Math.max(1,Math.min(50,+e8.value||10));e8.value=String(BOT_DMG);S.botdmg=BOT_DMG;save();});}
  const e9=$('botdom');if(e9){e9.value=String(BOT_DOM);e9.addEventListener('change',()=>{BOT_DOM=+e9.value;S.botdom=BOT_DOM;save();});}}
 
@@ -6694,7 +6695,7 @@ const cfE = $('cdFx'); if (cfE) { cfE.value = S.cdFx === 0 ? '0' : '1'; cfE.addE
   sel('hudArc', 'hudArc', 1); sel('hudBeads', 'hudBeads', 1);
   const rs = $('hudSize'), rv = $('hudSizev');
   if (rs) { rs.value = S.hudSize || 120; if (rv) rv.textContent = rs.value;
-    rs.addEventListener('input', () => { S.hudSize = +rs.value; if (rv) rv.textContent = rs.value; ghApplied = ''; hudSync(); });
+    rs.addEventListener('input', () => { S.hudSize = +rs.value; if (rv) rv.textContent = rs.value; ghApplied = ''; hudSync(); save(); });
     rs.addEventListener('change', () => save()); }
 })();
 
@@ -6702,12 +6703,12 @@ const cfE = $('cdFx'); if (cfE) { cfE.value = S.cdFx === 0 ? '0' : '1'; cfE.addE
 
 applyTrees();
 function applySky(){try{const u=NRH.mesh&&NRH.mesh.material&&NRH.mesh.material.uniforms;if(!u)return;if(u.uScan)u.uScan.value=(S.skyScan==null?1:S.skyScan);if(u.uFlow)u.uFlow.value=(S.skyFlow==null?0.11:S.skyFlow);}catch(e){}}
-[['skscan','skyScan',1,'%'],['skflow','skyFlow',0.11,'']].forEach(([id,k,def,suf])=>{const e=$(id);if(!e)return;if(S[k]==null)S[k]=def;e.value=S[k];const v=$(id+'v');if(v)v.textContent=Math.round(S[k]*100)+suf;e.addEventListener('input',()=>{S[k]=+e.value;applySky();const v2=$(id+'v');if(v2)v2.textContent=Math.round(S[k]*100)+suf;});e.addEventListener('change',()=>{S[k]=+e.value;applySky();save();});});
+[['skscan','skyScan',1,'%'],['skflow','skyFlow',0.11,'']].forEach(([id,k,def,suf])=>{const e=$(id);if(!e)return;if(S[k]==null)S[k]=def;e.value=S[k];const v=$(id+'v');if(v)v.textContent=Math.round(S[k]*100)+suf;e.addEventListener('input',()=>{S[k]=+e.value;applySky();const v2=$(id+'v');if(v2)v2.textContent=Math.round(S[k]*100)+suf;save();});e.addEventListener('change',()=>{S[k]=+e.value;applySky();save();});});
 function applyGrass(){gUni.ln.value=S.grassLn;gUni.th.value=S.grassTh;gUni.wnd.value=S.grassWnd;for(const m of GL)if(m.userData.full)m.count=Math.max(1000,Math.min(m.userData.full,Math.floor((m.userData.base||m.userData.full)*S.grassDn*(S.grassRes||1))));}
 applyGrass();
-[['gln','grassLn','glnv'],['gth','grassTh','gthv'],['gdn','grassDn','gdnv'],['gwnd','grassWnd','gwndv'],['gres','grassRes','gresv']].forEach(([id,k,vid])=>{const e=$(id);if(!e)return;e.value=S[k];const lb=$(vid);const show=()=>{if(lb)lb.textContent=Math.round(e.value*100)+'%';};show();e.addEventListener('input',()=>{S[k]=+e.value;show();applyGrass();});e.addEventListener('change',()=>{S[k]=+e.value;show();applyGrass();save();});});
+[['gln','grassLn','glnv'],['gth','grassTh','gthv'],['gdn','grassDn','gdnv'],['gwnd','grassWnd','gwndv'],['gres','grassRes','gresv']].forEach(([id,k,vid])=>{const e=$(id);if(!e)return;e.value=S[k];const lb=$(vid);const show=()=>{if(lb)lb.textContent=Math.round(e.value*100)+'%';};show();e.addEventListener('input',()=>{S[k]=+e.value;show();applyGrass();save();});e.addEventListener('change',()=>{S[k]=+e.value;show();applyGrass();save();});});
 if(S.flVer!==3){S.flVer=3;if(S.flDn==null||S.flDn===2.2)S.flDn=4;if(S.flLod0==null)S.flLod0=11;if(S.flLod1==null)S.flLod1=26;if(S.flGrow==null)S.flGrow=18;if(S.flSpk==null)S.flSpk=1.2;if(S.flSpd==null)S.flSpd=1;save();}if(S.flVer!==4){S.flVer=4;if(S.flDn===4)S.flDn=3;save();}
-[['fdn','flDn','fdnv',1],['fsz','flSz','fszv',1],['fglow','flGlow','fglowv',0],['fwnd','flWnd','fwndv',0],['famb','flAmb','fambv',0],['frng','flRng','frngv',1],['fld0','flLod0','fld0v',1],['fld1','flLod1','fld1v',1],['fgrw','flGrow','fgrwv',0],['fspk','flSpk','fspkv',0],['fspd','flSpd','fspdv',0]].forEach(([id,k,vid,rb])=>{const e=$(id);if(!e)return;e.value=S[k];const lb=$(vid);const show=()=>{if(lb)lb.textContent=k==='flDn'?e.value+'/㎡':(k==='flRng'||k==='flLod0'||k==='flLod1'||k==='flGrow')?e.value+'m':Math.round(e.value*100)+'%';};show();e.addEventListener('input',()=>{S[k]=+e.value;show();if(!rb&&FLW.ready)FLW.apply();});e.addEventListener('change',()=>{S[k]=+e.value;show();if(FLW.ready){if(rb)FLW.rebuild();else FLW.apply();}save();});});
+[['fdn','flDn','fdnv',1],['fsz','flSz','fszv',1],['fglow','flGlow','fglowv',0],['fwnd','flWnd','fwndv',0],['famb','flAmb','fambv',0],['frng','flRng','frngv',1],['fld0','flLod0','fld0v',1],['fld1','flLod1','fld1v',1],['fgrw','flGrow','fgrwv',0],['fspk','flSpk','fspkv',0],['fspd','flSpd','fspdv',0]].forEach(([id,k,vid,rb])=>{const e=$(id);if(!e)return;e.value=S[k];const lb=$(vid);const show=()=>{if(lb)lb.textContent=k==='flDn'?e.value+'/㎡':(k==='flRng'||k==='flLod0'||k==='flLod1'||k==='flGrow')?e.value+'m':Math.round(e.value*100)+'%';};show();e.addEventListener('input',()=>{S[k]=+e.value;show();if(!rb&&FLW.ready)FLW.apply();save();});e.addEventListener('change',()=>{S[k]=+e.value;show();if(FLW.ready){if(rb)FLW.rebuild();else FLW.apply();}save();});});
 // ---------- 自瞄（开火时平滑锁定准星最近的靶子，设置里可开关） ----------
 let AIM_ON=(S.ab==null?true:+S.ab!==0);
 {const el=$('absw');if(el){el.value=AIM_ON?'1':'0';el.addEventListener('change',()=>{AIM_ON=el.value!=='0';S.ab=AIM_ON?1:0;save();});}}
