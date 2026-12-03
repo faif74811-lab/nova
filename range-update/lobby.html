@@ -262,7 +262,7 @@
 </style>
 
 <style>
-/* ---------- v6.160 精修：圆滑 / 精致 / 简洁 / 丝滑过场 ---------- */
+/* ---------- v6.161 精修：圆滑 / 精致 / 简洁 / 丝滑过场 ---------- */
 :root{ --ease:cubic-bezier(.22,.8,.24,1); --spring:cubic-bezier(.34,1.4,.64,1); }
 #frame{ border-color:rgba(46,49,56,.16); }
 #frame::before{ border-color:rgba(255,255,255,.22); }
@@ -297,7 +297,7 @@
 @keyframes gateUpBtn{ from{ opacity:0; transform:translateX(-50%) translateY(14px); } to{ opacity:1; transform:translateX(-50%) translateY(0); } }
 @keyframes gateRule{ from{ transform:scaleX(0); opacity:0; } to{ transform:scaleX(1); opacity:1; } }
 
-/* ---------- v6.160 开始页：去标题 / 按钮精修 / 转场 ---------- */
+/* ---------- v6.161 开始页：去标题 / 按钮精修 / 转场 ---------- */
 #gate .scrim{ background:linear-gradient(180deg,rgba(0,0,0,.16) 0%,transparent 24%,transparent 58%,rgba(0,0,0,.5) 100%); }
 #gate{ transition:opacity .8s var(--ease), transform .8s var(--ease), filter .8s var(--ease); }
 #gate.off{ transform:scale(1.06); filter:blur(7px) brightness(1.07); }
@@ -339,7 +339,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
     <div class="barRow"><span id="stage">正在加载资源</span><span id="pct">0%</span></div>
   </div>
   <div id="tip"></div>
-  <div class="ver">无限进步 · v6.160 · 单机练习作品</div>
+  <div class="ver">无限进步 · v6.161 · 单机练习作品</div>
 </div>
 
 <!-- 大厅 -->
@@ -354,7 +354,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
         <div class="pid">靶场新兵 · ID 10001</div>
       </div>
     </div>
-    <button class="verChip rise r2" id="updChip">v6.160 · 检查更新</button>
+    <button class="verChip rise r2" id="updChip">v6.161 · 检查更新</button>
       <button class="verChip rise r2" id="impChip" style="display:none">导入更新</button>
   </div>
   <div class="spacer"></div>
@@ -373,6 +373,8 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
     <button class="btn sub" id="setBtn"><span class="no">01</span>靶场设置<span class="chev">›</span></button>
 <button class="btn sub" id="bgmBtn"><span class="no">02</span>背景音乐<span class="chev" id="bgmState">开</span></button>
     <button class="btn sub" id="helpBtn"><span class="no">03</span>操作说明<span class="chev">›</span></button>
+    <button class="btn sub" id="whBtn"><span class="no">04</span>仓库<span class="chev">›</span></button>
+    <button class="btn sub" id="loBtn"><span class="no">05</span>配装<span class="chev">›</span></button>
   </div>
   <div class="bottomRow rise r6">
     <div class="notice"><b>公告</b><span>欢迎来到无限进步 · 自瞄开关在「设置 → 靶场设置」里，开火愉快。</span></div>
@@ -381,6 +383,28 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
 </div>
 
 <div id="poem">风过原野 · 花落铁道</div>
+
+
+<!-- 仓库 / 配装 -->
+<div id="loadout">
+  <div class="card loCard">
+    <h2>配装 <span>·</span> LOADOUT</h2>
+    <div class="loTabs"><button id="loTabA" class="loTab on">配装</button><button id="loTabB" class="loTab">仓库</button></div>
+    <div id="loPageA">
+      <div class="loSlots">
+        <div class="loSlot"><div class="loSlotT">头盔</div><div id="loSlotH"></div></div>
+        <div class="loSlot"><div class="loSlotT">护甲</div><div id="loSlotA"></div></div>
+      </div>
+      <div class="loSum" id="loSum"></div>
+      <div class="loBtns"><button class="close" id="loBest">一键顶级</button><button class="close" id="loClear">全部卸下</button></div>
+    </div>
+    <div id="loPageB" style="display:none">
+      <div class="loCat">头盔（点卡片装备）</div><div class="loGrid" id="loGridH"></div>
+      <div class="loCat">护甲（点卡片装备）</div><div class="loGrid" id="loGridA"></div>
+    </div>
+    <button class="close" id="loClose">关闭</button>
+  </div>
+</div>
 
 <!-- 操作说明 -->
 <div id="help">
@@ -407,7 +431,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
       <circle cx="50" cy="50" r="4.2" fill="#B8433A"/>
     </svg>
     <h2>发现新版本</h2>
-    <div id="updVer">v6.160</div>
+    <div id="updVer">v6.161</div>
     <div id="updNotes"></div>
     <div id="updBarWrap">
       <div id="updBar"><div id="updFill"></div></div>
@@ -546,7 +570,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
     }
   };
   window.__updLatest = function() { toast('已是最新版本'); };
-  var UPD_MY_CODE = 225, _updLastTry = 0;
+  var UPD_MY_CODE = 226, _updLastTry = 0;
   function updSelfCheck() {
     var now = Date.now(); if (now - _updLastTry < 60000) return; _updLastTry = now;
     try {
@@ -782,7 +806,7 @@ paint();});
 </script>
 
 <style>
-/* ===== Liquid Glass (v6.160) ===== */
+/* ===== Liquid Glass (v6.161) ===== */
 #upd .card, #help .card{
   background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.48) 45%,rgba(255,255,255,.62))!important;
   backdrop-filter:blur(22px) saturate(1.8) brightness(1.05);-webkit-backdrop-filter:blur(22px) saturate(1.8) brightness(1.05);
@@ -904,6 +928,93 @@ function lgScroll(el){
 <script>
 lgDrag(document.querySelector('#upd .card'));
 lgDrag(document.querySelector('#help .card'));
+</script>
+
+<style>
+#loadout{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(6,10,18,.45);padding:14px}
+#loadout.show{display:flex}
+#loadout .card{
+  background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.48) 45%,rgba(255,255,255,.62));
+  backdrop-filter:blur(22px) saturate(1.8) brightness(1.05);-webkit-backdrop-filter:blur(22px) saturate(1.8) brightness(1.05);
+  border:1px solid rgba(255,255,255,.75);border-radius:24px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 24px 60px rgba(8,20,40,.35);
+  width:min(680px,94vw);max-height:92vh;overflow-y:auto;padding:20px 22px;color:#182233;
+}
+.loTabs{display:flex;gap:8px;margin:10px 0 14px}
+.loTab{flex:1;padding:9px;border-radius:14px;border:1px solid rgba(30,60,110,.18);background:rgba(255,255,255,.35);font-family:inherit;font-size:14px;letter-spacing:2px;cursor:pointer;color:#33465e}
+.loTab.on{background:linear-gradient(135deg,rgba(64,140,255,.75),rgba(64,170,255,.55));color:#fff;border-color:rgba(120,190,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.loSlots{display:flex;gap:12px}
+.loSlot{flex:1;background:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.65);border-radius:18px;padding:12px;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.loSlotT{font-size:12px;letter-spacing:3px;color:#5a6c82;margin-bottom:6px}
+.loSlot svg{width:74px;height:60px}
+.loSlot .loName{font-size:15px;font-weight:700;margin-top:2px}
+.loSlot .loStat,.loItem .loStat{font-size:11.5px;color:#5a6c82;margin-top:2px}
+.loSum{margin:14px 2px 4px;font-size:14px;color:#22344c}
+.loSum b{color:#1667c9}
+.loBtns{display:flex;gap:8px;margin-top:8px}
+.loBtns .close{flex:1}
+.loCat{font-size:12.5px;letter-spacing:2px;color:#5a6c82;margin:12px 0 8px}
+.loGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.loItem{background:rgba(255,255,255,.38);border:1.5px solid rgba(30,60,110,.14);border-radius:16px;padding:10px 6px;text-align:center;cursor:pointer;font-family:inherit;color:#182233;box-shadow:inset 0 1px 0 rgba(255,255,255,.65)}
+.loItem svg{width:56px;height:46px}
+.loItem .loName{font-size:13px;font-weight:700;margin-top:2px}
+.loItem.on{border-color:#2f8bff;background:linear-gradient(150deg,rgba(120,190,255,.35),rgba(255,255,255,.4));box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 6px 16px rgba(47,139,255,.22)}
+.loItem .loEq{display:none;font-size:10.5px;color:#1667c9;letter-spacing:1px;margin-top:2px}
+.loItem.on .loEq{display:block}
+@media (max-width:560px){ .loGrid{grid-template-columns:repeat(2,1fr)} }
+</style>
+
+<script>
+const LO_ITEMS = {
+  h: [{n:'无头盔', red:0, val:0, c:'#8a97a8'}, {n:'一级头盔', red:.10, val:20, c:'#93a3b5'}, {n:'二级头盔', red:.20, val:40, c:'#57a8ff'}, {n:'三级头盔', red:.30, val:60, c:'#b78cff'}],
+  a: [{n:'无护甲', red:0, val:0, c:'#8a97a8'}, {n:'一级护甲', red:.15, val:30, c:'#93a3b5'}, {n:'二级护甲', red:.25, val:55, c:'#57a8ff'}, {n:'三级护甲', red:.40, val:80, c:'#b78cff'}]
+};
+let LO = {h:0, a:0};
+try { const o = JSON.parse(localStorage.getItem('fps3d_loadout') || '{}'); if (o) { LO.h = o.h|0; LO.a = o.a|0; } } catch(e) {}
+function loSave(){ try { localStorage.setItem('fps3d_loadout', JSON.stringify(LO)); } catch(e) {} }
+function loIcon(kind, c){
+  if (kind === 'h') return '<svg viewBox="0 0 104 84"><path d="M22 58a30 30 0 0 1 60 0l5 12H17z" fill="none" stroke="' + c + '" stroke-width="5" stroke-linejoin="round"/><path d="M14 74h76" stroke="' + c + '" stroke-width="5" stroke-linecap="round"/></svg>';
+  return '<svg viewBox="0 0 104 84"><path d="M36 10l16 8 16-8 14 10-6 12v40H28V32l-6-12z" fill="none" stroke="' + c + '" stroke-width="5" stroke-linejoin="round"/></svg>';
+}
+function loTotals(){
+  const hr = LO_ITEMS.h[LO.h].red, ar = LO_ITEMS.a[LO.a].red;
+  return { val: LO_ITEMS.h[LO.h].val + LO_ITEMS.a[LO.a].val, red: 1 - (1-hr)*(1-ar) };
+}
+function loSlotHTML(kind){
+  const it = LO_ITEMS[kind][LO[kind]];
+  return loIcon(kind, it.c) + '<div class="loName">' + it.n + '</div><div class="loStat">减伤 ' + Math.round(it.red*100) + '% · 护甲值 +' + it.val + '</div>';
+}
+function loRender(){
+  document.getElementById('loSlotH').innerHTML = loSlotHTML('h');
+  document.getElementById('loSlotA').innerHTML = loSlotHTML('a');
+  const t = loTotals();
+  document.getElementById('loSum').innerHTML = '总护甲值 <b>' + t.val + '</b> · 总减伤 <b>' + Math.round(t.red*100) + '%</b>（进游戏自动生效，护甲值显示在血条上方）';
+  for (const kind of ['h','a']) {
+    const grid = document.getElementById(kind === 'h' ? 'loGridH' : 'loGridA');
+    grid.innerHTML = LO_ITEMS[kind].map((it, i) =>
+      '<button class="loItem' + (LO[kind] === i ? ' on' : '') + '" data-k="' + kind + '" data-i="' + i + '">' +
+      loIcon(kind, it.c) + '<div class="loName">' + it.n + '</div><div class="loStat">减伤 ' + Math.round(it.red*100) + '% · 护甲 +' + it.val + '</div><div class="loEq">已装备</div></button>'
+    ).join('');
+    grid.querySelectorAll('.loItem').forEach(b => b.addEventListener('click', () => {
+      LO[b.dataset.k] = +b.dataset.i; loSave(); loRender();
+    }));
+  }
+}
+function loTab(which){
+  document.getElementById('loTabA').classList.toggle('on', which === 'A');
+  document.getElementById('loTabB').classList.toggle('on', which === 'B');
+  document.getElementById('loPageA').style.display = which === 'A' ? '' : 'none';
+  document.getElementById('loPageB').style.display = which === 'B' ? '' : 'none';
+}
+function loOpen(which){ loRender(); loTab(which); document.getElementById('loadout').classList.add('show'); }
+document.getElementById('loTabA').addEventListener('click', () => loTab('A'));
+document.getElementById('loTabB').addEventListener('click', () => loTab('B'));
+document.getElementById('loClose').addEventListener('click', () => document.getElementById('loadout').classList.remove('show'));
+document.getElementById('loBest').addEventListener('click', () => { LO.h = 3; LO.a = 3; loSave(); loRender(); });
+document.getElementById('loClear').addEventListener('click', () => { LO.h = 0; LO.a = 0; loSave(); loRender(); });
+document.getElementById('whBtn').addEventListener('click', () => loOpen('B'));
+document.getElementById('loBtn').addEventListener('click', () => loOpen('A'));
+lgDrag(document.querySelector('#loadout .card'));
 </script>
 </body>
 </html>
