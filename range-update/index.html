@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.170</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.171</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -1803,7 +1803,10 @@ function wStash(){
 }
 function wRestore(key){
   if (!wCache.held.has(key)) return false;
-  const ent = wCache.held.get(key); wCache.held.delete(key);
+  const ent = wCache.held.get(key);
+  let _any=false; for (const g of wGroups()) { const h = ent.hold[g.uuid]; if (h) for (const c of h.children) if (c.userData.baked) { _any = true; break; } if (_any) break; }
+  if (!_any) return false;
+  wCache.held.delete(key);
   for (const g of wGroups()) {
     const h = ent.hold[g.uuid]; if (!h) continue;
     const cs = h.children.slice();
@@ -1813,8 +1816,6 @@ function wRestore(key){
   rhG.position.set(0,0,0); rhG.rotation.set(0,0,0); boltG.rotation.set(0,0,0);
   brlG.rotation.set(0,0,0); magG.rotation.set(0,0,0); magG.position.set(0,0,0);
   boltG.position.x = 0; boltG.position.y = 0; brlG.position.x = 0;
-  let _any=false; for(const c of gun.children){ if(c.userData.baked){_any=true;break;} }
-  if(!_any) return false;
   wCache.key = key; wCache.gi = ent.gi;
   return true;
 }
@@ -3562,7 +3563,7 @@ function stepEpiGlow(){
     if(teCDUntil>gTime&&left!==teBtnSec){teBtnSec=left;$('bte').textContent='时删 '+left;}
     else if(teCDUntil<=gTime&&teBtnSec!==-1){teBtnSec=-1;$('bte').textContent='时删';}
   }
-  stepMeltdown(dt);teVoidStep();stepSD(dt);stepZap(dt);stepFls(dt);stepMS(dt);stepCD();stepXH();stepVoid(dt);stepMP(dt);stepClash(dt);
+  stepMeltdown(dt);teVoidStep();stepSD(dt);stepZap(dt);stepFls(dt);stepMS(dt);warmupFX();stepCD();stepXH();stepVoid(dt);stepMP(dt);stepClash(dt);
 }
 $('bepi').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;if(gTime<meltUntil){meltPenalty();return;}toggleEpitaph();});
 $('epiLife').addEventListener('pointerdown',e=>{e.stopPropagation();epiPick(true);});
@@ -5772,7 +5773,7 @@ class MalevolentShrine {
     }
   }
 
-  _emit(x, y, z, len, th, life, col, flat) {
+  _emit(x, y, z, len, th, life, col, flat) { const _cp = this.o.getCasterPos && this.o.getCasterPos(); if (_cp) { const _dx = x - _cp.x, _dz = z - _cp.z; if (_dx * _dx + _dz * _dz < 5.3) return; }
     const i = (this._cur = (this._cur + 1) % this.S.length), s = this.S[i];
     s.a = true; s.age = 0; s.life = life * (this.o.lifeMul == null ? 1 : this.o.lifeMul); s.len = len; s.th = th; s.p.set(x, y, z);
     if (flat) { if (Math.random() < 0.5) this._ax.set(1, 0, 0); else this._ax.set(0, 0, 1); }
@@ -5802,6 +5803,7 @@ class MalevolentShrine {
   _end() {
     this._setHidden(false);
     for (const c of this.envRoots) c.visible = this.o.keepEnvHidden ? c.visible : this.vis.get(c);
+    for (const c of this.fallback) c.visible = this.o.keepEnvHidden ? c.visible : this.vis.get(c);
     this.uR.value = 0; /* persistent void-clip patch: no unpatch (perf) */
     this.scene.background = this.bg0;
     if (this.scene.fog && this.fog0) this.scene.fog.color.copy(this.fog0);
@@ -5965,7 +5967,7 @@ function msOnHit(t, info){ const how=info.mode==='living'?'捌':'解';
   if(t===msProxy){ if(msCasterBot&&!dead) dmgHP(info.damage,{how}); return; }
   for(const b of bots){ if(b.grp===t){ if(b.id!==msCasterBody) hitBot(b, b.grp.position, info.damage, how); break; } }
 }
-const MS=new MalevolentShrine({ THREE:T, scene:scene, camera:cam, getPlayerPos:msCasterPos, getTargets:msTargets, keep:[], onHit:msOnHit,
+const MS=new MalevolentShrine({ THREE:T, scene:scene, camera:cam, getPlayerPos:msCasterPos, getCasterPos:msCasterPos, getTargets:msTargets, keep:[], onHit:msOnHit,
   radius:80, duration:25, cooldown:0, livingDamage:10, allDamage:6, maxSlashes:600,
   onStart:(mode)=>{ pop(mode==='living'?'领域展开「伏魔御厨子」·捌':'领域展开「伏魔御厨子」·解'); },
   onEnd:()=>{ const _wasBot=!!msCasterBot, _cb=msCasterBot, _dur=Math.max(1,skv('skMsDur',25));
@@ -6010,8 +6012,23 @@ function msShatterStep(dt){
   }
   msShards.instanceMatrix.needsUpdate=true;
 }
+function warmupFX(){ if(warmupFX.done)return; warmupFX.done=true;
+  try{ const _cw=CW, _seen=new Set([_cw.id]);
+    for(const idx of [S.slotG,S.slotK]){ const w=W[idx]; if(w&&!_seen.has(w.id)){ _seen.add(w.id); CW=w; try{buildW(1);}catch(e){} } }
+    CW=_cw; try{buildW(1);}catch(e){}
+  }catch(e){}
+  try{ for(const bt of bots){ if(bt.flsTrail===undefined){ try{ bt.flsTrail=createSprintTrail(T,scene,cam,{screenFX:false,offsetY:0}); }catch(e){ bt.flsTrail=null; } } } }catch(e){}
+  try{ if(MS&&!MS._built&&MS._build) MS._build(); }catch(e){}
+  try{ const keep=[domBall,domBallOut,domBH,domBH2,domMotes,domFloor,domFlow,domRim,domRim2,teAura]; const vis=keep.map(o=>o?o.visible:null);
+    for(const o of keep) if(o) o.visible=true; if(MS&&MS.root) MS.root.visible=true;
+    renderer.render(scene,cam);
+    keep.forEach((o,i)=>{ if(o) o.visible=vis[i]; }); if(MS&&MS.root) MS.root.visible=false;
+    renderer.compile(scene,cam);
+  }catch(e){}
+}
 function stepMS(dt){
   if(!stepMS._warm){ stepMS._warm=true; try{ MS.o.keep=msKeepList(); MS._prepareEnv(); }catch(e){} }
+  msProxy.position.copy(cam.position);
   MS.update(dt);
   MS.o.keepEnvHidden = domState!==0;
   msShatterStep(dt);
@@ -6419,7 +6436,7 @@ on('urs','click',()=>{Object.assign(U,JSON.parse(JSON.stringify(UD)));['kfx','kf
 on('ued','click',()=>{editUI=true;$('set').style.display='none';$('eb').style.display='flex';applyUI();applyHUD();hudSync();});
 on('edone','click',()=>{editUI=false;$('eb').style.display='none';save();applyUI();applyHUD();hudSync();});
 let ebPtr=0;
-document.addEventListener('pointerdown',e=>{ if(editUI&&dragB&&!e.target.closest('#eb')){ ebPtr++; $('eb').style.visibility='hidden'; const hu=HUDU[selUI]; try{$('eop').value=hu?Math.round((S.hud[hu[1]]==null?1:S.hud[hu[1]])*100):Math.round((U[selUI].o==null?1:U[selUI].o)*100);}catch(_e){} } });
+document.addEventListener('pointerdown',e=>{ if(editUI&&!e.target.closest('#eb')&&!e.target.closest('#set')){ ebPtr++; $('eb').style.visibility='hidden'; const hu=HUDU[selUI]; try{$('eop').value=hu?Math.round((S.hud[hu[1]]==null?1:S.hud[hu[1]])*100):Math.round((U[selUI].o==null?1:U[selUI].o)*100);}catch(_e){} } },true);
 addEventListener('pointerup',()=>{ if(ebPtr>0)ebPtr--; if(editUI&&ebPtr===0)$('eb').style.visibility='visible'; });
 addEventListener('pointercancel',()=>{ ebPtr=0; if(editUI)$('eb').style.visibility='visible'; });
 on('esm','click',()=>{const hu=HUDU[selUI];if(hu){S.hud[hu[0]]=Math.max(0.4,(S.hud[hu[0]]==null?1:S.hud[hu[0]])-0.06);save();applyHUD();syncU();return;}U[selUI].s=Math.max(selUI==='hpw'?120:40,U[selUI].s-6);save();applyUI();syncU();});
