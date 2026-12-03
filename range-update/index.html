@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.169</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.170</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -125,7 +125,7 @@ body.touch #bheal{display:flex}
 <div class="meltGhost" id="mg3"></div>
 <style>#load{flex-direction:column;gap:10px}#load .mDraw{width:min(210px,52vw);height:auto;overflow:visible;filter:drop-shadow(0 0 7px rgba(46,124,246,.45))}#load .mDraw path{stroke:url(#mGrad);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;animation:mDrawIn .5s cubic-bezier(.45,.02,.35,1) forwards}#load .mDraw path:nth-of-type(1){animation-duration:0.50s;animation-delay:0.12s}#load .mDraw path:nth-of-type(2){animation-duration:0.50s;animation-delay:0.57s}#load .mDraw path:nth-of-type(3){animation-duration:0.55s;animation-delay:1.02s}#load .mDraw path:nth-of-type(4){animation-duration:0.55s;animation-delay:1.52s}#load .mDraw path:nth-of-type(5){animation-duration:0.55s;animation-delay:2.02s}#load .mDraw path:nth-of-type(6){animation-duration:0.50s;animation-delay:2.52s}#load .mDraw path:nth-of-type(7){animation-duration:0.50s;animation-delay:2.97s}@keyframes mDrawIn{to{stroke-dashoffset:0}}#load .loadT{font-size:19px;letter-spacing:.3em;text-indent:.3em;color:#eaf3ff}#load .loadS{font-size:12.5px}</style><style>#hud,#sbar,#kfeed{opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s}body.live #hud,body.live #sbar,body.live #kfeed{opacity:1;visibility:visible;transition:opacity .5s ease}body.live #sbar{animation:hudPop .5s cubic-bezier(.3,1.5,.4,1)}body.live #wbar{animation:hudPop .5s cubic-bezier(.3,1.5,.4,1) .06s backwards}body.live #am{animation:hudPop .5s cubic-bezier(.3,1.5,.4,1) .12s backwards}@keyframes hudPop{from{transform:scale(.9) translateY(6px);opacity:0}}</style><div id="load"><svg class="mDraw" viewBox="0 0 240 240" fill="none" aria-hidden="true"><defs><linearGradient id="mTileG" x1="0" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9f2fd"/></linearGradient><linearGradient id="mWaveG" x1="0" y1="0" x2="1" y2="0.15"><stop offset="0" stop-color="#1f6ae1"/><stop offset=".5" stop-color="#2f8bff"/><stop offset="1" stop-color="#5fc2ff"/></linearGradient></defs><rect x="16" y="16" width="208" height="208" rx="50" fill="url(#mTileG)" stroke="#d3e2f6" stroke-width="2"/><path pathLength="100" d="M52 158 C64 106 78 70 92 70 C106 70 104 118 110 148 C115 174 128 178 137 150 C147 118 154 84 167 84 C180 84 182 120 188 142 C193 162 208 150 214 106" stroke="url(#mWaveG)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="loadT">Muse 无限进步</div><div class="loadS">正在加载光影与物理引擎…</div></div>
 <div id="rot">横屏体验更好<br>若应用内无法旋转，请用 Chrome 直接打开</div>
-<div id="eb" style="position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:45;display:none;gap:8px;align-items:center;background:rgba(10,18,32,.92);padding:8px 12px;border-radius:12px;font-size:13px">拖动控件到想要的位置<button id="esm">－</button><button id="epl">＋</button><button id="edone">完成</button></div>
+<div id="eb" style="position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:45;display:none;gap:8px;align-items:center;background:rgba(10,18,32,.92);padding:8px 12px;border-radius:12px;font-size:13px">拖动控件到想要的位置<button id="esm">－</button><button id="epl">＋</button><span>透明</span><input type="range" id="eop" min="0" max="100" step="5" value="95" style="width:84px"><button id="edone">完成</button></div>
 <div id="sbar">击杀 <b id="sbKills">0</b><span class="sbDot">·</span>得分 <b id="sbScore">0</b></div>
 <div id="kfeed"></div>
 <div id="hp"><h3>界面显示</h3>
@@ -261,8 +261,8 @@ body.touch #bheal{display:flex}
 </div>
 <div class="sgroup"><div class="sgT">触屏按键布局</div>
 <label>选择控件<select id="ubs"><option value="bj">跳跃键</option><option value="bs">射击键</option><option value="bsl">左侧开火键</option><option value="br">装弹键</option><option value="bl">滑铲／蹲键</option><option value="bp">趴下键</option><option value="ba">瞄准键</option><option value="bdm">领域键</option><option value="bms">御厨子键</option><option value="bepi">墓志铭键</option><option value="bte">时删键</option><option value="bheal">治疗键</option><option value="bsd">简易领域键</option><option value="bswap">切换键</option><option value="bfls">雷驰键</option><option value="blnL">左探头键</option><option value="blnR">右探头键</option><option value="jk">摇杆</option><option value="hpw">生命血条</option><option value="kfeed">淘汰推送</option><option value="sbar">顶部比分</option><option value="wbar">武器栏</option></select></label>
-<label>大小<input type="range" id="usz" min="40" max="180" step="2"><b id="uszv"></b></label>
-<label>透明度<input type="range" id="uop" min="0.2" max="1" step="0.05"><b id="uopv"></b></label>
+<label>大小<input type="range" id="usz" min="40" max="300" step="2"><b id="uszv"></b></label>
+<label>透明度<input type="range" id="uop" min="0" max="1" step="0.05"><b id="uopv"></b></label>
 <label>摇杆模式<select id="ujm"><option value="0">浮动（触到哪就在哪）</option><option value="1">固定位置</option></select></label>
 <div class="row"><button class="b" id="ued">拖动调整位置</button><button class="b" id="urs">恢复默认布局</button></div>
 </div>
@@ -5692,7 +5692,7 @@ class MalevolentShrine {
 
   _setHidden(h) {
     this._hidden = h;
-    for (const c of this.envRoots) c.visible = h ? false : this.vis.get(c);
+    for (const c of this.envRoots) c.visible = h ? false : (this.o.keepEnvHidden ? c.visible : this.vis.get(c));
   }
 
   _visuals(R) {
@@ -5801,7 +5801,7 @@ class MalevolentShrine {
 
   _end() {
     this._setHidden(false);
-    for (const c of this.envRoots) c.visible = this.vis.get(c);
+    for (const c of this.envRoots) c.visible = this.o.keepEnvHidden ? c.visible : this.vis.get(c);
     this.uR.value = 0; /* persistent void-clip patch: no unpatch (perf) */
     this.scene.background = this.bg0;
     if (this.scene.fog && this.fog0) this.scene.fog.color.copy(this.fog0);
@@ -5972,6 +5972,7 @@ const MS=new MalevolentShrine({ THREE:T, scene:scene, camera:cam, getPlayerPos:m
     if(_wasBot) msBotCDUntil=gTime+skv('skMsCd',30); else msCDUntil=gTime+skv('skMsCd',30);
     const _mt=Math.round(30*Math.max(0,Math.min(1,(MS.t||_dur)/_dur)));
     if(_mt>=1){ if(_wasBot&&_cb){ _cb.meltT=Math.max(_cb.meltT||0,_mt); } else if(!_wasBot){ meltInst={owner:curBodyId,until:gTime+_mt,bw:Math.random()<0.4,bleed:false}; engageMeltdown(); } }
+    if(domState!==0&&domScnSave){ for(const pr of domScnSave){ try{pr[0].visible=false;}catch(e){} } }
     msCasterBot=null; msCasterBody=null; const b=$('bms'); if(b)b.classList.remove('on'); }
 });
 function msSetup(casterId, bot){ msCasterBody=casterId; msCasterBot=bot||null; MS.o.radius=skv('skMsR',80); MS.o.duration=skv('skMsDur',25); MS.o.livingDamage=skv('skMsDmgL',10); MS.o.allDamage=skv('skMsDmgA',6); MS.o.lifeMul=skv('skMsLife',55)/100; MS.o.keep=msKeepList(); }
@@ -6012,6 +6013,7 @@ function msShatterStep(dt){
 function stepMS(dt){
   if(!stepMS._warm){ stepMS._warm=true; try{ MS.o.keep=msKeepList(); MS._prepareEnv(); }catch(e){} }
   MS.update(dt);
+  MS.o.keepEnvHidden = domState!==0;
   msShatterStep(dt);
   const _overlap = MS.active && msCasterBot && (domState===1||domState===2) && domCasterBody===curBodyId;
   if(_overlap){ const _ddx=MS.center.x-domCX, _ddz=MS.center.z-domCZ; if(_ddx*_ddx+_ddz*_ddz<domR*domR) msEdgeT+=dt; }
@@ -6407,16 +6409,21 @@ const j=U.jk;const _js=j.s*(S.hud.bts||1);Object.assign(jb.style,{width:_js+'px'
 Object.assign(jk.style,{width:(_js*0.43)+'px',height:(_js*0.43)+'px',left:(_js*0.285)+'px',top:(_js*0.285)+'px'});
 if(joyId===null)jb.style.display=(S.jm||editUI)?'block':'none';jb.classList.toggle('sel',editUI);jb.style.pointerEvents=editUI?'auto':'none';const hwEl=document.getElementById('hpw');if(hwEl){const hw=U.hpw;Object.assign(hwEl.style,{left:(hw.x*W-hw.s/2)+'px',top:(hw.y*H-16)+'px',bottom:'auto',width:hw.s+'px',opacity:hw.o,pointerEvents:editUI?'auto':'none'});hwEl.classList.toggle('sel',editUI);if(!hwEl._ub){hwEl._ub=1;hwEl.addEventListener('pointerdown',e=>{if(!editUI)return;e.preventDefault();e.stopPropagation();dragB='hpw';selUI='hpw';syncU();hwEl.setPointerCapture(e.pointerId);});hwEl.addEventListener('pointermove',e=>{if(dragB!=='hpw')return;U.hpw.x=Math.min(.97,Math.max(.03,e.clientX/innerWidth));U.hpw.y=Math.min(.97,Math.max(.03,e.clientY/innerHeight));applyUI();});hwEl.addEventListener('pointerup',()=>{if(dragB==='hpw'){dragB=null;save();}});}}}
 const HUDU={kfeed:['kfs','kfo','kfx','kfy'],sbar:['sbs','sbo','sbx','sby'],wbar:['bsz','bop','wbx','wby']};
-function syncU(){const hu=HUDU[selUI];$('ubs').value=selUI;if(hu){const sv=S.hud[hu[0]]==null?1:S.hud[hu[0]],ov=S.hud[hu[1]]==null?1:S.hud[hu[1]];$('usz').max=180;$('usz').value=Math.round(sv*100);$('uszv').textContent=sv.toFixed(2);$('uop').value=ov;$('uopv').textContent=ov;$('ujm').value=S.jm;return;}const u=U[selUI];$('usz').max=selUI==='hpw'?360:180;$('usz').value=u.s;$('uszv').textContent=u.s;$('uop').value=u.o;$('uopv').textContent=u.o;$('ujm').value=S.jm;}
+function syncU(){const hu=HUDU[selUI];$('ubs').value=selUI;if(hu){const sv=S.hud[hu[0]]==null?1:S.hud[hu[0]],ov=S.hud[hu[1]]==null?1:S.hud[hu[1]];$('usz').max=180;$('usz').value=Math.round(sv*100);$('uszv').textContent=sv.toFixed(2);$('uop').value=ov;$('uopv').textContent=ov;$('ujm').value=S.jm;return;}const u=U[selUI];$('usz').max=selUI==='hpw'?480:300;$('usz').value=u.s;$('uszv').textContent=u.s;$('uop').value=u.o;$('uopv').textContent=u.o;try{$('eop').value=Math.round(u.o*100);}catch(e){}$('ujm').value=S.jm;}
 on('ubs','change',()=>{selUI=$('ubs').value;syncU();});
 on('usz','input',()=>{const hu=HUDU[selUI];if(hu){S.hud[hu[0]]=+$('usz').value/100;save();applyHUD();syncU();return;}U[selUI].s=+$('usz').value;save();applyUI();syncU();});
 on('uop','input',()=>{const hu=HUDU[selUI];if(hu){S.hud[hu[1]]=+$('uop').value;save();applyHUD();syncU();return;}U[selUI].o=+$('uop').value;save();applyUI();syncU();});
+on('eop','input',()=>{const hu=HUDU[selUI];if(hu){S.hud[hu[1]]=+$('eop').value/100;save();applyHUD();return;}U[selUI].o=+$('eop').value/100;save();applyUI();});
 on('ujm','change',()=>{S.jm=+$('ujm').value;save();applyUI();});
 on('urs','click',()=>{Object.assign(U,JSON.parse(JSON.stringify(UD)));['kfx','kfy','sbx','sby','wbx','wby'].forEach(k=>delete S.hud[k]);save();applyUI();applyHUD();syncU();});
 on('ued','click',()=>{editUI=true;$('set').style.display='none';$('eb').style.display='flex';applyUI();applyHUD();hudSync();});
 on('edone','click',()=>{editUI=false;$('eb').style.display='none';save();applyUI();applyHUD();hudSync();});
+let ebPtr=0;
+document.addEventListener('pointerdown',e=>{ if(editUI&&dragB&&!e.target.closest('#eb')){ ebPtr++; $('eb').style.visibility='hidden'; const hu=HUDU[selUI]; try{$('eop').value=hu?Math.round((S.hud[hu[1]]==null?1:S.hud[hu[1]])*100):Math.round((U[selUI].o==null?1:U[selUI].o)*100);}catch(_e){} } });
+addEventListener('pointerup',()=>{ if(ebPtr>0)ebPtr--; if(editUI&&ebPtr===0)$('eb').style.visibility='visible'; });
+addEventListener('pointercancel',()=>{ ebPtr=0; if(editUI)$('eb').style.visibility='visible'; });
 on('esm','click',()=>{const hu=HUDU[selUI];if(hu){S.hud[hu[0]]=Math.max(0.4,(S.hud[hu[0]]==null?1:S.hud[hu[0]])-0.06);save();applyHUD();syncU();return;}U[selUI].s=Math.max(selUI==='hpw'?120:40,U[selUI].s-6);save();applyUI();syncU();});
-on('epl','click',()=>{const hu=HUDU[selUI];if(hu){S.hud[hu[0]]=Math.min(1.8,(S.hud[hu[0]]==null?1:S.hud[hu[0]])+0.06);save();applyHUD();syncU();return;}U[selUI].s=Math.min(selUI==='hpw'?360:180,U[selUI].s+6);save();applyUI();syncU();});
+on('epl','click',()=>{const hu=HUDU[selUI];if(hu){S.hud[hu[0]]=Math.min(1.8,(S.hud[hu[0]]==null?1:S.hud[hu[0]])+0.06);save();applyHUD();syncU();return;}U[selUI].s=Math.min(selUI==='hpw'?480:300,U[selUI].s+6);save();applyUI();syncU();});
 [['bj','bj'],['bs','bs'],['bsl','bsl'],['br','br'],['bl','bl'],['bp','bp'],['ba','ba'],['bdm','bdm'],['bms','bms'],['bepi','bepi'],['bte','bte'],['bheal','bheal'],['bsd','bsd'],['bswap','bswap'],['blnL','blnL'],['blnR','blnR'],['bzap','bzap'],['bfls','bfls'],['jb','jk']].forEach(a=>{const el=$(a[0]),key=a[1];
 el.addEventListener('pointerdown',e=>{if(!editUI)return;e.preventDefault();e.stopPropagation();dragB=key;selUI=key;syncU();el.setPointerCapture(e.pointerId);});
 el.addEventListener('pointermove',e=>{if(dragB!==key)return;U[key].x=Math.min(.97,Math.max(.03,e.clientX/innerWidth));U[key].y=Math.min(.97,Math.max(.03,e.clientY/innerHeight));applyUI();});
