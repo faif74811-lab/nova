@@ -262,7 +262,7 @@
 </style>
 
 <style>
-/* ---------- v6.155 精修：圆滑 / 精致 / 简洁 / 丝滑过场 ---------- */
+/* ---------- v6.156 精修：圆滑 / 精致 / 简洁 / 丝滑过场 ---------- */
 :root{ --ease:cubic-bezier(.22,.8,.24,1); --spring:cubic-bezier(.34,1.4,.64,1); }
 #frame{ border-color:rgba(46,49,56,.16); }
 #frame::before{ border-color:rgba(255,255,255,.22); }
@@ -297,7 +297,7 @@
 @keyframes gateUpBtn{ from{ opacity:0; transform:translateX(-50%) translateY(14px); } to{ opacity:1; transform:translateX(-50%) translateY(0); } }
 @keyframes gateRule{ from{ transform:scaleX(0); opacity:0; } to{ transform:scaleX(1); opacity:1; } }
 
-/* ---------- v6.155 开始页：去标题 / 按钮精修 / 转场 ---------- */
+/* ---------- v6.156 开始页：去标题 / 按钮精修 / 转场 ---------- */
 #gate .scrim{ background:linear-gradient(180deg,rgba(0,0,0,.16) 0%,transparent 24%,transparent 58%,rgba(0,0,0,.5) 100%); }
 #gate{ transition:opacity .8s var(--ease), transform .8s var(--ease), filter .8s var(--ease); }
 #gate.off{ transform:scale(1.06); filter:blur(7px) brightness(1.07); }
@@ -339,7 +339,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
     <div class="barRow"><span id="stage">正在加载资源</span><span id="pct">0%</span></div>
   </div>
   <div id="tip"></div>
-  <div class="ver">无限进步 · v6.155 · 单机练习作品</div>
+  <div class="ver">无限进步 · v6.156 · 单机练习作品</div>
 </div>
 
 <!-- 大厅 -->
@@ -354,7 +354,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
         <div class="pid">靶场新兵 · ID 10001</div>
       </div>
     </div>
-    <button class="verChip rise r2" id="updChip">v6.155 · 检查更新</button>
+    <button class="verChip rise r2" id="updChip">v6.156 · 检查更新</button>
       <button class="verChip rise r2" id="impChip" style="display:none">导入更新</button>
   </div>
   <div class="spacer"></div>
@@ -371,7 +371,8 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
   <div class="menu rise r4">
     <button class="btn" id="startBtn">开始游戏</button>
     <button class="btn sub" id="setBtn"><span class="no">01</span>靶场设置<span class="chev">›</span></button>
-    <button class="btn sub" id="helpBtn"><span class="no">02</span>操作说明<span class="chev">›</span></button>
+<button class="btn sub" id="bgmBtn"><span class="no">02</span>背景音乐<span class="chev" id="bgmState">开</span></button>
+    <button class="btn sub" id="helpBtn"><span class="no">03</span>操作说明<span class="chev">›</span></button>
   </div>
   <div class="bottomRow rise r6">
     <div class="notice"><b>公告</b><span>欢迎来到无限进步 · 自瞄开关在「设置 → 靶场设置」里，开火愉快。</span></div>
@@ -406,7 +407,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
       <circle cx="50" cy="50" r="4.2" fill="#B8433A"/>
     </svg>
     <h2>发现新版本</h2>
-    <div id="updVer">v6.155</div>
+    <div id="updVer">v6.156</div>
     <div id="updNotes"></div>
     <div id="updBarWrap">
       <div id="updBar"><div id="updFill"></div></div>
@@ -545,7 +546,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
     }
   };
   window.__updLatest = function() { toast('已是最新版本'); };
-  var UPD_MY_CODE = 220, _updLastTry = 0;
+  var UPD_MY_CODE = 221, _updLastTry = 0;
   function updSelfCheck() {
     var now = Date.now(); if (now - _updLastTry < 60000) return; _updLastTry = now;
     try {
@@ -679,7 +680,7 @@ requestAnimationFrame(frame);
 
 <script>
 var bgmElL=null,bgmFTL=null;
-function startLobbyBgm(){if(bgmElL){if(bgmElL.paused){var p2=bgmElL.play();if(p2&&p2.catch)p2.catch(function(){});}return;}try{var st=JSON.parse(localStorage.getItem('fps3d_set')||'{}');if(st.bgm===0)return;}catch(e){}
+function startLobbyBgm(){if(bgmElL){if(bgmElL.paused){var p2=bgmElL.play();if(p2&&p2.catch)p2.catch(function(){});}return;}try{var st=JSON.parse(localStorage.getItem('fps3d_set')||'{}');if(st.bgm===0||st.bgm===false)return;}catch(e){}
  bgmElL=new Audio('bgm.mp3');bgmElL.loop=true;bgmElL.volume=0;var pr=bgmElL.play();if(pr&&pr.catch)pr.catch(function(){});
  var t0=performance.now();bgmFTL=setInterval(function(){if(!bgmElL||bgmElL.paused)return;var k=Math.min(1,(performance.now()-t0)/3800);bgmElL.volume=0.85*(k*k*(3-2*k));if(k>=1)clearInterval(bgmFTL);},100);}
 startLobbyBgm();
@@ -695,6 +696,18 @@ document.getElementById('gateBtn').addEventListener('click',function(){
   setTimeout(function(){document.querySelectorAll('#lobby .rise').forEach(function(el){el.style.animation='none';void el.offsetWidth;el.style.animation='';});},3650);
   setTimeout(function(){g.style.display='none';},4250);
 });
+</script>
+
+<script>
+(function(){var btn=document.getElementById('bgmBtn'),st=document.getElementById('bgmState');if(!btn)return;
+function read(){try{return JSON.parse(localStorage.getItem('fps3d_set')||'{}');}catch(e){return{};}}
+function cur(){var s=read();return !(s.bgm===0||s.bgm===false);}
+function paint(){st.textContent=cur()?'开':'关';}
+paint();
+btn.addEventListener('click',function(){var s=read();var on=!cur();s.bgm=on?1:0;try{localStorage.setItem('fps3d_set',JSON.stringify(s));}catch(e){}
+if(on){startLobbyBgm();}else{if(bgmFTL)clearInterval(bgmFTL);if(bgmElL)bgmElL.pause();}
+paint();});
+})();
 </script>
 </body>
 </html>
