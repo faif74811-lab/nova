@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.200</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.201</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -7185,7 +7185,7 @@ if(grounded&&jumpBuf>0&&stance>0){stance=0;jumpBuf=0;}if(grounded&&jumpBuf>0){vy
 _lv.x=nvx;_lv.y=vy;_lv.z=nvz;pb.setLinvel(_lv,true);
 acc+=dt;let n=0;while(acc>=DT&&n<5){world.step();acc-=DT;n++;}if(n===5)acc=0;
 for(const [m,b] of dynList){if(domState===0&&b.isSleeping&&b.isSleeping())continue;const t=b.translation(),r=b.rotation();const u=m.userData;if(u._px===t.x&&u._py===t.y&&u._pz===t.z&&u._qx===r.x&&u._qy===r.y&&u._qz===r.z&&u._qw===r.w)continue;u._px=t.x;u._py=t.y;u._pz=t.z;u._qx=r.x;u._qy=r.y;u._qz=r.z;u._qw=r.w;m.position.set(t.x,t.y,t.z);m.quaternion.set(r.x,r.y,r.z,r.w);}
-const t=pb.translation(),vv=pb.linvel();hs=Math.hypot(vv.x,vv.z);ex=t.x;ey=t.y;ez=t.z;if(!grounded&&vv.y<fallV)fallV=vv.y;
+const t=pb.translation(),vv=pb.linvel();hs=Math.hypot(vv.x,vv.z);if(!(t.y>-3)){pb.setTranslation({x:isFinite(t.x)?t.x:START.x,y:0.9,z:isFinite(t.z)?t.z:START.z},true);pb.setLinvel({x:0,y:0,z:0},true);const _vft=pb.translation();ex=_vft.x;ey=_vft.y;ez=_vft.z;}else{ex=t.x;ey=t.y;ez=t.z;}if(!grounded&&vv.y<fallV)fallV=vv.y;
 }else{
 grounded=FB.y<=0.8;let mx=tx,mz=tz;
 if(slideReq){slideReq=false;const l2=Math.hypot(tx,tz);if(grounded&&slideT<=0&&l2>3.2){slideT=0.95;sdx=tx/l2;sdz=tz/l2;slideSpd=9.5;}}
