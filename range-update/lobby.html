@@ -339,7 +339,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
     <div class="barRow"><span id="stage">正在加载资源</span><span id="pct">0%</span></div>
   </div>
   <div id="tip"></div>
-  <div class="ver">无限进步 · v6.188 · 单机练习作品</div>
+  <div class="ver">无限进步 · v6.189 · 单机练习作品</div>
 </div>
 
 <!-- 大厅 -->
@@ -354,7 +354,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
         <div class="pid">靶场新兵 · ID 10001</div>
       </div>
     </div>
-    <button class="verChip rise r2" id="updChip">v6.188 · 检查更新</button>
+    <button class="verChip rise r2" id="updChip">v6.189 · 检查更新</button>
       <button class="verChip rise r2" id="impChip" style="display:none">导入更新</button>
   </div>
   <div class="spacer"></div>
@@ -570,7 +570,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
     }
   };
   window.__updLatest = function() { toast('已是最新版本'); };
-  var UPD_MY_CODE = 253, _updLastTry = 0;
+  var UPD_MY_CODE = 254, _updLastTry = 0;
   function updSelfCheck() {
     var now = Date.now(); if (now - _updLastTry < 60000) return; _updLastTry = now;
     try {
@@ -883,7 +883,7 @@ requestAnimationFrame(frame);
 
 <script>
 var bgmElL=null,bgmFTL=null;
-var BGM_BASES_L=['https://cdn.jsdelivr.net/gh/faif74811-lab/nova@main/range-update/music/','https://ghfast.top/https://raw.githubusercontent.com/faif74811-lab/nova/main/range-update/music/','https://raw.githubusercontent.com/faif74811-lab/nova/main/range-update/music/'];var BGM_PARTS_L={stay:['stay-with-me.b64'],rain:['rain-love-1.b64','rain-love-2.b64']};var _bgmUrlsL={},_bgmFetchingL={};function bgmFetchL(trk){if(_bgmUrlsL[trk]||_bgmFetchingL[trk])return;_bgmFetchingL[trk]=1;var parts=BGM_PARTS_L[trk],texts=[],bi=0;function tryLoad(){texts=[];var i=0;function nxt(){if(i>=parts.length){try{var tx=texts.join('').replace(/\s+/g,'');var bin=atob(tx);var bytes=new Uint8Array(bin.length);for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);_bgmUrlsL[trk]=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));}catch(e){}_bgmFetchingL[trk]=0;try{var s2=JSON.parse(localStorage.getItem('fps3d_set')||'{}');if(!(s2.bgm===0||s2.bgm===false)&&(s2.bgmTrack||'orig')===trk)startLobbyBgm();}catch(e){}return;}fetch(BGM_BASES_L[bi]+parts[i]).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){texts[i]=t;i++;nxt();}).catch(function(){bi++;if(bi<BGM_BASES_L.length)tryLoad();else _bgmFetchingL[trk]=0;});}nxt();}tryLoad();}
+var BGM_BASES_L=['https://cdn.jsdelivr.net/gh/faif74811-lab/nova@main/range-update/music/','https://ghfast.top/https://raw.githubusercontent.com/faif74811-lab/nova/main/range-update/music/','https://raw.githubusercontent.com/faif74811-lab/nova/main/range-update/music/'];var BGM_PARTS_L={stay:['stay-with-me-v2.b64'],rain:['rain-love-v2-1.b64','rain-love-v2-2.b64']};var _bgmUrlsL={},_bgmFetchingL={};function bgmFetchL(trk){if(_bgmUrlsL[trk]||_bgmFetchingL[trk])return;_bgmFetchingL[trk]=1;var parts=BGM_PARTS_L[trk],texts=[],bi=0;function tryLoad(){texts=[];var i=0;function nxt(){if(i>=parts.length){try{var tx=texts.join('').replace(/\s+/g,'');var bin=atob(tx);var bytes=new Uint8Array(bin.length);for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);_bgmUrlsL[trk]=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));}catch(e){}_bgmFetchingL[trk]=0;try{var s2=JSON.parse(localStorage.getItem('fps3d_set')||'{}');if(!(s2.bgm===0||s2.bgm===false)&&(s2.bgmTrack||'orig')===trk)startLobbyBgm();}catch(e){}return;}fetch(BGM_BASES_L[bi]+parts[i]).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){texts[i]=t;i++;nxt();}).catch(function(){bi++;if(bi<BGM_BASES_L.length)tryLoad();else _bgmFetchingL[trk]=0;});}nxt();}tryLoad();}
 function startLobbyBgm(){if(bgmElL){if(bgmElL.paused){var p2=bgmElL.play();if(p2&&p2.catch)p2.catch(function(){});}return;}try{var st=JSON.parse(localStorage.getItem('fps3d_set')||'{}');if(st.bgm===0||st.bgm===false)return;}catch(e){}
  var _trkL='orig';try{_trkL=st.bgmTrack||'orig';}catch(e){} if(_trkL!=='orig'&&!_bgmUrlsL[_trkL]){bgmFetchL(_trkL);return;} bgmElL=new Audio(_trkL==='orig'?'bgm.mp3':_bgmUrlsL[_trkL]);bgmElL.loop=true;bgmElL.volume=0;var pr=bgmElL.play();if(pr&&pr.catch)pr.catch(function(){});
  var t0=performance.now();bgmFTL=setInterval(function(){if(!bgmElL||bgmElL.paused)return;var k=Math.min(1,(performance.now()-t0)/3800);bgmElL.volume=0.85*(k*k*(3-2*k));if(k>=1)clearInterval(bgmFTL);},100);}
