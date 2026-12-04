@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.189</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.190</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -111,7 +111,7 @@ body.touch #bheal{display:flex}
 <div id="jb"><div id="jk"></div></div>
 <div class="btn" id="bs">射</div><div class="btn" id="bsl">射</div><div class="btn" id="br">装弹</div><div class="btn" id="bl">滑</div><div class="btn" id="bp">趴</div><div class="btn" id="ba">瞄</div><div class="btn" id="blnL">左探</div><div class="btn" id="blnR">右探</div><div class="btn" id="bj">跳</div><div class="btn" id="bdm">领域</div><div class="btn" id="bms">御厨子</div>
 <div class="btn" id="bepi">墓志铭</div> <div id="epiLife">生</div> <div id="epiDie">死</div>
-<div class="btn" id="bte">时删</div> <div class="btn" id="bsd">简易</div> <div class="btn" id="bheal">治疗</div> <div class="btn" id="bzap">雷冲</div> <div class="btn" id="bfls">雷驰</div> <div class="btn" id="bswap">切换</div>
+<div class="btn" id="bte">时删</div> <div class="btn" id="bsd">简易</div> <div class="btn" id="bheal">治疗</div> <div class="btn" id="bzap">雷冲</div> <div class="btn" id="bfls">雷驰</div> <div class="btn" id="bppr">飘纸</div> <div class="btn" id="bswap">切换</div>
 <div id="epiV"></div>
 <div id="teFlash"></div>
 <canvas id="teCrack"></canvas>
@@ -182,7 +182,7 @@ body.touch #bheal{display:flex}
 <div style="font-size:11px;opacity:.75;margin-top:2px">下坠倍率 0 = 没有下坠、指哪打哪；1 = 现在的下坠；2 = 下坠加倍。只影响你自己的子弹。</div>
 </div>
 <div class="sgroup"><div class="sgT">梵高主题</div><label>主题开关<select id="sthm"><option value="1">梵高麦田</option><option value="0">原版</option><option value="2">花海</option></select></label><label>麦田密度<input type="range" id="vgden" min="0.3" max="1" step="0.05"><b id="vgdenv"></b></label><label>乌鸦<select id="vgcrw"><option value="1">有</option><option value="0">无</option></select></label><label>天空分辨率<select id="vgres"><option value="0">2048</option><option value="1">4096</option><option value="2">6144</option><option value="3">8192</option></select></label><label>天空画质<select id="vgq"><option value="0">低</option><option value="1">中</option><option value="2">高</option><option value="3">极高</option></select></label><label>漩涡<select id="vgswirl"><option value="0">少</option><option value="1">中</option><option value="2">多</option></select></label><label>星光<select id="vgstar"><option value="0">暗</option><option value="1">中</option><option value="2">亮</option></select></label><label>天空清晰度<input type="range" id="skscan" min="0.3" max="1" step="0.05"><b id="skscanv"></b></label><label>天空流动<input type="range" id="skflow" min="0" max="0.3" step="0.01"><b id="skflowv"></b></label><label>月亮<select id="vgmoon"><option value="1">有</option><option value="0">无</option></select></label><label>村庄<select id="vgvillage"><option value="1">有</option><option value="0">无</option></select></label></div>
-<div class="sgroup"><div class="sgT">准心</div><label>准心开关<select id="xhon"><option value="1">开</option><option value="0">关</option></select></label><label>颜色<select id="xhcol"><option value="#ffffff">白色</option><option value="#00ff88">绿色</option><option value="#ff3355">红色</option><option value="#00ccff">青色</option><option value="#ffd21a">黄色</option><option value="#ff6bff">品红</option><option value="#000000">黑色</option></select></label><label>线长<input type="range" id="xhlen" min="4" max="26" step="1"><span id="xhlenv"></span></label><label>粗细<input type="range" id="xhthick" min="1" max="6" step="1"><span id="xhthickv"></span></label><label>间距<input type="range" id="xhgap" min="0" max="24" step="1"><span id="xhgapv"></span></label><label>中心点<select id="xhdot"><option value="1">开</option><option value="0">关</option></select></label><label>透明度<input type="range" id="xhop" min="5" max="200" step="1"><span id="xhopv"></span></label></div><div class="sgroup"><div class="sgT">技能设置</div><label>领域·蓝耗<input type="range" id="skdommp" min="0" max="100" step="5"><span id="skdommpv"></span></label><label>领域·持续秒<input type="range" id="skdomdur" min="5" max="60" step="1"><span id="skdomdurv"></span></label><label>简易领域·蓝耗<input type="range" id="sksdmp" min="0" max="100" step="5"><span id="sksdmpv"></span></label><label>简易领域·持续秒<input type="range" id="sksddur" min="2" max="20" step="1"><span id="sksddurv"></span></label><label>简易领域·冷却秒<input type="range" id="sksdcd" min="5" max="60" step="1"><span id="sksdcdv"></span></label><label>时删·蓝耗<input type="range" id="sktemp" min="0" max="100" step="5"><span id="sktempv"></span></label><label>时删·持续秒<input type="range" id="sktedur" min="3" max="20" step="1"><span id="sktedurv"></span></label><label>墓志铭·蓝耗<input type="range" id="skepimp" min="0" max="100" step="5"><span id="skepimpv"></span></label><label>墓志铭·效果秒<input type="range" id="skepidur" min="2" max="15" step="1"><span id="skepidurv"></span></label><label>治疗·蓝耗<input type="range" id="skhealmp" min="0" max="100" step="5"><span id="skhealmpv"></span></label><label>治疗·成功率%<input type="range" id="skhealch" min="5" max="95" step="5"><span id="skhealchv"></span></label><label>修复死亡·停手秒<input type="range" id="skhealban" min="0" max="300" step="10"><span id="skhealbanv"></span></label><label>冷却扫过动画<select id="cdFx"><option value="1">开</option><option value="0">关</option></select></label><label>雷冲·蓝耗<input type="range" id="skzapmp" min="0" max="100" step="5"><span id="skzapmpv"></span></label><label>雷冲·加速秒<input type="range" id="skzapdur" min="3" max="30" step="1"><span id="skzapdurv"></span></label><label>雷冲·冷却秒<input type="range" id="skzapcd" min="0" max="30" step="1"><span id="skzapcdv"></span></label><label>雷冲·冲刺距离米<input type="range" id="skzapdist" min="6" max="24" step="1"><span id="skzapdistv"></span></label><label>雷驰·蓝耗<input type="range" id="skflsmp" min="0" max="100" step="5"><span id="skflsmpv"></span></label><label>雷驰·持续秒<input type="range" id="skflsdur" min="10" max="20" step="1"><span id="skflsdurv"></span></label><label>雷驰·冷却秒<input type="range" id="skflscd" min="0" max="30" step="1"><span id="skflscdv"></span></label><label>雷驰·速度%<input type="range" id="skflsmul" min="150" max="400" step="10"><span id="skflsmulv"></span></label><label>雷驰·免伤%<input type="range" id="skflsdr" min="0" max="90" step="5"><span id="skflsdrv"></span></label><label>雷驰·叠速秒数<input type="range" id="skflsramp" min="1" max="10" step="0.5"><span id="skflsrampv"></span></label><label>御厨子·蓝耗<input type="range" id="skmsmp" min="0" max="100" step="5"><span id="skmsmpv"></span></label><label>御厨子·冷却<input type="range" id="skmscd" min="0" max="90" step="5"><span id="skmscdv"></span></label><label>御厨子·半径<input type="range" id="skmsr" min="30" max="120" step="5"><span id="skmsrv"></span></label><label>御厨子·持续<input type="range" id="skmsdur" min="5" max="40" step="1"><span id="skmsdurv"></span></label><label>御厨子·捌伤害<input type="range" id="skmsdmgl" min="1" max="50" step="1"><span id="skmsdmglv"></span></label><label>御厨子·解伤害<input type="range" id="skmsdmga" min="1" max="50" step="1"><span id="skmsdmgav"></span></label><label>御厨子·斩击停留%<input type="range" id="skmslife" min="20" max="100" step="5"><span id="skmslifev"></span></label> <label>御厨子·领域黑度%<input type="range" id="skmsdark" min="20" max="100" step="5"><span id="skmsdarkv"></span></label><label>御厨子·斩击音量%<input type="range" id="skmssfx" min="0" max="100" step="5"><span id="skmssfxv"></span></label><label>绝境·触发血线<input type="range" id="skmsragehp" min="10" max="300" step="5"><span id="skmsragehpv"></span></label><label>绝境·触发概率%<input type="range" id="skmsragep" min="5" max="100" step="5"><span id="skmsragepv"></span></label><label>绝境·前摇秒<input type="range" id="skmsragewind" min="0.5" max="3" step="0.1"><span id="skmsragewindv"></span></label><label>绝境·判定间隔秒<input type="range" id="skmsragecd" min="2" max="15" step="1"><span id="skmsragecdv"></span></label><label>绝境·每跳伤害<input type="range" id="skmsragedmg" min="10" max="200" step="5"><span id="skmsragedmgv"></span></label><label>破碎·碎片数<input type="range" id="skshardn" min="40" max="260" step="10"><span id="skshardnv"></span></label><label>破碎·下落速度%<input type="range" id="skshardsp" min="50" max="200" step="10"><span id="skshardspv"></span></label>
+<div class="sgroup"><div class="sgT">准心</div><label>准心开关<select id="xhon"><option value="1">开</option><option value="0">关</option></select></label><label>颜色<select id="xhcol"><option value="#ffffff">白色</option><option value="#00ff88">绿色</option><option value="#ff3355">红色</option><option value="#00ccff">青色</option><option value="#ffd21a">黄色</option><option value="#ff6bff">品红</option><option value="#000000">黑色</option></select></label><label>线长<input type="range" id="xhlen" min="4" max="26" step="1"><span id="xhlenv"></span></label><label>粗细<input type="range" id="xhthick" min="1" max="6" step="1"><span id="xhthickv"></span></label><label>间距<input type="range" id="xhgap" min="0" max="24" step="1"><span id="xhgapv"></span></label><label>中心点<select id="xhdot"><option value="1">开</option><option value="0">关</option></select></label><label>透明度<input type="range" id="xhop" min="5" max="200" step="1"><span id="xhopv"></span></label></div><div class="sgroup"><div class="sgT">技能设置</div><label>领域·蓝耗<input type="range" id="skdommp" min="0" max="100" step="5"><span id="skdommpv"></span></label><label>领域·持续秒<input type="range" id="skdomdur" min="5" max="60" step="1"><span id="skdomdurv"></span></label><label>简易领域·蓝耗<input type="range" id="sksdmp" min="0" max="100" step="5"><span id="sksdmpv"></span></label><label>简易领域·持续秒<input type="range" id="sksddur" min="2" max="20" step="1"><span id="sksddurv"></span></label><label>简易领域·冷却秒<input type="range" id="sksdcd" min="5" max="60" step="1"><span id="sksdcdv"></span></label><label>时删·蓝耗<input type="range" id="sktemp" min="0" max="100" step="5"><span id="sktempv"></span></label><label>时删·持续秒<input type="range" id="sktedur" min="3" max="20" step="1"><span id="sktedurv"></span></label><label>墓志铭·蓝耗<input type="range" id="skepimp" min="0" max="100" step="5"><span id="skepimpv"></span></label><label>墓志铭·效果秒<input type="range" id="skepidur" min="2" max="15" step="1"><span id="skepidurv"></span></label><label>治疗·蓝耗<input type="range" id="skhealmp" min="0" max="100" step="5"><span id="skhealmpv"></span></label><label>治疗·成功率%<input type="range" id="skhealch" min="5" max="95" step="5"><span id="skhealchv"></span></label><label>修复死亡·停手秒<input type="range" id="skhealban" min="0" max="300" step="10"><span id="skhealbanv"></span></label><label>冷却扫过动画<select id="cdFx"><option value="1">开</option><option value="0">关</option></select></label><label>雷冲·蓝耗<input type="range" id="skzapmp" min="0" max="100" step="5"><span id="skzapmpv"></span></label><label>雷冲·加速秒<input type="range" id="skzapdur" min="3" max="30" step="1"><span id="skzapdurv"></span></label><label>雷冲·冷却秒<input type="range" id="skzapcd" min="0" max="30" step="1"><span id="skzapcdv"></span></label><label>雷冲·冲刺距离米<input type="range" id="skzapdist" min="6" max="24" step="1"><span id="skzapdistv"></span></label><label>雷驰·蓝耗<input type="range" id="skflsmp" min="0" max="100" step="5"><span id="skflsmpv"></span></label><label>雷驰·持续秒<input type="range" id="skflsdur" min="10" max="20" step="1"><span id="skflsdurv"></span></label><label>雷驰·冷却秒<input type="range" id="skflscd" min="0" max="30" step="1"><span id="skflscdv"></span></label><label>雷驰·速度%<input type="range" id="skflsmul" min="150" max="400" step="10"><span id="skflsmulv"></span></label><label>雷驰·免伤%<input type="range" id="skflsdr" min="0" max="90" step="5"><span id="skflsdrv"></span></label><label>雷驰·叠速秒数<input type="range" id="skflsramp" min="1" max="10" step="0.5"><span id="skflsrampv"></span></label><label>御厨子·蓝耗<input type="range" id="skmsmp" min="0" max="100" step="5"><span id="skmsmpv"></span></label><label>御厨子·冷却<input type="range" id="skmscd" min="0" max="90" step="5"><span id="skmscdv"></span></label><label>御厨子·半径<input type="range" id="skmsr" min="30" max="120" step="5"><span id="skmsrv"></span></label><label>御厨子·持续<input type="range" id="skmsdur" min="5" max="40" step="1"><span id="skmsdurv"></span></label><label>御厨子·捌伤害<input type="range" id="skmsdmgl" min="1" max="50" step="1"><span id="skmsdmglv"></span></label><label>御厨子·解伤害<input type="range" id="skmsdmga" min="1" max="50" step="1"><span id="skmsdmgav"></span></label><label>御厨子·斩击停留%<input type="range" id="skmslife" min="20" max="100" step="5"><span id="skmslifev"></span></label> <label>御厨子·领域黑度%<input type="range" id="skmsdark" min="20" max="100" step="5"><span id="skmsdarkv"></span></label><label>御厨子·斩击音量%<input type="range" id="skmssfx" min="0" max="100" step="5"><span id="skmssfxv"></span></label><label>绝境·触发血线<input type="range" id="skmsragehp" min="10" max="300" step="5"><span id="skmsragehpv"></span></label><label>绝境·触发概率%<input type="range" id="skmsragep" min="5" max="100" step="5"><span id="skmsragepv"></span></label><label>绝境·前摇秒<input type="range" id="skmsragewind" min="0.5" max="3" step="0.1"><span id="skmsragewindv"></span></label><label>绝境·判定间隔秒<input type="range" id="skmsragecd" min="2" max="15" step="1"><span id="skmsragecdv"></span></label><label>绝境·每跳伤害<input type="range" id="skmsragedmg" min="10" max="200" step="5"><span id="skmsragedmgv"></span></label><label>破碎·碎片数<input type="range" id="skshardn" min="40" max="260" step="10"><span id="skshardnv"></span></label><label>破碎·下落速度%<input type="range" id="skshardsp" min="50" max="200" step="10"><span id="skshardspv"></span></label><label>飘纸·范围半径<input type="range" id="skpprr" min="4" max="40" step="1"><span id="skpprrv"></span></label><label>飘纸·数量<input type="range" id="skpprn" min="100" max="1500" step="50"><span id="skpprnv"></span></label><label>飘纸·纸张大小%<input type="range" id="skpprsize" min="40" max="250" step="10"><span id="skpprsizev"></span></label><label>飘纸·风力%<input type="range" id="skpprwind" min="0" max="250" step="10"><span id="skpprwindv"></span></label><label>飘纸·持续秒(0=手动关)<input type="range" id="skpprdur" min="0" max="60" step="5"><span id="skpprdurv"></span></label>
 <label>奔跑加速%<input type="range" id="skrun" min="50" max="250" step="5"><span id="skrunv"></span></label>
 <label>滑铲加速%<input type="range" id="skslide" min="50" max="250" step="5"><span id="skslidev"></span></label>
 <label>跳跃加速%<input type="range" id="skjump" min="50" max="250" step="5"><span id="skjumpv"></span></label></div>
@@ -260,7 +260,7 @@ body.touch #bheal{display:flex}
 <div class="row"><button class="b" id="kbr">恢复默认按键</button></div>
 </div>
 <div class="sgroup"><div class="sgT">触屏按键布局</div>
-<label>选择控件<select id="ubs"><option value="bj">跳跃键</option><option value="bs">射击键</option><option value="bsl">左侧开火键</option><option value="br">装弹键</option><option value="bl">滑铲／蹲键</option><option value="bp">趴下键</option><option value="ba">瞄准键</option><option value="bdm">领域键</option><option value="bms">御厨子键</option><option value="bepi">墓志铭键</option><option value="bte">时删键</option><option value="bheal">治疗键</option><option value="bsd">简易领域键</option><option value="bswap">切换键</option><option value="bfls">雷驰键</option><option value="blnL">左探头键</option><option value="blnR">右探头键</option><option value="jk">摇杆</option><option value="hpw">生命血条</option><option value="kfeed">淘汰推送</option><option value="sbar">顶部比分</option><option value="wbar">武器栏</option></select></label>
+<label>选择控件<select id="ubs"><option value="bj">跳跃键</option><option value="bs">射击键</option><option value="bsl">左侧开火键</option><option value="br">装弹键</option><option value="bl">滑铲／蹲键</option><option value="bp">趴下键</option><option value="ba">瞄准键</option><option value="bdm">领域键</option><option value="bms">御厨子键</option><option value="bepi">墓志铭键</option><option value="bte">时删键</option><option value="bheal">治疗键</option><option value="bsd">简易领域键</option><option value="bswap">切换键</option><option value="bfls">雷驰键</option><option value="bppr">飘纸键</option><option value="blnL">左探头键</option><option value="blnR">右探头键</option><option value="jk">摇杆</option><option value="hpw">生命血条</option><option value="kfeed">淘汰推送</option><option value="sbar">顶部比分</option><option value="wbar">武器栏</option></select></label>
 <label>大小<input type="range" id="usz" min="40" max="300" step="2"><b id="uszv"></b></label>
 <label>透明度<input type="range" id="uop" min="0" max="1" step="0.05"><b id="uopv"></b></label>
 <label>摇杆模式<select id="ujm"><option value="0">浮动（触到哪就在哪）</option><option value="1">固定位置</option></select></label>
@@ -954,7 +954,7 @@ function hudSync(){
 }
 
 
-const BKD={fwd:'w',back:'s',left:'a',right:'d',jump:' ',run:'shift',reload:'r',slide:'c',ads:'v',prone:'z'},UD={bj:{x:.9,y:.8,s:76,o:.85},bs:{x:.9,y:.58,s:76,o:.85},bsl:{x:.22,y:.42,s:76,o:.85},br:{x:.79,y:.82,s:64,o:.85},bl:{x:.7,y:.82,s:64,o:.85},bp:{x:.61,y:.82,s:64,o:.85},ba:{x:.79,y:.58,s:64,o:.85},bdm:{x:.08,y:.36,s:84,o:.95},bms:{x:.17,y:.36,s:84,o:.95},bepi:{x:.08,y:.485,s:84,o:.95},bte:{x:.08,y:.63,s:84,o:.95},bheal:{x:.08,y:.775,s:84,o:.95},bsd:{x:.08,y:.75,s:84,o:.95},bzap:{x:.17,y:.75,s:64,o:.85},bfls:{x:.17,y:.63,s:64,o:.85},bswap:{x:.925,y:.485,s:84,o:.95},blnL:{x:.60,y:.58,s:64,o:.85},blnR:{x:.695,y:.58,s:64,o:.85},jk:{x:.14,y:.74,s:120,o:.8},hpw:{x:.051,y:.894,s:208,o:1}};
+const BKD={fwd:'w',back:'s',left:'a',right:'d',jump:' ',run:'shift',reload:'r',slide:'c',ads:'v',prone:'z'},UD={bj:{x:.9,y:.8,s:76,o:.85},bs:{x:.9,y:.58,s:76,o:.85},bsl:{x:.22,y:.42,s:76,o:.85},br:{x:.79,y:.82,s:64,o:.85},bl:{x:.7,y:.82,s:64,o:.85},bp:{x:.61,y:.82,s:64,o:.85},ba:{x:.79,y:.58,s:64,o:.85},bdm:{x:.08,y:.36,s:84,o:.95},bms:{x:.17,y:.36,s:84,o:.95},bepi:{x:.08,y:.485,s:84,o:.95},bte:{x:.08,y:.63,s:84,o:.95},bheal:{x:.08,y:.775,s:84,o:.95},bsd:{x:.08,y:.75,s:84,o:.95},bzap:{x:.17,y:.75,s:64,o:.85},bfls:{x:.17,y:.63,s:64,o:.85},bppr:{x:.26,y:.63,s:64,o:.85},bswap:{x:.925,y:.485,s:84,o:.95},blnL:{x:.60,y:.58,s:64,o:.85},blnR:{x:.695,y:.58,s:64,o:.85},jk:{x:.14,y:.74,s:120,o:.8},hpw:{x:.051,y:.894,s:208,o:1}};
 S.bk=Object.assign({},BKD,S.bk||{});S.ui=Object.assign(JSON.parse(JSON.stringify(UD)),S.ui||{});if(!S.hud)S.hud={};if(S.jm===undefined)S.jm=0;
 const BK=S.bk,U=S.ui;
 const save=()=>{try{localStorage.setItem('fps3d_set',JSON.stringify(S));}catch(e){}};
@@ -1684,7 +1684,7 @@ const W=[
 if(S.w===undefined)S.w=0;S.wc=S.wc||{};
 if(S.rec===undefined)S.rec=1;if(S.vx===undefined)S.vx=0;if(S.vy===undefined)S.vy=0;if(S.ax===undefined)S.ax=0;if(S.ay===undefined)S.ay=0;if(S.vz===undefined)S.vz=0;if(S.vs===undefined)S.vs=1;if(S.dcant===undefined)S.dcant=10;if(S.vg===undefined)S.vg=1;if(S.vgden===undefined)S.vgden=1;if(S.vgcrw===undefined)S.vgcrw=1;if(S.vgres===undefined)S.vgres=3;if(S.vgq===undefined)S.vgq=2;if(S.vgswirl===undefined)S.vgswirl=1;if(S.vgstar===undefined)S.vgstar=1;if(S.vgmoon===undefined)S.vgmoon=1;if(S.vgvillage===undefined)S.vgvillage=1;if(!S.vgMig){S.vgMig=1;S.vgres=3;}if(S.xh===undefined)S.xh=1;if(S.xhc===undefined)S.xhc='#ffffff';if(S.xhl===undefined)S.xhl=10;if(S.xht===undefined)S.xht=2;if(S.xhg===undefined)S.xhg=6;if(S.xhd===undefined)S.xhd=1;if(S.xho===undefined)S.xho=90;if(S.xhv===undefined){S.xhv=1;if(S.xho===90&&S.xht===2&&S.xhl===10){S.xho=100;S.xht=3;S.xhl=12;}}
 if(S.xhv===1){S.xhv=2;if(S.xho<100)S.xho=100;if(S.xht<4)S.xht=4;if(S.xhl<14)S.xhl=14;S.xhd=1;}if(S.skDomMp===undefined)S.skDomMp=50;if(S.skDomDur===undefined)S.skDomDur=25;if(S.skSdMp===undefined)S.skSdMp=25;if(S.skSdDur===undefined)S.skSdDur=6;if(S.skSdCd===undefined)S.skSdCd=20;if(S.skTeMp===undefined)S.skTeMp=30;if(S.skTeDur===undefined)S.skTeDur=9;if(S.skEpiMp===undefined)S.skEpiMp=20;if(S.skEpiDur===undefined)S.skEpiDur=5;if(S.skHealMp===undefined)S.skHealMp=20;if(S.skHealCh===undefined)S.skHealCh=40;if(S.skHealBan===undefined)S.skHealBan=60;if(S.skZapMp===undefined)S.skZapMp=20;if(S.skZapDur===undefined)S.skZapDur=10;if(S.skZapCd===undefined)S.skZapCd=10;if(S.skZapDist===undefined)S.skZapDist=13;if(S.skFlsMp===undefined)S.skFlsMp=30;if(S.skFlsDur===undefined)S.skFlsDur=15;if(S.skFlsCd===undefined)S.skFlsCd=12;if(S.skFlsMul===undefined)S.skFlsMul=260;if(S.skFlsDr===undefined)S.skFlsDr=30;if(S.skMsMp===undefined)S.skMsMp=50;if(S.skMsCd===undefined)S.skMsCd=30;if(S.skMsR===undefined)S.skMsR=80;if(S.skMsDur===undefined)S.skMsDur=25;if(S.skMsDmgL===undefined)S.skMsDmgL=10;if(S.skMsDmgA===undefined)S.skMsDmgA=6;if(S.skMsLife===undefined)S.skMsLife=55;if(S.skMsDark===undefined)S.skMsDark=70;if(S.skShardN===undefined)S.skShardN=150;if(S.skShardSpd===undefined)S.skShardSpd=100;if(S.skFlsRamp===undefined)S.skFlsRamp=5;if(S.botSk===undefined)S.botSk=1;
-if(S.dmgFall===undefined)S.dmgFall=0;if(S.trOn===undefined)S.trOn=1;if(S.trCol===undefined)S.trCol='#ffa030';if(S.trLen===undefined)S.trLen=1.6;if(S.trThk===undefined)S.trThk=1;if(S.trBri===undefined)S.trBri=1;if(S.trGrav===undefined)S.trGrav=1;if(S.lzCol===undefined)S.lzCol='ff2222';if(S.lzSize===undefined)S.lzSize=1;if(S.grassLn===undefined)S.grassLn=1;if(S.grassTh===undefined)S.grassTh=1;if(S.grassDn===undefined)S.grassDn=0.75;if(S.grassWnd===undefined)S.grassWnd=1;if(S.flDn===undefined)S.flDn=0.85;if(S.flSz===undefined)S.flSz=1;if(S.flGlow===undefined)S.flGlow=0.9;if(S.flWnd===undefined)S.flWnd=0.6;if(S.flRes===undefined)S.flRes=1;if(S.grassRes===undefined)S.grassRes=1;if(S.bgm===undefined)S.bgm=1;if(S.bgmTrack===undefined)S.bgmTrack='orig';if(S.skRunMul===undefined)S.skRunMul=100;if(S.skSlideMul===undefined)S.skSlideMul=100;if(S.skJumpMul===undefined)S.skJumpMul=100;if(S.viewDist===undefined)S.viewDist=2500;function skv(k,d){const v=S[k];return v==null?d:+v;}function fogMul(){const v=+S.viewDist||2500;return Math.min(6,Math.pow(2500/Math.max(200,v),0.62));}function applyViewDist(){const v=+S.viewDist||2500;cam.far=Math.max(2000,Math.min(2500,v));cam.updateProjectionMatrix();const p=PRE[tp];if(p)scene.userData.fogT=p.fd*(Q?0.35:1)*fogMul();}
+if(S.dmgFall===undefined)S.dmgFall=0;if(S.trOn===undefined)S.trOn=1;if(S.trCol===undefined)S.trCol='#ffa030';if(S.trLen===undefined)S.trLen=1.6;if(S.trThk===undefined)S.trThk=1;if(S.trBri===undefined)S.trBri=1;if(S.trGrav===undefined)S.trGrav=1;if(S.lzCol===undefined)S.lzCol='ff2222';if(S.lzSize===undefined)S.lzSize=1;if(S.grassLn===undefined)S.grassLn=1;if(S.grassTh===undefined)S.grassTh=1;if(S.grassDn===undefined)S.grassDn=0.75;if(S.grassWnd===undefined)S.grassWnd=1;if(S.flDn===undefined)S.flDn=0.85;if(S.flSz===undefined)S.flSz=1;if(S.flGlow===undefined)S.flGlow=0.9;if(S.flWnd===undefined)S.flWnd=0.6;if(S.flRes===undefined)S.flRes=1;if(S.grassRes===undefined)S.grassRes=1;if(S.bgm===undefined)S.bgm=1;if(S.bgmTrack===undefined)S.bgmTrack='orig';if(S.skPprR===undefined)S.skPprR=12;if(S.skPprN===undefined)S.skPprN=600;if(S.skPprSize===undefined)S.skPprSize=100;if(S.skPprWind===undefined)S.skPprWind=100;if(S.skPprDur===undefined)S.skPprDur=0;if(S.skRunMul===undefined)S.skRunMul=100;if(S.skSlideMul===undefined)S.skSlideMul=100;if(S.skJumpMul===undefined)S.skJumpMul=100;if(S.viewDist===undefined)S.viewDist=2500;function skv(k,d){const v=S[k];return v==null?d:+v;}function fogMul(){const v=+S.viewDist||2500;return Math.min(6,Math.pow(2500/Math.max(200,v),0.62));}function applyViewDist(){const v=+S.viewDist||2500;cam.far=Math.max(2000,Math.min(2500,v));cam.updateProjectionMatrix();const p=PRE[tp];if(p)scene.userData.fogT=p.fd*(Q?0.35:1)*fogMul();}
 function applyTrees(){const v=S.trees!==0&&S.vg!==1;for(const t of TM){t.w.visible=v;t.l.visible=v;}for(const tk of TRUNKS){if(tk.b){const t=tk.b.translation(),sunk=t.y<-100;if(!v&&!sunk)tk.b.setTranslation({x:t.x,y:t.y-600,z:t.z},true);else if(v&&sunk)tk.b.setTranslation({x:t.x,y:t.y+600,z:t.z},true);}}}
 if(S.wo===undefined)S.wo={};
 function effW(i){const o=S.wo[i]||{},b=W[i],u=S.wc[i]||{},m={rec:1,spr:1,mag:1,rl:1,muz:1,bm:1};
@@ -3568,12 +3568,12 @@ function stepEpiGlow(){
     if(teCDUntil>gTime&&left!==teBtnSec){teBtnSec=left;$('bte').textContent='时删 '+left;}
     else if(teCDUntil<=gTime&&teBtnSec!==-1){teBtnSec=-1;$('bte').textContent='时删';}
   }
-  stepMeltdown(dt);teVoidStep();stepSD(dt);wWatch(dt);stepZap(dt);stepFls(dt);stepMS(dt);try{if(!warmupFX.done)warmupFX();else if(!warmupFX2.done)warmupFX2();else if(!warmupFX3.done)warmupFX3();}catch(e){}stepCD();stepXH();stepVoid(dt);stepMP(dt);stepClash(dt);
+  stepMeltdown(dt);teVoidStep();stepSD(dt);wWatch(dt);stepZap(dt);stepFls(dt);stepMS(dt);stepPaper(dt);try{if(!warmupFX.done)warmupFX();else if(!warmupFX2.done)warmupFX2();else if(!warmupFX3.done)warmupFX3();}catch(e){}stepCD();stepXH();stepVoid(dt);stepMP(dt);stepClash(dt);
 }
 $('bepi').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;if(gTime<meltUntil){meltPenalty();return;}toggleEpitaph();});
 $('epiLife').addEventListener('pointerdown',e=>{e.stopPropagation();epiPick(true);});
 $('epiDie').addEventListener('pointerdown',e=>{e.stopPropagation();epiPick(false);});
-$('bsd').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;castSimpleDomain();});$('bzap').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;castZap();});$('bfls').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;flsId=e.pointerId;flsL={x:e.clientX,y:e.clientY};flsStart();});['pointerup','pointercancel'].forEach(ev=>$('bfls').addEventListener(ev,()=>{flsStop();}));[['blnL',1],['blnR',0]].forEach(a=>{const el=$(a[0]),isL=a[1]===1;const set=v=>{if(isL)leanBtnL=v;else leanBtnR=v;el.classList.toggle('on',v);};
+$('bsd').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;castSimpleDomain();});$('bppr').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;castPaper();});$('bzap').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;castZap();});$('bfls').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;flsId=e.pointerId;flsL={x:e.clientX,y:e.clientY};flsStart();});['pointerup','pointercancel'].forEach(ev=>$('bfls').addEventListener(ev,()=>{flsStop();}));[['blnL',1],['blnR',0]].forEach(a=>{const el=$(a[0]),isL=a[1]===1;const set=v=>{if(isL)leanBtnL=v;else leanBtnR=v;el.classList.toggle('on',v);};
 el.addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;
 if(S.leanTog){if(isL){const v=!leanBtnL;set(v);if(v){leanBtnR=false;$('blnR').classList.remove('on');}}else{const v=!leanBtnR;set(v);if(v){leanBtnL=false;$('blnL').classList.remove('on');}}}
 else set(true);});
@@ -6045,7 +6045,7 @@ function msShatterStep(dt){
 function warmupFX(){ if(warmupFX.done)return; warmupFX.done=true;
   try{ if(!wBodyOK()) buildW(); }catch(e){}
   try{ for(const bt of bots){ if(bt.flsTrail===undefined){ try{ bt.flsTrail=createSprintTrail(T,scene,cam,{screenFX:false,offsetY:0}); }catch(e){ bt.flsTrail=null; } } } }catch(e){}
-  try{ if(MS&&!MS._built&&MS._build) MS._build(); }catch(e){}
+  try{ if(MS&&!MS._built&&MS._build) MS._build(); }catch(e){} try{ pprMake(); }catch(e){}
 }
 function warmupFX2(){ if(warmupFX2.done)return; warmupFX2.done=true;
   try{ msMakeShards(); if(msShards)msShards.visible=true; }catch(e){} try{ msWarmGlass(); }catch(e){} try{ msWarmSlash(); }catch(e){} try{ msRageBuildFX(); }catch(e){} try{ if(!NR_HOUSES){ NR_HOUSES=[]; scene.traverse(o=>{ if(o.isMesh&&(o.material===nrHouseMat||o.material===nrGlowMat||o.material===nrDark))NR_HOUSES.push(o); }); } }catch(e){}
@@ -6084,6 +6084,11 @@ function msRageStep(dt){ const on=MS.active&&msCasterBot&&!msCasterBot.dead;
     if(msRageFireT<=0){ msRageFX.g.visible=false; msRageFX.grid.visible=false; } return; }
   if(!on){ msRageRollT=3; if(msRageFX)msRageFX.g.visible=false; return; }
   if(msCasterBot.hp<skv('skMsRageHp',50)){ msRageRollT-=dt; if(msRageRollT<=0){ msRageRollT=skv('skMsRageCd',5); if(Math.random()*100<skv('skMsRageP',40)){ msRageWindT=skv('skMsRageWind',1.5); const bt=msCasterBot; let ax=bt.grp.position.x,ay=bt.grp.position.y,az=bt.grp.position.z; if(bt.body){ try{ const t=bt.body.translation(); ax=t.x; ay=t.y; az=t.z; }catch(e){} } msRageAnchor={x:ax,y:ay,z:az}; pop('⚠ 御厨子·绝境将至'); } } } }
+let paperSkill=null,pprT=0,pprApplyT=0; const _pprV=new T.Vector3();
+function pprApply(){ if(!paperSkill)return; try{ paperSkill.setRadius(skv('skPprR',12)); paperSkill.setCount(skv('skPprN',600)); paperSkill.o.paperSize=0.32*skv('skPprSize',100)/100; const w=skv('skPprWind',100)/100; paperSkill.o.turbulence=1.4*w; paperSkill.o.swirl=1.6*w; paperSkill.o.lift=0.9*w; }catch(e){} }
+function pprMake(){ if(paperSkill)return; try{ paperSkill=new PaperSkill(scene,{THREE:T,target:()=>{ _pprV.set(cam.position.x,cam.position.y-0.2,cam.position.z); return _pprV; },radius:skv('skPprR',12),count:1500,paperSize:0.32*skv('skPprSize',100)/100,offset:[0,0.3,0]}); pprApply(); }catch(e){ paperSkill=null; } }
+function castPaper(){ pprMake(); if(!paperSkill)return; if(paperSkill.active){ paperSkill.stop(); pprT=0; pop('飘纸 · 收'); } else { pprApply(); paperSkill.start(); const d=skv('skPprDur',0); pprT=d>0?d:0; pop('满天飘纸'); } }
+function stepPaper(dt){ if(!paperSkill)return; if(pprT>0){ pprT-=dt; if(pprT<=0&&paperSkill.active)paperSkill.stop(); } pprApplyT-=dt; if(pprApplyT<=0){ pprApplyT=0.3; pprApply(); } if(paperSkill.active||paperSkill.aliveCount>0){ try{ paperSkill.update(Math.min(dt,0.05)); }catch(e){} } const b=$('bppr'); if(b)b.classList.toggle('on',!!paperSkill.active); }
 function stepMS(dt){
   if(!stepMS._warm){ stepMS._warm=true; try{ MS.o.keep=msKeepList(); MS._prepareEnv(); }catch(e){} try{ if(MS._black&&MS._black.setHex)MS._black.setHex(0x0c1220); }catch(e){} try{ msGlow=new T.HemisphereLight(0x93a7cc,0x191411,0); scene.add(msGlow); }catch(e){} try{ envVis=[]; for(const c of MS.envRoots)envVis.push([c,c.visible]); if(MS.fallback)for(const c of MS.fallback){ let _h=false; for(const e of envVis)if(e[0]===c){_h=true;break;} if(!_h)envVis.push([c,c.visible]); } }catch(e){} }
   msProxy.position.copy(cam.position);
@@ -6481,7 +6486,7 @@ const kname=k=>k===' '?'空格':k==='shift'?'Shift':k.indexOf('arrow')===0?({arr
 function renderKB(){$('kb').innerHTML='';KA.forEach(a=>{const l=document.createElement('label'),b=document.createElement('button');l.textContent=a[1];b.className='b';b.textContent=bindFor===a[0]?'按下新按键…':kname(BK[a[0]]);b.onclick=()=>{bindFor=a[0];renderKB();};l.appendChild(b);$('kb').appendChild(l);});}
 on('kbr','click',()=>{Object.assign(BK,BKD);bindFor=null;save();renderKB();});
 function moveJoy(e){const R2=U.jk.s*0.42,dx=e.clientX-joyC.x,dy=e.clientY-joyC.y,len=Math.hypot(dx,dy)||1,r=Math.min(len,R2);joy.x=dx/len*r/R2;joy.y=dy/len*r/R2;jk.style.transform='translate('+(dx/len*r)+'px,'+(dy/len*r)+'px)';}
-function applyUI(){const W=innerWidth,H=innerHeight;['bj','bs','bsl','br','bl','bp','ba','bdm','bms','bepi','bte','bheal','bsd','bswap','blnL','blnR','bzap','bfls'].forEach(id=>{const u=U[id],el=$(id);const _act=(id==='bj'||id==='bs'||id==='br'||id==='bl'||id==='ba'||id==='blnL'||id==='blnR'||id==='bsl');const _gs=_act?(S.hud.bts||1):(S.hud.sks||1),_go=_act?(S.hud.bto==null?1:S.hud.bto):(S.hud.sko==null?1:S.hud.sko);const _ss=u.s*_gs;
+function applyUI(){const W=innerWidth,H=innerHeight;['bj','bs','bsl','br','bl','bp','ba','bdm','bms','bepi','bte','bheal','bsd','bswap','blnL','blnR','bzap','bfls','bppr'].forEach(id=>{const u=U[id],el=$(id);const _act=(id==='bj'||id==='bs'||id==='br'||id==='bl'||id==='ba'||id==='blnL'||id==='blnR'||id==='bsl');const _gs=_act?(S.hud.bts||1):(S.hud.sks||1),_go=_act?(S.hud.bto==null?1:S.hud.bto):(S.hud.sko==null?1:S.hud.sko);const _ss=u.s*_gs;
 Object.assign(el.style,{left:(u.x*W-_ss/2)+'px',top:(u.y*H-_ss/2)+'px',right:'auto',bottom:'auto',width:_ss+'px',height:_ss+'px',opacity:Math.min(1,u.o*_go),fontSize:Math.max(11,_ss*0.23)+'px'});
 el.style.display=(touch||editUI)?'flex':'none';el.classList.toggle('sel',editUI);});
 const j=U.jk;const _js=j.s*(S.hud.bts||1);Object.assign(jb.style,{width:_js+'px',height:_js+'px',opacity:Math.min(1,j.o*(S.hud.bto==null?1:S.hud.bto)),left:(j.x*W-_js/2)+'px',top:(j.y*H-_js/2)+'px'});
@@ -6503,7 +6508,7 @@ addEventListener('pointerup',()=>{ if(ebPtr>0)ebPtr--; if(editUI&&ebPtr===0)$('e
 addEventListener('pointercancel',()=>{ ebPtr=0; if(editUI)$('eb').style.visibility='visible'; });
 on('esm','click',()=>{const hu=HUDU[selUI];if(hu){S.hud[hu[0]]=Math.max(0.4,(S.hud[hu[0]]==null?1:S.hud[hu[0]])-0.06);save();applyHUD();syncU();return;}U[selUI].s=Math.max(selUI==='hpw'?120:40,U[selUI].s-6);save();applyUI();syncU();});
 on('epl','click',()=>{const hu=HUDU[selUI];if(hu){S.hud[hu[0]]=Math.min(1.8,(S.hud[hu[0]]==null?1:S.hud[hu[0]])+0.06);save();applyHUD();syncU();return;}U[selUI].s=Math.min(selUI==='hpw'?480:300,U[selUI].s+6);save();applyUI();syncU();});
-[['bj','bj'],['bs','bs'],['bsl','bsl'],['br','br'],['bl','bl'],['bp','bp'],['ba','ba'],['bdm','bdm'],['bms','bms'],['bepi','bepi'],['bte','bte'],['bheal','bheal'],['bsd','bsd'],['bswap','bswap'],['blnL','blnL'],['blnR','blnR'],['bzap','bzap'],['bfls','bfls'],['jb','jk']].forEach(a=>{const el=$(a[0]),key=a[1];
+[['bj','bj'],['bs','bs'],['bsl','bsl'],['br','br'],['bl','bl'],['bp','bp'],['ba','ba'],['bdm','bdm'],['bms','bms'],['bepi','bepi'],['bte','bte'],['bheal','bheal'],['bsd','bsd'],['bswap','bswap'],['blnL','blnL'],['blnR','blnR'],['bzap','bzap'],['bfls','bfls'],['bppr','bppr'],['jb','jk']].forEach(a=>{const el=$(a[0]),key=a[1];
 el.addEventListener('pointerdown',e=>{if(!editUI)return;e.preventDefault();e.stopPropagation();dragB=key;selUI=key;syncU();el.setPointerCapture(e.pointerId);});
 el.addEventListener('pointermove',e=>{if(dragB!==key)return;U[key].x=Math.min(.97,Math.max(.03,e.clientX/innerWidth));U[key].y=Math.min(.97,Math.max(.03,e.clientY/innerHeight));applyUI();});
 el.addEventListener('pointerup',()=>{if(dragB===key){dragB=null;save();}});});
@@ -6744,7 +6749,7 @@ function stepXH(){const e=$('xh');if(!e)return;const show=S.xh!==0&&!dead&&_last
 [['xhlen','xhl'],['xhthick','xht'],['xhgap','xhg'],['xhop','xho']].forEach(a=>{const el=$(a[0]);if(!el)return;el.value=S[a[1]];const lb=$(a[0]+'v');if(lb)lb.textContent=S[a[1]];el.addEventListener('input',()=>{S[a[1]]=+el.value;save();if(lb)lb.textContent=el.value;syncXH();});});
 syncXH();
 
-[['skdommp','skDomMp'],['skdomdur','skDomDur'],['sksdmp','skSdMp'],['sksddur','skSdDur'],['sksdcd','skSdCd'],['sktemp','skTeMp'],['sktedur','skTeDur'],['skepimp','skEpiMp'],['skepidur','skEpiDur'],['skhealmp','skHealMp'],['skhealch','skHealCh'],['skhealban','skHealBan'],['skzapmp','skZapMp'],['skzapdur','skZapDur'],['skzapcd','skZapCd'],['skzapdist','skZapDist'],['skflsmp','skFlsMp'],['skflsdur','skFlsDur'],['skflscd','skFlsCd'],['skflsmul','skFlsMul'],['skflsdr','skFlsDr'],['skflsramp','skFlsRamp'],['skmsmp','skMsMp'],['skmscd','skMsCd'],['skmsr','skMsR'],['skmsdur','skMsDur'],['skmsdmgl','skMsDmgL'],['skmsdmga','skMsDmgA'],['skmslife','skMsLife'],['skmsdark','skMsDark'],['skmssfx','skMsSfx'],['skmsragehp','skMsRageHp'],['skmsragep','skMsRageP'],['skmsragewind','skMsRageWind'],['skmsragecd','skMsRageCd'],['skmsragedmg','skMsRageDmg'],['skshardn','skShardN'],['skshardsp','skShardSpd'],['skrun','skRunMul'],['skslide','skSlideMul'],['skjump','skJumpMul']].forEach(a=>{const el=$(a[0]);if(!el)return;el.value=S[a[1]];const lb=$(a[0]+'v');if(lb)lb.textContent=S[a[1]];el.addEventListener('input',()=>{S[a[1]]=+el.value;if(lb)lb.textContent=el.value;save();});});
+[['skdommp','skDomMp'],['skdomdur','skDomDur'],['sksdmp','skSdMp'],['sksddur','skSdDur'],['sksdcd','skSdCd'],['sktemp','skTeMp'],['sktedur','skTeDur'],['skepimp','skEpiMp'],['skepidur','skEpiDur'],['skhealmp','skHealMp'],['skhealch','skHealCh'],['skhealban','skHealBan'],['skzapmp','skZapMp'],['skzapdur','skZapDur'],['skzapcd','skZapCd'],['skzapdist','skZapDist'],['skflsmp','skFlsMp'],['skflsdur','skFlsDur'],['skflscd','skFlsCd'],['skflsmul','skFlsMul'],['skflsdr','skFlsDr'],['skflsramp','skFlsRamp'],['skmsmp','skMsMp'],['skmscd','skMsCd'],['skmsr','skMsR'],['skmsdur','skMsDur'],['skmsdmgl','skMsDmgL'],['skmsdmga','skMsDmgA'],['skmslife','skMsLife'],['skmsdark','skMsDark'],['skmssfx','skMsSfx'],['skmsragehp','skMsRageHp'],['skmsragep','skMsRageP'],['skmsragewind','skMsRageWind'],['skmsragecd','skMsRageCd'],['skmsragedmg','skMsRageDmg'],['skshardn','skShardN'],['skshardsp','skShardSpd'],['skpprr','skPprR'],['skpprn','skPprN'],['skpprsize','skPprSize'],['skpprwind','skPprWind'],['skpprdur','skPprDur'],['skrun','skRunMul'],['skslide','skSlideMul'],['skjump','skJumpMul']].forEach(a=>{const el=$(a[0]);if(!el)return;el.value=S[a[1]];const lb=$(a[0]+'v');if(lb)lb.textContent=S[a[1]];el.addEventListener('input',()=>{S[a[1]]=+el.value;if(lb)lb.textContent=el.value;save();});});
 {const el=$('skbot');if(el){el.value=S.botSk===0?'0':'1';el.addEventListener('change',()=>{S.botSk=+el.value;save();pop(S.botSk?'人机技能总开关：开':'人机技能总开关：关');});}}
 {const el=$('vdist');if(el){el.value=S.viewDist;const lb=$('vdistv');if(lb)lb.textContent=S.viewDist;el.addEventListener('input',()=>{S.viewDist=+el.value;if(lb)lb.textContent=el.value;save();applyViewDist();});applyViewDist();}}
 const dfE=$('dmgfall');if(dfE){dfE.value=S.dmgFall;const dfV=$('dmgfallv');if(dfV)dfV.textContent=S.dmgFall+'%';dfE.addEventListener('input',()=>{S.dmgFall=+dfE.value;if(dfV)dfV.textContent=S.dmgFall+'%';save();});}
@@ -8095,5 +8100,784 @@ lgScroll(document.getElementById('setNav'));
   global.playIntro = play;
 })(typeof window !== 'undefined' ? window : this);
 
-</script><script>try{IntroAnimation.config.hold=0.5;playIntro();}catch(e){}</script></body>
+</script><script>try{IntroAnimation.config.hold=0.5;playIntro();}catch(e){}</script><script>
+/*!
+ * paper-skill.js  —  “满天飘纸”技能 (Three.js)
+ *
+ * 按下技能键：以目标（玩家）为中心，在你设定的范围内放出纸张，纸张持续飘散、翻转、旋转；
+ * 再按一次（或松开）：纸张逐渐消散。范围、数量、纸张大小、风力都可以随时改。
+ *
+ * 物理：每张纸是独立刚体（位置/速度/四元数/角速度），受
+ *   重力 + 平板气动力 + 压力中心偏移产生的力矩(自发颤动/翻滚) + 附加质量(空气惯性)
+ *   风场 = 上升气流 + 多频湍流 + 绕玩家的环流 + 阵风(风一吹) + 随玩家移动带起的气流
+ * 渲染：一个 InstancedMesh，一次 draw call；纸张卷曲、受风颤动、受压鼓起都在顶点着色器里做。
+ *
+ * 用法：
+ *   const skill = new PaperSkill(scene, {
+ *     THREE,                // 用全局 THREE 可省略
+ *     target: player,       // Object3D / Vector3 / [x,y,z] / () => Vector3；不填则用 camera
+ *     radius: 12,           // 范围半径（单位和你游戏世界一致，纸张大小 paperSize 也是这个单位）
+ *     count: 600            // 同屏最多纸张数
+ *   });
+ *   skill.bindKey('KeyQ');            // 按 Q 开关；bindKey('KeyQ','hold') 为按住释放
+ *   // 渲染循环里：
+ *   skill.update(deltaSeconds);
+ *   // 其它：skill.start() / stop() / toggle() / setRadius(20) / setCount(300) / blow([1,0,0], 18)
+ */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  if (root) { root.PaperSkill = api.PaperSkill; root.PaperSkillSim = api.Sim; }
+})(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this), function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------ */
+  /*  默认参数                                                          */
+  /* ------------------------------------------------------------------ */
+  const DEFAULTS = {
+    // —— 范围与数量 ——
+    radius: 12,               // 数字=球形；[rx, ry, rz]=椭球（例如 [15, 6, 15] 扁一点）
+    count: 600,               // 纸张池容量（同屏最多多少张）。手机建议 300~1200
+    offset: [0, 1.0, 0],      // 范围中心相对目标的偏移（比如放在胸口高度）
+    // —— 纸张 ——
+    paperSize: 0.32,          // 纸张平均边长
+    sizeJitter: 0.35,
+    areaDensity: 0.08,        // 面密度 kg/m²（80g 纸）。单位不是米的话改 paperSize，别动这个
+    // —— 生命周期 ——
+    life: [10, 18],           // 每张纸存在多久（秒），到点淡出后在范围内重新生成 → “一直飘”
+    spawnTime: 0.9,           // 放技能时铺满全范围用多久（秒）
+    fadeIn: 0.35, fadeOut: 0.8, fadeEdge: 0.15,
+    // —— 风 ——
+    gravity: 9.81,
+    baseWind: [0, 0, 0],      // 额外的整体风 m/s
+    lift: 0.9,                // 上升气流 m/s（≈纸的下落速度，让纸能悬着）
+    turbulence: 1.4,          // 湍流强度 m/s
+    turbScale: 1.0,           // 湍流尺度（越大漩涡越碎）
+    swirl: 1.6,               // 绕玩家的环流速度 m/s（0 = 不绕）
+    pull: 3.0,                // 靠近范围边缘时往回收的风速 m/s
+    carry: 0.7,               // 玩家移动时带动周围气流的比例 0~1（纸会跟着人走）
+    shockwave: 14,            // 放技能瞬间向外扩散的冲击风 m/s（0 = 没有）
+    autoGust: true,           // 随机阵风
+    gustStrength: 1.0,
+    timeScale: 1.0,
+    seed: 12345,
+    // —— 外观 ——
+    texts: null,              // 纸上的字（数组）。null 用默认
+    tiles: 8,
+    tileSize: 256,
+    anisotropy: 4,
+    emissive: 0x000000,       // 暗场景里想让纸自己亮一点：如 0x1a150d
+    roughness: 0.93
+  };
+
+  const DEFAULT_TEXTS = [
+    '三十岁以后你怎么办', '你工作不饱和', '现在工作这么难找', '这个月的房贷还了没',
+    '梦想能当饭吃嘛', '忘了初心', '人生就这样了', '你对得起谁', '我们回不去了',
+    '关你什么事', '别人家的孩子', '该结婚了', '年纪大了', '今天又加班', '工资还没发',
+    '你怎么办', '这么难找', '让人失望', '还不睡吗', '再坚持一下', '没人在乎', '对不起',
+    '你到底想要什么', '什么时候能买房', '又是一年'
+  ];
+
+  /* ------------------------------------------------------------------ */
+  /*  小工具                                                            */
+  /* ------------------------------------------------------------------ */
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  const smooth01 = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+  const toR = (r) => (Array.isArray(r) ? [r[0], r[1], r[2]] : [r, r, r]);
+  const NEVER = 1e9;
+
+  // v' = q * v * q^-1 （传共轭四元数即为逆旋转）
+  function rot(o, qx, qy, qz, qw, vx, vy, vz) {
+    const tx = 2 * (qy * vz - qz * vy);
+    const ty = 2 * (qz * vx - qx * vz);
+    const tz = 2 * (qx * vy - qy * vx);
+    o[0] = vx + qw * tx + (qy * tz - qz * ty);
+    o[1] = vy + qw * ty + (qz * tx - qx * tz);
+    o[2] = vz + qw * tz + (qx * ty - qy * tx);
+  }
+
+  /* ================================================================== */
+  /*  物理 + 发射器（纯 JS，不依赖 THREE，可在 Node 里单独测试）        */
+  /* ================================================================== */
+  class Sim {
+    constructor(opts) {
+      const o = this.o = Object.assign({}, DEFAULTS, opts || {});
+      const N = this.N = o.count | 0;
+      this.rnd = mulberry32(o.seed);
+      this.t = 0; this.acc = 0;
+      this.center = [0, 0, 0];
+      this.cvel = [0, 0, 0];
+      this.hasCenter = false;
+      this.R = toR(o.radius); this.Rt = this.R.slice();
+      this.baseWind = [o.baseWind[0], o.baseWind[1], o.baseWind[2]];
+      this.events = [];
+      this.nextGust = 3 + this.rnd() * 3;
+      this.active = false;
+      this.countTarget = N;
+      this.spawnAcc = 0;
+      this.burstStart = -1;
+      this.alive = 0;
+      this.infoDirty = false;
+      this._w = [0, 0, 0]; this._r = [0, 0, 0]; this._r2 = [0, 0, 0];
+
+      this.state = new Uint8Array(N);          // 0 空闲  1 存活
+      this.age = new Float32Array(N);
+      this.life = new Float32Array(N);
+      this.kill = new Float32Array(N).fill(NEVER);
+      this.vis = new Float32Array(N);          // 0~1 视觉缩放（淡入淡出）
+      this.pos = new Float32Array(N * 3);
+      this.vel = new Float32Array(N * 3);
+      this.q = new Float32Array(N * 4);
+      this.om = new Float32Array(N * 3);       // 机体系角速度
+      this.W = new Float32Array(N); this.H = new Float32Array(N);
+      this.m = new Float32Array(N); this.meff = new Float32Array(N);
+      this.I = new Float32Array(N * 3); this.kd = new Float32Array(N * 3);
+      this.vnA = new Float32Array(N); this.spA = new Float32Array(N);
+      this.aCurl = new Float32Array(N * 4);    // 静态卷曲 cx, cy, cxy, 相位
+      this.aDyn = new Float32Array(N * 2);     // 动态：受压鼓起、颤动幅度
+      this.aInfo = new Float32Array(N * 2);    // 图集编号、随机种子
+
+      const r = this.rnd, rho = 1.2, nTiles = o.tiles * o.tiles;
+      for (let i = 0; i < N; i++) {
+        const i3 = i * 3, i4 = i * 4;
+        const W = o.paperSize * (1 + o.sizeJitter * (r() * 2 - 1));
+        const H = o.paperSize * (1 + o.sizeJitter * (r() * 2 - 1));
+        const A = W * H, m = o.areaDensity * A;
+        const ma = 0.35 * rho * Math.pow(A, 1.5);        // 附加质量：纸很轻，空气惯性不能忽略
+        this.W[i] = W; this.H[i] = H; this.m[i] = m; this.meff[i] = m + ma;
+        const Ix = (m + ma) * H * H / 12, Iy = (m + ma) * W * W / 12, Iz = (m + 0.1 * ma) * (W * W + H * H) / 12;
+        this.I[i3] = Ix; this.I[i3 + 1] = Iy; this.I[i3 + 2] = Iz;
+        const kdx = 4 * 0.024 * W * Math.pow(H, 4) / Ix, kdy = 4 * 0.024 * H * Math.pow(W, 4) / Iy;
+        this.kd[i3] = kdx; this.kd[i3 + 1] = kdy; this.kd[i3 + 2] = 0.05 * (kdx + kdy);
+        const k = r() * r();                              // 卷曲：多数轻微，少数明显
+        this.aCurl[i4] = (r() - 0.5) * 1.8 * k + (r() - 0.5) * 0.2;
+        this.aCurl[i4 + 1] = (r() - 0.5) * 1.8 * k + (r() - 0.5) * 0.2;
+        this.aCurl[i4 + 2] = (r() - 0.5) * 0.9 * r();
+        this.aCurl[i4 + 3] = r() * 6.2831853;
+        this.aInfo[i * 2] = Math.floor(r() * nTiles);
+        this.aInfo[i * 2 + 1] = r();
+        this.q[i4 + 3] = 1;
+      }
+    }
+
+    /* ---------------- 控制 ---------------- */
+    start() {
+      if (this.active) return;
+      this.active = true;
+      this.burstStart = this.t;
+      this.spawnAcc = 0;
+      // 取消所有正在消散的纸
+      for (let i = 0; i < this.N; i++) if (this.state[i]) this.kill[i] = NEVER;
+      const R = Math.max(this.R[0], this.R[1], this.R[2]);
+      if (this.o.shockwave > 0) {
+        this.events.push({
+          type: 2, t0: this.t, life: this.o.spawnTime * 1.6 + 0.5,
+          ox: this.center[0], oy: this.center[1], oz: this.center[2],
+          speed: R / this.o.spawnTime, width: Math.max(1.5, R * 0.22), strength: this.o.shockwave
+        });
+      }
+    }
+    stop() {
+      if (!this.active) return;
+      this.active = false;
+      const r = this.rnd, fo = this.o.fadeOut;
+      for (let i = 0; i < this.N; i++) if (this.state[i] && this.kill[i] >= NEVER) this.kill[i] = fo + r() * 0.9;
+    }
+    setRadius(r) { this.Rt = toR(r); }
+    setCount(n) { this.countTarget = clamp(n | 0, 0, this.N); }
+
+    /* ---------------- 风场 ---------------- */
+    _windAt(x, y, z) {
+      const o = this.o, t = this.t, out = this._w, c = this.center, R = this.R;
+      let wx = this.baseWind[0], wy = this.baseWind[1] + o.lift, wz = this.baseWind[2];
+
+      const ts = o.turbScale, A = o.turbulence;
+      const px = x * ts, py = y * ts, pz = z * ts;
+      const tx = Math.sin(py * 0.37 + t * 0.9 + 1.3) * Math.cos(pz * 0.31 - t * 0.6) + 0.5 * Math.sin(pz * 0.83 + px * 0.71 + t * 1.7)
+        + 0.25 * Math.sin(px * 2.1 + py * 1.7 + t * 4.1);
+      const ty = Math.sin(pz * 0.33 + t * 0.8 + 4.1) * Math.cos(px * 0.29 + t * 0.5) + 0.5 * Math.sin(px * 0.79 - py * 0.67 + t * 1.5 + 2.0)
+        + 0.25 * Math.sin(pz * 1.9 - px * 2.3 + t * 3.7);
+      const tz = Math.sin(px * 0.35 - t * 0.7 + 2.6) * Math.cos(py * 0.28 + t * 0.55) + 0.5 * Math.sin(py * 0.87 + pz * 0.69 - t * 1.9)
+        + 0.25 * Math.sin(py * 2.2 + pz * 1.6 - t * 4.4);
+      wx += tx * A; wy += ty * A; wz += tz * A;
+
+      // 相对范围中心
+      const dx = x - c[0], dy = y - c[1], dz = z - c[2];
+      const nx = dx / R[0], ny = dy / R[1], nz = dz / R[2];
+      const rn = Math.sqrt(nx * nx + ny * ny + nz * nz);
+      const dist = Math.sqrt(dx * dx + dy * dy + dz * dz) + 1e-6;
+      if (o.swirl) {                                   // 绕玩家的环流
+        const rh = Math.sqrt(dx * dx + dz * dz) + 1e-6;
+        const sw = o.swirl * clamp(rh / (0.25 * R[0]), 0, 1) * (1 - 0.4 * smooth01(rn));
+        wx += (-dz / rh) * sw; wz += (dx / rh) * sw;
+      }
+      if (rn > 0.65 && o.pull) {                       // 靠边往回收，让纸留在范围里
+        const a = o.pull * clamp((rn - 0.65) / 0.3, 0, 1.6);
+        wx -= dx / dist * a; wy -= dy / dist * a; wz -= dz / dist * a;
+      }
+      if (o.carry) {                                   // 玩家移动时带起周围气流
+        const k = o.carry * Math.max(0, 1 - rn * rn);
+        wx += this.cvel[0] * k; wy += this.cvel[1] * k; wz += this.cvel[2] * k;
+      }
+
+      const ev = this.events;
+      for (let e = 0; e < ev.length; e++) {
+        const g = ev[e], age = t - g.t0;
+        if (g.type === 0) {                            // 阵风波：一道风墙扫过
+          const s = (x - g.ox) * g.dx + (y - g.oy) * g.dy + (z - g.oz) * g.dz - g.speed * age;
+          const u = s / g.width;
+          if (u > -3 && u < 3) {
+            const nzz = 0.65 + 0.5 * (0.5 + 0.5 * Math.sin(x * 0.21 + z * 0.17 + age * 2.3));
+            const a = g.strength * Math.exp(-u * u) * nzz;
+            wx += g.dx * a; wy += g.dy * a + a * 0.12 * Math.sin(age * 5 + x * 0.3); wz += g.dz * a;
+          }
+        } else if (g.type === 1) {                     // 局部扰动
+          const ex = x - g.ox, ey = y - g.oy, ez = z - g.oz;
+          const d2 = (ex * ex + ey * ey + ez * ez) / (g.width * g.width);
+          if (d2 < 9) {
+            const a = Math.exp(-d2) * (1 - age / g.life) * g.strength;
+            wx += g.dx * a; wy += g.dy * a; wz += g.dz * a;
+          }
+        } else {                                       // 放技能时的球形冲击波
+          const ex = x - g.ox, ey = y - g.oy, ez = z - g.oz;
+          const d = Math.sqrt(ex * ex + ey * ey + ez * ez) + 1e-6;
+          const u = (d - g.speed * age) / g.width;
+          if (u > -3 && u < 3) {
+            const a = g.strength * Math.exp(-u * u) / d;
+            wx += ex * a; wy += ey * a; wz += ez * a;
+          }
+        }
+      }
+      out[0] = wx; out[1] = wy; out[2] = wz;
+    }
+
+    /** 风一吹：dir 方向、strength(m/s)。从范围的上风口扫过。 */
+    blow(dir, strength, opts) {
+      opts = opts || {};
+      let dx = dir[0], dy = dir[1], dz = dir[2];
+      const l = Math.hypot(dx, dy, dz) || 1; dx /= l; dy /= l; dz /= l;
+      const c = this.center, R = this.R;
+      const reach = Math.abs(dx) * R[0] + Math.abs(dy) * R[1] + Math.abs(dz) * R[2] + 4;
+      const speed = opts.speed || 22;
+      this.events.push({
+        type: 0, t0: this.t, life: (2 * reach + 40) / speed + 1,
+        ox: opts.origin ? opts.origin[0] : c[0] - dx * reach,
+        oy: opts.origin ? opts.origin[1] : c[1] - dy * reach,
+        oz: opts.origin ? opts.origin[2] : c[2] - dz * reach,
+        dx, dy, dz, speed, width: opts.width || 8, strength
+      });
+    }
+    /** 局部气流扰动：世界位置、气流速度、半径 */
+    puff(pos, vel, radius, life) {
+      this.events.push({
+        type: 1, t0: this.t, life: life || 0.8, width: radius || 3, strength: 1,
+        ox: pos[0], oy: pos[1], oz: pos[2], dx: vel[0], dy: vel[1], dz: vel[2]
+      });
+    }
+
+    /* ---------------- 生成 ---------------- */
+    _spawn(i, burstR) {
+      const r = this.rnd, c = this.center, R = this.R, o = this.o;
+      let a, b, d, l;
+      do { a = r() * 2 - 1; b = r() * 2 - 1; d = r() * 2 - 1; l = a * a + b * b + d * d; } while (l > 1 || l < 1e-4);
+      const k = burstR * 0.92;
+      const i3 = i * 3, i4 = i * 4;
+      const x = c[0] + a * R[0] * k, y = c[1] + b * R[1] * k, z = c[2] + d * R[2] * k;
+      this.pos[i3] = x; this.pos[i3 + 1] = y; this.pos[i3 + 2] = z;
+      this._windAt(x, y, z);
+      this.vel[i3] = this._w[0]; this.vel[i3 + 1] = this._w[1]; this.vel[i3 + 2] = this._w[2];
+      let qa, qb, qc, qd;
+      do { qa = r() * 2 - 1; qb = r() * 2 - 1; qc = r() * 2 - 1; qd = r() * 2 - 1; l = qa * qa + qb * qb + qc * qc + qd * qd; } while (l > 1 || l < 1e-4);
+      l = 1 / Math.sqrt(l);
+      this.q[i4] = qa * l; this.q[i4 + 1] = qb * l; this.q[i4 + 2] = qc * l; this.q[i4 + 3] = qd * l;
+      this.om[i3] = (r() - 0.5) * 3; this.om[i3 + 1] = (r() - 0.5) * 3; this.om[i3 + 2] = (r() - 0.5) * 3;
+      this.age[i] = 0; this.kill[i] = NEVER; this.vis[i] = 0; this.state[i] = 1;
+      this.life[i] = o.life[0] + r() * (o.life[1] - o.life[0]);
+      this.aInfo[i * 2] = Math.floor(r() * o.tiles * o.tiles);   // 换一张纸面
+      this.aInfo[i * 2 + 1] = r();
+      this.aDyn[i * 2] = 0; this.aDyn[i * 2 + 1] = 0.01;
+      this.infoDirty = true;
+    }
+
+    /** 每帧一次：生命周期（淡入淡出、出界回收、补充生成） */
+    _lifecycle(dt) {
+      const o = this.o, N = this.N, c = this.center, R = this.R, pos = this.pos;
+      // 范围半径平滑过渡
+      const kR = Math.min(1, dt * 3);
+      for (let k = 0; k < 3; k++) R[k] += (this.Rt[k] - R[k]) * kR;
+
+      let alive = 0;
+      let excess = 0;
+      for (let i = 0; i < N; i++) if (this.state[i] && this.kill[i] >= NEVER) excess++;
+      excess -= this.active ? this.countTarget : 0;
+
+      for (let i = 0; i < N; i++) {
+        if (!this.state[i]) continue;
+        this.age[i] += dt;
+        const i3 = i * 3;
+        const nx = (pos[i3] - c[0]) / R[0], ny = (pos[i3 + 1] - c[1]) / R[1], nz = (pos[i3 + 2] - c[2]) / R[2];
+        const rn = Math.sqrt(nx * nx + ny * ny + nz * nz);
+        if (this.kill[i] < NEVER) this.kill[i] -= dt;
+        else if (excess > 0) { this.kill[i] = o.fadeOut * (0.5 + this.rnd()); excess--; }   // 调小 count 时多出来的纸消散
+        let v = Math.min(smooth01(this.age[i] / o.fadeIn), smooth01((this.life[i] - this.age[i]) / o.fadeOut));
+        v = Math.min(v, smooth01((1 - rn) / o.fadeEdge));
+        if (this.kill[i] < NEVER) v = Math.min(v, smooth01(this.kill[i] / o.fadeOut));
+        this.vis[i] = v;
+        if (this.age[i] >= this.life[i] || rn >= 1 || (this.kill[i] < NEVER && this.kill[i] <= 0)) {
+          this.state[i] = 0; this.vis[i] = 0; continue;
+        }
+        alive++;
+      }
+
+      // 补充生成
+      if (this.active) {
+        const target = this.countTarget;
+        const prog = clamp((this.t - this.burstStart) / o.spawnTime, 0.04, 1);
+        const rate = Math.max(1, target / o.spawnTime);
+        this.spawnAcc = Math.min(this.spawnAcc + rate * dt, target);
+        let need = Math.min(target - alive, Math.floor(this.spawnAcc));
+        for (let i = 0; i < N && need > 0; i++) {
+          if (this.state[i]) continue;
+          this._spawn(i, prog);               // 放技能时由内向外铺开，之后在整个范围内随机补充
+          this.spawnAcc -= 1; need--; alive++;
+        }
+      }
+      this.alive = alive;
+    }
+
+    /* ---------------- 积分 ---------------- */
+    step(dt) {
+      const o = this.o, N = this.N, rho = 1.2, g = o.gravity;
+      this.t += dt;
+      const ev = this.events;
+      for (let e = ev.length - 1; e >= 0; e--) if (this.t - ev[e].t0 > ev[e].life) ev.splice(e, 1);
+      if (o.autoGust && this.active && this.t > this.nextGust) {
+        this.nextGust = this.t + 4 + this.rnd() * 7;
+        const a = this.rnd() * 6.2832;
+        this.blow([Math.cos(a), 0.15 + this.rnd() * 0.25, Math.sin(a)], (6 + this.rnd() * 7) * o.gustStrength);
+      }
+
+      const pos = this.pos, vel = this.vel, q = this.q, om = this.om, state = this.state;
+      const r = this._r, r2 = this._r2, w = this._w;
+
+      for (let i = 0; i < N; i++) {
+        if (!state[i]) continue;
+        const i3 = i * 3, i4 = i * 4;
+        let x = pos[i3], y = pos[i3 + 1], z = pos[i3 + 2];
+        this._windAt(x, y, z);
+        let vx = vel[i3], vy = vel[i3 + 1], vz = vel[i3 + 2];
+        const qx = q[i4], qy = q[i4 + 1], qz = q[i4 + 2], qw = q[i4 + 3];
+
+        // 相对气流速度（机体系，z = 纸面法线）
+        rot(r, -qx, -qy, -qz, qw, vx - w[0], vy - w[1], vz - w[2]);
+        const bx = r[0], by = r[1], bz = r[2];
+        const speed = Math.sqrt(bx * bx + by * by + bz * bz);
+        const W = this.W[i], H = this.H[i], meff = this.meff[i];
+        let tqx = 0, tqy = 0, tqz = 0, dvx = 0, dvy = 0, dvn = 0;
+
+        if (speed > 1e-4) {
+          const A = W * H;
+          const s = Math.abs(bz) / speed;                       // sin(攻角)
+          const cn = 1.3 + 2.5 * Math.exp(-5 * s);              // 法向力系数
+          const rr = (0.5 * rho * A * cn / meff) * speed * dt;
+          dvn = -bz * rr / (1 + rr);                            // 隐式积分，大风也稳定
+          const vt = Math.sqrt(bx * bx + by * by);
+          const rt = (rho * A * 0.04 / meff) * vt * dt;         // 表面摩擦
+          dvx = -bx * rt / (1 + rt); dvy = -by * rt / (1 + rt);
+          if (vt > 1e-4) {
+            // 压力中心偏离质心 → 力矩（攻角越小越靠前缘，不稳定 → 颤动/翻滚的来源）
+            const ux = bx / vt, uy = by / vt;
+            const chord = 1 / Math.max(Math.abs(ux) / W, Math.abs(uy) / H, 1e-6);
+            const d = 0.25 * chord * (1 - s);
+            const rx = ux * d, ry = uy * d;
+            const Fz = meff * dvn / dt, Fx = meff * dvx / dt, Fy = meff * dvy / dt;
+            tqx = ry * Fz; tqy = -rx * Fz; tqz = rx * Fy - ry * Fx;
+          }
+          this.vnA[i] = bz; this.spA[i] = speed;
+        } else { this.vnA[i] = 0; this.spA[i] = 0; }
+
+        rot(r2, qx, qy, qz, qw, dvx, dvy, dvn);
+        vx += r2[0]; vy += r2[1] - g * (this.m[i] / meff) * dt; vz += r2[2];
+        x += vx * dt; y += vy * dt; z += vz * dt;
+
+        let ox = om[i3], oy = om[i3 + 1], oz = om[i3 + 2];
+        ox += dt * tqx / this.I[i3]; oy += dt * tqy / this.I[i3 + 1]; oz += dt * tqz / this.I[i3 + 2];
+        const om2 = Math.sqrt(ox * ox + oy * oy + oz * oz);
+        const lin = 1 + dt * 0.4;
+        ox /= (1 + dt * this.kd[i3] * Math.abs(ox)) * lin;
+        oy /= (1 + dt * this.kd[i3 + 1] * Math.abs(oy)) * lin;
+        oz /= (1 + dt * this.kd[i3 + 2] * Math.abs(oz)) * lin;
+        if (om2 > 30) { const f = 30 / om2; ox *= f; oy *= f; oz *= f; }
+        om[i3] = ox; om[i3 + 1] = oy; om[i3 + 2] = oz;
+
+        const hx = ox * 0.5 * dt, hy = oy * 0.5 * dt, hz = oz * 0.5 * dt;   // q = q ⊗ dq
+        const nx = qw * hx + qx + qy * hz - qz * hy;
+        const ny = qw * hy + qy + qz * hx - qx * hz;
+        const nz = qw * hz + qz + qx * hy - qy * hx;
+        const nw = qw - qx * hx - qy * hy - qz * hz;
+        const nl = 1 / Math.sqrt(nx * nx + ny * ny + nz * nz + nw * nw);
+        q[i4] = nx * nl; q[i4 + 1] = ny * nl; q[i4 + 2] = nz * nl; q[i4 + 3] = nw * nl;
+
+        if (!(x === x && y === y && z === z && vx === vx && vy === vy && vz === vz)) { state[i] = 0; this.vis[i] = 0; continue; }
+        pos[i3] = x; pos[i3 + 1] = y; pos[i3 + 2] = z;
+        vel[i3] = vx; vel[i3 + 1] = vy; vel[i3 + 2] = vz;
+      }
+    }
+
+    /** 每帧调用：dt 秒。center 由外部先设置好。 */
+    advance(dt) {
+      dt = Math.min(dt, 0.05) * this.o.timeScale;
+      this._lifecycle(dt);
+      this.acc += dt;
+      const h = 1 / 120;
+      let n = 0;
+      while (this.acc >= h && n < 6) { this.step(h); this.acc -= h; n++; }
+      if (n === 6) this.acc = 0;
+    }
+
+    /** 设置范围中心（世界坐标），自动估算中心速度（用于 carry） */
+    setCenter(x, y, z, dt) {
+      const c = this.center;
+      if (!this.hasCenter) { c[0] = x; c[1] = y; c[2] = z; this.hasCenter = true; return; }
+      if (dt > 1e-4) {
+        const jump = Math.hypot(x - c[0], y - c[1], z - c[2]);
+        const R = Math.max(this.R[0], this.R[1], this.R[2]);
+        if (jump > 2 * R) { this.cvel[0] = this.cvel[1] = this.cvel[2] = 0; }     // 传送：不带风
+        else {
+          const k = Math.min(1, dt * 8);
+          this.cvel[0] += ((x - c[0]) / dt - this.cvel[0]) * k;
+          this.cvel[1] += ((y - c[1]) / dt - this.cvel[1]) * k;
+          this.cvel[2] += ((z - c[2]) / dt - this.cvel[2]) * k;
+        }
+      }
+      c[0] = x; c[1] = y; c[2] = z;
+    }
+
+    /** 每帧：根据气流更新“颤动幅度/受压鼓起”（仅视觉） */
+    updateVisual() {
+      const N = this.N, aDyn = this.aDyn, om = this.om;
+      for (let i = 0; i < N; i++) {
+        if (!this.state[i]) continue;
+        const sp = this.spA[i], vn = this.vnA[i];
+        const spin = Math.abs(om[i * 3]) + Math.abs(om[i * 3 + 1]);
+        const tgt = Math.min(0.07, 0.004 + 0.0045 * sp + 0.0015 * spin);
+        const dome = clamp(vn * sp * 0.04, -0.35, 0.35);
+        aDyn[i * 2] += (dome - aDyn[i * 2]) * 0.25;
+        aDyn[i * 2 + 1] += (tgt - aDyn[i * 2 + 1]) * 0.2;
+      }
+    }
+
+    writeMatrices(m) {
+      const N = this.N, pos = this.pos, q = this.q;
+      for (let i = 0; i < N; i++) {
+        const i4 = i * 4, i3 = i * 3, o = i * 16;
+        const x = q[i4], y = q[i4 + 1], z = q[i4 + 2], w = q[i4 + 3];
+        let f = this.state[i] ? this.vis[i] : 0;
+        if (f < 0.002) f = 1e-4;                       // 不可见的纸缩到几乎为 0（避免 0 缩放导致法线 NaN）
+        const sx = this.W[i] * f, sy = this.H[i] * f, sz = 0.5 * (this.W[i] + this.H[i]) * f;
+        const x2 = x + x, y2 = y + y, z2 = z + z;
+        const xx = x * x2, xy = x * y2, xz = x * z2, yy = y * y2, yz = y * z2, zz = z * z2;
+        const wx = w * x2, wy = w * y2, wz = w * z2;
+        m[o] = (1 - (yy + zz)) * sx; m[o + 1] = (xy + wz) * sx; m[o + 2] = (xz - wy) * sx; m[o + 3] = 0;
+        m[o + 4] = (xy - wz) * sy; m[o + 5] = (1 - (xx + zz)) * sy; m[o + 6] = (yz + wx) * sy; m[o + 7] = 0;
+        m[o + 8] = (xz + wy) * sz; m[o + 9] = (yz - wx) * sz; m[o + 10] = (1 - (xx + yy)) * sz; m[o + 11] = 0;
+        m[o + 12] = pos[i3]; m[o + 13] = pos[i3 + 1]; m[o + 14] = pos[i3 + 2]; m[o + 15] = 1;
+      }
+    }
+  }
+
+  /* ================================================================== */
+  /*  贴图：程序生成“写满字的方格纸”图集                               */
+  /* ================================================================== */
+  function buildAtlas(opts) {
+    const n = opts.tiles, S = opts.tileSize;
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = n * S;
+    const ctx = canvas.getContext('2d');
+    const rnd = mulberry32(opts.seed + 99);
+    const texts = (opts.texts && opts.texts.length) ? opts.texts : DEFAULT_TEXTS;
+    const FONT = '"STKaiti","KaiTi","Kaiti SC","楷体","Noto Serif CJK SC","Source Han Serif SC","Noto Sans CJK SC","Droid Sans Fallback","PingFang SC","Microsoft YaHei",serif';
+
+    for (let i = 0; i < n * n; i++) {
+      const ox = (i % n) * S, oy = Math.floor(i / n) * S;
+      ctx.save();
+      ctx.beginPath(); ctx.rect(ox, oy, S, S); ctx.clip();
+      ctx.translate(ox, oy);
+
+      // 纸底色（偏米黄，略有差异）
+      const tone = 0.92 + rnd() * 0.08;
+      ctx.fillStyle = 'rgb(' + (236 * tone | 0) + ',' + (226 * tone | 0) + ',' + (198 * tone | 0) + ')';
+      ctx.fillRect(0, 0, S, S);
+      // 污渍/纤维
+      for (let k = 0; k < 26; k++) {
+        const cx = rnd() * S, cy = rnd() * S, rr = S * (0.05 + rnd() * 0.22);
+        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rr);
+        const a = 0.03 + rnd() * 0.07;
+        g.addColorStop(0, 'rgba(130,100,55,' + a + ')'); g.addColorStop(1, 'rgba(130,100,55,0)');
+        ctx.fillStyle = g; ctx.fillRect(cx - rr, cy - rr, rr * 2, rr * 2);
+      }
+      // 方格 / 横线
+      ctx.strokeStyle = 'rgba(88,104,122,0.55)';
+      ctx.lineWidth = Math.max(1, S / 200);
+      const grid = rnd() < 0.72;
+      const step = grid ? S * (0.07 + rnd() * 0.02) : S * 0.1;
+      const off = rnd() * step;
+      ctx.beginPath();
+      for (let y = off; y < S; y += step) { ctx.moveTo(0, y); ctx.lineTo(S, y); }
+      if (grid) for (let x = off * 0.7; x < S; x += step) { ctx.moveTo(x, 0); ctx.lineTo(x, S); }
+      ctx.stroke();
+
+      // 文字：整句 / 拆两行 / 同一句重复多行
+      const phrase = Array.from(texts[(rnd() * texts.length) | 0]);
+      const mode = rnd();
+      let lines;
+      if (mode < 0.22) {
+        lines = [phrase.join(''), phrase.join(''), phrase.join('')];     // 重复
+      } else if (phrase.length > 4) {
+        const cut = Math.ceil(phrase.length / 2);
+        lines = [phrase.slice(0, cut).join(''), phrase.slice(cut).join('')];
+      } else lines = [phrase.join('')];
+      const maxChars = Math.max.apply(null, lines.map(function (l) { return Array.from(l).length; }));
+      let fs = Math.min(S * 0.3, (S * 0.84) / maxChars);
+      if (lines.length === 3) fs = Math.min(fs, S * 0.19);
+      const lh = fs * 1.22;
+      const y0 = S * 0.5 - (lines.length - 1) * lh * 0.5 + (rnd() - 0.5) * S * 0.06;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = '900 ' + fs + 'px ' + FONT;
+      ctx.lineJoin = 'round';
+      for (let li = 0; li < lines.length; li++) {
+        const chars = Array.from(lines[li]);
+        const x0 = S * 0.5 - (chars.length - 1) * fs * 0.5 * 1.0 + (rnd() - 0.5) * S * 0.04;
+        for (let ci = 0; ci < chars.length; ci++) {
+          ctx.save();
+          ctx.translate(x0 + ci * fs + (rnd() - 0.5) * fs * 0.08, y0 + li * lh + (rnd() - 0.5) * fs * 0.08);
+          ctx.rotate((rnd() - 0.5) * 0.1);
+          const sc = 0.95 + rnd() * 0.12; ctx.scale(sc, sc);
+          ctx.shadowColor = 'rgba(10,8,6,0.55)'; ctx.shadowBlur = fs * 0.05;
+          ctx.fillStyle = 'rgba(16,12,10,' + (0.86 + rnd() * 0.12) + ')';
+          ctx.fillText(chars[ci], 0, 0);
+          ctx.lineWidth = fs * 0.035; ctx.strokeStyle = 'rgba(16,12,10,0.8)';
+          ctx.strokeText(chars[ci], 0, 0);
+          ctx.restore();
+        }
+      }
+      // 边缘发黄变暗
+      const vg = ctx.createRadialGradient(S / 2, S / 2, S * 0.3, S / 2, S / 2, S * 0.78);
+      vg.addColorStop(0, 'rgba(120,90,50,0)'); vg.addColorStop(1, 'rgba(120,90,50,0.38)');
+      ctx.fillStyle = vg; ctx.fillRect(0, 0, S, S);
+      ctx.restore();
+    }
+    return canvas;
+  }
+
+  /* ================================================================== */
+  /*  着色器补丁                                                        */
+  /* ================================================================== */
+  function vertHead(n) {
+    return [
+      'const float ATLAS_N = ' + n.toFixed(1) + ';',
+      'attribute vec4 aCurl;',
+      'attribute vec2 aDyn;',
+      'attribute vec2 aInfo;',
+      'uniform float uTime;',
+      'varying vec2 vLocal;',
+      'varying vec2 vTile;',
+      'varying float vSeed;',
+      'float paperZ(vec2 p){',
+      '  float z = aCurl.x*p.x*p.x + aCurl.y*p.y*p.y + aCurl.z*p.x*p.y;',
+      '  z += aDyn.x*dot(p,p);',
+      '  float wgt = 0.25 + 2.4*dot(p,p);',
+      '  z += aDyn.y*wgt*( sin(p.x*9.0 + p.y*4.0 + uTime*11.0 + aCurl.w) + 0.6*sin(p.y*11.0 - p.x*5.0 - uTime*8.0 + aCurl.w*1.7) );',
+      '  return z;',
+      '}',
+      'vec3 paperN(vec2 p){',
+      '  float e = 0.01;',
+      '  float dx = (paperZ(p+vec2(e,0.0)) - paperZ(p-vec2(e,0.0)))/(2.0*e);',
+      '  float dy = (paperZ(p+vec2(0.0,e)) - paperZ(p-vec2(0.0,e)))/(2.0*e);',
+      '  return normalize(vec3(-dx,-dy,1.0));',
+      '}'
+    ].join('\n');
+  }
+
+  function fragHead(n) {
+    return [
+      'const float ATLAS_N = ' + n.toFixed(1) + ';',
+      'varying vec2 vLocal;',
+      'varying vec2 vTile;',
+      'varying float vSeed;',
+      'float h21(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+45.32); return fract(p.x*p.y); }',
+      'float vnoise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);',
+      '  return mix(mix(h21(i),h21(i+vec2(1.0,0.0)),f.x), mix(h21(i+vec2(0.0,1.0)),h21(i+vec2(1.0,1.0)),f.x), f.y); }'
+    ].join('\n');
+  }
+
+  function mapFragment(oldThree) {
+    return [
+      'vec2 pl = vLocal;',
+      'float pedge = min(min(pl.x,1.0-pl.x), min(pl.y,1.0-pl.y));',
+      'if (pedge < 0.003 + 0.02*vnoise(pl*22.0 + vSeed*57.0)) discard;',                // 毛糙撕边
+      'vec2 pcc = vec2(fract(vSeed*3.7)>0.5 ? pl.x : 1.0-pl.x, fract(vSeed*5.3)>0.5 ? pl.y : 1.0-pl.y);',
+      'float pcut = step(0.55, fract(vSeed*7.9)) * (0.08 + 0.3*fract(vSeed*13.7));',    // 撕掉一个角
+      'if (pcc.x + pcc.y < pcut + 0.02*vnoise(pl*30.0 + vSeed)) discard;',
+      'vec2 pa = pl; if (!gl_FrontFacing) pa.x = 1.0 - pa.x;',
+      'pa = 0.015 + 0.97*pa;',
+      'vec4 sampledDiffuseColor = texture2D(map, (vTile + pa)/ATLAS_N);',
+      oldThree ? 'sampledDiffuseColor = mapTexelToLinear(sampledDiffuseColor);' : '',
+      'if (!gl_FrontFacing) sampledDiffuseColor.rgb *= 0.8;',                            // 纸背略暗
+      'diffuseColor *= sampledDiffuseColor;'
+    ].join('\n');
+  }
+
+  /* ================================================================== */
+  /*  PaperSkill：Three.js 渲染封装 + 技能控制                          */
+  /* ================================================================== */
+  class PaperSkill {
+    constructor(scene, opts) {
+      opts = opts || {};
+      const T = this.T = opts.THREE || (typeof THREE !== 'undefined' ? THREE : null);
+      if (!T) throw new Error('PaperSkill: 找不到 THREE，请传入 { THREE } 或先挂到 window.THREE');
+      this.scene = scene;
+      this.target = opts.target || opts.camera || null;
+      this.sim = new Sim(opts);
+      const o = this.o = this.sim.o, N = this.sim.N, sim = this.sim;
+      const REV = parseInt(T.REVISION, 10) || 160;
+      const oldThree = REV < 152;
+
+      const tex = this.texture = new T.CanvasTexture(buildAtlas(o));
+      if (oldThree) tex.encoding = T.sRGBEncoding; else tex.colorSpace = T.SRGBColorSpace;
+      tex.anisotropy = o.anisotropy;
+      tex.generateMipmaps = true;
+      tex.minFilter = T.LinearMipmapLinearFilter;
+      tex.magFilter = T.LinearFilter;
+      tex.needsUpdate = true;
+
+      const geo = this.geometry = new T.PlaneGeometry(1, 1, 6, 6);
+      geo.setAttribute('aCurl', new T.InstancedBufferAttribute(sim.aCurl, 4));
+      this._dynAttr = new T.InstancedBufferAttribute(sim.aDyn, 2);
+      this._infoAttr = new T.InstancedBufferAttribute(sim.aInfo, 2);
+      if (this._dynAttr.setUsage) { this._dynAttr.setUsage(T.DynamicDrawUsage); this._infoAttr.setUsage(T.DynamicDrawUsage); }
+      geo.setAttribute('aDyn', this._dynAttr);
+      geo.setAttribute('aInfo', this._infoAttr);
+
+      const mat = this.material = new T.MeshStandardMaterial({
+        map: tex, side: T.DoubleSide, roughness: o.roughness, metalness: 0,
+        emissive: new T.Color(o.emissive)
+      });
+      const self = this, n = o.tiles;
+      mat.onBeforeCompile = function (shader) {
+        shader.uniforms.uTime = { value: 0 };
+        self._uTime = shader.uniforms.uTime;
+        shader.vertexShader = shader.vertexShader
+          .replace('#include <common>', '#include <common>\n' + vertHead(n))
+          .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nobjectNormal = paperN(position.xy);')
+          .replace('#include <begin_vertex>',
+            'vec3 transformed = vec3(position.xy, paperZ(position.xy));\n' +
+            'vLocal = uv; vSeed = aInfo.y;\n' +
+            'vTile = vec2(mod(aInfo.x, ATLAS_N), ATLAS_N - 1.0 - floor(aInfo.x / ATLAS_N));');
+        shader.fragmentShader = shader.fragmentShader
+          .replace('#include <common>', '#include <common>\n' + fragHead(n))
+          .replace('#include <map_fragment>', mapFragment(oldThree));
+      };
+      mat.customProgramCacheKey = function () { return 'paperskill-v1-' + n; };
+
+      const mesh = this.mesh = new T.InstancedMesh(geo, mat, N);
+      mesh.frustumCulled = false;
+      mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+      mesh.name = 'PaperSkill';
+      scene.add(mesh);
+
+      this._v = new T.Vector3();
+      this.onChange = opts.onChange || null;
+    }
+
+    get active() { return this.sim.active; }
+    get aliveCount() { return this.sim.alive; }
+
+    start() { if (!this.sim.active) { this._resolveTarget(0); this.sim.start(); this.onChange && this.onChange(true); } }
+    stop() { if (this.sim.active) { this.sim.stop(); this.onChange && this.onChange(false); } }
+    toggle() { this.sim.active ? this.stop() : this.start(); }
+
+    /** 范围半径：数字（球）或 [rx, ry, rz]（椭球）。会平滑过渡。 */
+    setRadius(r) { this.sim.setRadius(r); }
+    /** 同时存在的纸张数（≤ 构造时的 count） */
+    setCount(n) { this.sim.countTarget = clamp(n | 0, 0, this.sim.N); }
+    /** 换跟随目标：Object3D / Vector3 / [x,y,z] / () => Vector3 */
+    setTarget(t) { this.target = t; this.sim.hasCenter = false; }
+
+    /** 风一吹。dir: [x,y,z] 或 Vector3；strength 风速 m/s（建议 8~25） */
+    blow(dir, strength, opts) {
+      const d = dir && dir.isVector3 ? [dir.x, dir.y, dir.z] : dir;
+      this.sim.blow(d, strength == null ? 14 : strength, opts);
+    }
+    setWind(x, y, z) {
+      if (x && x.isVector3) { y = x.y; z = x.z; x = x.x; } else if (Array.isArray(x)) { y = x[1]; z = x[2]; x = x[0]; }
+      this.sim.baseWind[0] = x; this.sim.baseWind[1] = y; this.sim.baseWind[2] = z;
+    }
+    /** 局部扰动（角色冲过去、爆炸、挥手…）：世界位置、气流速度向量、半径 */
+    puff(position, velocity, radius, life) {
+      const p = position.isVector3 ? [position.x, position.y, position.z] : position;
+      const v = velocity.isVector3 ? [velocity.x, velocity.y, velocity.z] : velocity;
+      this.sim.puff(p, v, radius, life);
+    }
+
+    /** 绑定技能键。mode: 'toggle'（按一下开/再按关，默认）| 'hold'（按住释放，松开收回） */
+    bindKey(code, mode) {
+      code = code || 'KeyQ'; mode = mode || 'toggle';
+      if (this._keyOff) this._keyOff();
+      const down = (e) => { if (e.code !== code || e.repeat) return; if (mode === 'hold') this.start(); else this.toggle(); };
+      const up = (e) => { if (mode === 'hold' && e.code === code) this.stop(); };
+      window.addEventListener('keydown', down);
+      window.addEventListener('keyup', up);
+      this._keyOff = () => { window.removeEventListener('keydown', down); window.removeEventListener('keyup', up); this._keyOff = null; };
+    }
+
+    _resolveTarget(dt) {
+      const t = this.target, v = this._v, off = this.o.offset;
+      let x = 0, y = 0, z = 0;
+      if (t) {
+        if (typeof t === 'function') t = t();
+        if (t.isVector3) { x = t.x; y = t.y; z = t.z; }
+        else if (t.isObject3D) { t.getWorldPosition(v); x = v.x; y = v.y; z = v.z; }
+        else if (t.length === 3) { x = t[0]; y = t[1]; z = t[2]; }
+        else if (t.position) { x = t.position.x; y = t.position.y; z = t.position.z; }
+      }
+      this.sim.setCenter(x + off[0], y + off[1], z + off[2], dt);
+    }
+
+    /** 每帧调用，dt 为秒 */
+    update(dt) {
+      const sim = this.sim;
+      this._resolveTarget(dt);
+      if (sim.active || sim.alive > 0 || sim.events.length) sim.advance(dt);
+      else sim.t += dt;
+      sim.updateVisual();
+      sim.writeMatrices(this.mesh.instanceMatrix.array);
+      this.mesh.instanceMatrix.needsUpdate = true;
+      this._dynAttr.needsUpdate = true;
+      if (sim.infoDirty) { this._infoAttr.needsUpdate = true; sim.infoDirty = false; }
+      this.mesh.visible = sim.alive > 0 || sim.active;
+      if (this._uTime) this._uTime.value = sim.t;
+    }
+
+    dispose() {
+      if (this._keyOff) this._keyOff();
+      this.scene.remove(this.mesh);
+      this.mesh.dispose && this.mesh.dispose();
+      this.geometry.dispose(); this.material.dispose(); this.texture.dispose();
+    }
+  }
+
+  return { PaperSkill, Sim, DEFAULT_TEXTS };
+});
+
+</script>
+</body>
 </html>
