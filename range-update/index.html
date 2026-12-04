@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.178</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.179</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -1784,8 +1784,8 @@ if(CS.magx==='ext')A_('mag',mP,bxg(.034,.06,.06),0,mbot-.028,mz0);else if(CS.mag
 
 const wCache = { key: null, gi: null, held: new Map() };
 function wHandRoots(){const s=new Set();for(const k in HCACHE){const h=HCACHE[k];if(h&&h.root)s.add(h.root);}return s;}
-function wBodyOK(){const hr=wHandRoots();const gs=CW.knife?[rhG]:[gun,magG,boltG,brlG];for(const g of gs)for(const c of g.children)if(c.userData.baked&&!hr.has(c))return true;return false;}
-let wWatchT=0;function wWatch(dt){wWatchT-=dt;if(wWatchT>0)return;wWatchT=0.5;try{if(!wBodyOK())buildW();}catch(e){}}
+function wBodyOK(){if(CW.id===4&&!CW.knife)return typeof heilun!=='undefined'&&!!heilun;const hr=wHandRoots();const gs=[gun,magG,boltG,brlG,rhG];for(const g of gs)for(const c of g.children)if(c.userData.baked&&!hr.has(c))return true;return false;}
+let wWatchT=0,wWatchBad=0,wWatchLast=-99;function wWatch(dt){wWatchT-=dt;if(wWatchT>0)return;wWatchT=0.5;try{if(wBodyOK()){wWatchBad=0;return;}wWatchBad++;if(wWatchBad>=2&&gTime-wWatchLast>10){wWatchLast=gTime;wWatchBad=0;buildW();}}catch(e){}}
 function wKey(){ return CW.id + '|' + JSON.stringify(S.wc[CW.id] || {}); }
 function wGroups(){ return [gun, magG, boltG, rhG, lhG, brlG]; }
 function wCacheNote(){
