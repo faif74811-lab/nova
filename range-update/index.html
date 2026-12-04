@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.177</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.178</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -154,7 +154,7 @@ body.touch #bheal{display:flex}
 <style>#set input[type=range]{touch-action:none}</style><div id="set"><h3>设置</h3> <div class="sgroup"><div class="sgT">配装 / 护甲</div><label class="chk"><input type="checkbox" id="armOn"> 启用护甲减伤（装备在大厅「配装」里更换）</label><div style="font-size:11px;opacity:.75;margin-top:4px">当前装备：<b id="armInfo">—</b></div></div> 
 <div class="sgroup"><div class="sgT">血条 HUD（新）</div><label>使用新血条<select id="hudNew"><option value="1">开（心脏血条）</option><option value="0">关（旧血条）</option></select></label><label>血条大小<input type="range" id="hudSize" min="36" max="180" step="5"><b id="hudSizev"></b></label><label>血条位置<select id="hudPos"><option value="0">左下</option><option value="1">左上</option><option value="2">右下</option><option value="3">右上</option></select></label><label>血量数字<select id="hudNum"><option value="1">显示</option><option value="0">隐藏</option></select></label><label>护甲圆弧<select id="hudArc"><option value="1">显示</option><option value="0">隐藏</option></select></label><label>蓝量珠子<select id="hudBeads"><option value="1">显示</option><option value="0">隐藏</option></select></label></div> <div class="sgroup"><div class="sgT">手部调节（实验）</div><button id="bhtuner" class="b" style="width:100%;padding:10px">打开手部调节面板</button><div style="font-size:11px;opacity:.75;margin-top:4px">拿着手枪时打开：逐节调右手的位置、角度、大小和长度，调好后点面板里的「复制给 AI」，把内容粘贴发给我，我写进代码。切枪后重新打开一次即可。</div></div>
 <div class="sgroup"><div class="sgT">画面 / 环境</div>
-<label>画质档位<select id="sq"><option value="0">低</option><option value="1">标准</option><option value="2">高</option><option value="3">超高</option><option value="4">极致</option></select></label>
+<label>画质档位<select id="sq"><option value="0">低</option><option value="1">标准</option><option value="2">高</option><option value="3">超高</option><option value="4">极致</option></select></label><label>流畅模式（治卡顿）<select id="spm"><option value="0">关</option><option value="1">开</option></select></label>
 <label>渲染距离（米）<input type="range" id="vdist" min="60" max="2500" step="20"><b id="vdistv"></b></label>
 <label class="chk"><input type="checkbox" id="trees"> 显示树木</label><label>草长度<input type="range" id="gln" min="0.5" max="2" step="0.05"><b id="glnv"></b></label><label>草粗细<input type="range" id="gth" min="0.5" max="2.5" step="0.05"><b id="gthv"></b></label><label>草密度<input type="range" id="gdn" min="0.25" max="1" step="0.05"><b id="gdnv"></b></label><label>风力<input type="range" id="gwnd" min="0" max="2" step="0.1"><b id="gwndv"></b></label><label>草分辨率<input type="range" id="gres" min="0.5" max="1.25" step="0.05"><b id="gresv"></b></label><div class="sgT" style="margin-top:12px">花海（主题切到「花海」时生效）</div><label>花密度<input type="range" id="fdn" min="0.5" max="30" step="0.5"><b id="fdnv"></b></label><label>花大小<input type="range" id="fsz" min="0.6" max="3" step="0.05"><b id="fszv"></b></label><label>花发光<input type="range" id="fglow" min="0" max="3" step="0.05"><b id="fglowv"></b></label><label>花摆动<input type="range" id="fwnd" min="0" max="4" step="0.1"><b id="fwndv"></b></label><label>摆动速度<input type="range" id="fspd" min="0.2" max="3" step="0.1"><b id="fspdv"></b></label><label>花亮度<input type="range" id="famb" min="0" max="2" step="0.05"><b id="fambv"></b></label><label>地面蓝点<input type="range" id="fspk" min="0" max="2.5" step="0.1"><b id="fspkv"></b></label><label>铺花距离<input type="range" id="frng" min="36" max="120" step="2"><b id="frngv"></b></label><label>精细范围<input type="range" id="fld0" min="6" max="24" step="1"><b id="fld0v"></b></label><label>过渡范围<input type="range" id="fld1" min="16" max="60" step="1"><b id="fld1v"></b></label><label>生长带宽<input type="range" id="fgrw" min="4" max="40" step="1"><b id="fgrwv"></b></label>
 <label>渲染精度<input type="range" id="sr" min="50" max="150" step="5"><b id="srv"></b></label>
@@ -6384,10 +6384,12 @@ function reload(){if(CW.knife){if(!kAnim)startKnifeAnim('draw',Math.random()<0.5
 function setWeapon(i){if(i===WI||!W[i])return;AM[WI]=ammo;WI=i;CW=effW(i);S.w=i;save();ammo=AM[i]!==undefined?AM[i]:CW.mag;reloadT=0;burstN=0;cycT=0;cycLock=false;lockBack=false;if(spinHandOn){spinHandOn=false;spinHand(false);}spinReset();buildW(1);try{if(!wBodyOK())buildW();}catch(e){}{const bz0=CW.bz;CW=effW(WI);CW.bz=bz0;if(AM[i]===undefined)ammo=CW.mag;}updHud();sndSwap();syncW();if(CW.knife)lastKnife=WI;else lastGun=WI;updWbar();if(CW.knife){kStage=0;kBuf=false;spinT=-1;startKnifeAnim('draw',Math.random()<0.5?0:1);}else{kAnim=null;spinT=(Math.random()<(WI===4?0.6:([0,1,8,9].indexOf(WI)>=0?0.35:0)))?0:-1;if(spinT===0)spinKind=Math.random()<0.5?0:1;spinHandOn=false;}}
 
 // ---------- 设置面板 / 全屏横屏 / 陀螺仪 ----------
-function syncUI(){$('sq').value=S.q;$('sr').value=S.res;$('srv').textContent=S.res+'%';$('sf').value=S.fov;$('sfv').textContent=S.fov+'°';$('ss').value=S.shadow;
+function syncUI(){$('sq').value=S.q;{const _pm=$('spm');if(_pm)_pm.value=S.perfMode?1:0;}if(S.perfMode)applyPerf();$('sr').value=S.res;$('srv').textContent=S.res+'%';$('sf').value=S.fov;$('sfv').textContent=S.fov+'°';$('ss').value=S.shadow;
 $('st1').value=S.look;$('st1v').textContent=(+S.look).toFixed(1);$('sg').value=S.gyro;$('sg1').value=S.gs;$('sg1v').textContent=(+S.gs).toFixed(1);$('si').value=S.inv;$('sgx').value=S.gx;$('stf').value=S.tf;$('stron').value=S.trOn;$('strcol').value=S.trCol;$('strlen').value=S.trLen;$('strlenv').textContent=(+S.trLen).toFixed(1);$('strthk').value=S.trThk;$('strthkv').textContent=(+S.trThk).toFixed(1);$('strbri').value=S.trBri;$('strbriv').textContent=(+S.trBri).toFixed(1);$('strgrav').value=S.trGrav;$('strgravv').textContent=(+S.trGrav).toFixed(2);}
 const on=(id,ev,f)=>$(id).addEventListener(ev,f),setOpen=()=>$('set').style.display==='flex'||$('set').style.display==='block';
 on('sq','change',()=>{S.q=+$('sq').value;save();applyQ();});
+function applyPerf(){const on=!!S.perfMode;if(!applyPerf.els)applyPerf.els=[];for(const el of applyPerf.els){el.style.backdropFilter='';el.style.webkitBackdropFilter='';}applyPerf.els=[];if(on){document.querySelectorAll('*').forEach(el=>{const cs=getComputedStyle(el);if(cs.backdropFilter&&cs.backdropFilter!=='none'){applyPerf.els.push(el);el.style.backdropFilter='none';el.style.webkitBackdropFilter='none';}});}}
+on('spm','change',()=>{S.perfMode=+$('spm').value;save();applyPerf();});
 on('sr','input',()=>{S.res=+$('sr').value;save();fit();syncUI();});
 on('sf','input',()=>{S.fov=+$('sf').value;save();fit();syncUI();});
 on('ss','change',()=>{S.shadow=+$('ss').value;save();applyQ();});
@@ -7078,11 +7080,11 @@ let leanBtnL=false,leanBtnR=false,leanCur=0;
 function stepLean(dt){const tg=(typeof dead!=='undefined'&&dead)||voidPen?0:((leanBtnR?1:0)-(leanBtnL?1:0));leanCur+=(tg-leanCur)*Math.min(1,dt*(tg!==0?11:9));if(tg===0&&Math.abs(leanCur)<0.002)leanCur=0;}
 cam.rotation.order='YXZ';const _lv={x:0,y:0,z:0};
 try{renderer.compile(scene,cam);}catch(e){}
-let _pzF=0;
+let _pzF=0,_fMax=0,_shF=0;
 function frame(now){
 requestAnimationFrame(frame);
-const dt=Math.min(0.05,(now-last)/1000);last=now;
-if(NRH.mesh){NRH.uTime.value+=dt;try{NRH.sky.update(cam);}catch(e){}}fN++;fT+=dt;if(fT>=0.5){$('fps').textContent='FPS '+Math.round(fN/fT);fN=0;fT=0;}
+const _rd=(now-last)/1000;const dt=Math.min(0.05,_rd);last=now;if(S.perfMode){renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=((_shF=(++_shF)&1)===0);}else if(!renderer.shadowMap.autoUpdate)renderer.shadowMap.autoUpdate=true;
+if(NRH.mesh){NRH.uTime.value+=dt;try{NRH.sky.update(cam);}catch(e){}}fN++;fT+=dt;if(_rd>_fMax)_fMax=_rd;if(fT>=0.5){$('fps').textContent='FPS '+Math.round(fN/fT)+' · 峰'+Math.round(_fMax*1000)+'ms';fN=0;fT=0;_fMax=0;}
 if(editUI){_pzF++;if(_pzF%3===0){if(Q&&composer){try{composer.render();}catch(e){}}else{try{renderer.render(scene,cam);}catch(e){}}}return;}
 let ix=0,iy=0;
 if(keys[BK.fwd]||keys.arrowup)iy++;if(keys[BK.back]||keys.arrowdown)iy--;if(keys[BK.left]||keys.arrowleft)ix--;if(keys[BK.right]||keys.arrowright)ix++;
@@ -7102,7 +7104,7 @@ if(slideT>0){slideT-=dt;const sp3=slideSpd*(skv('skSlideMul',100)/100)*(meltOn?0
 if(grounded&&jumpBuf>0&&stance>0){stance=0;jumpBuf=0;}if(grounded&&jumpBuf>0){vy=4.9*(skv('skJumpMul',100)/100)*(meltOn?0.78:1)*(voidPen?0.05:1);jumpBuf=0;if(slideT>0){jmx=(nvx-tx)*0.5;jmz=(nvz-tz)*0.5;slideT=0;}}if(dashT>0){const dsp=dashLeft/Math.max(dashT,0.016);nvx=ddx*dsp;nvz=ddz*dsp;vy=ddy*dsp;dashLeft-=dsp*dt;dashT-=dt;if(dashT<=0){dashT=0;if(ddy>0)vy=Math.min(vy,3);}}if(jmx||jmz){const jd=Math.exp(-dt*4.2);jmx*=jd;jmz*=jd;if(Math.abs(jmx)<0.05&&Math.abs(jmz)<0.05){jmx=0;jmz=0;}else{nvx+=jmx;nvz+=jmz;}}
 _lv.x=nvx;_lv.y=vy;_lv.z=nvz;pb.setLinvel(_lv,true);
 acc+=dt;let n=0;while(acc>=DT&&n<5){world.step();acc-=DT;n++;}if(n===5)acc=0;
-for(const [m,b] of dynList){const t=b.translation(),r=b.rotation();m.position.set(t.x,t.y,t.z);m.quaternion.set(r.x,r.y,r.z,r.w);}
+for(const [m,b] of dynList){if(domState===0&&b.isSleeping&&b.isSleeping())continue;const t=b.translation(),r=b.rotation();const u=m.userData;if(u._px===t.x&&u._py===t.y&&u._pz===t.z&&u._qx===r.x&&u._qy===r.y&&u._qz===r.z&&u._qw===r.w)continue;u._px=t.x;u._py=t.y;u._pz=t.z;u._qx=r.x;u._qy=r.y;u._qz=r.z;u._qw=r.w;m.position.set(t.x,t.y,t.z);m.quaternion.set(r.x,r.y,r.z,r.w);}
 const t=pb.translation(),vv=pb.linvel();hs=Math.hypot(vv.x,vv.z);ex=t.x;ey=t.y;ez=t.z;if(!grounded&&vv.y<fallV)fallV=vv.y;
 }else{
 grounded=FB.y<=0.8;let mx=tx,mz=tz;
