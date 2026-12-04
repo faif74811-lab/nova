@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.181</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.182</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -4360,11 +4360,11 @@ openDomainNow();
 armBotClash();
 msClashRoll();
 }
-let NR_HOUSES=null,domScnOff=false,domScnSave=null;let envClean=null,envWasClean=true,envRecT=0;let domSinkBacklog=[];
+let NR_HOUSES=null,domScnOff=false,domScnSave=null;let envClean=null,envWasClean=true,envRecT=0,envVis=null;let domSinkBacklog=[];
 function stepDomain(dt){
 {const _cln=domState===0&&!(typeof MS!=='undefined'&&MS&&MS.active);
 if(_cln){ if(!envClean){envClean={fogC:scene.fog.color.clone(),sunI:sun.intensity,sunC:sun.color.clone(),bg:scene.background};}
-else { const _ec=envClean.fogC,_fc=scene.fog.color; if(Math.abs(_fc.r-_ec.r)+Math.abs(_fc.g-_ec.g)+Math.abs(_fc.b-_ec.b)>0.03)scene.fog.color.copy(_ec); if(Math.abs(sun.intensity-envClean.sunI)>0.02)sun.intensity=envClean.sunI; if(sun.color.r!==envClean.sunC.r||sun.color.g!==envClean.sunC.g||sun.color.b!==envClean.sunC.b)sun.color.copy(envClean.sunC); if(scene.background!==envClean.bg)scene.background=envClean.bg; if(Math.abs(renderer.toneMappingExposure-EXPO)>0.01)renderer.toneMappingExposure=EXPO; envRecT-=dt; if(envRecT<=0){ envRecT=0.3; try{if(NR_HOUSES)for(const h of NR_HOUSES)h.visible=true;}catch(e){} try{applyTrees();}catch(e){} } } }
+else { const _ec=envClean.fogC,_fc=scene.fog.color; if(Math.abs(_fc.r-_ec.r)+Math.abs(_fc.g-_ec.g)+Math.abs(_fc.b-_ec.b)>0.03)scene.fog.color.copy(_ec); if(Math.abs(sun.intensity-envClean.sunI)>0.02)sun.intensity=envClean.sunI; if(sun.color.r!==envClean.sunC.r||sun.color.g!==envClean.sunC.g||sun.color.b!==envClean.sunC.b)sun.color.copy(envClean.sunC); if(scene.background!==envClean.bg)scene.background=envClean.bg; if(Math.abs(renderer.toneMappingExposure-EXPO)>0.01)renderer.toneMappingExposure=EXPO; envRecT-=dt; if(envRecT<=0){ envRecT=0.3; try{if(NR_HOUSES)for(const h of NR_HOUSES)h.visible=true;}catch(e){} try{applyTrees();}catch(e){} try{ if(envVis)for(const _ev of envVis){ const _o=_ev[0]; if(_ev[1]===true&&!_o.visible&&(typeof cloud==='undefined'||_o!==cloud)&&(typeof cirrus==='undefined'||_o!==cirrus)&&(typeof teVoid==='undefined'||_o!==teVoid)&&(typeof vgDome==='undefined'||_o!==vgDome)&&(typeof FLW==='undefined'||(_o!==FLW.strm&&_o!==FLW.gnd)))_o.visible=true; } }catch(e){} } } }
 envWasClean=_cln;}
 if(domSinkBacklog.length){let _dn=0;while(domSinkBacklog.length&&_dn<40){_dn++;const sk=domSinkBacklog.shift();try{sk.b.setTranslation(sk.t);if(sk.r)sk.b.setRotation(sk.r);sk.b.setLinvel({x:0,y:0,z:0});sk.b.setAngvel({x:0,y:0,z:0});}catch(e){}}}
 {const _dOn=domState!==0;
@@ -5998,6 +5998,8 @@ function msBotCast(bt){ if(S.botOn===0)return false; if(MS.active||gTime<msBotCD
 function msClashRoll(){ if(MS.active||gTime<msBotCDUntil||Math.random()>=0.30)return; let best=null,bd=1e18; for(const bt of bots){ if(bt.dead||bt.id===curBodyId||bt.mp<skv('skMsMp',50))continue; const d=(bt.grp.position.x-cam.position.x)**2+(bt.grp.position.z-cam.position.z)**2; if(d<bd){bd=d;best=bt;} } if(best)msBotCast(best); }
 let msEdgeT=0, msShatterT=0, msShards=null, msShardT=-1, msGlow=null;
 const msShardDat=[];
+function msMakeShards(){ if(msShards)return; const g=new T.CircleGeometry(0.55,3); const m=new T.MeshStandardMaterial({color:0xdceaff,metalness:0.15,roughness:0.06,transparent:true,opacity:0.6,side:T.DoubleSide,depthWrite:false,envMapIntensity:2.2,fog:false}); msShards=new T.InstancedMesh(g,m,260); msShards.frustumCulled=false; msShards.visible=false; scene.add(msShards); }
+function msWarmGlass(){ if(_glassBuf||_glassBusy||typeof AC==='undefined'||!AC)return; _glassBusy=true; try{ const bin=atob(GLASS_SFX64),bytes=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i); AC.decodeAudioData(bytes.buffer.slice(0),buf=>{_glassBuf=buf;_glassBusy=false;},()=>{_glassBusy=false;}); }catch(e){ _glassBusy=false; } }
 function msShatterFX(){
   try{ playGlassSfx(); }catch(e){}
   try{ const cv=$('teCrack'); if(cv){ cv.width=innerWidth; cv.height=innerHeight; const cx=cv.getContext('2d'); cx.clearRect(0,0,cv.width,cv.height);
@@ -6008,10 +6010,7 @@ function msShatterFX(){
     cv.style.transition='none'; cv.style.opacity='1'; setTimeout(()=>{ cv.style.transition='opacity .9s'; cv.style.opacity='0'; },300);
   } }catch(e){}
   try{ domFlash.animate([{opacity:0},{opacity:.55,offset:.15},{opacity:0}],{duration:550,easing:'ease-out'}); }catch(e){}
-  if(!msShards){ const g=new T.CircleGeometry(0.55,3); const m=new T.MeshStandardMaterial({color:0xdceaff,metalness:0.15,roughness:0.06,transparent:true,opacity:0.6,side:T.DoubleSide,depthWrite:false,envMapIntensity:2.2,fog:false});
-    msShards=new T.InstancedMesh(g,m,260); msShards.frustumCulled=false; msShards.visible=false;
-    scene.add(msShards);
-  }
+  if(!msShards)msMakeShards();
   const _n=Math.max(20,Math.min(260,Math.round(skv('skShardN',150)))); msShards.count=_n; msShardDat.length=0;
   const _gm=skv('skShardSpd',100)/100, _rr2=Math.max(6,domR)*0.985;
   for(let i=0;i<_n;i++){ const th=Math.random()*Math.PI*2, ph=Math.acos(1-Math.random()*0.92);
@@ -6046,6 +6045,7 @@ function warmupFX(){ if(warmupFX.done)return; warmupFX.done=true;
   try{ if(MS&&!MS._built&&MS._build) MS._build(); }catch(e){}
 }
 function warmupFX2(){ if(warmupFX2.done)return; warmupFX2.done=true;
+  try{ msMakeShards(); if(msShards)msShards.visible=true; }catch(e){} try{ msWarmGlass(); }catch(e){}
   try{ const keep=[domBall,domBallOut,domBH,domBH2,domMotes,domFloor,domFlow,domRim,domRim2,teAura,sdMesh,flash]; const vis=keep.map(o=>o?o.visible:null);
     for(const o of keep) if(o) o.visible=true; if(MS&&MS.root) MS.root.visible=true;
     renderer.render(scene,cam);
@@ -6056,7 +6056,7 @@ function warmupFX2(){ if(warmupFX2.done)return; warmupFX2.done=true;
   }catch(e){}
 }
 function stepMS(dt){
-  if(!stepMS._warm){ stepMS._warm=true; try{ MS.o.keep=msKeepList(); MS._prepareEnv(); }catch(e){} try{ if(MS._black&&MS._black.setHex)MS._black.setHex(0x0c1220); }catch(e){} try{ msGlow=new T.HemisphereLight(0x93a7cc,0x191411,0); scene.add(msGlow); }catch(e){} }
+  if(!stepMS._warm){ stepMS._warm=true; try{ MS.o.keep=msKeepList(); MS._prepareEnv(); }catch(e){} try{ if(MS._black&&MS._black.setHex)MS._black.setHex(0x0c1220); }catch(e){} try{ msGlow=new T.HemisphereLight(0x93a7cc,0x191411,0); scene.add(msGlow); }catch(e){} try{ envVis=[]; for(const c of MS.envRoots)envVis.push([c,c.visible]); if(MS.fallback)for(const c of MS.fallback){ let _h=false; for(const e of envVis)if(e[0]===c){_h=true;break;} if(!_h)envVis.push([c,c.visible]); } }catch(e){} }
   msProxy.position.copy(cam.position);
   MS.update(dt);
   try{ if(msGlow){ let _gi=0; if(MS.active&&MS.center){ const _gd=Math.hypot(cam.position.x-MS.center.x,cam.position.z-MS.center.z), _gr=(MS.o&&MS.o.radius)||80; if(_gd<_gr)_gi=0.42*(1-_gd/_gr*0.45); } msGlow.intensity+=(_gi-msGlow.intensity)*Math.min(1,dt*5); } }catch(e){}
