@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.211</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.213</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -2075,8 +2075,8 @@ gBootHand('r',GHAND_B64_R);gBootHand('l',GHAND_B64_L);
 const FARMS={scene:null,ok:false,fail:false};
 const SWORD={scene:null,ok:false,fail:false};
 function faTexTune(root){try{const mxA=renderer.capabilities.getMaxAnisotropy();const seen=new Set();root.traverse(o=>{if(o.isMesh)o.frustumCulled=false;const ms=Array.isArray(o.material)?o.material:(o.material?[o.material]:[]);for(const m of ms){if(!m||seen.has(m))continue;seen.add(m);for(const tk of['map','normalMap','roughnessMap','metalnessMap','aoMap','emissiveMap']){const tx=m[tk];if(!tx)continue;tx.anisotropy=mxA;tx.encoding=(tk==='map')?T.sRGBEncoding:T.LinearEncoding;tx.needsUpdate=true;}}});}catch(e){}}
-try{new T.GLTFLoader().load('female_arms.glb',g=>{try{faTexTune(g.scene);FARMS.scene=g.scene;FARMS.ok=true;try{buildW(1);}catch(e){}}catch(e){FARMS.fail=true;}},undefined,()=>{FARMS.fail=true;});}catch(e){FARMS.fail=true;}
-try{new T.GLTFLoader().load('imperator_longsword.glb',g=>{try{SWORD.scene=g.scene;SWORD.ok=true;if(CW.knife==='sword')try{buildW(1);}catch(e){}}catch(e){SWORD.fail=true;}},undefined,()=>{SWORD.fail=true;});}catch(e){SWORD.fail=true;}
+try{new T.GLTFLoader().load('female_arms.glb',g=>{try{faTexTune(g.scene);FARMS.scene=g.scene;FARMS.ok=true;try{wCache.held.clear();wCache.key=null;buildW(1);}catch(e){}}catch(e){FARMS.fail=true;}},undefined,()=>{FARMS.fail=true;});}catch(e){FARMS.fail=true;}
+try{new T.GLTFLoader().load('imperator_longsword.glb',g=>{try{SWORD.scene=g.scene;SWORD.ok=true;try{wCache.held.clear();wCache.key=null;buildW(1);}catch(e){}}catch(e){SWORD.fail=true;}},undefined,()=>{SWORD.fail=true;});}catch(e){SWORD.fail=true;}
 function fCloneArms(src){
  const cl=src.clone(true);
  const sB=[],cB=[];src.traverse(o=>{if(o.isBone)sB.push(o);});cl.traverse(o=>{if(o.isBone)cB.push(o);});
@@ -2092,7 +2092,7 @@ function mkHandF(grp,th,bas,org,Ac,fdir,flen,tpO){
  const _hc=HCACHE[_hk];
  if(_hc){if(_hc.root.parent)_hc.root.parent.remove(_hc.root);(grp==='rh'?rhG:lhG).add(_hc.root);HANDS[grp]=_hc;_hc.__repos();return;}
  const clone=fCloneArms(FARMS.scene);
- const ND={},BN={};clone.traverse(o=>{ND[o.name]=o;if(o.isBone)BN[o.name]=o;});
+ const ND={},BN={};const dotify=n=>n.replace(/^(Finger_\d)(\d)([LR])(_end)?$/,'$1.$2.$3$4').replace(/^(Shoulder_2|Shoulder|Forearm|Hand)([LR])$/,'$1.$2');clone.traverse(o=>{ND[o.name]=o;const dn=dotify(o.name);if(dn!==o.name)ND[dn]=o;if(o.isBone){BN[o.name]=o;if(dn!==o.name)BN[dn]=o;}});
  const handB=BN['Hand'+sfx];if(!handB)throw new Error('arms: no Hand bone');
  clone.traverse(o=>{if(o.isSkinnedMesh){if((grp==='rh'&&/Left/.test(o.name))||(grp==='lh'&&/Right/.test(o.name)))o.visible=false;}});
  const probe=new T.Group();probe.add(clone);probe.updateMatrixWorld(true);
@@ -2123,7 +2123,7 @@ function mkHandF(grp,th,bas,org,Ac,fdir,flen,tpO){
  root.quaternion.setFromRotationMatrix(new M4().makeBasis(bas[0],bas[1],bas[2]));root.position.copy(org);
  (grp==='rh'?rhG:lhG).add(root);root.add(holder);holder.add(clone);
  const H={root:root,joints:[],ac:Ac.map(r=>r.slice()),blend:null,yaw:handYaw,f0:null,gd:1};HANDS[grp]=H;
- const REST={},RESTP={};holder.traverse(o=>{if(o.isBone){REST[o.name]=o.quaternion.clone();RESTP[o.name]=o.position.clone();}});
+ const REST={},RESTP={};holder.traverse(o=>{if(o.isBone){REST[o.name]=o.quaternion.clone();RESTP[o.name]=o.position.clone();const dn=dotify(o.name);if(dn!==o.name){REST[dn]=REST[o.name];RESTP[dn]=RESTP[o.name];}}});
  const hq=holder.quaternion;
  const dirR=(a,b)=>b.clone().sub(a).applyQuaternion(hq).normalize();
  const wrQ=(bone,qw)=>{let pq=new T.Quaternion(),o=bone.parent;while(o&&o!==root){pq=o.quaternion.clone().multiply(pq);o=o.parent;}bone.quaternion.premultiply(pq.clone().invert().multiply(qw).multiply(pq));};
@@ -6191,13 +6191,13 @@ function loadUI(){ if(!loadSteps)return; const p=Math.round(loadIdx/loadSteps.le
 function loadFinish(){ const s=document.querySelector('#load .loadS'); if(s)s.textContent='加载完成'; const el=$('load'); if(el){ el.style.opacity=0; setTimeout(()=>{ el.style.display='none'; },950); } document.body.classList.add('live'); }
 function loadPump(){ if(loadDone||!loadSteps)return; const t0=performance.now(); while(loadIdx<loadSteps.length){ const st=loadSteps[loadIdx]; let ok=false; try{ ok=st[1](); }catch(e){ ok=true; } if(!ok){ loadUI(); return; } loadIdx++; loadUI(); if(performance.now()-t0>14&&loadIdx<loadSteps.length)return; } loadDone=true; loadFinish(); }
 function loadArm(){ if(loadSteps)return; loadSteps=[]; const add=(t,f)=>loadSteps.push([t,f]);
+  add('女性手臂与长剑模型',()=>{ if((FARMS.ok||FARMS.fail)&&(SWORD.ok||SWORD.fail))return true; if(!loadArm._aw)loadArm._aw=performance.now(); return performance.now()-loadArm._aw>20000; });
   add('当前武器与技能',()=>{ warmupFX(); return true; });
   add('领域与特效',()=>{ warmupFX2(); return true; });
   add('编译着色器',()=>{ try{ renderer.compile(scene,cam); }catch(e){} warmupFX3.done=true; return true; });
   const wi0=WI; for(let i=0;i<W.length;i++){ if(i===wi0)continue; const ii=i; add('武器 · '+W[ii].name,()=>{ WI=ii; CW=effW(ii); buildW(1); try{ renderer.render(scene,cam); }catch(e){} return true; }); }
   add('武器归位',()=>{ WI=wi0; CW=effW(wi0); buildW(1); return true; });
   add('场景预渲染',()=>{ try{ const px=cam.position.x,py=cam.position.y,pz=cam.position.z,q=new T.Quaternion().copy(cam.quaternion); for(const a of [[40,26,40],[-50,30,-30],[0,60,0.01]]){ cam.position.set(a[0],a[1],a[2]); cam.lookAt(0,2,0); try{ renderer.render(scene,cam); }catch(e){} } cam.position.set(px,py,pz); cam.quaternion.copy(q); }catch(e){} return true; });
-  add('女性手臂与长剑模型',()=>{ if((FARMS.ok||FARMS.fail)&&(SWORD.ok||SWORD.fail))return true; if(!loadArm._aw)loadArm._aw=performance.now(); return performance.now()-loadArm._aw>9000; });
   add('手部模型',()=>{ if(GHAND.r&&GHAND.l)return true; if(!loadArm._hw)loadArm._hw=performance.now(); return performance.now()-loadArm._hw>6000; });
   loadUI(); }
 function warmupFX(){ if(warmupFX.done)return; warmupFX.done=true;
@@ -6786,8 +6786,8 @@ function htToggle(){
     const SG={Metacarpal:'1',Proximal:'2',Intermediate:'3',Distal:'4',Tip:'5'};
     for(const f in CN)for(const sg in SG){const b=BN[f+'_'+sg+'_R'];if(b)J[CN[f]+SG[sg]]=b;}
 const CN5=['食指','中指','无名指','小指','拇指'];
-for(let f=1;f<=5;f++)for(let s=1;s<=3;s++){const b=BN['Finger_'+f+'.'+s+'.R'];if(b)J[CN5[f-1]+s+'·臂']=b;}
-if(BN['Hand.R'])J['手掌·臂']=BN['Hand.R'];if(BN['Forearm.R'])J['前臂·臂']=BN['Forearm.R'];if(BN['Shoulder_2.R'])J['上臂·臂']=BN['Shoulder_2.R'];if(BN['Shoulder.R'])J['肩·臂']=BN['Shoulder.R'];
+for(let f=1;f<=5;f++)for(let s=1;s<=3;s++){const b=BN['Finger_'+f+s+'R'];if(b)J[CN5[f-1]+s+'·臂']=b;}
+if(BN['HandR'])J['手掌·臂']=BN['HandR'];if(BN['ForearmR'])J['前臂·臂']=BN['ForearmR'];if(BN['Shoulder_2R'])J['上臂·臂']=BN['Shoulder_2R'];if(BN['ShoulderR'])J['肩·臂']=BN['ShoulderR'];
     try{window.HandTuner.attach({name:'右手',root:H.root,renderer:renderer,joints:J,posRange:0.08});}catch(e){}
   }
   window.HandTuner.open();htOn=true;$('bhtuner').textContent='关闭手部调节面板';
