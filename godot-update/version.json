@@ -1,1 +1,1 @@
-{"code": 3, "pck": "update-3.pck.b64", "sha256": "e4046cc7721512b25152a97e5f4ae122873e769a12a349edfaaac653dddbf17b", "notes": "v3 热更新启动器（与本体同内容，验证通道用）"}
+{"code": 4, "pck": "update-4.pck.b64", "sha256": "21317e39f60d32f6fcd2d6c380581bef1542aa5c2c57c49c1e8a17ba0a87b81b", "notes": "v4 真实地形: 凹凸地形+坡面岩石土、假山碎石灌木、草贴地形且脚边不缩、画质默认极致"}
