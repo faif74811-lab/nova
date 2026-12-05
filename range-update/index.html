@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.213</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.214</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -2133,8 +2133,13 @@ function mkHandF(grp,th,bas,org,Ac,fdir,flen,tpO){
  const applyPose=()=>{
   holder.position.copy(holderBase);
   let rd=null;const bS2=BN['Shoulder_2'+sfx],bFA=BN['Forearm'+sfx];
-  if(bS2){const q=aim(bS2,dirR(POS['Shoulder_2'+sfx],POS['Forearm'+sfx]),new T3(-0.05*sx,-0.30,-0.95).normalize(),0.55);if(q)rd=q;}
-  if(bFA){const q=aim(bFA,dirR(POS['Forearm'+sfx],POS['Hand'+sfx]),new T3(-0.10*sx,-0.62,-0.77).normalize(),1.0);if(q)rd=rd?q.clone().multiply(rd):q;}
+  root.updateMatrixWorld(true);
+  const _cp=new T3();cam.getWorldPosition(_cp);const _hw=new T3();handB.getWorldPosition(_hw);
+  const _cr=new T3(1,0,0).applyQuaternion(cam.quaternion),_cd=new T3(0,-1,0).applyQuaternion(cam.quaternion);
+  const _dw=_hw.clone().sub(_cp.addScaledVector(_cr,0.30*sx).addScaledVector(_cd,0.48)).normalize();
+  const _rq=new T.Quaternion();root.getWorldQuaternion(_rq);const _wt=_dw.applyQuaternion(_rq.invert());
+  if(bS2){const q=aim(bS2,dirR(POS['Shoulder_2'+sfx],POS['Forearm'+sfx]),_wt,0.85);if(q)rd=q;}
+  if(bFA){root.updateMatrixWorld(true);const _e2=new T3(),_h2=new T3();bFA.getWorldPosition(_e2);handB.getWorldPosition(_h2);const _rq2=new T.Quaternion();root.getWorldQuaternion(_rq2);const _ld=_h2.sub(_e2).normalize().applyQuaternion(_rq2.invert());const q=aim(bFA,_ld,_wt,1.0);if(q)rd=rd?q.clone().multiply(rd):q;}
   if(rd)wrQ(handB,rd.clone().invert());
   root.updateMatrixWorld(true);const hp2=new T3();handB.getWorldPosition(hp2);const lp=root.worldToLocal(hp2);holder.position.x-=lp.x;holder.position.y-=lp.y;holder.position.z-=lp.z;
   poseThumb();
