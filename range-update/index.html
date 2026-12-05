@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.210</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.211</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -201,9 +201,9 @@ body.touch #bheal{display:flex}
 <label>画面锐化<input type="range" id="fxsh" min="0" max="1.5" step="0.1"><b id="fxshv"></b></label>
 </div>
 <div class="sgroup"><div class="sgT">枪械</div>
-<label>武器<select id="wsel"><option value="0">AR-7 突击步枪</option><option value="1">SM-9 冲锋枪</option><option value="2">DM-8 精确射手步枪</option><option value="3">SG-12 霰弹枪</option><option value="4">Mark 23 .45 手枪</option><option value="5">LM-6 轻机枪</option><option value="6">BA-50 栓动狙击步枪</option><option value="7">AK-4 突击步枪</option><option value="8">R-357 左轮手枪</option><option value="9">MP-18 微型冲锋枪</option><option value="10">生杀扇刃</option><option value="11">紫电爪刀</option><option value="12">金环苦无</option></select></label>
+<label>武器<select id="wsel"><option value="0">AR-7 突击步枪</option><option value="1">SM-9 冲锋枪</option><option value="2">DM-8 精确射手步枪</option><option value="3">SG-12 霰弹枪</option><option value="4">Mark 23 .45 手枪</option><option value="5">LM-6 轻机枪</option><option value="6">BA-50 栓动狙击步枪</option><option value="7">AK-4 突击步枪</option><option value="8">R-357 左轮手枪</option><option value="9">MP-18 微型冲锋枪</option><option value="10">生杀扇刃</option><option value="11">紫电爪刀</option><option value="12">金环苦无</option><option value="13">君王长剑</option></select></label>
 <label>枪槽武器<select id="gsel"><option value="0">AR-7 突击步枪</option><option value="1">SM-9 冲锋枪</option><option value="2">DM-8 精确射手步枪</option><option value="3">SG-12 霰弹枪</option><option value="4">Mark 23 .45 手枪</option><option value="5">LM-6 轻机枪</option><option value="6">BA-50 栓动狙击步枪</option><option value="7">AK-4 突击步枪</option><option value="8">R-357 左轮手枪</option><option value="9">MP-18 微型冲锋枪</option></select></label>
-<label>刀槽武器<select id="ksel"><option value="10">生杀扇刃</option><option value="11">紫电爪刀</option><option value="12">金环苦无</option></select></label>
+<label>刀槽武器<select id="ksel"><option value="10">生杀扇刃</option><option value="11">紫电爪刀</option><option value="12">金环苦无</option><option value="13">君王长剑</option></select></label>
 <label>瞄具<select id="wsi"><option value="dot">红点</option><option value="holo">全息</option><option value="scope">4倍镜</option><option value="scope8">8倍镜</option><option value="mini">微型红点</option><option value="iron">机械瞄具</option></select></label>
 <label>枪口<select id="wmz"><option value="brake">制退器</option><option value="flash">消焰器</option><option value="supp">消音器</option><option value="comp">补偿器</option><option value="none">无枪口装置</option></select></label>
 <label>握把<select id="wgr"><option value="none">无</option><option value="vert">垂直握把（后坐-12%）</option><option value="ang">斜握把（后坐-8%）</option></select></label>
@@ -1680,13 +1680,14 @@ const W=[
 {id:9,name:'MP-18 微型冲锋枪',mag:20,rate:0.05,muz:190,bm:0.01,spr:0.003,rec:0.008,rl:1.3,pel:1,modes:['auto','semi'],sight:'mini',mz:'flash',snd:9,vs:1.1},
 {id:10,name:'生杀扇刃',knife:'fan',mag:0,rate:0.34,muz:0,bm:0,spr:0,rec:0,rl:0,pel:1,modes:['semi'],sight:'iron',mz:'none',snd:0,vs:1.15},
 {id:11,name:'紫电爪刀',knife:'kara',mag:0,rate:0.32,muz:0,bm:0,spr:0,rec:0,rl:0,pel:1,modes:['semi'],sight:'iron',mz:'none',snd:0,vs:1.1},
-{id:12,name:'金环苦无',knife:'kunai',mag:0,rate:0.3,muz:0,bm:0,spr:0,rec:0,rl:0,pel:1,modes:['semi'],sight:'iron',mz:'none',snd:0,vs:1.1}];
+{id:12,name:'金环苦无',knife:'kunai',mag:0,rate:0.3,muz:0,bm:0,spr:0,rec:0,rl:0,pel:1,modes:['semi'],sight:'iron',mz:'none',snd:0,vs:1.1},
+{id:13,name:'君王长剑',knife:'sword',mag:0,rate:0.3,muz:0,bm:0,spr:0,rec:0,rl:0,pel:1,modes:['semi'],sight:'iron',mz:'none',snd:0,vs:1.1}];
 if(S.w===undefined)S.w=0;S.wc=S.wc||{};
 if(S.rec===undefined)S.rec=1;if(S.vx===undefined)S.vx=0;if(S.vy===undefined)S.vy=0;if(S.ax===undefined)S.ax=0;if(S.ay===undefined)S.ay=0;if(S.vz===undefined)S.vz=0;if(S.vs===undefined)S.vs=1;if(S.dcant===undefined)S.dcant=10;if(S.vg===undefined)S.vg=1;if(S.vgden===undefined)S.vgden=1;if(S.vgcrw===undefined)S.vgcrw=1;if(S.vgres===undefined)S.vgres=3;if(S.vgq===undefined)S.vgq=2;if(S.vgswirl===undefined)S.vgswirl=1;if(S.vgstar===undefined)S.vgstar=1;if(S.vgmoon===undefined)S.vgmoon=1;if(S.vgvillage===undefined)S.vgvillage=1;if(!S.vgMig){S.vgMig=1;S.vgres=3;}if(S.xh===undefined)S.xh=1;if(S.xhc===undefined)S.xhc='#ffffff';if(S.xhl===undefined)S.xhl=10;if(S.xht===undefined)S.xht=2;if(S.xhg===undefined)S.xhg=6;if(S.xhd===undefined)S.xhd=1;if(S.xho===undefined)S.xho=90;if(S.xhv===undefined){S.xhv=1;if(S.xho===90&&S.xht===2&&S.xhl===10){S.xho=100;S.xht=3;S.xhl=12;}}
 if(S.xhv===1){S.xhv=2;if(S.xho<100)S.xho=100;if(S.xht<4)S.xht=4;if(S.xhl<14)S.xhl=14;S.xhd=1;}if(S.skDomMp===undefined)S.skDomMp=50;if(S.skDomDur===undefined)S.skDomDur=25;if(S.skSdMp===undefined)S.skSdMp=25;if(S.skSdDur===undefined)S.skSdDur=6;if(S.skSdCd===undefined)S.skSdCd=20;if(S.skTeMp===undefined)S.skTeMp=30;if(S.skTeDur===undefined)S.skTeDur=9;if(S.skEpiMp===undefined)S.skEpiMp=20;if(S.skEpiDur===undefined)S.skEpiDur=5;if(S.skHealMp===undefined)S.skHealMp=20;if(S.skHealCh===undefined)S.skHealCh=40;if(S.skHealBan===undefined)S.skHealBan=60;if(S.skZapMp===undefined)S.skZapMp=20;if(S.skZapDur===undefined)S.skZapDur=10;if(S.skZapCd===undefined)S.skZapCd=10;if(S.skZapDist===undefined)S.skZapDist=13;if(S.skFlsMp===undefined)S.skFlsMp=30;if(S.skFlsDur===undefined)S.skFlsDur=15;if(S.skFlsCd===undefined)S.skFlsCd=12;if(S.skFlsMul===undefined)S.skFlsMul=260;if(S.skFlsDr===undefined)S.skFlsDr=30;if(S.skMsMp===undefined)S.skMsMp=50;if(S.skMsCd===undefined)S.skMsCd=30;if(S.skMsR===undefined)S.skMsR=80;if(S.skMsDur===undefined)S.skMsDur=25;if(S.skMsDmgL===undefined)S.skMsDmgL=10;if(S.skMsDmgA===undefined)S.skMsDmgA=6;if(S.skMsLife===undefined)S.skMsLife=55;if(S.skMsDark===undefined)S.skMsDark=70;if(S.skMsRate===undefined)S.skMsRate=200;if(S.skMsRageWind===undefined||S.skMsRageWind<3)S.skMsRageWind=3;if(S.skShardN===undefined)S.skShardN=150;if(S.skShardSpd===undefined)S.skShardSpd=100;if(S.skFlsRamp===undefined)S.skFlsRamp=5;if(S.botSk===undefined)S.botSk=1;
 if(S.dmgFall===undefined)S.dmgFall=0;if(S.trOn===undefined)S.trOn=1;if(S.trCol===undefined)S.trCol='#ffa030';if(S.trLen===undefined)S.trLen=1.6;if(S.trThk===undefined)S.trThk=1;if(S.trBri===undefined)S.trBri=1;if(S.trGrav===undefined)S.trGrav=1;if(S.lzCol===undefined)S.lzCol='ff2222';if(S.lzSize===undefined)S.lzSize=1;if(S.grassLn===undefined)S.grassLn=1;if(S.grassTh===undefined)S.grassTh=1;if(S.grassDn===undefined)S.grassDn=0.75;if(S.grassWnd===undefined)S.grassWnd=1;if(S.flDn===undefined)S.flDn=0.85;if(S.flSz===undefined)S.flSz=1;if(S.flGlow===undefined)S.flGlow=0.9;if(S.flWnd===undefined)S.flWnd=0.6;if(S.flRes===undefined)S.flRes=1;if(S.grassRes===undefined)S.grassRes=1;if(S.bgm===undefined)S.bgm=1;if(S.bgmTrack===undefined)S.bgmTrack='orig';if(S.skPprR===undefined)S.skPprR=12;if(S.skPprN===undefined)S.skPprN=600;if(S.skPprSize===undefined)S.skPprSize=100;if(S.skPprWind===undefined)S.skPprWind=100;if(S.skPprDur===undefined)S.skPprDur=0;if(S.pprVoid===undefined)S.pprVoid=1;if(S.skPprMax===undefined)S.skPprMax=3;if(S.skPprRes===undefined)S.skPprRes=256;if(S.skCrR===undefined)S.skCrR=54;if(S.skCrCell===undefined)S.skCrCell=9;if(S.skCrH===undefined)S.skCrH=170;if(S.skCrTower===undefined)S.skCrTower=230;if(S.skCrSpd===undefined)S.skCrSpd=100;if(S.skCrDur===undefined)S.skCrDur=0;if(S.skGrRange===undefined)S.skGrRange=60;if(S.skGrPull===undefined)S.skGrPull=6;if(S.skGrBoost===undefined)S.skGrBoost=5;if(S.skGrKeep===undefined)S.skGrKeep=20;if(S.wheelOn===undefined)S.wheelOn=1;if(S.skWhHits===undefined)S.skWhHits=4;if(S.pureMode===undefined)S.pureMode=0;if(S.domSfx===undefined)S.domSfx=1;if(S.domVoice===undefined)S.domVoice=1;if(S.skRunMul===undefined)S.skRunMul=100;if(S.skSlideMul===undefined)S.skSlideMul=100;if(S.skJumpMul===undefined)S.skJumpMul=100;if(S.viewDist===undefined)S.viewDist=2500;function skv(k,d){const v=S[k];return v==null?d:+v;}function fogMul(){const v=+S.viewDist||2500;return Math.min(6,Math.pow(2500/Math.max(200,v),0.62));}function applyViewDist(){const v=+S.viewDist||2500;cam.far=Math.max(2000,Math.min(2500,v));cam.updateProjectionMatrix();const p=PRE[tp];if(p)scene.userData.fogT=p.fd*(Q?0.35:1)*fogMul();}
 function applyTrees(){const v=S.trees!==0&&S.vg!==1;for(const t of TM){t.w.visible=v;t.l.visible=v;}for(const tk of TRUNKS){if(tk.b){const t=tk.b.translation(),sunk=t.y<-100;if(!v&&!sunk)tk.b.setTranslation({x:t.x,y:t.y-600,z:t.z},true);else if(v&&sunk)tk.b.setTranslation({x:t.x,y:t.y+600,z:t.z},true);}}}
-if(S.wo===undefined)S.wo={};
+if(S.wo===undefined)S.wo={};if(S.faCurl===undefined)S.faCurl={r:[1,1,1,1,1],l:[1,1,1,1,1]};window.FACurl=S.faCurl;window.__faCurlSave=()=>{try{save();}catch(e){}};window.__faRepose=()=>{for(const k in HANDS){const H=HANDS[k];if(H&&H.__faThumb)try{H.__faThumb();}catch(e){}}};
 function effW(i){const o=S.wo[i]||{},b=W[i],u=S.wc[i]||{},m={rec:1,spr:1,mag:1,rl:1,muz:1,bm:1};
 const A={comp:()=>{m.rec*=.8;},supp:()=>{m.muz*=.95;m.bm*=.95;},vert:()=>{m.rec*=.88;m.spr*=.92;},ang:()=>{m.rec*=.92;},laser:()=>{m.spr*=.9;},bipod:()=>{m.rec*=.85;},ext:()=>{m.mag*=1.5;m.rl*=1.2;},fast:()=>{m.rl*=.75;}};
 [u.mz,u.grip,u.under,u.magx].forEach(k=>{if(k&&A[k])A[k]();});
@@ -1853,8 +1854,8 @@ else if(CW.knife){knifeP(CW.knife);two=false;bz=CW.knife==='fan'?0.045:(CW.knife
 else{pistolP();A_('main',mP,bxg(.034,.1,.06),0,-.19,.088);A_('main',mB,cyg(.006,.2,8),.02,.02,.2);rt=.03;zEnd=-.17;r=.008;zs=-.03;zr=.06;zf=-.13;bz=0;two=false;}
 CS.sy=CW.knife?0.035:(CW.id===4?0.052:sightP(CS.sight,rt,zs,zr,zf));const end=muzzleP(CS.mz,zEnd,r);muz.position.z=end;flash.position.z=end-.115;if(CW.id!==4)attP(hz,hr,mbot,mz0,two);
 if(CW.knife){knifeHand(CW.knife);}else{const m23=CW.id===4;const c=Math.cos(m23?-0.20:-0.27),sn=Math.sin(m23?-0.20:-0.27);handYaw=m23?0.30:0.332;mkHand('rh',1,m23?[new T3(0.0,0.98061,-0.19595),new T3(0.99993,0.00239,0.01198),new T3(0.01222,-0.19593,-0.98054)]:[new T3(0,c,sn),new T3(1,0,0),new T3(0,sn,-c)],new T3(.03,m23?-.029:-.075,m23?.022:.135),m23?[[-.15,.8,.9],[0,1.2,1.1],[-.02,1.12,.96],[-.05,1.1,.9]]:[[.253,.021,.476],[.12,1.38,1.28],[.16,1.48,1.32],[.22,1.58,1.38]],new T3(.35,-.45,.82),.5,m23?[[.0143,-.032,-.0151],[.0222,-.053,.0037],[.0215,-.057,.0303],[.0219,-.055,.0527],[.0322,-.054,.0731],[.0371,-.053,.0925]]:null);handYaw=0;
-if(two)mkHand('lh',-1,[new T3(0,0,1),new T3(0,-1,0),new T3(1,0,0)],new T3(-2*lhr,lhy,lhz),[[.2,.9,.9],[.2,1.25,1.2],[.2,1.3,1.2],[.2,1.3,1.25]],new T3(-.45,-.35,.82),.5);else mkHand('lh',-1,[new T3(0.974,-0.148,-0.022),new T3(-0.15,-0.97,-0.1),new T3(0,0.149,-0.989)],new T3(-0.008,CW.id===4?-0.098:-0.148,CW.id===4?0.02:0.13),[[.2,.9,.9],[.2,1.25,1.2],[.2,1.3,1.2],[.2,1.3,1.25]],new T3(-.45,-.35,.82),.5);}
-lhG.visible=two;lhTwo=two;bakeG(gun,GI.main);bakeG(magG,GI.mag);bakeG(boltG,GI.bolt);bakeG(rhG,GI.rh);bakeG(lhG,GI.lh);bakeG(brlG,GI.brl);boltG.position.z=bz;brlG.position.z=bz;CW.bz=bz;
+if(two)mkHand('lh',-1,[new T3(0,0,1),new T3(0,-1,0),new T3(1,0,0)],new T3(-2*lhr,lhy,lhz),[[.2,.9,.9],[.2,1.25,1.2],[.2,1.3,1.2],[.2,1.3,1.25]],new T3(-.45,-.35,.82),.5);else if(CW.knife!=='sword')mkHand('lh',-1,[new T3(0.974,-0.148,-0.022),new T3(-0.15,-0.97,-0.1),new T3(0,0.149,-0.989)],new T3(-0.008,CW.id===4?-0.098:-0.148,CW.id===4?0.02:0.13),[[.2,.9,.9],[.2,1.25,1.2],[.2,1.3,1.2],[.2,1.3,1.25]],new T3(-.45,-.35,.82),.5);}
+lhG.visible=two||CW.knife==='sword';lhTwo=two;bakeG(gun,GI.main);bakeG(magG,GI.mag);bakeG(boltG,GI.bolt);bakeG(rhG,GI.rh);bakeG(lhG,GI.lh);bakeG(brlG,GI.brl);boltG.position.z=bz;brlG.position.z=bz;CW.bz=bz;
 if(trgMesh){gun.remove(trgMesh);trgMesh.geometry.dispose();trgMesh=null;}
 charCupL=!two&&!CW.knife;applyHeilun();try{renderer.compile(scene,cam);}catch(e){}}
 
@@ -2056,6 +2057,7 @@ function mkHandG(grp,th,bas,org,Ac,fdir,flen,tpO){
  HCACHE[_hk]=H;
 }
 function mkHand(grp,th,bas,org,Ac,fdir,flen,tpO){
+ if(FARMS.ok){try{mkHandF(grp,th,bas,org,Ac,fdir,flen,tpO);return;}catch(e){}}
  if(GHAND.r&&GHAND.l){try{mkHandG(grp,th,bas,org,Ac,fdir,flen,tpO);return;}catch(e){}}
  mkHandP(grp,th,bas,org,Ac,fdir,flen,tpO);
 }
@@ -2069,6 +2071,100 @@ function gBootHand(side,b64){
  }catch(e){}
 }
 gBootHand('r',GHAND_B64_R);gBootHand('l',GHAND_B64_L);
+// ===== 女性手臂模型 + 君王长剑 GLB（用户提供）：骨骼映射适配层 =====
+const FARMS={scene:null,ok:false,fail:false};
+const SWORD={scene:null,ok:false,fail:false};
+function faTexTune(root){try{const mxA=renderer.capabilities.getMaxAnisotropy();const seen=new Set();root.traverse(o=>{if(o.isMesh)o.frustumCulled=false;const ms=Array.isArray(o.material)?o.material:(o.material?[o.material]:[]);for(const m of ms){if(!m||seen.has(m))continue;seen.add(m);for(const tk of['map','normalMap','roughnessMap','metalnessMap','aoMap','emissiveMap']){const tx=m[tk];if(!tx)continue;tx.anisotropy=mxA;tx.encoding=(tk==='map')?T.sRGBEncoding:T.LinearEncoding;tx.needsUpdate=true;}}});}catch(e){}}
+try{new T.GLTFLoader().load('female_arms.glb',g=>{try{faTexTune(g.scene);FARMS.scene=g.scene;FARMS.ok=true;try{buildW(1);}catch(e){}}catch(e){FARMS.fail=true;}},undefined,()=>{FARMS.fail=true;});}catch(e){FARMS.fail=true;}
+try{new T.GLTFLoader().load('imperator_longsword.glb',g=>{try{SWORD.scene=g.scene;SWORD.ok=true;if(CW.knife==='sword')try{buildW(1);}catch(e){}}catch(e){SWORD.fail=true;}},undefined,()=>{SWORD.fail=true;});}catch(e){SWORD.fail=true;}
+function fCloneArms(src){
+ const cl=src.clone(true);
+ const sB=[],cB=[];src.traverse(o=>{if(o.isBone)sB.push(o);});cl.traverse(o=>{if(o.isBone)cB.push(o);});
+ const map=new Map();sB.forEach((b,i)=>map.set(b,cB[i]));
+ const sM=[],cM=[];src.traverse(o=>{if(o.isSkinnedMesh)sM.push(o);});cl.traverse(o=>{if(o.isSkinnedMesh)cM.push(o);});
+ cM.forEach((m,i)=>{const sm=sM[i];if(!sm||!sm.skeleton)return;try{m.skeleton=new T.Skeleton(sm.skeleton.bones.map(b=>map.get(b)||b),sm.skeleton.boneInverses.map(q=>q.clone()));m.bindMatrix.copy(sm.bindMatrix);m.bindMatrixInverse.copy(sm.bindMatrixInverse);}catch(e){}m.frustumCulled=false;});
+ cl.traverse(o=>{if(o.isMesh)o.frustumCulled=false;});
+ return cl;
+}
+function mkHandF(grp,th,bas,org,Ac,fdir,flen,tpO){
+ const AD=gAdapt(grp),sfx=grp==='lh'?'.L':'.R',side=grp==='lh'?'l':'r',sx=grp==='lh'?-1:1;
+ const _hk='FA|'+grp+'|'+(AD===GAD.pistol?1:AD===GAD.fan?2:AD===GAD.defL?3:4)+'|'+th+'|'+handYaw+'|'+flen+'|'+(tpO?1:0)+'|'+JSON.stringify(Ac)+'|'+bas.map(v=>v.x+','+v.y+','+v.z).join(';')+'|'+org.x+','+org.y+','+org.z+'|'+fdir.x+','+fdir.y+','+fdir.z;
+ const _hc=HCACHE[_hk];
+ if(_hc){if(_hc.root.parent)_hc.root.parent.remove(_hc.root);(grp==='rh'?rhG:lhG).add(_hc.root);HANDS[grp]=_hc;_hc.__repos();return;}
+ const clone=fCloneArms(FARMS.scene);
+ const ND={},BN={};clone.traverse(o=>{ND[o.name]=o;if(o.isBone)BN[o.name]=o;});
+ const handB=BN['Hand'+sfx];if(!handB)throw new Error('arms: no Hand bone');
+ clone.traverse(o=>{if(o.isSkinnedMesh){if((grp==='rh'&&/Left/.test(o.name))||(grp==='lh'&&/Right/.test(o.name)))o.visible=false;}});
+ const probe=new T.Group();probe.add(clone);probe.updateMatrixWorld(true);
+ const POS={},WQ={};for(const n in ND){POS[n]=new T3();ND[n].getWorldPosition(POS[n]);}
+ for(const n in BN){WQ[n]=new T.Quaternion();BN[n].getWorldQuaternion(WQ[n]);}
+ const hp0=POS['Hand'+sfx];
+ const zA=POS['Finger_2.2'+sfx].clone().sub(hp0).normalize();
+ const rowD=POS['Finger_4.1'+sfx].clone().sub(POS['Finger_1.1'+sfx]);
+ let yA=new T3().crossVectors(zA,rowD).normalize();
+ const drift=POS['Finger_2.4'+sfx].clone().sub(POS['Finger_2.1'+sfx]);drift.addScaledVector(zA,-drift.dot(zA));
+ if(drift.dot(yA)>0)yA.negate();
+ let xA=new T3().crossVectors(yA,zA).normalize();
+ const ttN='Finger_5.3'+sfx+'_end';const ttv=POS[ttN]?POS[ttN].clone().sub(hp0):new T3(sx,0,0);
+ if((ttv.dot(xA)>0)!==(grp==='rh')){xA.negate();yA=new T3().crossVectors(zA,xA).normalize();}
+ const palmIn=yA.clone().negate();
+ const FAX={};
+ const flexAxis=(bn,cn)=>{const d=POS[cn].clone().sub(POS[bn]);if(d.lengthSq()<1e-10)return new T3(1,0,0);d.normalize();let a=new T3().crossVectors(d,palmIn);if(a.lengthSq()<1e-6)a.copy(xA);a.normalize();return a.applyQuaternion(WQ[bn].clone().invert());};
+ for(let f=1;f<=5;f++)for(let j=1;j<=3;j++){const bn='Finger_'+f+'.'+j+sfx;const cn=f===5?(j===3?bn+'_end':'Finger_5.'+(j+1)+sfx):('Finger_'+f+'.'+(j+1)+sfx);if(BN[bn]&&POS[cn])FAX[bn]=flexAxis(bn,cn);}
+ const TAX={};
+ for(let f=1;f<=5;f++){const bn='Finger_'+f+'.1'+sfx;const ch=ND['Finger_'+f+'.2'+sfx];if(BN[bn]&&ch&&ch.position.lengthSq()>1e-10)TAX[bn]=ch.position.clone().normalize();}
+ const hPos=new T3().setFromMatrixPosition(handB.matrixWorld),hQ=new T.Quaternion().setFromRotationMatrix(handB.matrixWorld);
+ const iq=hQ.clone().invert(),hqW=new T.Quaternion().setFromRotationMatrix(new M4().makeBasis(xA,yA,zA));
+ const holder=new T.Group();
+ holder.quaternion.copy(hqW).multiply(iq);
+ holder.position.copy(hPos).applyQuaternion(iq).negate().applyQuaternion(hqW);
+ const holderBase=holder.position.clone();
+ const root=new T.Group();root.userData.baked=true;root.userData.hcache=true;
+ root.quaternion.setFromRotationMatrix(new M4().makeBasis(bas[0],bas[1],bas[2]));root.position.copy(org);
+ (grp==='rh'?rhG:lhG).add(root);root.add(holder);holder.add(clone);
+ const H={root:root,joints:[],ac:Ac.map(r=>r.slice()),blend:null,yaw:handYaw,f0:null,gd:1};HANDS[grp]=H;
+ const REST={},RESTP={};holder.traverse(o=>{if(o.isBone){REST[o.name]=o.quaternion.clone();RESTP[o.name]=o.position.clone();}});
+ const hq=holder.quaternion;
+ const dirR=(a,b)=>b.clone().sub(a).applyQuaternion(hq).normalize();
+ const wrQ=(bone,qw)=>{let pq=new T.Quaternion(),o=bone.parent;while(o&&o!==root){pq=o.quaternion.clone().multiply(pq);o=o.parent;}bone.quaternion.premultiply(pq.clone().invert().multiply(qw).multiply(pq));};
+ const aim=(bone,cur,tgt,frac)=>{const ax=new T3().crossVectors(cur,tgt);const L=ax.length();if(L<1e-6)return null;const ang=Math.acos(Math.max(-1,Math.min(1,cur.dot(tgt))))*frac;const qw=new T.Quaternion().setFromAxisAngle(ax.multiplyScalar(1/L),ang);wrQ(bone,qw);return qw;};
+ const mult=fi=>{const F=window.FACurl;return F?(+F[side][fi]||0):1;};
+ const poseThumb=()=>{for(let j=0;j<3;j++){const bn='Finger_5.'+(j+1)+sfx,b=BN[bn];if(!b||!FAX[bn])continue;_GQ.copy(REST[bn]);_GQx.setFromAxisAngle(FAX[bn],AD.th[j][0]*mult(4));_GQ.multiply(_GQx);if(j===0&&TAX[bn]){_GQy.setFromAxisAngle(TAX[bn],AD.th[0][2]||0);_GQ.multiply(_GQy);}b.quaternion.copy(_GQ);}};
+ const applyPose=()=>{
+  holder.position.copy(holderBase);
+  let rd=null;const bS2=BN['Shoulder_2'+sfx],bFA=BN['Forearm'+sfx];
+  if(bS2){const q=aim(bS2,dirR(POS['Shoulder_2'+sfx],POS['Forearm'+sfx]),new T3(-0.05*sx,-0.30,-0.95).normalize(),0.55);if(q)rd=q;}
+  if(bFA){const q=aim(bFA,dirR(POS['Forearm'+sfx],POS['Hand'+sfx]),new T3(-0.10*sx,-0.62,-0.77).normalize(),1.0);if(q)rd=rd?q.clone().multiply(rd):q;}
+  if(rd)wrQ(handB,rd.clone().invert());
+  root.updateMatrixWorld(true);const hp2=new T3();handB.getWorldPosition(hp2);const lp=root.worldToLocal(hp2);holder.position.x-=lp.x;holder.position.y-=lp.y;holder.position.z-=lp.z;
+  poseThumb();
+ };
+ const st0={x:Ac[0][0],yaw:handYaw};
+ const b01=BN['Finger_1.1'+sfx],off00=AD.off[0][0],metaX=Ac[0][0]*AD.metaF+AD.imb;
+ const applyF01=()=>{if(!b01||!FAX['Finger_1.1'+sfx])return;_GQ.copy(REST['Finger_1.1'+sfx]);_GQx.setFromAxisAngle(FAX['Finger_1.1'+sfx],metaX+(st0.x+off00)*mult(0));_GQ.multiply(_GQx);if(TAX['Finger_1.1'+sfx]){_GQy.setFromAxisAngle(TAX['Finger_1.1'+sfx],st0.yaw+AD.iyaw);_GQ.multiply(_GQy);}b01.quaternion.copy(_GQ);};
+ ['Finger_1','Finger_2','Finger_3','Finger_4'].forEach((fn,fi)=>{
+  const row=[];
+  for(let j=0;j<3;j++){
+   const bn=fn+'.'+(j+1)+sfx,bone=BN[bn],off=AD.off[fi][j];
+   if(fi===0&&j===0){const rot={};Object.defineProperty(rot,'x',{get(){return st0.x;},set(v){st0.x=v;applyF01();}});row.push({rotation:rot});continue;}
+   const rot={};let _lv=Ac[fi][j];
+   Object.defineProperty(rot,'x',{get(){return _lv;},set(v){_lv=v;if(!bone||!FAX[bn])return;_GQ.copy(REST[bn]);_GQx.setFromAxisAngle(FAX[bn],(v+off)*mult(fi));_GQ.multiply(_GQx);bone.quaternion.copy(_GQ);}});
+   row.push({rotation:rot});
+  }
+  H.joints.push(row);
+ });
+ const f0rot={};Object.defineProperty(f0rot,'y',{get(){return st0.yaw;},set(v){st0.yaw=v;applyF01();}});
+ H.f0={rotation:f0rot};
+ applyPose();
+ H.f0.rotation.y=handYaw;
+ for(let f=0;f<4;f++)for(let j=0;j<3;j++)H.joints[f][j].rotation.x=Ac[f][j];
+ H.__faThumb=()=>{poseThumb();};
+ H.__repos=()=>{for(const n in BN){const b=BN[n];b.quaternion.copy(REST[n]);b.position.copy(RESTP[n]);b.scale.set(1,1,1);}
+  root.quaternion.setFromRotationMatrix(new M4().makeBasis(bas[0],bas[1],bas[2]));root.position.copy(org);H.yaw=handYaw;H.blend=null;
+  applyPose();H.f0.rotation.y=handYaw;for(let f=0;f<4;f++)for(let j=0;j<3;j++)H.joints[f][j].rotation.x=Ac[f][j];};
+ HCACHE[_hk]=H;
+}
+
 
 window.THREE=T;
 /* hand-tuner.js —— 手模精细调节面板 (Three.js r128, 使用全局 THREE)
@@ -2329,6 +2425,23 @@ window.THREE=T;
     const c2 = btn('复制给 AI', r3, 'background:#1d5a45;border-color:#2f8f6f');
     c1.addEventListener('click', () => copyText(prettyJSON(exportData(cur))));
     c2.addEventListener('click', () => copyText(aiText(cur)));
+if (window.FACurl) {
+el('div', 'margin-top:8px;color:#ffd98a;font-size:12px', '手指弯曲倍率（新手模 · 女性手臂，作用在握姿卷曲量之上）', ui.body);
+const CNF = ['食指', '中指', '无名指', '小指', '拇指'];
+[['r', '右手'], ['l', '左手']].forEach((sd) => {
+const row = el('div', 'display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:3px', null, ui.body);
+el('span', 'color:#9fb;font-size:11px;width:30px', sd[1], row);
+CNF.forEach((nm, fi) => {
+el('span', 'font-size:11px;color:#cfe', nm, row);
+const inp = el('input', 'width:64px', null, row);
+inp.type = 'range'; inp.min = 0; inp.max = 2; inp.step = 0.01; inp.value = window.FACurl[sd[0]][fi];
+const val = el('span', 'font-size:11px;color:#ffd98a;width:32px', (+inp.value).toFixed(2), row);
+inp.addEventListener('input', () => { window.FACurl[sd[0]][fi] = parseFloat(inp.value); val.textContent = parseFloat(inp.value).toFixed(2); if (window.__faCurlSave) window.__faCurlSave();});
+if (fi === 4) inp.addEventListener('change', () => { if (window.__faRepose) window.__faRepose();});
+});
+});
+}
+
 
     ui.io = el('textarea', 'width:100%;box-sizing:border-box;height:56px;background:#101820;color:#cfe;border:1px solid #3a4a5a;border-radius:6px;font-size:11px;-webkit-user-select:text;user-select:text', null, ui.body);
     ui.io.placeholder = '复制失败时数值会出现在这里, 长按全选复制; 也可把 JSON 粘贴到这里再点"导入"';
@@ -2399,12 +2512,18 @@ window.THREE=T;
     return '{"hand":' + JSON.stringify(d.hand) + ',"rotationUnit":"degrees","joints":{\n' +
       keys.map((k) => '  ' + JSON.stringify(k) + ':' + JSON.stringify(d.joints[k])).join(',\n') + '\n}}';
   }
-  function aiText(t) {
+   function faCurlText() {
+const F = window.FACurl; if (!F) return '';
+const NM = ['食指', '中指', '无名指', '小指', '拇指'];
+const fmt = (a) => NM.map((n, i) => n + '=' + (+a[i]).toFixed(2)).join(', ');
+return '\n\n右手: ' + fmt(F.r) + '\n左手: ' + fmt(F.l) + '\n(倍率作用在握姿卷曲量之上, 存档键 S.faCurl, 顺序 食指/中指/无名指/小指/拇指)';
+}
+function aiText(t) {
     return '【手模调节结果 · ' + t.name + '】\n' +
       '这是我在游戏里用滑块实时调好的数值, 请原样写进代码:\n' +
       '- 只设置下面各节点的 position(模型单位)和 rotation(单位是度, 赋值前转成弧度)\n' +
       '- "s" 是该节点的 scale[x,y,z] (有就按它设置); "size" 是整体缩放倍数, "len" 是沿骨骼长度轴的缩放倍数, 两者已包含在 s 里\n' +
-      '- 节点名对应代码里同名的 Object3D / Bone, 对不上的请告诉我, 不要自己猜\n\n' + prettyJSON(exportData(t));
+      '- 节点名对应代码里同名的 Object3D / Bone, 对不上的请告诉我, 不要自己猜\n\n' + prettyJSON(exportData(t)) + faCurlText();
   }
   function msg(s) { ui.msg.textContent = s; }
   function copyText(text) {
@@ -3116,6 +3235,20 @@ const ring=new T.TorusGeometry(0.023,0.0055,10,28,4.7);ring.rotateY(Math.PI/2);
 A_('bolt',mB,ring,0,0,0);
 A_('bolt',mB,bxg(.004,.02,.007),0,0.014,-0.014,0.7);
 }
+else if(k==='sword'){
+boltG.position.set(0,-0.02,0.055);
+if(SWORD.ok&&SWORD.scene){
+const wrap=new T.Group();wrap.userData.baked=true;
+const inner=new T.Group();inner.position.set(0,-0.05,0);inner.rotation.x=0.05;wrap.add(inner);
+inner.add(SWORD.scene.clone(true));
+boltG.add(wrap);
+}else{
+A_('bolt',mS,ext([[0.09,0.014],[-0.76,0.003],[-0.83,0],[-0.76,-0.003],[0.09,-0.014]],0.005,0.0008),0,-0.035,0);
+A_('bolt',mFanGold,bxg(0.21,0.02,0.016),0,-0.035,0.095);
+A_('bolt',mW,new T.CylinderGeometry(0.015,0.017,0.105,10).rotateX(Math.PI/2),0,-0.035,0.152);
+A_('bolt',mFanGold,new T.SphereGeometry(0.022,10,8),0,-0.035,0.215);
+}
+}
 else if(k==='kunai'){
 boltG.position.set(0,-0.03,0.055);
 const kh=[circHole(-0.10,0,0.0085),circHole(-0.135,0,0.007),circHole(-0.168,0,0.0055),circHole(-0.198,0,0.004)];
@@ -3130,24 +3263,28 @@ function knifeHand(k){
 if(k==='fan'){mkHand('rh',1,[new T3(0,1,0),new T3(0.9,0,0.436),new T3(0.436,0,-0.9)],new T3(.023,-.073,.098),[[.25,1.05,1.15],[.2,1.15,1.25],[.2,1.15,1.25],[.2,1.05,1.15]],new T3(.05,-.55,.83),.5);}
 else if(k==='kara'){const a=-0.45,c=Math.cos(a),sn=Math.sin(a);mkHand('rh',1,[new T3(0,c,sn),new T3(1,0,0),new T3(0,sn,-c)],new T3(.03,-.09,.125),[[.2,.45,.4],[.1,1.5,1.3],[.1,1.5,1.3],[.1,1.5,1.3]],new T3(.35,-.45,.82),.5);}
 else if(k==='kunai'){const a=-0.5,c=Math.cos(a),sn=Math.sin(a);mkHand('rh',1,[new T3(0,c,sn),new T3(1,0,0),new T3(0,sn,-c)],new T3(.03,-.055,.115),[[.2,.3,.3],[.15,.6,.55],[.1,1.5,1.3],[.1,1.5,1.3]],new T3(.35,-.45,.82),.5);}
+else if(k==='sword'){const a=-0.42,c=Math.cos(a),sn=Math.sin(a);
+mkHand('rh',1,[new T3(0,c,sn),new T3(1,0,0),new T3(0,sn,-c)],new T3(.025,-.07,.125),[[.2,.5,.45],[.15,1.35,1.2],[.15,1.4,1.25],[.15,1.35,1.2]],new T3(.3,-.5,.84),.55);
+mkHand('lh',-1,[new T3(0,c,sn),new T3(-1,0,0),new T3(0,-sn,c)],new T3(-.005,-.115,.20),[[.2,.5,.45],[.15,1.3,1.15],[.15,1.35,1.2],[.15,1.3,1.15]],new T3(-.3,-.5,.84),.55);}
 else{const c=Math.cos(-.27),sn=Math.sin(-.27);mkHand('rh',1,[new T3(0,c,sn),new T3(1,0,0),new T3(0,sn,-c)],new T3(.03,-.075,.135),[[.2,.45,.4],[.1,1.5,1.3],[.1,1.5,1.3],[.1,1.5,1.3]],new T3(.35,-.45,.82),.5);}
 }
 let kAnim=null,kStage=0,kLast=-9,kBuf=false;
 let lastGun=(W[S.w||0]&&W[S.w||0].knife)?0:(S.w||0),lastKnife=(W[S.w||0]&&W[S.w||0].knife)?(S.w||0):12;
 function updWbar(){const kn=$('wkn');if(!kn)return;kn.textContent=W[S.slotK==null?lastKnife:S.slotK].name;$('wgn').textContent=W[S.slotG==null?lastGun:S.slotG].name;$('slotG').classList.toggle('on',!CW.knife);$('slotK').classList.toggle('on',!!CW.knife);}
 updWbar();
-const KREST={fan:{x:0,z:0},kara:{x:0,z:0},kunai:{x:-0.35,z:0}};
-const KDUR={fan:[0.6,0.75,0.40,0.40,0.62],kara:[0.7,0.6,0.32,0.32,0.5],kunai:[0.7,0.65,0.3,0.34,0.52]};
+const KREST={fan:{x:0,z:0},kara:{x:0,z:0},kunai:{x:-0.35,z:0},sword:{x:-0.15,z:0}};
+const KDUR={fan:[0.6,0.75,0.40,0.40,0.62],kara:[0.7,0.6,0.32,0.32,0.5],kunai:[0.7,0.65,0.3,0.34,0.52],sword:[0.7,0.65,0.34,0.36,0.58]};
 function startKnifeAnim(kind,idx){if(!CW.knife)return;kAnim={kind:kind,idx:idx,t:0,dur:KDUR[CW.knife][kind==='draw'?idx:idx+2],hit:false,snd:false};}
 function sndSwing(k,stage,draw){
 if(!aOK())return;const t=AC.currentTime;
 if(k==='fan'){nz(t,0.3,850,150,'bandpass',1.0,0.62);if(draw)tn(t+0.05,0.18,2400,1800,0.06,'triangle');}
 else if(k==='kara'){nz(t,0.16,1100,300,'bandpass',1.4,0.45);}
+else if(k==='sword'){nz(t,0.22,650,170,'bandpass',1.5,0.5);if(draw)tn(t+0.03,0.14,1700,1100,0.05,'triangle');}
 else{nz(t,0.13,1500,500,'bandpass',1.6,0.4);if(draw)tn(t+0.02,0.12,2900,2200,0.05,'triangle');}
 if(stage===2)nz(t,0.26,300,90,'lowpass',0.8,0.5);
 }
 function meleeHit(stage){
-const k=CW.knife,range=(k==='fan'?2.5:k==='kara'?2.2:2.35)+(stage===2?0.3:0);
+const k=CW.knife,range=(k==='fan'?2.5:k==='kara'?2.2:k==='sword'?2.7:2.35)+(stage===2?0.3:0);
 const fx=-Math.sin(yaw)*Math.cos(pitch),fy=Math.sin(pitch),fz=-Math.cos(yaw)*Math.cos(pitch);
 let bo=null,bd=1e9;
 for(const o of targets){if(o.s||o.off)continue;const dx=o.x-cam.position.x,dy=o.h-cam.position.y,dz=o.z-cam.position.z;const dl=Math.hypot(dx,dy,dz);if(dl>range+0.45)continue;const dot=(dx*fx+dy*fy+dz*fz)/(dl||1);if(dot<0.5)continue;if(dl<bd){bd=dl;bo=o;}}
@@ -3178,6 +3315,13 @@ else if(kind==='draw'){P.rx=-1.1*S1;P.spin=PI*EO;P.rz=0.4*S1;}
 else if(idx===0){P.ry=-0.65*S1;P.rz=-0.5*S1;P.gx=-0.05*S1;}
 else if(idx===1){P.ry=0.65*S1;P.rz=0.5*S1;P.gx=0.05*S1;}
 else{const w=Math.min(1,t/0.55);P.spin=2*PI*(1-Math.pow(1-w,3));if(t>0.45)P.gz=-0.16*Math.sin(PI*(t-0.45)/0.55);}
+}
+else if(k==='sword'){
+if(kind==='draw'&&idx===0){P.spin=-0.7*(1-EO);P.rx=0.55*(1-EO);P.gy=-0.10*(1-EO);}
+else if(kind==='draw'){P.spin=1.6*PI*EO;P.gy=0.05*S1;P.rx=-0.25*S1;}
+else if(idx===0){P.ry=-0.6*S1;P.rz=0.55*S1;P.gx=-0.05*S1;}
+else if(idx===1){P.ry=0.6*S1;P.rz=-0.55*S1;P.gx=0.05*S1;}
+else{const q=Math.sin(PI*Math.min(1,t*1.2));P.rx=0.7*q;P.gz=-0.20*q;P.gy=-0.06*q;}
 }
 else{
 if(kind==='draw'&&idx===0){P.spin=2*PI*EO;P.gy=-0.06*(1-EO);}
@@ -6053,6 +6197,7 @@ function loadArm(){ if(loadSteps)return; loadSteps=[]; const add=(t,f)=>loadStep
   const wi0=WI; for(let i=0;i<W.length;i++){ if(i===wi0)continue; const ii=i; add('武器 · '+W[ii].name,()=>{ WI=ii; CW=effW(ii); buildW(1); try{ renderer.render(scene,cam); }catch(e){} return true; }); }
   add('武器归位',()=>{ WI=wi0; CW=effW(wi0); buildW(1); return true; });
   add('场景预渲染',()=>{ try{ const px=cam.position.x,py=cam.position.y,pz=cam.position.z,q=new T.Quaternion().copy(cam.quaternion); for(const a of [[40,26,40],[-50,30,-30],[0,60,0.01]]){ cam.position.set(a[0],a[1],a[2]); cam.lookAt(0,2,0); try{ renderer.render(scene,cam); }catch(e){} } cam.position.set(px,py,pz); cam.quaternion.copy(q); }catch(e){} return true; });
+  add('女性手臂与长剑模型',()=>{ if((FARMS.ok||FARMS.fail)&&(SWORD.ok||SWORD.fail))return true; if(!loadArm._aw)loadArm._aw=performance.now(); return performance.now()-loadArm._aw>9000; });
   add('手部模型',()=>{ if(GHAND.r&&GHAND.l)return true; if(!loadArm._hw)loadArm._hw=performance.now(); return performance.now()-loadArm._hw>6000; });
   loadUI(); }
 function warmupFX(){ if(warmupFX.done)return; warmupFX.done=true;
@@ -6640,6 +6785,9 @@ function htToggle(){
     const CN={Thumb:'拇指',Index:'食指',Middle:'中指',Ring:'无名指',Little:'小指'};
     const SG={Metacarpal:'1',Proximal:'2',Intermediate:'3',Distal:'4',Tip:'5'};
     for(const f in CN)for(const sg in SG){const b=BN[f+'_'+sg+'_R'];if(b)J[CN[f]+SG[sg]]=b;}
+const CN5=['食指','中指','无名指','小指','拇指'];
+for(let f=1;f<=5;f++)for(let s=1;s<=3;s++){const b=BN['Finger_'+f+'.'+s+'.R'];if(b)J[CN5[f-1]+s+'·臂']=b;}
+if(BN['Hand.R'])J['手掌·臂']=BN['Hand.R'];if(BN['Forearm.R'])J['前臂·臂']=BN['Forearm.R'];if(BN['Shoulder_2.R'])J['上臂·臂']=BN['Shoulder_2.R'];if(BN['Shoulder.R'])J['肩·臂']=BN['Shoulder.R'];
     try{window.HandTuner.attach({name:'右手',root:H.root,renderer:renderer,joints:J,posRange:0.08});}catch(e){}
   }
   window.HandTuner.open();htOn=true;$('bhtuner').textContent='关闭手部调节面板';
