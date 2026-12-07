@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.214</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.215</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -162,7 +162,7 @@ body.touch #bheal{display:flex}
 <label>实时阴影<select id="ss"><option value="1">开</option><option value="0">关</option></select></label>
 <label>自适应帧率目标<select id="stf"><option value="-1">自动（匹配屏幕）</option><option value="0">关</option><option value="60">60</option><option value="90">90</option><option value="120">120</option><option value="144">144</option><option value="165">165</option></select></label>
 <label>时间 / 天气<select id="wth"><option value="0">正午</option><option value="1">午后</option><option value="2">黄昏</option><option value="3">大暴雨</option><option value="4">大暴雪</option></select></label>
-<label>音量<input type="range" id="svol" min="0" max="1" step="0.05"><b id="svolv"></b></label><label>背景音乐<select id="sbgm"><option value="1">开</option><option value="0">关</option></select></label><label>音乐曲目<select id="sbgmT"><option value="orig">原声</option><option value="stay">Stay With Me</option><option value="rain">雨爱</option></select></label>
+<label>音量<input type="range" id="svol" min="0" max="1" step="0.05"><b id="svolv"></b></label><label>背景音乐<select id="sbgm"><option value="1">开</option><option value="0">关</option></select></label><label>音乐曲目<select id="sbgmT"><option value="orig">原声</option><option value="stay">Stay With Me</option><option value="rain">雨爱</option></select></label><label>设置栏背景<select id="ssetBg"><option value="vg">梵高星夜·动态</option><option value="orig">之前·磨砂透明</option></select></label>
 </div>
 <div class="sgroup"><div class="sgT">操作</div>
 <label>触屏灵敏度<input type="range" id="st1" min="0.3" max="3" step="0.1"><b id="st1v"></b></label>
@@ -886,7 +886,7 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(75,1,0.025,2500);scene.add(cam);
 scene.fog=new T.FogExp2(0xbcd4ea,0.006);
 const LV=[{n:'低',pr:1,sh:1024,post:0,vig:0,bl:0},{n:'标准',pr:1.25,sh:1024,post:0,vig:0,bl:0},{n:'高',pr:1.35,sh:2048,post:0,vig:0,bl:0},{n:'超高',pr:2.0,sh:2048,post:1,vig:0,bl:0.25},{n:'极致',pr:2.6,sh:3072,post:1,vig:0.45,bl:0.35}];
-const S={q:2,res:100,fov:75,shadow:1,look:1,gyro:0,gs:1,inv:0,gx:0,tf:-1,leanTog:0,dual:0};
+const S={q:2,res:100,fov:75,shadow:1,look:1,gyro:0,gs:1,inv:0,gx:0,tf:-1,leanTog:0,dual:0,setBg:'vg'};
 try{Object.assign(S,JSON.parse(localStorage.getItem('fps3d_set')||'{}'));}catch(e){}
 if(S.v!==3){S.v=3;S.tf=-1;S.q=2;S.res=100;}
 const ARM = (() => {
@@ -6839,6 +6839,9 @@ setEl.addEventListener('pointerdown',()=>setEl.classList.add('lite'));addEventLi
   const setEl=$('set'),main=$('setMain'),nav=$('setNav');if(!setEl||!main||!nav)return;
   const css=document.createElement('style');css.textContent=
   "#set{background:rgba(13,20,36,.55)!important;backdrop-filter:blur(22px) saturate(1.7);-webkit-backdrop-filter:blur(22px) saturate(1.7);border:1px solid rgba(255,255,255,.30)!important;box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);}" +
+  "#setBgCv{position:absolute;inset:0;width:100%;height:100%;border-radius:16px;z-index:0;display:none;pointer-events:none;}" +
+  "#set>*:not(#setBgCv){position:relative;z-index:1;}" +
+  "#set.vgBg{background:rgba(8,14,28,.42)!important;}" +
   ".sgroup{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12);}" +
   "#setMain{scroll-behavior:smooth;}" +
   "#set .sgroup,#setMain label,#setNav,#setSearchBar,#set h3{transition:opacity .18s ease;}" +
@@ -6861,6 +6864,71 @@ setEl.addEventListener('pointerdown',()=>setEl.classList.add('lite'));addEventLi
   "#set.ghost #setNav{background:transparent!important;border-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;}" +
   "#set.ghost .fAct{background:rgba(10,16,28,.45);}" ;
   document.head.appendChild(css);
+  // ---- 设置栏梵高星夜动态背景 (v6.215): 画布由本段创建, 内容层保持原角度/布局 ----
+  const vgCv=document.createElement('canvas');vgCv.id='setBgCv';setEl.prepend(vgCv);
+  let vgRaf=0,vgStatic=null,vgStars=[];
+  function vgBuildStatic(){
+    const dpr=Math.min(1.5,window.devicePixelRatio||1);
+    const W=Math.max(2,Math.round(setEl.clientWidth||600)),H=Math.max(2,Math.round(setEl.clientHeight||600));
+    vgCv.width=Math.round(W*dpr*.75);vgCv.height=Math.round(H*dpr*.75);
+    const c=document.createElement('canvas');c.width=vgCv.width;c.height=vgCv.height;
+    const x=c.getContext('2d'),w=vgCv.width,h=vgCv.height;
+    const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0a1840');g.addColorStop(.55,'#143a7d');g.addColorStop(1,'#1d4e92');
+    x.fillStyle=g;x.fillRect(0,0,w,h);
+    const mx=w*.78,my=h*.13,mr=Math.min(w,h)*.055;
+    const mg=x.createRadialGradient(mx,my,mr*.2,mx,my,mr*3);mg.addColorStop(0,'rgba(255,232,150,.85)');mg.addColorStop(.35,'rgba(255,220,120,.28)');mg.addColorStop(1,'rgba(255,220,120,0)');
+    x.fillStyle=mg;x.beginPath();x.arc(mx,my,mr*3,0,7);x.fill();
+    x.fillStyle='#f6df8e';x.beginPath();x.arc(mx,my,mr,0,7);x.fill();
+    x.fillStyle='rgba(20,58,125,.9)';x.beginPath();x.arc(mx+mr*.42,my-mr*.18,mr*.86,0,7);x.fill();
+    x.fillStyle='#0a1230';
+    x.beginPath();x.moveTo(0,h);x.bezierCurveTo(w*.25,h*.86,w*.4,h*.9,w*.55,h*.84);x.bezierCurveTo(w*.7,h*.78,w*.85,h*.88,w,h*.82);x.lineTo(w,h);x.closePath();x.fill();
+    for(let i=0;i<9;i++){x.fillStyle='rgba(255,198,102,.9)';x.fillRect(w*(.06+i*.045),h*.845+((i*37)%3)*3,3,4);}
+    x.fillStyle='#04081a';
+    x.beginPath();x.moveTo(w*.02,h);x.bezierCurveTo(w*.005,h*.72,w*.06,h*.6,w*.045,h*.42);x.bezierCurveTo(w*.035,h*.3,w*.075,h*.34,w*.06,h*.24);x.bezierCurveTo(w*.05,h*.16,w*.09,h*.2,w*.075,h*.3);x.bezierCurveTo(w*.065,h*.42,w*.1,h*.5,w*.09,h*.66);x.bezierCurveTo(w*.08,h*.8,w*.11,h*.9,w*.1,h);x.closePath();x.fill();
+    vgStars=[];let s=1234567;const rnd=()=>{s=(s*1103515245+12345)&0x7fffffff;return s/0x7fffffff;};
+    for(let i=0;i<42;i++)vgStars.push({x:rnd()*w,y:rnd()*h*.62,r:1+rnd()*2.2,ph:rnd()*6.28,sp:.6+rnd()*1.4});
+    x.fillStyle='rgba(5,10,24,.30)';x.fillRect(0,0,w,h);
+    vgStatic=c;
+  }
+  function vgDraw(t){
+    if(!vgStatic)return;
+    const ctx=vgCv.getContext('2d'),w=vgCv.width,h=vgCv.height,tt=t/1000;
+    ctx.clearRect(0,0,w,h);ctx.drawImage(vgStatic,0,0);
+    ctx.lineCap='round';
+    const sw=[[.52,.30,.16,1],[.30,.44,.11,.8],[.68,.52,.10,.7]];
+    for(let si=0;si<sw.length;si++){
+      const fx=sw[si][0],fy=sw[si][1],fr=sw[si][2],al=sw[si][3];
+      const cx=w*fx,cy=h*fy,R=Math.min(w,h)*fr;
+      for(let a=0;a<3;a++){
+        ctx.beginPath();
+        const r0=R*(.35+a*.28),a0=tt*.25+a*2.1;
+        for(let k=0;k<=24;k++){const an=a0+k/24*Math.PI*1.35,rr=r0*(1+k/24*.55),px=cx+Math.cos(an)*rr,py=cy+Math.sin(an)*rr*.8;k?ctx.lineTo(px,py):ctx.moveTo(px,py);}
+        ctx.strokeStyle='rgba(168,200,240,'+(al*.34)+')';ctx.lineWidth=Math.max(2,w*.006);ctx.stroke();
+      }
+    }
+    for(let i=0;i<vgStars.length;i++){
+      const st=vgStars[i],a=.35+.65*Math.abs(Math.sin(tt*st.sp+st.ph));
+      ctx.strokeStyle='rgba(255,244,180,'+a+')';ctx.lineWidth=Math.max(1,st.r*.5);
+      const rr=st.r*3.2;
+      ctx.beginPath();ctx.moveTo(st.x-rr,st.y);ctx.lineTo(st.x+rr,st.y);ctx.moveTo(st.x,st.y-rr);ctx.lineTo(st.x,st.y+rr);ctx.stroke();
+      ctx.fillStyle='rgba(255,250,210,'+a+')';ctx.beginPath();ctx.arc(st.x,st.y,st.r*.9,0,7);ctx.fill();
+    }
+  }
+  function vgStart(){if(vgRaf)return;vgBuildStatic();vgRaf=requestAnimationFrame(function loop(t){vgDraw(t);vgRaf=requestAnimationFrame(loop);});}
+  function vgStop(){if(vgRaf){cancelAnimationFrame(vgRaf);vgRaf=0;}}
+  window.applySetBg=function(){
+    const mode=S.setBg||'vg',ghost=setEl.classList.contains('ghost');
+    const open=setEl.style.display==='flex'||setEl.style.display==='block';
+    if(mode==='vg'&&!ghost){
+      setEl.classList.add('vgBg');
+      if(open){vgCv.style.display='block';vgStart();}else{vgCv.style.display='none';vgStop();}
+    }else{
+      setEl.classList.remove('vgBg');vgCv.style.display='none';vgStop();
+    }
+  };
+  new MutationObserver(()=>{if(window.applySetBg)window.applySetBg();}).observe(setEl,{attributes:true,attributeFilter:['style','class']});
+  addEventListener('resize',()=>{if(vgRaf)vgBuildStatic();});
+  window.applySetBg();
   const body=setEl.querySelector('.setBody');
   const bar=document.createElement('div');bar.id='setSearchBar';bar.style.cssText='padding:2px 0 10px;';
   bar.innerHTML='<input id="setSearch" type="text" placeholder="搜索设置…" style="width:100%;box-sizing:border-box;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:10px;color:#fff;padding:8px 12px;font-size:14px;outline:none;font-family:inherit">';
@@ -6995,7 +7063,7 @@ function bgmPlay(){if(!S.bgm)return;const _trk=S.bgmTrack||'orig';if(_trk!=='ori
  if(!bgmEl.paused)return;const pr=bgmEl.play();if(pr&&pr.catch)pr.catch(()=>{});
  clearInterval(bgmFT);const t0=performance.now();bgmFT=setInterval(()=>{if(!bgmEl||bgmEl.paused){clearInterval(bgmFT);return;}const k=Math.min(1,(performance.now()-t0)/3800);bgmEl.volume=0.85*(k*k*(3-2*k));if(k>=1)clearInterval(bgmFT);},100);}
 function bgmStop(){clearInterval(bgmFT);if(bgmEl)bgmEl.pause();}
-{const be=$('sbgm');if(be){be.value=S.bgm?'1':'0';be.addEventListener('change',()=>{S.bgm=be.value!=='0';save();if(S.bgm)bgmPlay();else bgmStop();});}} {const bt2=$('sbgmT');if(bt2){bt2.value=S.bgmTrack||'orig';bt2.addEventListener('change',()=>{S.bgmTrack=bt2.value;save();if(bgmEl){try{bgmEl.pause();}catch(e){}bgmEl=null;}if(S.bgm)bgmPlay();});}}
+{const be=$('sbgm');if(be){be.value=S.bgm?'1':'0';be.addEventListener('change',()=>{S.bgm=be.value!=='0';save();if(S.bgm)bgmPlay();else bgmStop();});}} {const bt2=$('sbgmT');if(bt2){bt2.value=S.bgmTrack||'orig';bt2.addEventListener('change',()=>{S.bgmTrack=bt2.value;save();if(bgmEl){try{bgmEl.pause();}catch(e){}bgmEl=null;}if(S.bgm)bgmPlay();});}} {const bt3=$('ssetBg');if(bt3){bt3.value=S.setBg||'vg';bt3.addEventListener('change',()=>{S.setBg=bt3.value;save();if(window.applySetBg)window.applySetBg();});}}
 bgmPlay();addEventListener('pointerdown',()=>bgmPlay());
 
 // ---------- 激光 / 手电 ----------
