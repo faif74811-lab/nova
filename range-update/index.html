@@ -6865,6 +6865,7 @@ setEl.addEventListener('pointerdown',()=>setEl.classList.add('lite'));addEventLi
   "#set.ghost .fAct{background:rgba(10,16,28,.45);}" ;
   document.head.appendChild(css);
   // ---- 设置栏梵高星夜动态背景 (v6.215): 画布由本段创建, 内容层保持原角度/布局 ----
+  try{
   const vgCv=document.createElement('canvas');vgCv.id='setBgCv';setEl.prepend(vgCv);
   let vgRaf=0,vgStatic=null,vgStars=[];
   function vgBuildStatic(){
@@ -6929,6 +6930,7 @@ setEl.addEventListener('pointerdown',()=>setEl.classList.add('lite'));addEventLi
   new MutationObserver(()=>{if(window.applySetBg)window.applySetBg();}).observe(setEl,{attributes:true,attributeFilter:['style','class']});
   addEventListener('resize',()=>{if(vgRaf)vgBuildStatic();});
   window.applySetBg();
+  }catch(e){}
   const body=setEl.querySelector('.setBody');
   const bar=document.createElement('div');bar.id='setSearchBar';bar.style.cssText='padding:2px 0 10px;';
   bar.innerHTML='<input id="setSearch" type="text" placeholder="搜索设置…" style="width:100%;box-sizing:border-box;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:10px;color:#fff;padding:8px 12px;font-size:14px;outline:none;font-family:inherit">';
