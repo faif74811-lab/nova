@@ -1,1 +1,1 @@
-{"code": 281, "ver": "6.215", "name": "v6.215", "notes": "v6.215: 设置栏背景换成梵高星夜动态画布(漩涡+闪星+月亮+柏树), 设置里可切回之前磨砂透明; 面板角度/布局不动"}
+{"code": 282, "ver": "6.215", "name": "v6.215", "notes": "v6.215 fix (feed 282): wrap Van Gogh settings-bg code in try/catch so a runtime error can no longer kill boot; forces clean re-download of the 281 files"}
