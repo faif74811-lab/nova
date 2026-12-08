@@ -269,8 +269,9 @@ body.touch #bheal{display:flex}
 <div class="row"><button class="b" id="sfs">全屏 / 退出</button><button class="b" id="sx">完成</button></div>
 <div id="sm" style="margin-top:8px;font-size:12px;color:#cfd9e8;line-height:1.5"></div><div id="sd" style="margin-top:6px;font-size:11px;color:#9fb0d8;line-height:1.5"></div></div>
 <script>try{AndroidBridge.setOrientation('landscape')}catch(e){}document.addEventListener('visibilitychange',function(){if(!document.hidden)try{AndroidBridge.setOrientation('landscape')}catch(e){}});</script>
+<script>window.__btlog=[];window.__bt=function(s){window.__btlog.push(s);var e=document.querySelector('#load .loadS');if(e)e.textContent='启动诊断> '+window.__btlog.join(' > ');};window.addEventListener('error',function(e){window.__bt('ERR:'+(e.message||'未知'));});window.addEventListener('unhandledrejection',function(e){window.__bt('REJ:'+((e.reason&&e.reason.message)||e.reason));});</script>
 <script type="module">
-const $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id);window.__bt&&window.__bt('m0-模块开始');
 const showErr=t=>{const l=$('load');l.style.display='flex';l.style.opacity=1;l.textContent=t;};
 addEventListener('error',e=>showErr('出错：'+(e.message||'未知错误')));
 addEventListener('unhandledrejection',e=>showErr('出错：'+((e.reason&&e.reason.message)||e.reason)));
@@ -279,12 +280,12 @@ setTimeout(()=>{const l=$('load');if(l.style.display!=='none'&&l.style.opacity!=
 const B='lib/';
 const load=u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s.onload=()=>r(1);s.onerror=()=>r(0);document.head.appendChild(s);});
 if(!await load(B+'build/three.min.js')){$('load').textContent='三维库加载失败，请检查网络后刷新页面。';throw 0;}
-for(const f of ['shaders/CopyShader','shaders/LuminosityHighPassShader','postprocessing/EffectComposer','postprocessing/RenderPass','postprocessing/ShaderPass','postprocessing/MaskPass','postprocessing/UnrealBloomPass','objects/Sky','loaders/GLTFLoader'])await load(B+'examples/js/'+f+'.js');
+for(const f of ['shaders/CopyShader','shaders/LuminosityHighPassShader','postprocessing/EffectComposer','postprocessing/RenderPass','postprocessing/ShaderPass','postprocessing/MaskPass','postprocessing/UnrealBloomPass','objects/Sky','loaders/GLTFLoader'])await load(B+'examples/js/'+f+'.js');window.__bt&&window.__bt('m1-三维库就绪');
 let shErr='';{const _ce=console.error;console.error=function(){try{const t=Array.prototype.join.call(arguments,' ');if(/shader|Shader|Program Info Log|VALIDATE/.test(t))shErr=t.slice(0,400);}catch(e){}_ce.apply(console,arguments);};}
 const T=THREE,hasPost=!!(T.EffectComposer&&T.RenderPass&&T.UnrealBloomPass&&T.ShaderPass),hasSky=!!T.Sky;
 let RAPIER=null;
 try{const m=await import('./lib/rapier.es.js');RAPIER=m.default||m;await RAPIER.init();}catch(e){RAPIER=null;}
-$('ph').textContent=RAPIER?'物理：Rapier':'物理：简化模式';
+$('ph').textContent=RAPIER?'物理：Rapier':'物理：简化模式';window.__bt&&window.__bt('m2-物理就绪');
 const touch=('ontouchstart' in window)||navigator.maxTouchPoints>0;
 if(touch){$('bj').style.display=$('bs').style.display=$('br').style.display='flex';document.body.classList.add('touch');}
 $('hint').textContent=touch?'左半屏滑动移动，右半屏拖动转视角；按钮：跳／射／装弹／滑铲／瞄准':'点击画面锁定鼠标｜WASD 移动｜Shift 奔跑｜空格 跳｜C 滑铲｜左键 射击｜右键 瞄准｜R 装弹';
@@ -6195,7 +6196,7 @@ let loadDone=false,loadIdx=0,loadSteps=null;
 function loadUI(){ if(!loadSteps)return; const p=Math.round(loadIdx/loadSteps.length*100); const b=document.getElementById('loadBar'); if(b)b.style.width=p+'%'; const t=document.getElementById('loadPct'); if(t)t.textContent=p+'%'; const s=document.querySelector('#load .loadS'); if(s)s.textContent=loadIdx<loadSteps.length?('正在加载：'+loadSteps[loadIdx][0]+'…'):'加载完成'; }
 function loadFinish(){ const s=document.querySelector('#load .loadS'); if(s)s.textContent='加载完成'; const el=$('load'); if(el){ el.style.opacity=0; setTimeout(()=>{ el.style.display='none'; },950); } document.body.classList.add('live'); }
 function loadPump(){ if(loadDone||!loadSteps)return; const t0=performance.now(); while(loadIdx<loadSteps.length){ const st=loadSteps[loadIdx]; let ok=false; try{ ok=st[1](); }catch(e){ ok=true; } if(!ok){ loadUI(); return; } loadIdx++; loadUI(); if(performance.now()-t0>14&&loadIdx<loadSteps.length)return; } loadDone=true; loadFinish(); }
-function loadArm(){ if(loadSteps)return; loadSteps=[]; const add=(t,f)=>loadSteps.push([t,f]);
+function loadArm(){ window.__bt&&window.__bt('m4-loadArm'); if(loadSteps)return; loadSteps=[]; const add=(t,f)=>loadSteps.push([t,f]);
   add('女性手臂与长剑模型',()=>{ if((FARMS.ok||FARMS.fail)&&(SWORD.ok||SWORD.fail))return true; if(!loadArm._aw)loadArm._aw=performance.now(); return performance.now()-loadArm._aw>20000; });
   add('当前武器与技能',()=>{ warmupFX(); return true; });
   add('领域与特效',()=>{ warmupFX2(); return true; });
@@ -7612,12 +7613,22 @@ focusS+=(fd2-focusS)*Math.min(1,dt*5);dofPass.uniforms.uFocus.value=focusS;}
 if(!setOpen()||(fc&1)===0)composer.render();if(shErr&&fxN++<40)failFX(shErr);}catch(err){failFX('渲染异常：'+(err&&err.message));}}else{renderer.render(scene,cam);if(wxI){const sz=renderer.getDrawingBufferSize(new T.Vector2());renderWx(0,null,sz.x,sz.y);}}
 recTick();
 }
-applyTheme();setTime(0);applyQ();gyroCheck();updHud();syncW();syncFX();applyHUD();syncHUD();
+window.__bt&&window.__bt('m3-启动调用');
+try{applyTheme()}catch(e){window.__bt&&window.__bt('ERR-applyTheme:'+(e.message||e))}
+try{setTime(0)}catch(e){window.__bt&&window.__bt('ERR-setTime:'+(e.message||e))}
+try{applyQ()}catch(e){window.__bt&&window.__bt('ERR-applyQ:'+(e.message||e))}
+try{gyroCheck()}catch(e){window.__bt&&window.__bt('ERR-gyroCheck:'+(e.message||e))}
+try{updHud()}catch(e){window.__bt&&window.__bt('ERR-updHud:'+(e.message||e))}
+try{syncW()}catch(e){window.__bt&&window.__bt('ERR-syncW:'+(e.message||e))}
+try{syncFX()}catch(e){window.__bt&&window.__bt('ERR-syncFX:'+(e.message||e))}
+try{applyHUD()}catch(e){window.__bt&&window.__bt('ERR-applyHUD:'+(e.message||e))}
+try{syncHUD()}catch(e){window.__bt&&window.__bt('ERR-syncHUD:'+(e.message||e))}
 loadArm();
 if(location.hash.indexOf('settings')>=0)setTimeout(()=>{const b=$('st');if(b)b.click();},1000);
 setTimeout(()=>{$('hint').style.opacity=0;},12000);
 requestAnimationFrame(frame);
 </script>
+<script>setTimeout(function(){var e=document.querySelector('#load .loadS');if(!e)return;var L=window.__btlog||[];if(L.join(' ').indexOf('m4-loadArm')>=0)return;e.textContent='诊断: '+(L.length?L.join(' > '):'模块没跑起来(文件损坏?)');},4000);</script>
 
 <style>
 /* ===== Liquid Glass (v6.160) ===== */
