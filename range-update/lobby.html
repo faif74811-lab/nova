@@ -339,7 +339,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
     <div class="barRow"><span id="stage">正在加载资源</span><span id="pct">0%</span></div>
   </div>
   <div id="tip"></div>
-  <div class="ver">无限进步 · v6.215 · 更新285 · 单机练习作品</div>
+  <div class="ver">无限进步 · v6.216 · 更新286 · 单机练习作品</div>
 </div>
 
 <!-- 大厅 -->
@@ -354,7 +354,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
         <div class="pid">靶场新兵 · ID 10001</div>
       </div>
     </div>
-    <button class="verChip rise r2" id="updChip">v6.215 · 检查更新</button>
+    <button class="verChip rise r2" id="updChip">v6.216 · 检查更新</button>
       <button class="verChip rise r2" id="impChip" style="display:none">导入更新</button>
   </div>
   <div class="spacer"></div>
@@ -570,23 +570,32 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
     }
   };
   window.__updLatest = function() { toast('已是最新版本'); };
-  var UPD_MY_CODE = 285, _updLastTry = 0;
+  var UPD_MY_CODE = 286, _updLastTry = 0;
   function updSelfCheck() {
     var now = Date.now(); if (now - _updLastTry < 60000) return; _updLastTry = now;
     try {
       var _feeds = [
         'https://raw.githubusercontent.com/faif74811-lab/nova/main/range-update/version.json?t=',
+        'https://ghfast.top/https://raw.githubusercontent.com/faif74811-lab/nova/main/range-update/version.json?t=',
         'https://cdn.jsdelivr.net/gh/faif74811-lab/nova@main/range-update/version.json?t=',
-        'https://fastly.jsdelivr.net/gh/faif74811-lab/nova@main/range-update/version.json?t='
+        'https://fastly.jsdelivr.net/gh/faif74811-lab/nova@main/range-update/version.json?t=',
+        'https://gcore.jsdelivr.net/gh/faif74811-lab/nova@main/range-update/version.json?t=',
+        'https://testingcf.jsdelivr.net/gh/faif74811-lab/nova@main/range-update/version.json?t='
       ];
-      var _tryFeed = function(i){
-        if (i >= _feeds.length) return Promise.reject(new Error('all feeds down'));
-        return fetch(_feeds[i] + now, {cache: 'no-store'})
-          .then(function(r){ if (!r.ok) throw new Error('bad'); return r.json(); })
-          .catch(function(){ return _tryFeed(i + 1); });
+      var _fetchFeed = function(u){
+        return new Promise(function(resolve){
+          var done = false;
+          var to = setTimeout(function(){ if (!done) { done = true; resolve(null); } }, 6000);
+          fetch(u + now, {cache: 'no-store'})
+            .then(function(r){ if (!r.ok) throw new Error('bad'); return r.json(); })
+            .then(function(j){ if (!done) { done = true; clearTimeout(to); resolve(j && typeof j.code === 'number' ? j : null); } })
+            .catch(function(){ if (!done) { done = true; clearTimeout(to); resolve(null); } });
+        });
       };
-      _tryFeed(0)
-        .then(function(j){
+      Promise.all(_feeds.map(_fetchFeed))
+        .then(function(list){
+          var j = null;
+          for (var i = 0; i < list.length; i++) { if (list[i] && (!j || list[i].code > j.code)) j = list[i]; }
           if (j && j.code > UPD_MY_CODE) {
             if (document.getElementById('upd').classList.contains('open')) return;
             if (typeof window.__updShow === 'function') { window.__updShow(j.code, j.name, j.notes); } else if (window.AndroidBridge && AndroidBridge.checkUpdateManual) { AndroidBridge.checkUpdateManual(); }
