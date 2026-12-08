@@ -284,8 +284,9 @@ for(const f of ['shaders/CopyShader','shaders/LuminosityHighPassShader','postpro
 let shErr='';{const _ce=console.error;console.error=function(){try{const t=Array.prototype.join.call(arguments,' ');if(/shader|Shader|Program Info Log|VALIDATE/.test(t))shErr=t.slice(0,400);}catch(e){}_ce.apply(console,arguments);};}
 const T=THREE,hasPost=!!(T.EffectComposer&&T.RenderPass&&T.UnrealBloomPass&&T.ShaderPass),hasSky=!!T.Sky;
 let RAPIER=null;
-/* feed286: do NOT import Rapier at boot — the dynamic import/init blocks the main thread on the phone WebView and freezes boot between m1 and m2 (the 8s race timeout never fires). RAPIER stays null; the designed simplified-physics fallback runs (world=null). */
-$('ph').textContent=RAPIER?'物理：Rapier':'物理：简化模式';window.__bt&&window.__bt('m2-物理就绪');
+window.__bt&&window.__bt('m2a-物理预编译');
+try{const _rapLoad=(async()=>{try{const _t=await(await fetch('./lib/rapier.es.js')).text();const _m=_t.match(/toByteArray\("([A-Za-z0-9+/=]+)"\)/);if(_m&&window.WebAssembly&&WebAssembly.compile){const _bin=atob(_m[1]);const _bytes=new Uint8Array(_bin.length);for(let _i=0;_i<_bin.length;_i+=262144){const _end=Math.min(_i+262144,_bin.length);for(let _j=_i;_j<_end;_j++)_bytes[_j]=_bin.charCodeAt(_j);await new Promise(r=>setTimeout(r,0));}await WebAssembly.compile(_bytes);}}catch(e){}window.__bt&&window.__bt('m2b-物理初始化');const m=await import('./lib/rapier.es.js');const R=m.default||m;await R.init();return R;})();RAPIER=await Promise.race([_rapLoad,new Promise(r=>setTimeout(()=>r(null),12000))]);}catch(e){RAPIER=null;}
+$('ph').textContent=RAPIER?'物理：Rapier':'物理：简化模式';window.__bt&&window.__bt(RAPIER?'m2-物理就绪：Rapier':'m2-物理就绪：简化');
 const touch=('ontouchstart' in window)||navigator.maxTouchPoints>0;
 if(touch){$('bj').style.display=$('bs').style.display=$('br').style.display='flex';document.body.classList.add('touch');}
 $('hint').textContent=touch?'左半屏滑动移动，右半屏拖动转视角；按钮：跳／射／装弹／滑铲／瞄准':'点击画面锁定鼠标｜WASD 移动｜Shift 奔跑｜空格 跳｜C 滑铲｜左键 射击｜右键 瞄准｜R 装弹';
