@@ -284,7 +284,7 @@ for(const f of ['shaders/CopyShader','shaders/LuminosityHighPassShader','postpro
 let shErr='';{const _ce=console.error;console.error=function(){try{const t=Array.prototype.join.call(arguments,' ');if(/shader|Shader|Program Info Log|VALIDATE/.test(t))shErr=t.slice(0,400);}catch(e){}_ce.apply(console,arguments);};}
 const T=THREE,hasPost=!!(T.EffectComposer&&T.RenderPass&&T.UnrealBloomPass&&T.ShaderPass),hasSky=!!T.Sky;
 let RAPIER=null;
-try{const m=await import('./lib/rapier.es.js');RAPIER=m.default||m;await RAPIER.init();}catch(e){RAPIER=null;}
+try{RAPIER=await Promise.race([(async()=>{const m=await import('./lib/rapier.es.js');const R=m.default||m;await R.init();return R;})(),new Promise(r=>setTimeout(()=>r(null),8000))]);}catch(e){RAPIER=null;}
 $('ph').textContent=RAPIER?'物理：Rapier':'物理：简化模式';window.__bt&&window.__bt('m2-物理就绪');
 const touch=('ontouchstart' in window)||navigator.maxTouchPoints>0;
 if(touch){$('bj').style.display=$('bs').style.display=$('br').style.display='flex';document.body.classList.add('touch');}
