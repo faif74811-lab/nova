@@ -1,1 +1,1 @@
-{"code": 283, "ver": "6.215", "name": "v6.215", "notes": "v6.215 diagnostic (feed 283): boot trace written onto the loading screen (m0/m1/m2/m3/m4 milestones + 4s snapshot) to find the exact 0% stall point on the phone; boot calls individually try/catch-guarded"}
+{"code": 284, "ver": "6.215", "name": "v6.215", "notes": "v6.215 fix (feed 284): cap Rapier load with an 8s race timeout so a hung physics init can no longer stall boot; falls back to simplified physics (bundled rapier.es.js can never init: wasm URL base redacted to \"<deleted>\" and no .wasm file ships)"}
