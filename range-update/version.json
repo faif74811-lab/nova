@@ -1,1 +1,1 @@
-{"code": 282, "ver": "6.215", "name": "v6.215", "notes": "v6.215 fix (feed 282): wrap Van Gogh settings-bg code in try/catch so a runtime error can no longer kill boot; forces clean re-download of the 281 files"}
+{"code": 283, "ver": "6.215", "name": "v6.215", "notes": "v6.215 diagnostic (feed 283): boot trace written onto the loading screen (m0/m1/m2/m3/m4 milestones + 4s snapshot) to find the exact 0% stall point on the phone; boot calls individually try/catch-guarded"}
