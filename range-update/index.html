@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.216</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.217</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -271,7 +271,7 @@ body.touch #bheal{display:flex}
 <script>try{AndroidBridge.setOrientation('landscape')}catch(e){}document.addEventListener('visibilitychange',function(){if(!document.hidden)try{AndroidBridge.setOrientation('landscape')}catch(e){}});</script>
 <script>window.__btlog=[];window.__bt=function(s){window.__btlog.push(s);var e=document.querySelector('#load .loadS');if(e)e.textContent='启动诊断> '+window.__btlog.join(' > ');};window.addEventListener('error',function(e){window.__bt('ERR:'+(e.message||'未知'));});window.addEventListener('unhandledrejection',function(e){window.__bt('REJ:'+((e.reason&&e.reason.message)||e.reason));});</script>
 <script type="module">
-const $=id=>document.getElementById(id);window.__bt&&window.__bt('m0-模块开始·feed286');
+const $=id=>document.getElementById(id);window.__bt&&window.__bt('m0-模块开始·feed287');
 const showErr=t=>{const l=$('load');l.style.display='flex';l.style.opacity=1;l.textContent=t;};
 addEventListener('error',e=>showErr('出错：'+(e.message||'未知错误')));
 addEventListener('unhandledrejection',e=>showErr('出错：'+((e.reason&&e.reason.message)||e.reason)));
@@ -284,9 +284,10 @@ for(const f of ['shaders/CopyShader','shaders/LuminosityHighPassShader','postpro
 let shErr='';{const _ce=console.error;console.error=function(){try{const t=Array.prototype.join.call(arguments,' ');if(/shader|Shader|Program Info Log|VALIDATE/.test(t))shErr=t.slice(0,400);}catch(e){}_ce.apply(console,arguments);};}
 const T=THREE,hasPost=!!(T.EffectComposer&&T.RenderPass&&T.UnrealBloomPass&&T.ShaderPass),hasSky=!!T.Sky;
 let RAPIER=null;
-window.__bt&&window.__bt('m2a-物理预编译');
-try{const _rapLoad=(async()=>{try{const _t=await(await fetch('./lib/rapier.es.js')).text();const _m=_t.match(/toByteArray\("([A-Za-z0-9+/=]+)"\)/);if(_m&&window.WebAssembly&&WebAssembly.compile){const _bin=atob(_m[1]);const _bytes=new Uint8Array(_bin.length);for(let _i=0;_i<_bin.length;_i+=262144){const _end=Math.min(_i+262144,_bin.length);for(let _j=_i;_j<_end;_j++)_bytes[_j]=_bin.charCodeAt(_j);await new Promise(r=>setTimeout(r,0));}await WebAssembly.compile(_bytes);}}catch(e){}window.__bt&&window.__bt('m2b-物理初始化');const m=await import('./lib/rapier.es.js');const R=m.default||m;await R.init();return R;})();RAPIER=await Promise.race([_rapLoad,new Promise(r=>setTimeout(()=>r(null),12000))]);}catch(e){RAPIER=null;}
-$('ph').textContent=RAPIER?'物理：Rapier':'物理：简化模式';window.__bt&&window.__bt(RAPIER?'m2-物理就绪：Rapier':'m2-物理就绪：简化');
+// feed287: boot NEVER waits for Rapier (import/init froze the phone WebView main
+// thread, timers never fired). Start simplified; load Rapier in background after
+// boot (see __physBgStart near the end of the module) and switch physics in late.
+$('ph').textContent='物理：加载中';window.__bt&&window.__bt('m2-物理后台加载');
 const touch=('ontouchstart' in window)||navigator.maxTouchPoints>0;
 if(touch){$('bj').style.display=$('bs').style.display=$('br').style.display='flex';document.body.classList.add('touch');}
 $('hint').textContent=touch?'左半屏滑动移动，右半屏拖动转视角；按钮：跳／射／装弹／滑铲／瞄准':'点击画面锁定鼠标｜WASD 移动｜Shift 奔跑｜空格 跳｜C 滑铲｜左键 射击｜右键 瞄准｜R 装弹';
@@ -1221,24 +1222,32 @@ const grassM=PBR({map:grassT,normalMap:grassNG,normalScale:new T.Vector2(0.55,0.
 concM=PBR({map:concT,normalMap:nm(concT,3),normalScale:new T.Vector2(1,1),roughness:0.9}),leafM=PBR({map:leafT,roughness:0.9});
 
 // ---------- 物理世界 ----------
-const world=RAPIER?new RAPIER.World({x:0,y:-9.81,z:0}):null;
-if(world)world.timestep=1/90;
-const DT=(world&&world.timestep)||1/60,dynList=[];
+let world=null; // created late when background Rapier load finishes (feed287)
+let DT=1/60;const dynList=[];
 const DOM_PROPS=[];
-function mk(mesh,dyn,cd,x,y,z,q){
-if(mesh){mesh.position.set(x,y,z);if(q)mesh.quaternion.copy(q);mesh.castShadow=mesh.receiveShadow=true;scene.add(mesh);if(!dyn)DOM_PROPS.push({m:mesh,b:null});}
-if(!world)return null;
+// Collider specs recorded while Rapier is not ready yet; mk() queues the whole
+// registration in PHYS_Q and __physLate() replays it once the world exists.
+const PHYS_Q=[];
+function _cdSpec(shape,args){const o={__spec:1,shape:shape,args:args,opts:{}};['setFriction','setDensity','setRestitution','setFrictionCombineRule'].forEach(k=>{o[k]=v=>{o.opts[k]=v;return o;};});return o;}
+const CD=()=>RAPIER?RAPIER.ColliderDesc:{cuboid:(...a)=>_cdSpec('cuboid',a),ball:(...a)=>_cdSpec('ball',a),cylinder:(...a)=>_cdSpec('cylinder',a),capsule:(...a)=>_cdSpec('capsule',a)};
+function _realCD(cd){if(!cd||!cd.__spec)return cd;let c=RAPIER.ColliderDesc[cd.shape](...cd.args);for(const k in cd.opts)c=c[k](cd.opts[k]);return c;}
+function _mkBody(mesh,dyn,cd,x,y,z,q,cb){
 const d=(dyn?RAPIER.RigidBodyDesc.dynamic():RAPIER.RigidBodyDesc.fixed()).setTranslation(x,y,z);
 if(q)d.setRotation({x:q.x,y:q.y,z:q.z,w:q.w});
-const b=world.createRigidBody(d);world.createCollider(cd,b);if(dyn&&mesh)dynList.push([mesh,b]);else if(mesh){for(const e of DOM_PROPS)if(e.m===mesh)e.b=b;}return b;}
-const CD=()=>RAPIER.ColliderDesc;
-const wall=(w,h,d,x,y,z,mat,q)=>mk(new T.Mesh(new T.BoxGeometry(w,h,d),mat||concM),false,world&&CD().cuboid(w/2,h/2,d/2).setFriction(0.9),x,y,z,q);
+const b=world.createRigidBody(d);world.createCollider(_realCD(cd),b);
+if(dyn&&mesh)dynList.push([mesh,b]);else if(mesh){for(const e of DOM_PROPS)if(e.m===mesh)e.b=b;}
+if(cb)cb(b);return b;}
+function mk(mesh,dyn,cd,x,y,z,q,cb){
+if(mesh){mesh.position.set(x,y,z);if(q)mesh.quaternion.copy(q);mesh.castShadow=mesh.receiveShadow=true;scene.add(mesh);if(!dyn)DOM_PROPS.push({m:mesh,b:null});}
+if(!world){PHYS_Q.push({mesh:mesh,dyn:dyn,cd:cd,x:x,y:y,z:z,q:q,cb:cb});return null;}
+return _mkBody(mesh,dyn,cd,x,y,z,q,cb);}
+const wall=(w,h,d,x,y,z,mat,q)=>mk(new T.Mesh(new T.BoxGeometry(w,h,d),mat||concM),false,CD().cuboid(w/2,h/2,d/2).setFriction(0.9),x,y,z,q);
 
 // 地面
 const GLSLN='float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*vn(p);p*=2.03;a*=.5;}return s;}\n';
 grassM.onBeforeCompile=sh=>{sh.uniforms.uSnow=gUni.snow;sh.uniforms.uWet=gUni.wet;sh.uniforms.uDom=gUni.dom;sh.uniforms.uDomC=gUni.domC;sh.uniforms.uFlw=gUni.flw;sh.fragmentShader=sh.fragmentShader.replace('void main() {',GLSLN+'uniform float uSnow;uniform float uWet;uniform float uDom;uniform vec2 uDomC;uniform float uFlw;void main() {vec2 dw2=(vUv/220.-.5)*400.;if(uDom>0.&&length(dw2-uDomC)<uDom+0.5)discard;').replace('#include <map_fragment>','#include <map_fragment>\nvec2 wp=(vUv/220.-.5)*400.;float n1=fbm(wp*.045),n2=fbm(wp*.31+7.);vec3 mac=texture2D(map,vUv*.071).rgb;diffuseColor.rgb*=mix(vec3(1.),mac*1.7,.55);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.31,.2)*(.7+n2*.6),smoothstep(.56,.72,n1)*.8*(1.-uFlw));diffuseColor.rgb*=.8+.4*n2;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.88,.91,.96)*(.85+.15*n2),uSnow*.95);diffuseColor.rgb*=1.-uWet*.35;').replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nfloat hb=fbm(wp*6.)*.7+fbm(wp*14.)*.3;normal=normalize(normal-vec3(dFdx(hb),dFdy(hb),0.)*1.5);');};
 const gm=new T.Mesh(new T.PlaneGeometry(400,400),grassM);gm.rotation.x=-Math.PI/2;gm.receiveShadow=true;scene.add(gm);
-mk(null,false,world&&CD().cuboid(200,0.5,200).setFriction(0.9),0,-0.5,0);
+mk(null,false,CD().cuboid(200,0.5,200).setFriction(0.9),0,-0.5,0);
 
 // 远处的小屋（原出生点旁的掩体整体挪到场地西北，离出生点 80 多米）+ 散布在远处的墙壁（都在 60 米开外）
 // ===== Nightrider houses (all walls replaced) =====
@@ -1247,8 +1256,8 @@ const nrHouseMat=new T.MeshStandardMaterial({vertexColors:true,roughness:.93,met
 const nrGlowMat=new T.MeshBasicMaterial({vertexColors:true});
 function nrGlow(geo){const pos=geo.getAttribute('position'),col=geo.getAttribute('color'),dat=geo.getAttribute('aData'),idx=geo.getIndex();if(!dat||!idx)return null;const P=[],C=[];for(let f=0;f<idx.count;f+=3){const v0=idx.getX(f),kind=dat.getX(v0),p2=dat.getW(v0);const isG=kind===10,isP=kind===16&&p2>=1;if(!isG&&!isP)continue;for(let k=0;k<3;k++){const v=idx.getX(f+k);P.push(pos.getX(v),pos.getY(v),pos.getZ(v));if(isP)C.push(1,.6,.18);else C.push(col.getX(v),col.getY(v),col.getZ(v));}}if(!P.length)return null;const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));const m=new T.Mesh(g,nrGlowMat);m.frustumCulled=false;return m;}
 const nrDark=new T.MeshBasicMaterial({color:0x030509});
-function nrHouse(spec,x,z,yaw){const h=NH.Qr(nrHouseMat,spec,{x:x,y:0,z:z,yaw:yaw},[]);h.castShadow=h.receiveShadow=true;scene.add(h);const gm=nrGlow(h.geometry);if(gm){gm.position.copy(h.position);gm.rotation.copy(h.rotation);scene.add(gm);}const H=spec.stories*3+.3+Math.min(spec.d/2*.9,6.5);const bb=new T.Mesh(new T.BoxGeometry(spec.w*.94,Math.max(spec.stories*3-.05,.5),spec.d*.94),nrDark);bb.position.set(x,Math.max(spec.stories*3-.05,.5)/2,z);bb.rotation.y=yaw;scene.add(bb);const q=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),yaw);const b=mk(null,false,world&&CD().cuboid(spec.w/2+.25,H/2,spec.d/2+.25).setFriction(0.9),x,H/2,z,q);DOM_PROPS.push({m:h,b:b});}
-function nrChurch(x,z,yaw){const h=NH.$r(nrHouseMat,{towerH:11,spireH:8,nave:13,eave:6.6,rise:4.6,lit:.9,seed:.613},{x:x,y:0,z:z,yaw:yaw},[]);h.castShadow=h.receiveShadow=true;scene.add(h);const gm=nrGlow(h.geometry);if(gm){gm.position.copy(h.position);gm.rotation.copy(h.rotation);scene.add(gm);}const q=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),yaw);mk(null,false,world&&CD().cuboid(2.3,7.5,2.3).setFriction(0.9),x,7.5,z,q);const nx=x+8.2*Math.cos(yaw),nz=z-8.2*Math.sin(yaw);const tb=new T.Mesh(new T.BoxGeometry(4.2,10.4,4.2),nrDark);tb.position.set(x,5.2,z);tb.rotation.y=yaw;scene.add(tb);const nb=new T.Mesh(new T.BoxGeometry(12.6,6.2,8.4),nrDark);nb.position.set(nx,3.1,nz);nb.rotation.y=yaw;scene.add(nb);const b=mk(null,false,world&&CD().cuboid(6.7,5.6,4.5).setFriction(0.9),nx,5.6,nz,q);DOM_PROPS.push({m:h,b:b});}
+function nrHouse(spec,x,z,yaw){const h=NH.Qr(nrHouseMat,spec,{x:x,y:0,z:z,yaw:yaw},[]);h.castShadow=h.receiveShadow=true;scene.add(h);const gm=nrGlow(h.geometry);if(gm){gm.position.copy(h.position);gm.rotation.copy(h.rotation);scene.add(gm);}const H=spec.stories*3+.3+Math.min(spec.d/2*.9,6.5);const bb=new T.Mesh(new T.BoxGeometry(spec.w*.94,Math.max(spec.stories*3-.05,.5),spec.d*.94),nrDark);bb.position.set(x,Math.max(spec.stories*3-.05,.5)/2,z);bb.rotation.y=yaw;scene.add(bb);const q=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),yaw);const _he={m:h,b:null};DOM_PROPS.push(_he);mk(null,false,CD().cuboid(spec.w/2+.25,H/2,spec.d/2+.25).setFriction(0.9),x,H/2,z,q,b=>{_he.b=b;});}
+function nrChurch(x,z,yaw){const h=NH.$r(nrHouseMat,{towerH:11,spireH:8,nave:13,eave:6.6,rise:4.6,lit:.9,seed:.613},{x:x,y:0,z:z,yaw:yaw},[]);h.castShadow=h.receiveShadow=true;scene.add(h);const gm=nrGlow(h.geometry);if(gm){gm.position.copy(h.position);gm.rotation.copy(h.rotation);scene.add(gm);}const q=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),yaw);mk(null,false,CD().cuboid(2.3,7.5,2.3).setFriction(0.9),x,7.5,z,q);const nx=x+8.2*Math.cos(yaw),nz=z-8.2*Math.sin(yaw);const tb=new T.Mesh(new T.BoxGeometry(4.2,10.4,4.2),nrDark);tb.position.set(x,5.2,z);tb.rotation.y=yaw;scene.add(tb);const nb=new T.Mesh(new T.BoxGeometry(12.6,6.2,8.4),nrDark);nb.position.set(nx,3.1,nz);nb.rotation.y=yaw;scene.add(nb);const _he2={m:h,b:null};DOM_PROPS.push(_he2);mk(null,false,CD().cuboid(6.7,5.6,4.5).setFriction(0.9),nx,5.6,nz,q,b=>{_he2.b=b;});}
 const lamp=new T.Mesh(new T.SphereGeometry(0.14,16,12),new T.MeshBasicMaterial({color:new T.Color(6,4.5,2.6)}));lamp.position.set(-54.5,3.1,-60);scene.add(lamp);
 const pl=new T.PointLight(0xffc98a,3,16,2);pl.position.set(-54.5,2.9,-60);scene.add(pl);
 try{
@@ -1262,11 +1271,11 @@ nrHouse({w:11.6,d:8,stories:3,style:'town',wall:12,roof:1,seed:.66,lit:.8,shop:t
 }catch(e){console.warn('NR houses failed, fallback walls',e);wall(10,3.5,0.5,-58,1.75,-67);wall(0.5,3.5,7,-63,1.75,-63.5);wall(0.5,3.5,7,-53,1.75,-63.5);wall(10.6,0.4,7.6,-58,3.7,-63.5);wall(8,3,0.4,40,1.5,-55);wall(0.4,3,9,62,1.5,10);wall(10,3.2,0.4,-45,1.6,40);wall(0.4,2.6,7,-70,1.3,-10);wall(6,2.4,0.4,25,1.2,55);wall(12,3.5,0.5,0,1.75,-85);}
 // 木箱金字塔
 const crateG=new T.BoxGeometry(1,1,1);
-for(let r=0;r<5;r++)for(let i=0;i<5-r;i++)mk(new T.Mesh(crateG,woodM),true,world&&CD().cuboid(0.5,0.5,0.5).setDensity(0.4).setFriction(0.8).setRestitution(0.1),52+(i-(4-r)/2)*1.03,0.52+r*1.02,-38);
+for(let r=0;r<5;r++)for(let i=0;i<5-r;i++)mk(new T.Mesh(crateG,woodM),true,CD().cuboid(0.5,0.5,0.5).setDensity(0.4).setFriction(0.8).setRestitution(0.1),52+(i-(4-r)/2)*1.03,0.52+r*1.02,-38);
 // 金属球（展示环境反射）
 const cols=[0xd4af37,0xc0c0c0,0xb87333,0x3aa0ff,0xff4d4d,0x55dd77,0xf0f0f0,0x222222];
 for(let i=0;i<8;i++){const m=new T.Mesh(new T.SphereGeometry(0.45,32,24),PBR({color:cols[i],metalness:0.95,roughness:0.12+i*0.02}));
-mk(m,true,world&&CD().ball(0.45).setRestitution(0.7).setDensity(1.2).setFriction(0.5),-4+(i%4)*1.6,3+Math.floor(i/4)*1.5,-2+(i%3)*0.4);}
+mk(m,true,CD().ball(0.45).setRestitution(0.7).setDensity(1.2).setFriction(0.5),-4+(i%4)*1.6,3+Math.floor(i/4)*1.5,-2+(i%3)*0.4);}
 // 树
 // ---------- 树：程序化枝干（分叉、渐细）+ 叶簇卡片（橡树 / 白桦 / 松树各 3 个变体）----------
 const V3=T.Vector3;
@@ -1323,7 +1332,7 @@ W.castShadow=W.receiveShadow=Lm.castShadow=Lm.receiveShadow=true;W.frustumCulled
 let k=0,tries=0;while(k<cnt&&tries<4000){tries++;const x=(rnd()*2-1)*170,z=(rnd()*2-1)*170,sc=0.8+rnd()*0.55;
 if(keep.some(q=>(x-q[0])**2+(z-q[1])**2<q[2]*q[2])||(Math.abs(x)<26&&z<-26&&z>-92))continue;
 dm.position.set(x,0,z);dm.rotation.set(0,rnd()*6.28,0);dm.scale.setScalar(sc);dm.updateMatrix();W.setMatrixAt(k,dm.matrix);Lm.setMatrixAt(k,dm.matrix);
-col.setHSL(0.22+rnd()*0.12,0.3,0.78+rnd()*0.2);Lm.setColorAt(k,col);if(world){const tb=mk(null,false,CD().cylinder(1.6,br*sc),x,1.6,z);if(tb)TRUNKS.push({x:x,z:z,b:tb});}k++;}
+col.setHSL(0.22+rnd()*0.12,0.3,0.78+rnd()*0.2);Lm.setColorAt(k,col);const _tk={x:x,z:z,b:null};TRUNKS.push(_tk);mk(null,false,CD().cylinder(1.6,br*sc),x,1.6,z,null,b=>{_tk.b=b;});k++;}
 W.count=Lm.count=k;scene.add(W,Lm);TM.push({w:W,l:Lm,n:k});}});
 
 // ---------- 草丛（实例化草叶 + 风摆动）----------
@@ -3643,6 +3652,7 @@ function epiPick(life){
   else{epiDeathUntil=gTime+skv('skEpiDur',5);pop('墓志铭·死：'+skv('skEpiDur',5)+' 秒内敌人打不死你');}
 }
 function epiExecute(){
+  if(!pb){pop('物理加载中，稍后再试');return;}
   let best=null,bd=1e12;
   for(const b of bots){if(b.dead||b.id===curBodyId)continue;const dx=b.grp.position.x-cam.position.x,dz=b.grp.position.z-cam.position.z,d=dx*dx+dz*dz;if(d<bd){bd=d;best=b;}}
   if(!best){pop('墓志铭·生：没有可处决的敌人');return;}
@@ -4761,7 +4771,7 @@ function spawnBotAt(px,pz,face){
   bt.id=++botSeq;bt.mp=mpMax();bots.push(bt);drawBotBar(bt);
   return bt;
 }
-function removeBot(bt){const i=bots.indexOf(bt);if(i>=0)bots.splice(i,1);scene.remove(bt.grp);if(bt.body){tmap.delete(bt.col.handle);world.removeRigidBody(bt.body);}}
+function removeBot(bt){const i=bots.indexOf(bt);if(i>=0)bots.splice(i,1);scene.remove(bt.grp);if(bt.body&&world){if(bt.col)tmap.delete(bt.col.handle);world.removeRigidBody(bt.body);}}
 function applyBots(){
   if(!charSrcScene)return;
   while(bots.length>BOT_N){let ri=bots.length-1;while(ri>0&&bots[ri].origin)ri--;removeBot(bots[ri]);}
@@ -4809,10 +4819,10 @@ function buildBotGun(){
   g.scale.setScalar(1.191/1.8);
   return g;
 }
-const _botRay=RAPIER?new RAPIER.Ray({x:0,y:0,z:0},{x:0,y:0,z:-1}):null;
+let _botRay=null; // created in __physLate when Rapier arrives (feed287)
 const _baM=new T.Matrix4(),_baRL=new T.Matrix4(),_baHC=new T.Matrix4(),_baQ=new T.Quaternion(),_baQ2=new T.Quaternion(),_baV=new T.Vector3(),_baX=new T.Vector3(),_baY=new T.Vector3(),_baZ=new T.Vector3(),_baT=new T.Vector3(),_baG=new T.Vector3(),_baOne=new T.Vector3(1,1,1);
 function botLOS(bt,dist){
-  if(!world)return true;
+  if(!world||!_botRay)return true;
   const p=bt.grp.position;
   _botRay.origin.x=p.x;_botRay.origin.y=p.y+1.52;_botRay.origin.z=p.z;
   _baV.set(cam.position.x-p.x,(cam.position.y-0.15)-(p.y+1.52),cam.position.z-p.z);
@@ -6374,13 +6384,13 @@ class CityRiseSkill{
 return CityRiseSkill;})();
 let citySkill=null,crRoof=false,crAutoT=0;const crPl={pos:null,vel:null,r:0.45,h:1.8,onB:-1};
 function crMake(){ if(citySkill)return citySkill; try{ citySkill=new CityRiseSkill(scene,{}); crPl.pos=new T.Vector3(); crPl.vel=new T.Vector3(); }catch(e){ citySkill=null; } return citySkill; }
-function castCity(){ const sk=crMake(); if(!sk)return; try{ if(sk.active&&!sk.dismissing){ sk.dismiss(); } else { const o=sk.o; o.radius=skv('skCrR',54); o.cell=skv('skCrCell',9); o.hMax=skv('skCrH',170); o.h0=Math.max(10,Math.round(skv('skCrH',170)*0.21)); o.towerH=skv('skCrTower',230); const t=pb.translation(); sk.cast({x:t.x,y:0,z:t.z}); crAutoT=skv('skCrDur',0); crPl.onB=sk.cs.findIndex(b=>!b.tw&&b.x===t.x&&b.z===t.z); } }catch(e){} }
+function castCity(){ const sk=crMake(); if(!sk)return; try{ if(sk.active&&!sk.dismissing){ sk.dismiss(); } else { const o=sk.o; o.radius=skv('skCrR',54); o.cell=skv('skCrCell',9); o.hMax=skv('skCrH',170); o.h0=Math.max(10,Math.round(skv('skCrH',170)*0.21)); o.towerH=skv('skCrTower',230); const t=pb?pb.translation():{x:FB.x,z:FB.z}; sk.cast({x:t.x,y:0,z:t.z}); crAutoT=skv('skCrDur',0); crPl.onB=sk.cs.findIndex(b=>!b.tw&&b.x===t.x&&b.z===t.z); } }catch(e){} }
 function stepCity(dt){ try{ const b=$('bcr'); const sk=citySkill; if(!sk){ crRoof=false; if(b)b.classList.remove('on'); return; } if(b)b.classList.toggle('on',!!(sk.active&&!sk.dismissing)); if(!sk.active){ crRoof=false; crPl.onB=-1; return; } if(crAutoT>0){ crAutoT-=dt; if(crAutoT<=0)sk.dismiss(); } sk.update(Math.min(dt,0.05)*(skv('skCrSpd',100)/100)); if(!pb||!crPl.pos){ crRoof=false; return; } const t=pb.translation(),v=pb.linvel(); crPl.pos.set(t.x,t.y-0.9,t.z); crPl.vel.set(v.x,v.y,v.z); const on=sk.collide(crPl); if(on||crPl.pos.x!==t.x||crPl.pos.z!==t.z||crPl.pos.y>t.y-0.9+0.001){ pb.setTranslation({x:crPl.pos.x,y:crPl.pos.y+0.9,z:crPl.pos.z},true); pb.setLinvel({x:crPl.vel.x,y:crPl.vel.y,z:crPl.vel.z},true); } crRoof=!!(on||crPl.onB>=0); }catch(e){} }
 function crSegBlock(ox,oy,oz,dx,dy,dz,maxd){ const sk=citySkill; if(!sk||!sk.active)return -1; let best=-1; const cs=sk.cs; for(let i=0;i<cs.length;i++){ const b=cs[i],top=sk.hOf(b); if(top<0.05)continue; let hw2,hd2; if(b.tw){ const _hu=Math.min(1,Math.max(0,(oy+dy*maxd*0.5)/b.h)); hw2=hd2=CityRiseSkill.hw(_hu)*1.05; } else { hw2=b.w/2; hd2=b.d/2; } let t0=0,t1=maxd; if(Math.abs(dx)<1e-9){ if(ox<b.x-hw2||ox>b.x+hw2)continue; } else { let ta=(b.x-hw2-ox)/dx,tb=(b.x+hw2-ox)/dx; if(ta>tb){const tt=ta;ta=tb;tb=tt;} if(ta>t0)t0=ta; if(tb<t1)t1=tb; if(t0>t1)continue; } if(Math.abs(dy)<1e-9){ if(oy<0||oy>top)continue; } else { let ta=(0-oy)/dy,tb=(top-oy)/dy; if(ta>tb){const tt=ta;ta=tb;tb=tt;} if(ta>t0)t0=ta; if(tb<t1)t1=tb; if(t0>t1)continue; } if(Math.abs(dz)<1e-9){ if(oz<b.z-hd2||oz>b.z+hd2)continue; } else { let ta=(b.z-hd2-oz)/dz,tb=(b.z+hd2-oz)/dz; if(ta>tb){const tt=ta;ta=tb;tb=tt;} if(ta>t0)t0=ta; if(tb<t1)t1=tb; if(t0>t1)continue; } if(best<0||t0<best)best=t0; } return best; }
 let grState=0,grLen=0,grKeepT=0,grLine=null,grMark=null;const grAnchor=new T.Vector3(),_grD=new T.Vector3();
 function grMake(){ if(grLine)return; const g=new T.BufferGeometry().setFromPoints([new T.Vector3(),new T.Vector3()]); grLine=new T.Line(g,new T.LineBasicMaterial({color:0x7df9ff,transparent:true,opacity:0.9,fog:false})); grLine.frustumCulled=false; grLine.visible=false; scene.add(grLine); grMark=new T.Mesh(new T.SphereGeometry(0.18,10,8),new T.MeshBasicMaterial({color:0x7df9ff,fog:false})); grMark.visible=false; scene.add(grMark); }
 function grOff(){ grState=0; stepGrapple._st=0; if(grLine)grLine.visible=false; if(grMark)grMark.visible=false; const b=$('bgr'); if(b)b.classList.remove('on'); }
-function castGrapple(){ try{ if(!vmHide){ pop('空手才能用飞锁'); return; } if(grState===2){ grOff(); return; } if(grState===1){ const t=pb.translation(); _grD.set(grAnchor.x-t.x,grAnchor.y-t.y,grAnchor.z-t.z); const dl=_grD.length()||1; grLen=Math.max(2,dl); const v=pb.linvel(),bv=skv('skGrBoost',5); pb.setLinvel({x:v.x+_grD.x/dl*bv,y:v.y+_grD.y/dl*bv,z:v.z+_grD.z/dl*bv},true); grState=2; stepGrapple._st=gTime; const b=$('bgr'); if(b)b.classList.add('on'); return; } grMake(); cam.getWorldDirection(_grD); const cp=cam.position,R=skv('skGrRange',60); let hh=world.castRay(new RAPIER.Ray({x:cp.x,y:cp.y,z:cp.z},{x:_grD.x,y:_grD.y,z:_grD.z}),R,true),toi=hh?hh.toi:-1; if(hh&&hh.collider.parent()===pb){ const h2=world.castRay(new RAPIER.Ray({x:cp.x+_grD.x*0.7,y:cp.y+_grD.y*0.7,z:cp.z+_grD.z*0.7},{x:_grD.x,y:_grD.y,z:_grD.z}),R-0.7,true); toi=h2?0.7+h2.toi:-1; } if(citySkill&&citySkill.active){ const cd=crSegBlock(cp.x,cp.y,cp.z,_grD.x,_grD.y,_grD.z,R); if(cd>=0&&(toi<0||cd<toi))toi=cd; } if(toi<0)return; grAnchor.copy(cp).addScaledVector(_grD,toi); grMark.position.copy(grAnchor); grMark.visible=true; grLine.visible=true; grState=1; grKeepT=skv('skGrKeep',20); const b=$('bgr'); if(b)b.classList.add('on'); }catch(e){} }
+function castGrapple(){ try{ if(!pb||!world){ pop('物理加载中，稍后再试'); return; } if(!vmHide){ pop('空手才能用飞锁'); return; } if(grState===2){ grOff(); return; } if(grState===1){ const t=pb.translation(); _grD.set(grAnchor.x-t.x,grAnchor.y-t.y,grAnchor.z-t.z); const dl=_grD.length()||1; grLen=Math.max(2,dl); const v=pb.linvel(),bv=skv('skGrBoost',5); pb.setLinvel({x:v.x+_grD.x/dl*bv,y:v.y+_grD.y/dl*bv,z:v.z+_grD.z/dl*bv},true); grState=2; stepGrapple._st=gTime; const b=$('bgr'); if(b)b.classList.add('on'); return; } grMake(); cam.getWorldDirection(_grD); const cp=cam.position,R=skv('skGrRange',60); let hh=world.castRay(new RAPIER.Ray({x:cp.x,y:cp.y,z:cp.z},{x:_grD.x,y:_grD.y,z:_grD.z}),R,true),toi=hh?hh.toi:-1; if(hh&&hh.collider.parent()===pb){ const h2=world.castRay(new RAPIER.Ray({x:cp.x+_grD.x*0.7,y:cp.y+_grD.y*0.7,z:cp.z+_grD.z*0.7},{x:_grD.x,y:_grD.y,z:_grD.z}),R-0.7,true); toi=h2?0.7+h2.toi:-1; } if(citySkill&&citySkill.active){ const cd=crSegBlock(cp.x,cp.y,cp.z,_grD.x,_grD.y,_grD.z,R); if(cd>=0&&(toi<0||cd<toi))toi=cd; } if(toi<0)return; grAnchor.copy(cp).addScaledVector(_grD,toi); grMark.position.copy(grAnchor); grMark.visible=true; grLine.visible=true; grState=1; grKeepT=skv('skGrKeep',20); const b=$('bgr'); if(b)b.classList.add('on'); }catch(e){} }
 function stepGrapple(dt){ try{ if(grState===0)return; if(!vmHide||dead){ grOff(); return; } if(grState===1){ if(grKeepT>0){ grKeepT-=dt; if(grKeepT<=0){ grOff(); return; } } } else if(grState===2){ grLen=Math.max(1.4,grLen-skv('skGrPull',6)*dt); const t=pb.translation(); _grD.set(t.x-grAnchor.x,t.y-grAnchor.y,t.z-grAnchor.z); const dist=_grD.length(); if(dist<1.5){ grOff(); return; } if(dist>grLen){ const ux=_grD.x/dist,uy=_grD.y/dist,uz=_grD.z/dist; pb.setTranslation({x:grAnchor.x+ux*grLen,y:grAnchor.y+uy*grLen,z:grAnchor.z+uz*grLen},true); const v=pb.linvel(),vr=v.x*ux+v.y*uy+v.z*uz; if(vr>0)pb.setLinvel({x:v.x-ux*vr,y:v.y-uy*vr,z:v.z-uz*vr},true); } if(grounded&&gTime-(stepGrapple._st||0)>0.35){ grOff(); return; } } if(grLine&&grLine.visible){ const pa=grLine.geometry.attributes.position.array,t=pb.translation(); pa[0]=t.x; pa[1]=t.y-0.2; pa[2]=t.z; pa[3]=grAnchor.x; pa[4]=grAnchor.y; pa[5]=grAnchor.z; grLine.geometry.attributes.position.needsUpdate=true; } }catch(e){} }
 const WHEEL_CLICK64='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1IT8yXWzrQj4mOVVPUS1KguNkSnGOKRpnYh/KB21//OgxPhRBBaIANYevJ3k5OVCGUzrH4rjYSZ/IWpEOqpDPac5dyqqEk1lCr21ZRKdPnSklamY7CqZU8rnGJnbdfcJNp2dUTuciJo73NDcLP9y7ZXu40R9nUYoKOAFQgPSHj+HhdA5ucR6TKBCLVTMoTAxJN5IrpfImNGQDrbHA7mhccmi5LeMRbiEtOEyUqTJTHMngG4oBNyChqDbE1CXADQDMyE+B2i0hqi/BfOSiioVGJbg3xFA5hPVKCnC8FyKk8FXtGDiD+R5YUuuhZzRM5wN90iS8n6hw9JbjYFidIpcuENWsyiYUS8irouUJtJCPTFZXE3UaT0visJMlUiSlCS3LbMxEuVyhJSdLKwoTOnW6U5T0jrmI2xD+YkyP2rSO4lqHSKlTKpUwWJwdJ9+oFe9Rqdq9i9cqf/zoMTgTDwWgAdaeABVjHAa1TNdreF+j6VyejXm6pYoywulcrobU5vkk0J5PK5g5ckPSimJ0hV3tYKtewmJm1aN47LtvXtK1OqxCnBMK4zzharth1I6O+fK20dofL41FSLjTeH3MJwQswfgVsdGj+s4YHYlRgigoo9b8yMwPjP+aXQ9QN/zCw3zUwgzb3hmQqeMAwW//NNkXMiRWMwgvMCwcEICiMKP/zcq1zbghjPUkTBFVV5LOAgHgQCf//OuqPM4i2GSTNZGBLEqJ6DgHxZ5TAkJP//83CikxQUw03CUyPKwzBOgRpaYHCsYCg4TA+YBASCAJSsV8W6////8yvFQxfQYw4AAyDLYzfK4wrCgw6FcxlVYzETFgaUiE5SSNtqyjcqt/////+ZYBYZWkQYLgwWAtMslxMX/86LE22X7wfgBnugA8gDEcDisBjGgmzCwCDAQBTCAKzAsNl/K2v67SCFaLmLmdqAWFcl3////////mEBlmEoVGCYSGE4TGB4ZGHo/Gfq0ImjgXGS5iFUHTGAgTIguwKIpkcMJgeRC0XBkEa/GtNRZ0cY0sCwF7Ha//////////8wpJIyfDYwmFUwPCowHA0w2FkwAA0UAIwJBQvIYYhgCgLMBAlMDgWMSxeQxBAAqaF5TBIJzAoIHCjcV+mr5fEqavhVw7Wz1TXYlTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zoMQAAAADSAHAAABMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=';
 let wheelGrp=null,wheelSpin=null,wheelRot=0,wheelRotT=0,adVoidAcc=0,_whBuf=null,_whBusy=false;
@@ -7624,7 +7634,40 @@ try{syncW()}catch(e){window.__bt&&window.__bt('ERR-syncW:'+(e.message||e))}
 try{syncFX()}catch(e){window.__bt&&window.__bt('ERR-syncFX:'+(e.message||e))}
 try{applyHUD()}catch(e){window.__bt&&window.__bt('ERR-applyHUD:'+(e.message||e))}
 try{syncHUD()}catch(e){window.__bt&&window.__bt('ERR-syncHUD:'+(e.message||e))}
+
+// feed287: background Rapier load + late physics switch-in. Boot already
+// finished on simplified physics; nothing here can block entry. If the load
+// fails/times out the session simply stays simplified.
+function __physLate(R){
+  RAPIER=R;world=new RAPIER.World({x:0,y:-9.81,z:0});world.timestep=1/90;DT=1/90;
+  for(const e of PHYS_Q){try{_mkBody(e.mesh,e.dyn,e.cd,e.x,e.y,e.z,e.q,e.cb);}catch(err){}}
+  PHYS_Q.length=0;
+  // player body at current fallback position
+  pb=world.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(FB.x,FB.y+0.4,FB.z).lockRotations().setCcdEnabled(true));
+  world.createCollider(CD().capsule(0.45,0.35).setFriction(0).setFrictionCombineRule(RAPIER.CoefficientCombineRule.Min).setDensity(2),pb);
+  pb.setLinvel({x:0,y:FB.vy||0,z:0},true);
+  // targets
+  for(const o of targets){if(o.b)continue;try{o.b=world.createRigidBody(RAPIER.RigidBodyDesc.fixed().setTranslation(o.x,o.h,o.z).setRotation(o.g.quaternion));const c=world.createCollider(CD().cuboid(0.50,0.50,0.06),o.b);tmap.set(c.handle,o);}catch(err){}}
+  // bots
+  for(const bt of bots){if(bt.body)continue;try{bt.body=world.createRigidBody(RAPIER.RigidBodyDesc.kinematicPositionBased().setTranslation(bt.grp.position.x,bt.dead?-60:0.9,bt.grp.position.z));bt.col=world.createCollider(CD().capsule(0.55,0.35),bt.body);tmap.set(bt.col.handle,bt);}catch(err){}}
+  _botRay=new RAPIER.Ray({x:0,y:0,z:0},{x:0,y:0,z:-1});
+  $('ph').textContent='物理：Rapier';window.__bt&&window.__bt('m5-物理已切入：Rapier');
+  try{pop('物理引擎已加载');}catch(e){}
+}
+function __physBgStart(){
+  const load=(async()=>{
+    try{const _t=await(await fetch('./lib/rapier.es.js')).text();const _m=_t.match(/toByteArray\("([A-Za-z0-9+/=]+)"\)/);
+      if(_m&&window.WebAssembly&&WebAssembly.compile){const _bin=atob(_m[1]);const _bytes=new Uint8Array(_bin.length);
+        for(let _i=0;_i<_bin.length;_i+=262144){const _end=Math.min(_i+262144,_bin.length);for(let _j=_i;_j<_end;_j++)_bytes[_j]=_bin.charCodeAt(_j);await new Promise(r=>setTimeout(r,0));}
+        await WebAssembly.compile(_bytes);}}catch(e){}
+    const m=await import('./lib/rapier.es.js');const R=m.default||m;await R.init();return R;})();
+  Promise.race([load,new Promise(r=>setTimeout(()=>r(null),20000))]).then(R=>{
+    if(R){try{__physLate(R);return;}catch(e){}}
+    RAPIER=null;world=null;$('ph').textContent='物理：简化模式';window.__bt&&window.__bt('m5-物理后台失败：简化');
+  }).catch(()=>{RAPIER=null;world=null;$('ph').textContent='物理：简化模式';});
+}
 loadArm();
+setTimeout(__physBgStart,1500);
 if(location.hash.indexOf('settings')>=0)setTimeout(()=>{const b=$('st');if(b)b.click();},1000);
 setTimeout(()=>{$('hint').style.opacity=0;},12000);
 requestAnimationFrame(frame);
