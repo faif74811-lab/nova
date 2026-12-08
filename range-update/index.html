@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.215</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.216</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -271,7 +271,7 @@ body.touch #bheal{display:flex}
 <script>try{AndroidBridge.setOrientation('landscape')}catch(e){}document.addEventListener('visibilitychange',function(){if(!document.hidden)try{AndroidBridge.setOrientation('landscape')}catch(e){}});</script>
 <script>window.__btlog=[];window.__bt=function(s){window.__btlog.push(s);var e=document.querySelector('#load .loadS');if(e)e.textContent='启动诊断> '+window.__btlog.join(' > ');};window.addEventListener('error',function(e){window.__bt('ERR:'+(e.message||'未知'));});window.addEventListener('unhandledrejection',function(e){window.__bt('REJ:'+((e.reason&&e.reason.message)||e.reason));});</script>
 <script type="module">
-const $=id=>document.getElementById(id);window.__bt&&window.__bt('m0-模块开始·feed285');
+const $=id=>document.getElementById(id);window.__bt&&window.__bt('m0-模块开始·feed286');
 const showErr=t=>{const l=$('load');l.style.display='flex';l.style.opacity=1;l.textContent=t;};
 addEventListener('error',e=>showErr('出错：'+(e.message||'未知错误')));
 addEventListener('unhandledrejection',e=>showErr('出错：'+((e.reason&&e.reason.message)||e.reason)));
@@ -284,7 +284,7 @@ for(const f of ['shaders/CopyShader','shaders/LuminosityHighPassShader','postpro
 let shErr='';{const _ce=console.error;console.error=function(){try{const t=Array.prototype.join.call(arguments,' ');if(/shader|Shader|Program Info Log|VALIDATE/.test(t))shErr=t.slice(0,400);}catch(e){}_ce.apply(console,arguments);};}
 const T=THREE,hasPost=!!(T.EffectComposer&&T.RenderPass&&T.UnrealBloomPass&&T.ShaderPass),hasSky=!!T.Sky;
 let RAPIER=null;
-try{RAPIER=await Promise.race([(async()=>{const m=await import('./lib/rapier.es.js');const R=m.default||m;await R.init();return R;})(),new Promise(r=>setTimeout(()=>r(null),8000))]);}catch(e){RAPIER=null;}
+/* feed286: do NOT import Rapier at boot — the dynamic import/init blocks the main thread on the phone WebView and freezes boot between m1 and m2 (the 8s race timeout never fires). RAPIER stays null; the designed simplified-physics fallback runs (world=null). */
 $('ph').textContent=RAPIER?'物理：Rapier':'物理：简化模式';window.__bt&&window.__bt('m2-物理就绪');
 const touch=('ontouchstart' in window)||navigator.maxTouchPoints>0;
 if(touch){$('bj').style.display=$('bs').style.display=$('br').style.display='flex';document.body.classList.add('touch');}
@@ -4808,7 +4808,7 @@ function buildBotGun(){
   g.scale.setScalar(1.191/1.8);
   return g;
 }
-const _botRay=new RAPIER.Ray({x:0,y:0,z:0},{x:0,y:0,z:-1});
+const _botRay=RAPIER?new RAPIER.Ray({x:0,y:0,z:0},{x:0,y:0,z:-1}):null;
 const _baM=new T.Matrix4(),_baRL=new T.Matrix4(),_baHC=new T.Matrix4(),_baQ=new T.Quaternion(),_baQ2=new T.Quaternion(),_baV=new T.Vector3(),_baX=new T.Vector3(),_baY=new T.Vector3(),_baZ=new T.Vector3(),_baT=new T.Vector3(),_baG=new T.Vector3(),_baOne=new T.Vector3(1,1,1);
 function botLOS(bt,dist){
   if(!world)return true;
