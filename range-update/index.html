@@ -1159,7 +1159,7 @@ window.addEventListener('resize',fit);
 // ---------- 光照：天空 + 太阳 + 环境光照(IBL) ----------
 const hemi=new T.HemisphereLight(0xbfd9ff,0x8a6b32,0.45);scene.add(hemi);
 const sun=new T.DirectionalLight(0xfff1d6,3);sun.castShadow=true;
-Object.assign(sun.shadow,{bias:-0.0004,normalBias:0.04,radius:3});
+Object.assign(sun.shadow,{bias:-0.00015,normalBias:0.12,radius:2});
 const sc=sun.shadow.camera;sc.left=-38;sc.right=38;sc.top=38;sc.bottom=-38;sc.near=1;sc.far=220;
 scene.add(sun,sun.target);
 const sky=hasSky?new T.Sky():null,pm=new T.PMREMGenerator(renderer),envScene=new T.Scene(),sunVec=new T.Vector3();let envRT=null;
@@ -7855,14 +7855,16 @@ try{
   // v6.230 clean stone: the old top-to-bottom vein strokes tiled into
   // vertical black stripes at grazing angles -- gone. Faint wide blotches
   // + fine grain only; seam is a single pale 1px line at the tile edge.
+  // v6.231 truly clean stone: NO speckle noise, NO blotches. The blue
+  // speckles were noise(hue210,alpha.4) plus mkTex's universal grain
+  // (1500 black/white dots on the 256px tile); at grazing angles texture
+  // minification squeezed those dots into vertical barcode stripes whose
+  // arrangement changed with view angle. Flat base + pale seam only.
   const stoneFn=(base,vein)=>(g)=>{
-    g.fillStyle=base;g.fillRect(0,0,256,256);
-    for(let i=0;i<14;i++){g.fillStyle='rgba(255,255,255,'+(0.04+rnd()*0.05)+')';
-      g.beginPath();g.ellipse(rnd()*256,rnd()*256,30+rnd()*70,18+rnd()*40,rnd()*3,0,7);g.fill();}
-    for(let i=0;i<10;i++){g.fillStyle='rgba(120,130,142,'+(0.03+rnd()*0.04)+')';
-      g.beginPath();g.ellipse(rnd()*256,rnd()*256,26+rnd()*60,16+rnd()*34,rnd()*3,0,7);g.fill();}
-    noise(g,600,210,10,64,7,2);
-    g.fillStyle='rgba(105,112,122,.30)';
+    const gr=g.createLinearGradient(0,0,256,256);
+    gr.addColorStop(0,base);gr.addColorStop(1,'#c3c9d1');
+    g.fillStyle=gr;g.fillRect(0,0,256,256);
+    g.fillStyle='rgba(105,112,122,.22)';
     g.fillRect(0,0,256,1);g.fillRect(0,0,1,256);};
   const brickFn=g=>{g.fillStyle='#c8b8a6';g.fillRect(0,0,256,256);
     for(let y=0;y<16;y++)for(let x=0;x<4;x++){const ox=(y%2)*32;
@@ -7870,34 +7872,37 @@ try{
       g.fillRect(x*64+ox-32+2,y*16+2,60,12);}
     noise(g,700,30,16,50,16,1);};
   // v6.226 clean new asphalt: fine aggregate, no cracks/oil stains
-  const asphFn=g=>{g.fillStyle='#3d4149';g.fillRect(0,0,256,256);noise(g,6500,220,10,26,20,1);
+  const asphFn=g=>{g.fillStyle='#3d4149';g.fillRect(0,0,256,256);
     for(let i=0;i<26;i++){g.fillStyle='rgba(255,255,255,'+(0.03+rnd()*0.05)+')';
       g.fillRect(rnd()*256,rnd()*256,14+rnd()*40,5+rnd()*12);}};
   // v6.226 clean stone paving tiles
-  const paveFn=g=>{g.fillStyle='#a7adb6';g.fillRect(0,0,256,256);noise(g,1400,215,10,52,14,1);
+  const paveFn=g=>{g.fillStyle='#a7adb6';g.fillRect(0,0,256,256);
     for(let x=0;x<2;x++)for(let y=0;y<2;y++){
       const gr=g.createLinearGradient(x*128,y*128,x*128+128,y*128+128);
       gr.addColorStop(0,'rgba(255,255,255,.16)');gr.addColorStop(1,'rgba(70,80,95,.10)');
       g.fillStyle=gr;g.fillRect(x*128+3,y*128+3,122,122);}
     g.fillStyle='rgba(96,104,116,.34)';g.fillRect(0,0,256,1);
     g.fillRect(0,0,1,256);};
-  const roofFn=g=>{g.fillStyle='#565c66';g.fillRect(0,0,256,256);noise(g,2600,220,10,34,16,1);
+  const roofFn=g=>{g.fillStyle='#565c66';g.fillRect(0,0,256,256);
     g.fillStyle='rgba(40,45,54,.30)';g.fillRect(0,0,256,1);g.fillRect(0,0,1,256);};
-  const _tx=(fn,px)=>{const t=mkTex(fn,1,true,px||512);t.anisotropy=8;return t;};
+  const _tx=(fn,px)=>{const p=px||512,c=document.createElement('canvas');c.width=c.height=p;
+    const g=c.getContext('2d');g.scale(p/256,p/256);fn(g);
+    const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.encoding=T.sRGBEncoding;
+    t.anisotropy=renderer.capabilities.getMaxAnisotropy();return t;};
   // v6.230: brick/glass/wall-variant textures unused since the unified
   // stone facade -- no longer generated (startup + GPU memory saved).
-  const corpStone=_tx(stoneFn('#cfd4da','rgba(120,130,142,1)'),256);
+  const corpStone=_tx(stoneFn('#cfd4da','rgba(120,130,142,1)'),512);
   // v6.229: EVERY building uses the same light-grey stone tile facade
   // (the stone tower from his screenshot) -- materials unified, glass stays
   // one whole breakable pane. Arc turrets share wallMats so they match too.
-  const _stoneMat=new T.MeshStandardMaterial({map:corpStone,color:0xffffff,roughness:0.62,metalness:0.08,envMapIntensity:0.35});
+  const _stoneMat=new T.MeshStandardMaterial({map:corpStone,color:0xffffff,roughness:0.85,metalness:0,envMapIntensity:0.15});
   const wallMats=[_stoneMat,_stoneMat,_stoneMat,_stoneMat,_stoneMat,_stoneMat,_stoneMat];
   const mats=[wallMats[0],woodM,new T.MeshStandardMaterial({color:0x8b939e,roughness:0.55,metalness:0.35}),
     new T.MeshStandardMaterial({map:_tx(asphFn),roughness:0.97}),
     new T.MeshStandardMaterial({color:0xe8e2cc,roughness:0.75,emissive:0x2c2818}),
     new T.MeshStandardMaterial({color:0xffd9a0,emissive:0xffb45e,emissiveIntensity:0.4,roughness:0.4}),
-    new T.MeshStandardMaterial({map:_tx(paveFn,256),color:0xb9bec6,roughness:0.95}),
-    new T.MeshStandardMaterial({map:_tx(roofFn,256),roughness:0.98}),
+    new T.MeshStandardMaterial({map:_tx(paveFn,512),color:0xb9bec6,roughness:0.95}),
+    new T.MeshStandardMaterial({map:_tx(roofFn,512),roughness:0.98}),
     new T.MeshStandardMaterial({color:0xaeb6bc,roughness:0.55,metalness:0.45}),
     new T.MeshStandardMaterial({color:0xffc37a,emissive:0xffa64d,emissiveIntensity:0.25,roughness:0.5}),
     new T.MeshStandardMaterial({color:0x2c3138,roughness:0.6,metalness:0.55}),
