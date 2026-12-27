@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.230</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.232</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -111,7 +111,7 @@ body.touch #bheal{display:flex}
 <div id="jb"><div id="jk"></div></div>
 <div class="btn" id="bs">射</div><div class="btn" id="bsl">射</div><div class="btn" id="br">装弹</div><div class="btn" id="bl">滑</div><div class="btn" id="bp">趴</div><div class="btn" id="ba">瞄</div><div class="btn" id="blnL">左探</div><div class="btn" id="blnR">右探</div><div class="btn" id="bj">跳</div><div class="btn" id="bdm">领域</div><div class="btn" id="bms">御厨子</div>
 <div class="btn" id="bepi">墓志铭</div> <div id="epiLife">生</div> <div id="epiDie">死</div>
-<div class="btn" id="bte">时删</div> <div class="btn" id="bsd">简易</div> <div class="btn" id="bheal">治疗</div> <div class="btn" id="bzap">雷冲</div> <div class="btn" id="bfls">雷驰</div> <div class="btn" id="bppr">飘纸</div> <div class="btn" id="bcr">高楼</div> <div class="btn" id="bgr">飞锁</div> <div class="btn" id="bshd">黑影</div> <div class="btn" id="bstack" style="border-color:rgba(255,195,60,.9);color:#ffe9b0">技能</div> <div class="btn" id="brune">符文</div> <div class="btn" id="bswap">切换</div>
+<div class="btn" id="bte">时删</div> <div class="btn" id="bsd">简易</div> <div class="btn" id="bheal">治疗</div> <div class="btn" id="bzap">雷冲</div> <div class="btn" id="bfls">雷驰</div> <div class="btn" id="bppr">飘纸</div> <div class="btn" id="bcr">高楼</div> <div class="btn" id="bgr">飞锁</div> <div class="btn" id="bshd">黑影</div> <div class="btn" id="bvg">星夜</div> <div class="btn" id="bstack" style="border-color:rgba(255,195,60,.9);color:#ffe9b0">技能</div> <div class="btn" id="brune">符文</div> <div class="btn" id="bswap">切换</div>
 <div id="epiV"></div>
 <div id="teFlash"></div>
 <canvas id="teCrack"></canvas>
@@ -182,7 +182,7 @@ body.touch #bheal{display:flex}
 <div style="font-size:11px;opacity:.75;margin-top:2px">下坠倍率 0 = 没有下坠、指哪打哪；1 = 现在的下坠；2 = 下坠加倍。只影响你自己的子弹。</div>
 </div>
 <div class="sgroup"><div class="sgT">梵高主题</div><label>主题开关<select id="sthm"><option value="1">梵高麦田</option><option value="0">原版</option><option value="2">花海</option></select></label><label>麦田密度<input type="range" id="vgden" min="0.3" max="1" step="0.05"><b id="vgdenv"></b></label><label>乌鸦<select id="vgcrw"><option value="1">有</option><option value="0">无</option></select></label><label>天空分辨率<select id="vgres"><option value="0">2048</option><option value="1">4096</option><option value="2">6144</option><option value="3">8192</option></select></label><label>天空画质<select id="vgq"><option value="0">低</option><option value="1">中</option><option value="2">高</option><option value="3">极高</option></select></label><label>漩涡<select id="vgswirl"><option value="0">少</option><option value="1">中</option><option value="2">多</option></select></label><label>星光<select id="vgstar"><option value="0">暗</option><option value="1">中</option><option value="2">亮</option></select></label><label>天空清晰度<input type="range" id="skscan" min="0.3" max="1" step="0.05"><b id="skscanv"></b></label><label>天空流动<input type="range" id="skflow" min="0" max="0.3" step="0.01"><b id="skflowv"></b></label><label>月亮<select id="vgmoon"><option value="1">有</option><option value="0">无</option></select></label><label>村庄<select id="vgvillage"><option value="1">有</option><option value="0">无</option></select></label></div>
-<div class="sgroup"><div class="sgT">准心</div><label>准心开关<select id="xhon"><option value="1">开</option><option value="0">关</option></select></label><label>颜色<select id="xhcol"><option value="#ffffff">白色</option><option value="#00ff88">绿色</option><option value="#ff3355">红色</option><option value="#00ccff">青色</option><option value="#ffd21a">黄色</option><option value="#ff6bff">品红</option><option value="#000000">黑色</option></select></label><label>线长<input type="range" id="xhlen" min="4" max="26" step="1"><span id="xhlenv"></span></label><label>粗细<input type="range" id="xhthick" min="1" max="6" step="1"><span id="xhthickv"></span></label><label>间距<input type="range" id="xhgap" min="0" max="24" step="1"><span id="xhgapv"></span></label><label>中心点<select id="xhdot"><option value="1">开</option><option value="0">关</option></select></label><label>透明度<input type="range" id="xhop" min="5" max="200" step="1"><span id="xhopv"></span></label></div><div class="sgroup"><div class="sgT">移动 / 特效（v6.222）</div><label>人物移速%<input type="range" id="mvSpd" min="50" max="130" step="5"><span id="mvSpdv"></span></label><label>技能速度%<input type="range" id="skSpd" min="40" max="130" step="5"><span id="skSpdv"></span></label><label>跑动镜头抖动<input type="range" id="bobAmp" min="0" max="150" step="10"><span id="bobAmpv"></span></label><label>残影开关<select id="ghostOn"><option value="1">开</option><option value="0">关</option></select></label><label>残影强度<input type="range" id="ghostAmt" min="20" max="150" step="10"><span id="ghostAmtv"></span></label><button id="runeOpen" class="b" style="width:100%;padding:10px;margin-top:6px">符文窗口</button></div><div class="sgroup"><div class="sgT">技能设置</div><label>领域·蓝耗<input type="range" id="skdommp" min="0" max="100" step="5"><span id="skdommpv"></span></label><label>领域·持续秒<input type="range" id="skdomdur" min="5" max="60" step="1"><span id="skdomdurv"></span></label><label>简易领域·蓝耗<input type="range" id="sksdmp" min="0" max="100" step="5"><span id="sksdmpv"></span></label><label>简易领域·持续秒<input type="range" id="sksddur" min="2" max="20" step="1"><span id="sksddurv"></span></label><label>简易领域·冷却秒<input type="range" id="sksdcd" min="5" max="60" step="1"><span id="sksdcdv"></span></label><label>时删·蓝耗<input type="range" id="sktemp" min="0" max="100" step="5"><span id="sktempv"></span></label><label>时删·持续秒<input type="range" id="sktedur" min="3" max="20" step="1"><span id="sktedurv"></span></label><label>墓志铭·蓝耗<input type="range" id="skepimp" min="0" max="100" step="5"><span id="skepimpv"></span></label><label>墓志铭·效果秒<input type="range" id="skepidur" min="2" max="15" step="1"><span id="skepidurv"></span></label><label>治疗·蓝耗<input type="range" id="skhealmp" min="0" max="100" step="5"><span id="skhealmpv"></span></label><label>治疗·成功率%<input type="range" id="skhealch" min="5" max="95" step="5"><span id="skhealchv"></span></label><label>修复死亡·停手秒<input type="range" id="skhealban" min="0" max="300" step="10"><span id="skhealbanv"></span></label><label>冷却扫过动画<select id="cdFx"><option value="1">开</option><option value="0">关</option></select></label><label>雷冲·蓝耗<input type="range" id="skzapmp" min="0" max="100" step="5"><span id="skzapmpv"></span></label><label>雷冲·加速秒<input type="range" id="skzapdur" min="3" max="30" step="1"><span id="skzapdurv"></span></label><label>雷冲·冷却秒<input type="range" id="skzapcd" min="0" max="30" step="1"><span id="skzapcdv"></span></label><label>雷冲·冲刺距离米<input type="range" id="skzapdist" min="6" max="24" step="1"><span id="skzapdistv"></span></label><label>雷驰·蓝耗<input type="range" id="skflsmp" min="0" max="100" step="5"><span id="skflsmpv"></span></label><label>雷驰·持续秒<input type="range" id="skflsdur" min="10" max="20" step="1"><span id="skflsdurv"></span></label><label>雷驰·冷却秒<input type="range" id="skflscd" min="0" max="30" step="1"><span id="skflscdv"></span></label><label>雷驰·速度%<input type="range" id="skflsmul" min="150" max="400" step="10"><span id="skflsmulv"></span></label><label>雷驰·免伤%<input type="range" id="skflsdr" min="0" max="90" step="5"><span id="skflsdrv"></span></label><label>雷驰·叠速秒数<input type="range" id="skflsramp" min="1" max="10" step="0.5"><span id="skflsrampv"></span></label><label>黑影·蓝耗<input type="range" id="skshdmp" min="0" max="100" step="5"><span id="skshdmpv"></span></label><label>黑影·持续秒<input type="range" id="skshddur" min="3" max="20" step="1"><span id="skshddurv"></span></label><label>黑影·冷却秒<input type="range" id="skshdcd" min="0" max="40" step="1"><span id="skshdcdv"></span></label><label>黑影·飞行速度%<input type="range" id="skshdspd" min="80" max="260" step="10"><span id="skshdspdv"></span></label><label>黑影·黑雾强度<input type="range" id="skshdfog" min="20" max="200" step="10"><span id="skshdfogv"></span></label><label>御厨子·蓝耗<input type="range" id="skmsmp" min="0" max="100" step="5"><span id="skmsmpv"></span></label><label>御厨子·冷却<input type="range" id="skmscd" min="0" max="90" step="5"><span id="skmscdv"></span></label><label>御厨子·半径<input type="range" id="skmsr" min="30" max="120" step="5"><span id="skmsrv"></span></label><label>御厨子·持续<input type="range" id="skmsdur" min="5" max="40" step="1"><span id="skmsdurv"></span></label><label>御厨子·捌伤害<input type="range" id="skmsdmgl" min="1" max="50" step="1"><span id="skmsdmglv"></span></label><label>御厨子·解伤害<input type="range" id="skmsdmga" min="1" max="50" step="1"><span id="skmsdmgav"></span></label><label>御厨子·斩击停留%<input type="range" id="skmslife" min="20" max="100" step="5"><span id="skmslifev"></span></label> <label>御厨子·领域黑度%<input type="range" id="skmsdark" min="20" max="100" step="5"><span id="skmsdarkv"></span></label><label>御厨子·斩击音量%<input type="range" id="skmssfx" min="0" max="100" step="5"><span id="skmssfxv"></span></label><label>御厨子·斩击密度%<input type="range" id="skmsrate" min="100" max="400" step="25"><span id="skmsratev"></span></label><label>绝境·触发血线<input type="range" id="skmsragehp" min="10" max="300" step="5"><span id="skmsragehpv"></span></label><label>绝境·触发概率%<input type="range" id="skmsragep" min="5" max="100" step="5"><span id="skmsragepv"></span></label><label>绝境·前摇秒<input type="range" id="skmsragewind" min="0.5" max="5" step="0.1"><span id="skmsragewindv"></span></label><label>绝境·判定间隔秒<input type="range" id="skmsragecd" min="2" max="15" step="1"><span id="skmsragecdv"></span></label><label>绝境·每跳伤害<input type="range" id="skmsragedmg" min="10" max="200" step="5"><span id="skmsragedmgv"></span></label><label>破碎·碎片数<input type="range" id="skshardn" min="40" max="260" step="10"><span id="skshardnv"></span></label><label>破碎·下落速度%<input type="range" id="skshardsp" min="50" max="200" step="10"><span id="skshardspv"></span></label><label>飘纸·范围半径<input type="range" id="skpprr" min="4" max="40" step="1"><span id="skpprrv"></span></label><label>飘纸·数量<input type="range" id="skpprn" min="100" max="1500" step="50"><span id="skpprnv"></span></label><label>飘纸·纸张大小%<input type="range" id="skpprsize" min="40" max="250" step="10"><span id="skpprsizev"></span></label><label>飘纸·风力%<input type="range" id="skpprwind" min="0" max="250" step="10"><span id="skpprwindv"></span></label><label>飘纸·持续秒(0=手动关)<input type="range" id="skpprdur" min="0" max="60" step="5"><span id="skpprdurv"></span></label><label>飘纸·一次最多抽<input type="range" id="skpprmax" min="1" max="8" step="1"><span id="skpprmaxv"></span></label><label>飘纸·纸面分辨率<input type="range" id="skpprres" min="128" max="512" step="128"><span id="skpprresv"></span></label><label>高楼·覆盖半径<input type="range" id="skcrr" min="20" max="120" step="5"><span id="skcrrv"></span></label><label>高楼·楼间距<input type="range" id="skcrcell" min="6" max="18" step="1"><span id="skcrcellv"></span></label><label>高楼·最高楼高<input type="range" id="skcrh" min="40" max="340" step="10"><span id="skcrhv"></span></label><label>高楼·桁架塔高<input type="range" id="skcrtower" min="0" max="460" step="10"><span id="skcrtowerv"></span></label><label>高楼·升起速度%<input type="range" id="skcrspd" min="25" max="300" step="25"><span id="skcrspdv"></span></label><label>高楼·持续秒(0=手动收)<input type="range" id="skcrdur" min="0" max="120" step="5"><span id="skcrdurv"></span></label><label>飞锁·射程<input type="range" id="skgrrange" min="20" max="120" step="5"><span id="skgrrangev"></span></label><label>飞锁·收绳速度<input type="range" id="skgrpull" min="0" max="20" step="1"><span id="skgrpullv"></span></label><label>飞锁·荡出初速<input type="range" id="skgrboost" min="0" max="12" step="1"><span id="skgrboostv"></span></label><label>飞锁·保留秒(0=一直留)<input type="range" id="skgrkeep" min="0" max="60" step="5"><span id="skgrkeepv"></span></label>
+<div class="sgroup"><div class="sgT">准心</div><label>准心开关<select id="xhon"><option value="1">开</option><option value="0">关</option></select></label><label>颜色<select id="xhcol"><option value="#ffffff">白色</option><option value="#00ff88">绿色</option><option value="#ff3355">红色</option><option value="#00ccff">青色</option><option value="#ffd21a">黄色</option><option value="#ff6bff">品红</option><option value="#000000">黑色</option></select></label><label>线长<input type="range" id="xhlen" min="4" max="26" step="1"><span id="xhlenv"></span></label><label>粗细<input type="range" id="xhthick" min="1" max="6" step="1"><span id="xhthickv"></span></label><label>间距<input type="range" id="xhgap" min="0" max="24" step="1"><span id="xhgapv"></span></label><label>中心点<select id="xhdot"><option value="1">开</option><option value="0">关</option></select></label><label>透明度<input type="range" id="xhop" min="5" max="200" step="1"><span id="xhopv"></span></label></div><div class="sgroup"><div class="sgT">移动 / 特效（v6.222）</div><label>人物移速%<input type="range" id="mvSpd" min="50" max="130" step="5"><span id="mvSpdv"></span></label><label>技能速度%<input type="range" id="skSpd" min="40" max="130" step="5"><span id="skSpdv"></span></label><label>跑动镜头抖动<input type="range" id="bobAmp" min="0" max="150" step="10"><span id="bobAmpv"></span></label><label>残影开关<select id="ghostOn"><option value="1">开</option><option value="0">关</option></select></label><label>残影强度<input type="range" id="ghostAmt" min="20" max="150" step="10"><span id="ghostAmtv"></span></label><button id="runeOpen" class="b" style="width:100%;padding:10px;margin-top:6px">符文窗口</button></div><div class="sgroup"><div class="sgT">技能设置</div><label>领域·蓝耗<input type="range" id="skdommp" min="0" max="100" step="5"><span id="skdommpv"></span></label><label>领域·持续秒<input type="range" id="skdomdur" min="5" max="60" step="1"><span id="skdomdurv"></span></label><label>简易领域·蓝耗<input type="range" id="sksdmp" min="0" max="100" step="5"><span id="sksdmpv"></span></label><label>简易领域·持续秒<input type="range" id="sksddur" min="2" max="20" step="1"><span id="sksddurv"></span></label><label>简易领域·冷却秒<input type="range" id="sksdcd" min="5" max="60" step="1"><span id="sksdcdv"></span></label><label>时删·蓝耗<input type="range" id="sktemp" min="0" max="100" step="5"><span id="sktempv"></span></label><label>时删·持续秒<input type="range" id="sktedur" min="3" max="20" step="1"><span id="sktedurv"></span></label><label>墓志铭·蓝耗<input type="range" id="skepimp" min="0" max="100" step="5"><span id="skepimpv"></span></label><label>墓志铭·效果秒<input type="range" id="skepidur" min="2" max="15" step="1"><span id="skepidurv"></span></label><label>治疗·蓝耗<input type="range" id="skhealmp" min="0" max="100" step="5"><span id="skhealmpv"></span></label><label>治疗·成功率%<input type="range" id="skhealch" min="5" max="95" step="5"><span id="skhealchv"></span></label><label>修复死亡·停手秒<input type="range" id="skhealban" min="0" max="300" step="10"><span id="skhealbanv"></span></label><label>冷却扫过动画<select id="cdFx"><option value="1">开</option><option value="0">关</option></select></label><label>雷冲·蓝耗<input type="range" id="skzapmp" min="0" max="100" step="5"><span id="skzapmpv"></span></label><label>雷冲·加速秒<input type="range" id="skzapdur" min="3" max="30" step="1"><span id="skzapdurv"></span></label><label>雷冲·冷却秒<input type="range" id="skzapcd" min="0" max="30" step="1"><span id="skzapcdv"></span></label><label>雷冲·冲刺距离米<input type="range" id="skzapdist" min="6" max="24" step="1"><span id="skzapdistv"></span></label><label>雷驰·蓝耗<input type="range" id="skflsmp" min="0" max="100" step="5"><span id="skflsmpv"></span></label><label>雷驰·持续秒<input type="range" id="skflsdur" min="10" max="20" step="1"><span id="skflsdurv"></span></label><label>雷驰·冷却秒<input type="range" id="skflscd" min="0" max="30" step="1"><span id="skflscdv"></span></label><label>雷驰·速度%<input type="range" id="skflsmul" min="150" max="400" step="10"><span id="skflsmulv"></span></label><label>雷驰·免伤%<input type="range" id="skflsdr" min="0" max="90" step="5"><span id="skflsdrv"></span></label><label>雷驰·叠速秒数<input type="range" id="skflsramp" min="1" max="10" step="0.5"><span id="skflsrampv"></span></label><label>黑影·蓝耗<input type="range" id="skshdmp" min="0" max="100" step="5"><span id="skshdmpv"></span></label><label>黑影·持续秒<input type="range" id="skshddur" min="3" max="20" step="1"><span id="skshddurv"></span></label><label>黑影·冷却秒<input type="range" id="skshdcd" min="0" max="40" step="1"><span id="skshdcdv"></span></label><label>黑影·飞行速度%<input type="range" id="skshdspd" min="80" max="260" step="10"><span id="skshdspdv"></span></label><label>黑影·黑雾强度<input type="range" id="skshdfog" min="20" max="200" step="10"><span id="skshdfogv"></span></label><label>星夜领域·蓝耗<input type="range" id="skvgmp" min="0" max="120" step="5"><span id="skvgmpv"></span></label><label>星夜领域·总时长秒<input type="range" id="skvgdur" min="10" max="90" step="5"><span id="skvgdurv"></span></label><label>星夜领域·冷却秒<input type="range" id="skvgcd" min="0" max="90" step="5"><span id="skvgcdv"></span></label><label>星夜领域·月亮升起秒<input type="range" id="skvgrise" min="1" max="4" step="0.2"><span id="skvgrisev"></span></label><label>星夜领域·蔓延秒<input type="range" id="skvgspread" min="3" max="30" step="1"><span id="skvgspreadv"></span></label><label>星夜领域·闪身距离米<input type="range" id="skvgflashdist" min="4" max="20" step="1"><span id="skvgflashdistv"></span></label><label>星夜领域·闪身内置冷却秒<input type="range" id="skvgflashcd" min="0" max="5" step="0.1"><span id="skvgflashcdv"></span></label><label>御厨子·蓝耗<input type="range" id="skmsmp" min="0" max="100" step="5"><span id="skmsmpv"></span></label><label>御厨子·冷却<input type="range" id="skmscd" min="0" max="90" step="5"><span id="skmscdv"></span></label><label>御厨子·半径<input type="range" id="skmsr" min="30" max="120" step="5"><span id="skmsrv"></span></label><label>御厨子·持续<input type="range" id="skmsdur" min="5" max="40" step="1"><span id="skmsdurv"></span></label><label>御厨子·捌伤害<input type="range" id="skmsdmgl" min="1" max="50" step="1"><span id="skmsdmglv"></span></label><label>御厨子·解伤害<input type="range" id="skmsdmga" min="1" max="50" step="1"><span id="skmsdmgav"></span></label><label>御厨子·斩击停留%<input type="range" id="skmslife" min="20" max="100" step="5"><span id="skmslifev"></span></label> <label>御厨子·领域黑度%<input type="range" id="skmsdark" min="20" max="100" step="5"><span id="skmsdarkv"></span></label><label>御厨子·斩击音量%<input type="range" id="skmssfx" min="0" max="100" step="5"><span id="skmssfxv"></span></label><label>御厨子·斩击密度%<input type="range" id="skmsrate" min="100" max="400" step="25"><span id="skmsratev"></span></label><label>绝境·触发血线<input type="range" id="skmsragehp" min="10" max="300" step="5"><span id="skmsragehpv"></span></label><label>绝境·触发概率%<input type="range" id="skmsragep" min="5" max="100" step="5"><span id="skmsragepv"></span></label><label>绝境·前摇秒<input type="range" id="skmsragewind" min="0.5" max="5" step="0.1"><span id="skmsragewindv"></span></label><label>绝境·判定间隔秒<input type="range" id="skmsragecd" min="2" max="15" step="1"><span id="skmsragecdv"></span></label><label>绝境·每跳伤害<input type="range" id="skmsragedmg" min="10" max="200" step="5"><span id="skmsragedmgv"></span></label><label>破碎·碎片数<input type="range" id="skshardn" min="40" max="260" step="10"><span id="skshardnv"></span></label><label>破碎·下落速度%<input type="range" id="skshardsp" min="50" max="200" step="10"><span id="skshardspv"></span></label><label>飘纸·范围半径<input type="range" id="skpprr" min="4" max="40" step="1"><span id="skpprrv"></span></label><label>飘纸·数量<input type="range" id="skpprn" min="100" max="1500" step="50"><span id="skpprnv"></span></label><label>飘纸·纸张大小%<input type="range" id="skpprsize" min="40" max="250" step="10"><span id="skpprsizev"></span></label><label>飘纸·风力%<input type="range" id="skpprwind" min="0" max="250" step="10"><span id="skpprwindv"></span></label><label>飘纸·持续秒(0=手动关)<input type="range" id="skpprdur" min="0" max="60" step="5"><span id="skpprdurv"></span></label><label>飘纸·一次最多抽<input type="range" id="skpprmax" min="1" max="8" step="1"><span id="skpprmaxv"></span></label><label>飘纸·纸面分辨率<input type="range" id="skpprres" min="128" max="512" step="128"><span id="skpprresv"></span></label><label>高楼·覆盖半径<input type="range" id="skcrr" min="20" max="120" step="5"><span id="skcrrv"></span></label><label>高楼·楼间距<input type="range" id="skcrcell" min="6" max="18" step="1"><span id="skcrcellv"></span></label><label>高楼·最高楼高<input type="range" id="skcrh" min="40" max="340" step="10"><span id="skcrhv"></span></label><label>高楼·桁架塔高<input type="range" id="skcrtower" min="0" max="460" step="10"><span id="skcrtowerv"></span></label><label>高楼·升起速度%<input type="range" id="skcrspd" min="25" max="300" step="25"><span id="skcrspdv"></span></label><label>高楼·持续秒(0=手动收)<input type="range" id="skcrdur" min="0" max="120" step="5"><span id="skcrdurv"></span></label><label>飞锁·射程<input type="range" id="skgrrange" min="20" max="120" step="5"><span id="skgrrangev"></span></label><label>飞锁·收绳速度<input type="range" id="skgrpull" min="0" max="20" step="1"><span id="skgrpullv"></span></label><label>飞锁·荡出初速<input type="range" id="skgrboost" min="0" max="12" step="1"><span id="skgrboostv"></span></label><label>飞锁·保留秒(0=一直留)<input type="range" id="skgrkeep" min="0" max="60" step="5"><span id="skgrkeepv"></span></label>
 <label>奔跑加速%<input type="range" id="skrun" min="50" max="250" step="5"><span id="skrunv"></span></label>
 <label>滑铲加速%<input type="range" id="skslide" min="50" max="250" step="5"><span id="skslidev"></span></label>
 <label>跳跃加速%<input type="range" id="skjump" min="50" max="250" step="5"><span id="skjumpv"></span></label></div>
@@ -260,7 +260,7 @@ body.touch #bheal{display:flex}
 <div class="row"><button class="b" id="kbr">恢复默认按键</button></div>
 </div>
 <div class="sgroup"><div class="sgT">触屏按键布局</div>
-<label>选择控件<select id="ubs"><option value="bj">跳跃键</option><option value="bs">射击键</option><option value="bsl">左侧开火键</option><option value="br">装弹键</option><option value="bl">滑铲／蹲键</option><option value="bp">趴下键</option><option value="ba">瞄准键</option><option value="bdm">领域键</option><option value="bms">御厨子键</option><option value="bepi">墓志铭键</option><option value="bte">时删键</option><option value="bheal">治疗键</option><option value="bsd">简易领域键</option><option value="bswap">切换键</option><option value="bfls">雷驰键</option><option value="bppr">飘纸键</option><option value="bcr">高楼键</option><option value="bgr">飞锁键</option><option value="bshd">黑影键</option><option value="bstack">叠放技能键</option><option value="brune">符文键</option><option value="blnL">左探头键</option><option value="blnR">右探头键</option><option value="jk">摇杆</option><option value="hpw">生命血条</option><option value="kfeed">淘汰推送</option><option value="sbar">顶部比分</option><option value="wbar">武器栏</option></select></label>
+<label>选择控件<select id="ubs"><option value="bj">跳跃键</option><option value="bs">射击键</option><option value="bsl">左侧开火键</option><option value="br">装弹键</option><option value="bl">滑铲／蹲键</option><option value="bp">趴下键</option><option value="ba">瞄准键</option><option value="bdm">领域键</option><option value="bms">御厨子键</option><option value="bepi">墓志铭键</option><option value="bte">时删键</option><option value="bheal">治疗键</option><option value="bsd">简易领域键</option><option value="bswap">切换键</option><option value="bfls">雷驰键</option><option value="bppr">飘纸键</option><option value="bcr">高楼键</option><option value="bgr">飞锁键</option><option value="bshd">黑影键</option><option value="bvg">星夜领域键</option><option value="bstack">叠放技能键</option><option value="brune">符文键</option><option value="blnL">左探头键</option><option value="blnR">右探头键</option><option value="jk">摇杆</option><option value="hpw">生命血条</option><option value="kfeed">淘汰推送</option><option value="sbar">顶部比分</option><option value="wbar">武器栏</option></select></label>
 <label>大小<input type="range" id="usz" min="40" max="300" step="2"><b id="uszv"></b></label>
 <label>透明度<input type="range" id="uop" min="0" max="1" step="0.05"><b id="uopv"></b></label>
 <label>摇杆模式<select id="ujm"><option value="0">浮动（触到哪就在哪）</option><option value="1">固定位置</option></select></label>
@@ -972,7 +972,7 @@ function hudSync(){
 }
 
 
-const BKD={fwd:'w',back:'s',left:'a',right:'d',jump:' ',run:'shift',reload:'r',slide:'c',ads:'v',prone:'z'},UD={bj:{x:.9,y:.8,s:76,o:.85},bs:{x:.9,y:.58,s:76,o:.85},bsl:{x:.22,y:.42,s:76,o:.85},br:{x:.79,y:.82,s:64,o:.85},bl:{x:.7,y:.82,s:64,o:.85},bp:{x:.61,y:.82,s:64,o:.85},ba:{x:.79,y:.58,s:64,o:.85},bdm:{x:.08,y:.36,s:84,o:.95},bms:{x:.17,y:.36,s:84,o:.95},bepi:{x:.08,y:.485,s:84,o:.95},bte:{x:.08,y:.63,s:84,o:.95},bheal:{x:.08,y:.775,s:84,o:.95},bsd:{x:.08,y:.75,s:84,o:.95},bzap:{x:.17,y:.75,s:64,o:.85},bfls:{x:.17,y:.63,s:64,o:.85},bppr:{x:.26,y:.63,s:64,o:.85},bcr:{x:.17,y:.485,s:64,o:.85},bgr:{x:.26,y:.485,s:64,o:.85},bshd:{x:.35,y:.63,s:64,o:.95},bstack:{x:.86,y:.36,s:84,o:.95},brune:{x:.26,y:.36,s:64,o:.95},bswap:{x:.925,y:.485,s:84,o:.95},blnL:{x:.60,y:.58,s:64,o:.85},blnR:{x:.695,y:.58,s:64,o:.85},jk:{x:.14,y:.74,s:120,o:.8},hpw:{x:.051,y:.894,s:208,o:1}};
+const BKD={fwd:'w',back:'s',left:'a',right:'d',jump:' ',run:'shift',reload:'r',slide:'c',ads:'v',prone:'z'},UD={bj:{x:.9,y:.8,s:76,o:.85},bs:{x:.9,y:.58,s:76,o:.85},bsl:{x:.22,y:.42,s:76,o:.85},br:{x:.79,y:.82,s:64,o:.85},bl:{x:.7,y:.82,s:64,o:.85},bp:{x:.61,y:.82,s:64,o:.85},ba:{x:.79,y:.58,s:64,o:.85},bdm:{x:.08,y:.36,s:84,o:.95},bms:{x:.17,y:.36,s:84,o:.95},bepi:{x:.08,y:.485,s:84,o:.95},bte:{x:.08,y:.63,s:84,o:.95},bheal:{x:.08,y:.775,s:84,o:.95},bsd:{x:.08,y:.75,s:84,o:.95},bzap:{x:.17,y:.75,s:64,o:.85},bfls:{x:.17,y:.63,s:64,o:.85},bppr:{x:.26,y:.63,s:64,o:.85},bcr:{x:.17,y:.485,s:64,o:.85},bgr:{x:.26,y:.485,s:64,o:.85},bshd:{x:.35,y:.63,s:64,o:.95},bvg:{x:.35,y:.485,s:64,o:.95},bstack:{x:.86,y:.36,s:84,o:.95},brune:{x:.26,y:.36,s:64,o:.95},bswap:{x:.925,y:.485,s:84,o:.95},blnL:{x:.60,y:.58,s:64,o:.85},blnR:{x:.695,y:.58,s:64,o:.85},jk:{x:.14,y:.74,s:120,o:.8},hpw:{x:.051,y:.894,s:208,o:1}};
 S.bk=Object.assign({},BKD,S.bk||{});S.ui=Object.assign(JSON.parse(JSON.stringify(UD)),S.ui||{});if(!S.hud)S.hud={};if(S.jm===undefined)S.jm=0;
 const BK=S.bk,U=S.ui;
 const save=()=>{try{localStorage.setItem('fps3d_set',JSON.stringify(S));}catch(e){}};
@@ -1704,7 +1704,7 @@ const W=[
 {id:13,name:'君王长剑',knife:'sword',mag:0,rate:0.3,muz:0,bm:0,spr:0,rec:0,rl:0,pel:1,modes:['semi'],sight:'iron',mz:'none',snd:0,vs:1.1}];
 if(S.w===undefined)S.w=0;S.wc=S.wc||{};
 if(S.rec===undefined)S.rec=1;if(S.vx===undefined)S.vx=0;if(S.vy===undefined)S.vy=0;if(S.ax===undefined)S.ax=0;if(S.ay===undefined)S.ay=0;if(S.vz===undefined)S.vz=0;if(S.vs===undefined)S.vs=1;if(S.dcant===undefined)S.dcant=10;if(S.vg===undefined)S.vg=1;if(S.vgden===undefined)S.vgden=1;if(S.vgcrw===undefined)S.vgcrw=1;if(S.vgres===undefined)S.vgres=3;if(S.vgq===undefined)S.vgq=2;if(S.vgswirl===undefined)S.vgswirl=1;if(S.vgstar===undefined)S.vgstar=1;if(S.vgmoon===undefined)S.vgmoon=1;if(S.vgvillage===undefined)S.vgvillage=1;if(!S.vgMig){S.vgMig=1;S.vgres=3;}if(S.xh===undefined)S.xh=1;if(S.xhc===undefined)S.xhc='#ffffff';if(S.xhl===undefined)S.xhl=10;if(S.xht===undefined)S.xht=2;if(S.xhg===undefined)S.xhg=6;if(S.xhd===undefined)S.xhd=1;if(S.xho===undefined)S.xho=90;if(S.xhv===undefined){S.xhv=1;if(S.xho===90&&S.xht===2&&S.xhl===10){S.xho=100;S.xht=3;S.xhl=12;}}
-if(S.xhv===1){S.xhv=2;if(S.xho<100)S.xho=100;if(S.xht<4)S.xht=4;if(S.xhl<14)S.xhl=14;S.xhd=1;}if(S.skDomMp===undefined)S.skDomMp=50;if(S.skDomDur===undefined)S.skDomDur=25;if(S.skSdMp===undefined)S.skSdMp=25;if(S.skSdDur===undefined)S.skSdDur=6;if(S.skSdCd===undefined)S.skSdCd=20;if(S.skTeMp===undefined)S.skTeMp=30;if(S.skTeDur===undefined)S.skTeDur=9;if(S.skEpiMp===undefined)S.skEpiMp=20;if(S.skEpiDur===undefined)S.skEpiDur=5;if(S.skHealMp===undefined)S.skHealMp=20;if(S.skHealCh===undefined)S.skHealCh=40;if(S.skHealBan===undefined)S.skHealBan=60;if(S.skZapMp===undefined)S.skZapMp=20;if(S.skZapDur===undefined)S.skZapDur=10;if(S.skZapCd===undefined)S.skZapCd=10;if(S.skZapDist===undefined)S.skZapDist=13;if(S.skFlsMp===undefined)S.skFlsMp=30;if(S.skFlsDur===undefined)S.skFlsDur=15;if(S.skFlsCd===undefined)S.skFlsCd=12;if(S.skFlsMul===undefined)S.skFlsMul=260;if(S.skFlsDr===undefined)S.skFlsDr=30;if(S.skShdMp===undefined)S.skShdMp=25;if(S.skShdDur===undefined)S.skShdDur=8;if(S.skShdCd===undefined)S.skShdCd=14;if(S.skShdSpd===undefined)S.skShdSpd=150;if(S.skShdFog===undefined)S.skShdFog=100;if(S.skMsMp===undefined)S.skMsMp=50;if(S.skMsCd===undefined)S.skMsCd=30;if(S.skMsR===undefined)S.skMsR=80;if(S.skMsDur===undefined)S.skMsDur=25;if(S.skMsDmgL===undefined)S.skMsDmgL=10;if(S.skMsDmgA===undefined)S.skMsDmgA=6;if(S.skMsLife===undefined)S.skMsLife=55;if(S.skMsDark===undefined)S.skMsDark=70;if(S.skMsRate===undefined)S.skMsRate=200;if(S.skMsRageWind===undefined||S.skMsRageWind<3)S.skMsRageWind=3;if(S.skShardN===undefined)S.skShardN=150;if(S.skShardSpd===undefined)S.skShardSpd=100;if(S.skFlsRamp===undefined)S.skFlsRamp=5;if(S.botSk===undefined)S.botSk=1;
+if(S.xhv===1){S.xhv=2;if(S.xho<100)S.xho=100;if(S.xht<4)S.xht=4;if(S.xhl<14)S.xhl=14;S.xhd=1;}if(S.skDomMp===undefined)S.skDomMp=50;if(S.skDomDur===undefined)S.skDomDur=25;if(S.skSdMp===undefined)S.skSdMp=25;if(S.skSdDur===undefined)S.skSdDur=6;if(S.skSdCd===undefined)S.skSdCd=20;if(S.skTeMp===undefined)S.skTeMp=30;if(S.skTeDur===undefined)S.skTeDur=9;if(S.skEpiMp===undefined)S.skEpiMp=20;if(S.skEpiDur===undefined)S.skEpiDur=5;if(S.skHealMp===undefined)S.skHealMp=20;if(S.skHealCh===undefined)S.skHealCh=40;if(S.skHealBan===undefined)S.skHealBan=60;if(S.skZapMp===undefined)S.skZapMp=20;if(S.skZapDur===undefined)S.skZapDur=10;if(S.skZapCd===undefined)S.skZapCd=10;if(S.skZapDist===undefined)S.skZapDist=13;if(S.skFlsMp===undefined)S.skFlsMp=30;if(S.skFlsDur===undefined)S.skFlsDur=15;if(S.skFlsCd===undefined)S.skFlsCd=12;if(S.skFlsMul===undefined)S.skFlsMul=260;if(S.skFlsDr===undefined)S.skFlsDr=30;if(S.skShdMp===undefined)S.skShdMp=25;if(S.skShdDur===undefined)S.skShdDur=8;if(S.skShdCd===undefined)S.skShdCd=14;if(S.skShdSpd===undefined)S.skShdSpd=150;if(S.skShdFog===undefined)S.skShdFog=100;if(S.skVgMp===undefined)S.skVgMp=60;if(S.skVgDur===undefined)S.skVgDur=45;if(S.skVgCd===undefined)S.skVgCd=30;if(S.skVgRise===undefined)S.skVgRise=3.8;if(S.skVgSpread===undefined)S.skVgSpread=12;if(S.skVgFlashDist===undefined)S.skVgFlashDist=10;if(S.skVgFlashCd===undefined)S.skVgFlashCd=1;if(S.skMsMp===undefined)S.skMsMp=50;if(S.skMsCd===undefined)S.skMsCd=30;if(S.skMsR===undefined)S.skMsR=80;if(S.skMsDur===undefined)S.skMsDur=25;if(S.skMsDmgL===undefined)S.skMsDmgL=10;if(S.skMsDmgA===undefined)S.skMsDmgA=6;if(S.skMsLife===undefined)S.skMsLife=55;if(S.skMsDark===undefined)S.skMsDark=70;if(S.skMsRate===undefined)S.skMsRate=200;if(S.skMsRageWind===undefined||S.skMsRageWind<3)S.skMsRageWind=3;if(S.skShardN===undefined)S.skShardN=150;if(S.skShardSpd===undefined)S.skShardSpd=100;if(S.skFlsRamp===undefined)S.skFlsRamp=5;if(S.botSk===undefined)S.botSk=1;
 if(S.dmgFall===undefined)S.dmgFall=0;if(S.trOn===undefined)S.trOn=1;if(S.trCol===undefined)S.trCol='#ffa030';if(S.trLen===undefined)S.trLen=1.6;if(S.trThk===undefined)S.trThk=1;if(S.trBri===undefined)S.trBri=1;if(S.trGrav===undefined)S.trGrav=1;if(S.lzCol===undefined)S.lzCol='ff2222';if(S.lzSize===undefined)S.lzSize=1;if(S.grassLn===undefined)S.grassLn=1;if(S.grassTh===undefined)S.grassTh=1;if(S.grassDn===undefined)S.grassDn=0.75;if(S.grassWnd===undefined)S.grassWnd=1;if(S.flDn===undefined)S.flDn=0.85;if(S.flSz===undefined)S.flSz=1;if(S.flGlow===undefined)S.flGlow=0.9;if(S.flWnd===undefined)S.flWnd=0.6;if(S.flRes===undefined)S.flRes=1;if(S.grassRes===undefined)S.grassRes=1;if(S.bgm===undefined)S.bgm=1;if(S.bgmTrack===undefined)S.bgmTrack='orig';if(S.skPprR===undefined)S.skPprR=12;if(S.skPprN===undefined)S.skPprN=600;if(S.skPprSize===undefined)S.skPprSize=100;if(S.skPprWind===undefined)S.skPprWind=100;if(S.skPprDur===undefined)S.skPprDur=0;if(S.pprVoid===undefined)S.pprVoid=1;if(S.skPprMax===undefined)S.skPprMax=3;if(S.skPprRes===undefined)S.skPprRes=256;if(S.skCrR===undefined)S.skCrR=54;if(S.skCrCell===undefined)S.skCrCell=9;if(S.skCrH===undefined)S.skCrH=170;if(S.skCrTower===undefined)S.skCrTower=230;if(S.skCrSpd===undefined)S.skCrSpd=100;if(S.skCrDur===undefined)S.skCrDur=0;if(S.skGrRange===undefined)S.skGrRange=60;if(S.skGrPull===undefined)S.skGrPull=6;if(S.skGrBoost===undefined)S.skGrBoost=5;if(S.skGrKeep===undefined)S.skGrKeep=20;if(S.wheelOn===undefined)S.wheelOn=1;if(S.skWhHits===undefined)S.skWhHits=4;if(S.pureMode===undefined)S.pureMode=0;if(S.domSfx===undefined)S.domSfx=1;if(S.domVoice===undefined)S.domVoice=1;if(S.skRunMul===undefined)S.skRunMul=100;if(S.skSlideMul===undefined)S.skSlideMul=100;if(S.skJumpMul===undefined)S.skJumpMul=100;if(S.viewDist===undefined)S.viewDist=2500;function skv(k,d){const v=S[k];return v==null?d:+v;}function fogMul(){const v=+S.viewDist||2500;return Math.min(6,Math.pow(2500/Math.max(200,v),0.62));}function applyViewDist(){const v=+S.viewDist||2500;cam.far=Math.max(2000,Math.min(2500,v));cam.updateProjectionMatrix();const p=PRE[tp];if(p)scene.userData.fogT=p.fd*(Q?0.35:1)*fogMul();}
 function applyTrees(){const v=S.trees!==0&&S.vg!==1;for(const t of TM){t.w.visible=v;t.l.visible=v;}for(const tk of TRUNKS){if(tk.b){const t=tk.b.translation(),sunk=t.y<-100;if(!v&&!sunk)tk.b.setTranslation({x:t.x,y:t.y-600,z:t.z},true);else if(v&&sunk)tk.b.setTranslation({x:t.x,y:t.y+600,z:t.z},true);}}}
 if(S.wo===undefined)S.wo={};if(S.faCurl===undefined)S.faCurl={r:[1,1,1,1,1],l:[1,1,1,1,1]};window.FACurl=S.faCurl;window.__faCurlSave=()=>{try{save();}catch(e){}};window.__faRepose=()=>{for(const k in HANDS){const H=HANDS[k];if(H&&H.__faThumb)try{H.__faThumb();}catch(e){}}};
@@ -3737,7 +3737,7 @@ function stepEpiGlow(){
     if(teCDUntil>gTime&&left!==teBtnSec){teBtnSec=left;$('bte').textContent='时删 '+left;}
     else if(teCDUntil<=gTime&&teBtnSec!==-1){teBtnSec=-1;$('bte').textContent='时删';}
   }
-  stepMeltdown(dt);teVoidStep();stepSD(dt);wWatch(dt);stepZap(dt);stepFls(dt);try{stepShd(dt);}catch(e){}stepMS(dt);stepPaper(dt);try{loadPump();}catch(e){}stepCD();stepXH();stepVoid(dt);stepMP(dt);stepClash(dt);
+  stepMeltdown(dt);teVoidStep();stepSD(dt);wWatch(dt);stepZap(dt);stepFls(dt);try{stepShd(dt);}catch(e){}try{stepVG(dt);}catch(e){}stepMS(dt);stepPaper(dt);try{loadPump();}catch(e){}stepCD();stepXH();stepVoid(dt);stepMP(dt);stepClash(dt);
 }
 $('bepi').addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;if(gTime<meltUntil){meltPenalty();return;}toggleEpitaph();});
 $('epiLife').addEventListener('pointerdown',e=>{e.stopPropagation();epiPick(true);});
@@ -4811,7 +4811,7 @@ function hitBot(bt,pos,dmg,how){
   if(bt.hp<=0){
     bt.hp=0;bt.dead=true;bt.deadT=0;botSetAct(bt,'idle',1);
     if(bt.body)bt.body.setTranslation({x:bt.grp.position.x,y:-60,z:bt.grp.position.z},true);
-    kills++;feedPush('你','Muse',false,_zn[0]==='头'?'爆头':(how||'枪击'));spawnKillFX({g:bt.grp},pos);spawnKillMark(pos);killConfirm(10);spawnKillEmblem(pos);
+    kills++;try{window.__vgKill&&window.__vgKill(bt,pos);}catch(e){}feedPush('你','Muse',false,_zn[0]==='头'?'爆头':(how||'枪击'));spawnKillFX({g:bt.grp},pos);spawnKillMark(pos);killConfirm(10);spawnKillEmblem(pos);
   }
   if(S.botSk!==0&&S.botOn!==0&&!bt.dead&&dmg<9000&&gTime>=(bt.reactCD||0)&&(bt.teT||0)<=0){bt.reactCD=gTime+0.7;const _r=Math.random(),_px=cam.position.x-bt.grp.position.x,_pz=cam.position.z-bt.grp.position.z,_pl=Math.hypot(_px,_pz)||1,_sx=-_pz/_pl,_sz=_px/_pl,_sd=Math.random()<0.5?-1:1;if(_r<0.34){bt.slideT=0.5;bt.sldX=_sx*_sd;bt.sldZ=_sz*_sd;if(bt.crch)botCrouchCol(bt,false);botSlideCol(bt,true);}else if(_r<0.58&&(bt.yOff||0)<=0){bt.vy=5.4;if(bt.crch)botCrouchCol(bt,false);}else if(_r<0.78&&!bt.crch){botCrouchCol(bt,true);bt.crchT=gTime+0.7;}}
   drawBotBar(bt);
@@ -5305,7 +5305,7 @@ function castZap(){
   MP-=skv('skZapMp',20);updMPBar();zapUntil=gTime+skv('skZapDur',10);sndZapOn();zapFlashA=0.45;pop('疾雷 '+skv('skZapDur',10)+' 秒：再点雷冲向前冲刺');
 }
 
-const CDW = [['bzap',()=>zapCDUntil],['bfls',()=>flsCDUntil],['bsd',()=>sdCDUntil],['bte',()=>teCDUntil],['bepi',()=>epiCDUntil],['bms',()=>msCDUntil],['bshd',()=>shdCDUntil]];
+const CDW = [['bzap',()=>zapCDUntil],['bfls',()=>flsCDUntil],['bsd',()=>sdCDUntil],['bte',()=>teCDUntil],['bepi',()=>epiCDUntil],['bms',()=>msCDUntil],['bshd',()=>shdCDUntil],['bvg',()=>vgCDUntil]];
 const cdTrk = {};
 function stepCD(){
   if (S.cdFx === 0) {
@@ -6840,7 +6840,7 @@ const kname=k=>k===' '?'空格':k==='shift'?'Shift':k.indexOf('arrow')===0?({arr
 function renderKB(){$('kb').innerHTML='';KA.forEach(a=>{const l=document.createElement('label'),b=document.createElement('button');l.textContent=a[1];b.className='b';b.textContent=bindFor===a[0]?'按下新按键…':kname(BK[a[0]]);b.onclick=()=>{bindFor=a[0];renderKB();};l.appendChild(b);$('kb').appendChild(l);});}
 on('kbr','click',()=>{Object.assign(BK,BKD);bindFor=null;save();renderKB();});
 function moveJoy(e){const R2=U.jk.s*0.42,dx=e.clientX-joyC.x,dy=e.clientY-joyC.y,len=Math.hypot(dx,dy)||1,r=Math.min(len,R2);joy.x=dx/len*r/R2;joy.y=dy/len*r/R2;jk.style.transform='translate('+(dx/len*r)+'px,'+(dy/len*r)+'px)';}
-function applyUI(){const W=innerWidth,H=innerHeight;['bj','bs','bsl','br','bl','bp','ba','bdm','bms','bepi','bte','bheal','bsd','bswap','blnL','blnR','bzap','bfls','bppr','bcr','bgr','bshd','bstack','brune'].forEach(id=>{const u=U[id],el=$(id);if(el)el.style.display=((S['hd_'+id]||(window.__stackHidden&&window.__stackHidden().has(id)))&&!editUI)?'none':'';const _act=(id==='bj'||id==='bs'||id==='br'||id==='bl'||id==='ba'||id==='blnL'||id==='blnR'||id==='bsl');const _gs=_act?(S.hud.bts||1):(S.hud.sks||1),_go=_act?(S.hud.bto==null?1:S.hud.bto):(S.hud.sko==null?1:S.hud.sko);const _ss=u.s*_gs;
+function applyUI(){const W=innerWidth,H=innerHeight;['bj','bs','bsl','br','bl','bp','ba','bdm','bms','bepi','bte','bheal','bsd','bswap','blnL','blnR','bzap','bfls','bppr','bcr','bgr','bshd','bvg','bstack','brune'].forEach(id=>{const u=U[id],el=$(id);if(el)el.style.display=((S['hd_'+id]||(window.__stackHidden&&window.__stackHidden().has(id)))&&!editUI)?'none':'';const _act=(id==='bj'||id==='bs'||id==='br'||id==='bl'||id==='ba'||id==='blnL'||id==='blnR'||id==='bsl');const _gs=_act?(S.hud.bts||1):(S.hud.sks||1),_go=_act?(S.hud.bto==null?1:S.hud.bto):(S.hud.sko==null?1:S.hud.sko);const _ss=u.s*_gs;
 Object.assign(el.style,{left:(u.x*W-_ss/2)+'px',top:(u.y*H-_ss/2)+'px',right:'auto',bottom:'auto',width:_ss+'px',height:_ss+'px',opacity:(S.pureMode&&!editUI)?0:Math.min(1,u.o*_go),fontSize:Math.max(11,_ss*0.23)+'px'});
 el.style.display=((touch||editUI)&&!(window.__stackHidden&&window.__stackHidden().has(id)&&!editUI)&&!(S['hd_'+id]&&!editUI)&&!(id==='bstack'&&window.__stackOn===0&&!editUI))?'flex':'none';el.classList.toggle('sel',editUI);});
 const j=U.jk;const _js=j.s*(S.hud.bts||1);Object.assign(jb.style,{width:_js+'px',height:_js+'px',opacity:(S.pureMode&&!editUI)?0:Math.min(1,j.o*(S.hud.bto==null?1:S.hud.bto)),left:(j.x*W-_js/2)+'px',top:(j.y*H-_js/2)+'px'});
@@ -6862,7 +6862,7 @@ addEventListener('pointerup',()=>{ if(ebPtr>0)ebPtr--; if(editUI&&ebPtr===0)$('e
 addEventListener('pointercancel',()=>{ ebPtr=0; if(editUI)$('eb').style.visibility='visible'; });
 on('esm','click',()=>{const hu=HUDU[selUI];if(hu){S.hud[hu[0]]=Math.max(0.4,(S.hud[hu[0]]==null?1:S.hud[hu[0]])-0.06);save();applyHUD();syncU();return;}U[selUI].s=Math.max(selUI==='hpw'?120:40,U[selUI].s-6);save();applyUI();syncU();});
 on('epl','click',()=>{const hu=HUDU[selUI];if(hu){S.hud[hu[0]]=Math.min(1.8,(S.hud[hu[0]]==null?1:S.hud[hu[0]])+0.06);save();applyHUD();syncU();return;}U[selUI].s=Math.min(selUI==='hpw'?480:300,U[selUI].s+6);save();applyUI();syncU();});
-[['bj','bj'],['bs','bs'],['bsl','bsl'],['br','br'],['bl','bl'],['bp','bp'],['ba','ba'],['bdm','bdm'],['bms','bms'],['bepi','bepi'],['bte','bte'],['bheal','bheal'],['bsd','bsd'],['bswap','bswap'],['blnL','blnL'],['blnR','blnR'],['bzap','bzap'],['bfls','bfls'],['bppr','bppr'],['bcr','bcr'],['bgr','bgr'],['bshd','bshd'],['bstack','bstack'],['brune','brune'],['jb','jk']].forEach(a=>{const el=$(a[0]),key=a[1];
+[['bj','bj'],['bs','bs'],['bsl','bsl'],['br','br'],['bl','bl'],['bp','bp'],['ba','ba'],['bdm','bdm'],['bms','bms'],['bepi','bepi'],['bte','bte'],['bheal','bheal'],['bsd','bsd'],['bswap','bswap'],['blnL','blnL'],['blnR','blnR'],['bzap','bzap'],['bfls','bfls'],['bppr','bppr'],['bcr','bcr'],['bgr','bgr'],['bshd','bshd'],['bvg','bvg'],['bstack','bstack'],['brune','brune'],['jb','jk']].forEach(a=>{const el=$(a[0]),key=a[1];
 el.addEventListener('pointerdown',e=>{if(!editUI)return;e.preventDefault();e.stopPropagation();dragB=key;selUI=key;syncU();el.setPointerCapture(e.pointerId);});
 el.addEventListener('pointermove',e=>{if(dragB!==key)return;U[key].x=Math.min(.97,Math.max(.03,e.clientX/innerWidth));U[key].y=Math.min(.97,Math.max(.03,e.clientY/innerHeight));applyUI();});
 el.addEventListener('pointerup',()=>{if(dragB===key){dragB=null;save();}});});
@@ -7172,13 +7172,13 @@ function stepXH(){const e=$('xh');if(!e)return;const show=S.xh!==0&&!dead&&_last
 [['xhlen','xhl'],['xhthick','xht'],['xhgap','xhg'],['xhop','xho']].forEach(a=>{const el=$(a[0]);if(!el)return;el.value=S[a[1]];const lb=$(a[0]+'v');if(lb)lb.textContent=S[a[1]];el.addEventListener('input',()=>{S[a[1]]=+el.value;save();if(lb)lb.textContent=el.value;syncXH();});});
 syncXH();
 
-[['skdommp','skDomMp'],['skdomdur','skDomDur'],['sksdmp','skSdMp'],['sksddur','skSdDur'],['sksdcd','skSdCd'],['sktemp','skTeMp'],['sktedur','skTeDur'],['skepimp','skEpiMp'],['skepidur','skEpiDur'],['skhealmp','skHealMp'],['skhealch','skHealCh'],['skhealban','skHealBan'],['skzapmp','skZapMp'],['skzapdur','skZapDur'],['skzapcd','skZapCd'],['skzapdist','skZapDist'],['skflsmp','skFlsMp'],['skflsdur','skFlsDur'],['skflscd','skFlsCd'],['skflsmul','skFlsMul'],['skflsdr','skFlsDr'],['skflsramp','skFlsRamp'],['skmsmp','skMsMp'],['skmscd','skMsCd'],['skmsr','skMsR'],['skmsdur','skMsDur'],['skmsdmgl','skMsDmgL'],['skmsdmga','skMsDmgA'],['skmslife','skMsLife'],['skmsdark','skMsDark'],['skmssfx','skMsSfx'],['skmsrate','skMsRate'],['skmsragehp','skMsRageHp'],['skmsragep','skMsRageP'],['skmsragewind','skMsRageWind'],['skmsragecd','skMsRageCd'],['skmsragedmg','skMsRageDmg'],['skshardn','skShardN'],['skshardsp','skShardSpd'],['skpprr','skPprR'],['skpprn','skPprN'],['skpprsize','skPprSize'],['skpprwind','skPprWind'],['skpprdur','skPprDur'],['skpprmax','skPprMax'],['skpprres','skPprRes'],['skcrr','skCrR'],['skcrcell','skCrCell'],['skcrh','skCrH'],['skcrtower','skCrTower'],['skcrspd','skCrSpd'],['skcrdur','skCrDur'],['skgrrange','skGrRange'],['skgrpull','skGrPull'],['skgrboost','skGrBoost'],['skgrkeep','skGrKeep'],['skwhhits','skWhHits'],['skrun','skRunMul'],['skslide','skSlideMul'],['skjump','skJumpMul'],['skshdmp','skShdMp'],['skshddur','skShdDur'],['skshdcd','skShdCd'],['skshdspd','skShdSpd'],['skshdfog','skShdFog']].forEach(a=>{const el=$(a[0]);if(!el)return;el.value=S[a[1]];const lb=$(a[0]+'v');if(lb)lb.textContent=S[a[1]];el.addEventListener('input',()=>{S[a[1]]=+el.value;if(lb)lb.textContent=el.value;save();});});
+[['skdommp','skDomMp'],['skdomdur','skDomDur'],['sksdmp','skSdMp'],['sksddur','skSdDur'],['sksdcd','skSdCd'],['sktemp','skTeMp'],['sktedur','skTeDur'],['skepimp','skEpiMp'],['skepidur','skEpiDur'],['skhealmp','skHealMp'],['skhealch','skHealCh'],['skhealban','skHealBan'],['skzapmp','skZapMp'],['skzapdur','skZapDur'],['skzapcd','skZapCd'],['skzapdist','skZapDist'],['skflsmp','skFlsMp'],['skflsdur','skFlsDur'],['skflscd','skFlsCd'],['skflsmul','skFlsMul'],['skflsdr','skFlsDr'],['skflsramp','skFlsRamp'],['skmsmp','skMsMp'],['skmscd','skMsCd'],['skmsr','skMsR'],['skmsdur','skMsDur'],['skmsdmgl','skMsDmgL'],['skmsdmga','skMsDmgA'],['skmslife','skMsLife'],['skmsdark','skMsDark'],['skmssfx','skMsSfx'],['skmsrate','skMsRate'],['skmsragehp','skMsRageHp'],['skmsragep','skMsRageP'],['skmsragewind','skMsRageWind'],['skmsragecd','skMsRageCd'],['skmsragedmg','skMsRageDmg'],['skshardn','skShardN'],['skshardsp','skShardSpd'],['skpprr','skPprR'],['skpprn','skPprN'],['skpprsize','skPprSize'],['skpprwind','skPprWind'],['skpprdur','skPprDur'],['skpprmax','skPprMax'],['skpprres','skPprRes'],['skcrr','skCrR'],['skcrcell','skCrCell'],['skcrh','skCrH'],['skcrtower','skCrTower'],['skcrspd','skCrSpd'],['skcrdur','skCrDur'],['skgrrange','skGrRange'],['skgrpull','skGrPull'],['skgrboost','skGrBoost'],['skgrkeep','skGrKeep'],['skwhhits','skWhHits'],['skrun','skRunMul'],['skslide','skSlideMul'],['skjump','skJumpMul'],['skshdmp','skShdMp'],['skshddur','skShdDur'],['skshdcd','skShdCd'],['skshdspd','skShdSpd'],['skshdfog','skShdFog'],['skvgmp','skVgMp'],['skvgdur','skVgDur'],['skvgcd','skVgCd'],['skvgrise','skVgRise'],['skvgspread','skVgSpread'],['skvgflashdist','skVgFlashDist'],['skvgflashcd','skVgFlashCd']].forEach(a=>{const el=$(a[0]);if(!el)return;el.value=S[a[1]];const lb=$(a[0]+'v');if(lb)lb.textContent=S[a[1]];el.addEventListener('input',()=>{S[a[1]]=+el.value;if(lb)lb.textContent=el.value;save();});});
 {const el=$('skbot');if(el){el.value=S.botSk===0?'0':'1';el.addEventListener('change',()=>{S.botSk=+el.value;save();pop(S.botSk?'人机技能总开关：开':'人机技能总开关：关');});}}
 {const el=$('vdist');if(el){el.value=S.viewDist;const lb=$('vdistv');if(lb)lb.textContent=S.viewDist;el.addEventListener('input',()=>{S.viewDist=+el.value;if(lb)lb.textContent=el.value;save();applyViewDist();});applyViewDist();}}
 const dfE=$('dmgfall');if(dfE){dfE.value=S.dmgFall;const dfV=$('dmgfallv');if(dfV)dfV.textContent=S.dmgFall+'%';dfE.addEventListener('input',()=>{S.dmgFall=+dfE.value;if(dfV)dfV.textContent=S.dmgFall+'%';save();});}
 const trE=$('trees');if(trE){trE.checked=S.trees!==0;trE.addEventListener('change',()=>{S.trees=trE.checked?1:0;save();applyTrees();});}
 const arE = $('armOn'); if (arE) { arE.checked = S.armOn !== 0; arE.addEventListener('change', () => { S.armOn = arE.checked ? 1 : 0; save(); }); }
-const saE = $('sprAdsOff'); if (saE) { saE.checked = !!S.sprAdsOff; saE.addEventListener('change', () => { S.sprAdsOff = saE.checked ? 1 : 0; save(); }); } const pvE = $('pprVoid'); if (pvE) { pvE.checked = S.pprVoid !== 0; pvE.addEventListener('change', () => { S.pprVoid = pvE.checked ? 1 : 0; save(); }); } const pmE = $('pureMode'); if (pmE) { pmE.checked = !!S.pureMode; pmE.addEventListener('change', () => { S.pureMode = pmE.checked ? 1 : 0; save(); applyUI(); applyHUD(); }); } const whE = $('wheelOn'); if (whE) { whE.checked = S.wheelOn !== 0; whE.addEventListener('change', () => { S.wheelOn = whE.checked ? 1 : 0; save(); }); } ['bdm','bms','bepi','bte','bheal','bsd','bzap','bfls','bppr','bcr','bgr','bshd','bstack','brune'].forEach(bid => { const el = $('hd_' + bid); if (!el) return; el.value = S['hd_' + bid] ? '1' : '0'; el.addEventListener('change', () => { S['hd_' + bid] = el.value === '1' ? 1 : 0; save(); applyUI(); }); }); const dsE = $('domSfx'); if (dsE) { dsE.checked = S.domSfx !== 0; dsE.addEventListener('change', () => { S.domSfx = dsE.checked ? 1 : 0; save(); }); } const dvE = $('domVoice'); if (dvE) { dvE.checked = S.domVoice !== 0; dvE.addEventListener('change', () => { S.domVoice = dvE.checked ? 1 : 0; save(); }); } const prE = $('skpprres'); if (prE) prE.addEventListener('change', () => { pprRebuild(); }); const aiE = $('armInfo'); if (aiE) aiE.textContent = ARM.label + '（护甲值 ' + ARM.val + ' · 减伤 ' + Math.round(ARM.red*100) + '%）';
+const saE = $('sprAdsOff'); if (saE) { saE.checked = !!S.sprAdsOff; saE.addEventListener('change', () => { S.sprAdsOff = saE.checked ? 1 : 0; save(); }); } const pvE = $('pprVoid'); if (pvE) { pvE.checked = S.pprVoid !== 0; pvE.addEventListener('change', () => { S.pprVoid = pvE.checked ? 1 : 0; save(); }); } const pmE = $('pureMode'); if (pmE) { pmE.checked = !!S.pureMode; pmE.addEventListener('change', () => { S.pureMode = pmE.checked ? 1 : 0; save(); applyUI(); applyHUD(); }); } const whE = $('wheelOn'); if (whE) { whE.checked = S.wheelOn !== 0; whE.addEventListener('change', () => { S.wheelOn = whE.checked ? 1 : 0; save(); }); } ['bdm','bms','bepi','bte','bheal','bsd','bzap','bfls','bppr','bcr','bgr','bshd','bvg','bstack','brune'].forEach(bid => { const el = $('hd_' + bid); if (!el) return; el.value = S['hd_' + bid] ? '1' : '0'; el.addEventListener('change', () => { S['hd_' + bid] = el.value === '1' ? 1 : 0; save(); applyUI(); }); }); const dsE = $('domSfx'); if (dsE) { dsE.checked = S.domSfx !== 0; dsE.addEventListener('change', () => { S.domSfx = dsE.checked ? 1 : 0; save(); }); } const dvE = $('domVoice'); if (dvE) { dvE.checked = S.domVoice !== 0; dvE.addEventListener('change', () => { S.domVoice = dvE.checked ? 1 : 0; save(); }); } const prE = $('skpprres'); if (prE) prE.addEventListener('change', () => { pprRebuild(); }); const aiE = $('armInfo'); if (aiE) aiE.textContent = ARM.label + '（护甲值 ' + ARM.val + ' · 减伤 ' + Math.round(ARM.red*100) + '%）';
 const cfE = $('cdFx'); if (cfE) { cfE.value = S.cdFx === 0 ? '0' : '1'; cfE.addEventListener('change', () => { S.cdFx = cfE.value === '0' ? 0 : 1; save(); }); }
 (function(){
   const sel = (id, key, dft) => { const e = $(id); if (!e) return;
@@ -7457,7 +7457,7 @@ const lidBEl=document.createElement('div');lidBEl.style.cssText='position:fixed;
 function updHPBar(){hudSync();const _w=Math.round(HP/hpMax()*1000),_n=Math.ceil(HP);if(_w!==updHPBar._w||_n!==updHPBar._n){updHPBar._w=_w;updHPBar._n=_n;hpFillEl.style.width=(HP/hpMax()*100)+'%';hpNumEl.textContent=_n;}if(HPG<HP){HPG=HP;hpGhostEl.style.width=(HPG/hpMax()*100)+'%';}const low=HP<hpMax()*0.3;if(low!==updHPBar._l){updHPBar._l=low;hpFillEl.style.background=low?'linear-gradient(90deg,#f0b1a2,#d8402c 55%,#7e130c)':'linear-gradient(90deg,#f6ecd0,#dcb95e 55%,#a37f2c)';hpWrap.style.animation=low?'hpPulse 1.1s ease-in-out infinite':'none';}}
 
 let lastHitBy=null;
-function dmgHP(n,src){if(dead||n<=0||teState===2||gTime<spawnProtUntil||window.__shdOn)return;n=adHit(n,src);if(n<=0)return;if(n<9000&&S.armOn!==0&&ARM.val>0)n*=ARM.mul;if(voidSeq===1&&!(src&&src.bot))return;if(gTime<epiDeathUntil&&n<9000)n=Math.min(n,Math.max(0,HP-1));if(gTime<flsUntil)n=n*(1-skv('skFlsDr',30)/100);if(n<9000&&RM.res>0)n*=1-RM.res;{const _sb=segOf(PSH.val,PSH.max);const _abs=Math.min(PSH.val,n);PSH.val-=_abs;n-=_abs;if(segOf(PSH.val,PSH.max)<_sb)PSH.flashT=0.28;}HP=Math.max(0,HP-n);lastDmgT=gTime;dmgVinA=Math.min(0.85,0.3+n/55);if(src)lastHitBy={who:src.who||'',how:src.how||'',t:gTime};updHPBar();if(HP<=0)startDeath();}
+function dmgHP(n,src){if(dead||n<=0||teState===2||gTime<spawnProtUntil||window.__shdOn)return;if(window.__vgDodge&&window.__vgDodge(n,src))return;n=adHit(n,src);if(n<=0)return;if(n<9000&&S.armOn!==0&&ARM.val>0)n*=ARM.mul;if(voidSeq===1&&!(src&&src.bot))return;if(gTime<epiDeathUntil&&n<9000)n=Math.min(n,Math.max(0,HP-1));if(gTime<flsUntil)n=n*(1-skv('skFlsDr',30)/100);if(n<9000&&RM.res>0)n*=1-RM.res;{const _sb=segOf(PSH.val,PSH.max);const _abs=Math.min(PSH.val,n);PSH.val-=_abs;n-=_abs;if(segOf(PSH.val,PSH.max)<_sb)PSH.flashT=0.28;}HP=Math.max(0,HP-n);lastDmgT=gTime;dmgVinA=Math.min(0.85,0.3+n/55);if(src)lastHitBy={who:src.who||'',how:src.how||'',t:gTime};updHPBar();if(HP<=0)startDeath();}
 function startDeath(){applyResDeferred();if(dead)return;dead=true;deadT=0;firing=false;{const dst=domHit[curBodyId];if(dst&&dst.serial===domSerial)dst.done=true;}respawnShown=true;respawnBtn.style.display='block';
 if(voidSeq===1){const ost=domHit[curBodyId];if(ost&&ost.serial===domSerial){ost.t=voidSeqT;if(voidSeqT>=3.0+voidFlashDur+1.6)ost.done=true;}voidSeq=0;voidFxC.style.display='none';voidFxC.style.opacity='1';}
 if(clashFx||clashCover){clashFx=null;clashCover=null;clashHideAll();}botClashPend=null;clashBotOpenId=null;
@@ -8398,6 +8398,368 @@ try{
   if(_bl){_bl.addEventListener('pointerdown',()=>{shdHold.dn=true;});
     ['pointerup','pointercancel','pointerleave'].forEach(ev=>_bl.addEventListener(ev,()=>{shdHold.dn=false;}));}
 }catch(e){}
+/* ===== v6.232: 星夜领域 (Van Gogh domain) — paint a crescent moon in front
+   of you, it rises (<=5s), starry-night assimilation spreads from the moon
+   across sky and ground; 45s total. Inside: being attacked flash-steps you
+   to a random safe spot within 10m (1s inner cooldown); defeating an enemy
+   makes it flicker/assimilate like the reference video (per-frame colour
+   blocks blue->grey stone->orange->white->confetti->oil, body warping).
+   STANDING RULE: a time-stop domain covering this domain freezes the whole
+   thing on that frame — draw, rise, spread, timer, flash cooldown, kill fx
+   all run on vgT, which only advances when not frozen. ===== */
+let vgOn=false,vgT=0,vgCDUntil=0,vgBtnSec=-999,vgGrp=null,vgMoon=null,vgGlow=null,
+    vgArc=null,vgSky=null,vgGnd=null,vgPts=null,vgVin=null,vgFlashCdT=0,
+    vgCX=0,vgCZ=0,vgFX=0,vgFZ=-1,vgMoonDir=null,vgFogSave=null,vgKillFx=[];
+const vgP={n:420,life:null,vel:null,idx:0};
+function vgFrozen(){
+  // any time-stop domain (own or enemy) covering the domain centre freezes
+  // the Van Gogh domain mid-frame; time-erase freezes it too.
+  try{
+    if(typeof teState!=='undefined'&&teState===2)return true;
+    if((domState===1||domState===2)&&domR>0){
+      const dx=vgCX-domCX,dz=vgCZ-domCZ;
+      if(dx*dx+dz*dz<domR*domR)return true;
+    }
+  }catch(e){}
+  return false;
+}
+function sndVG(k){if(!aOK())return;const t=AC.currentTime;
+  if(k===0){nz(t,1.1,900,3400,'bandpass',1.2,0.20);tn(t+0.15,0.9,520,1040,0.10,'sine');tn(t+0.55,0.8,780,1560,0.08,'sine');}
+  else if(k===1){nz(t,0.22,3600,700,'bandpass',0.8,0.26);tn(t,0.2,1320,1980,0.10,'sine');}
+  else{nz(t,0.5,500,2400,'bandpass',0.9,0.22);tn(t,0.55,880,440,0.10,'triangle');}}
+function vgMoonTex(){
+  const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
+  g.clearRect(0,0,256,256);
+  // crescent body: gold disc with offset bite, brush-stroke shading
+  g.save();g.beginPath();g.arc(118,128,92,0,7);g.clip();
+  const gr=g.createRadialGradient(80,90,10,118,128,120);
+  gr.addColorStop(0,'#fff3b0');gr.addColorStop(0.55,'#f7c948');gr.addColorStop(1,'#e08a1e');
+  g.fillStyle=gr;g.fillRect(0,0,256,256);
+  for(let i=0;i<46;i++){ // oil brush strokes following the crescent curve
+    const a=-1.25+i*0.055,r=34+((i*37)%58);
+    g.strokeStyle=i%3?'rgba(255,214,90,.5)':'rgba(214,120,26,.45)';
+    g.lineWidth=3+((i*13)%5);g.beginPath();
+    g.arc(118,128,r,a,a+0.55);g.stroke();
+  }
+  g.restore();
+  g.globalCompositeOperation='destination-out';
+  g.beginPath();g.arc(168,104,84,0,7);g.fill();
+  g.globalCompositeOperation='source-over';
+  // bright rim on the outer edge
+  g.strokeStyle='rgba(255,240,170,.9)';g.lineWidth=5;
+  g.beginPath();g.arc(118,128,90,2.35,5.15);g.stroke();
+  const t=new T.CanvasTexture(c);return t;
+}
+function vgBuild(){
+  vgGrp=new T.Group();vgGrp.visible=false;scene.add(vgGrp);
+  const soft=shdSoftTex();
+  vgMoon=new T.Mesh(new T.PlaneGeometry(7,7),
+    new T.MeshBasicMaterial({map:vgMoonTex(),transparent:true,depthWrite:false,fog:false,
+      blending:T.AdditiveBlending,side:T.DoubleSide}));
+  vgMoon.renderOrder=7;vgMoon.frustumCulled=false;vgGrp.add(vgMoon);
+  vgGlow=new T.Sprite(new T.SpriteMaterial({map:soft,color:0xffc94d,transparent:true,
+    opacity:0.75,blending:T.AdditiveBlending,depthWrite:false,fog:false}));
+  vgGlow.renderOrder=6;vgGlow.frustumCulled=false;vgGrp.add(vgGlow);
+  // brush arc that draws the moon: tube revealed by drawRange
+  const pts=[];for(let i=0;i<=40;i++){const a=-2.2+i/40*4.0;
+    pts.push(new T.Vector3(Math.cos(a)*2.6,Math.sin(a)*2.6,0));}
+  const curve=new T.CatmullRomCurve3(pts);
+  vgArc=new T.Mesh(new T.TubeGeometry(curve,72,0.14,7,false),
+    new T.MeshBasicMaterial({color:new T.Color(2.6,1.7,0.35),transparent:true,
+      opacity:0.95,depthWrite:false,fog:false,blending:T.AdditiveBlending}));
+  vgArc.renderOrder=7;vgArc.frustumCulled=false;vgGrp.add(vgArc);
+  // assimilated sky dome: starry swirls revealed outward from the moon
+  vgSky=new T.Mesh(new T.SphereGeometry(720,36,20),new T.ShaderMaterial({
+    transparent:true,depthWrite:false,side:T.BackSide,fog:false,
+    uniforms:{uT:{value:0},uA:{value:0},uR:{value:0},uDir:{value:new T.Vector3(0,0.4,-1)}},
+    vertexShader:'varying vec3 vD;void main(){vD=normalize(position);'+
+      'gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+    fragmentShader:[
+      'varying vec3 vD;uniform float uT,uA,uR;uniform vec3 uDir;',
+      'float hash(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,45.164)))*43758.5453);}',
+      'void main(){vec3 d=normalize(vD);',
+      ' float ang=acos(clamp(dot(d,normalize(uDir)),-1.0,1.0));',
+      ' float edge=uR+0.10*sin(atan(d.z,d.x)*9.0+uT*0.7)+0.06*sin(d.y*22.0-uT);',
+      ' float m=smoothstep(edge,edge-0.35,ang)*uA;',
+      ' if(m<0.004)discard;',
+      ' float az=atan(d.z,d.x),el=asin(clamp(d.y,-1.0,1.0));',
+      ' float sw=sin(az*3.0+el*7.0+sin(el*11.0+uT*0.35)*1.6+uT*0.22);',
+      ' float sw2=sin(az*7.0-el*13.0-uT*0.3+sin(az*4.0)*2.0);',
+      ' vec3 deep=vec3(0.015,0.05,0.20),mid=vec3(0.05,0.22,0.55),lite=vec3(0.35,0.62,0.95);',
+      ' vec3 col=mix(deep,mid,0.5+0.5*sw);col=mix(col,lite,pow(0.5+0.5*sw2,3.0)*0.75);',
+      ' vec3 cell=floor(d*46.0);float h=hash(cell);',
+      ' float star=step(0.986,h)*(0.55+0.45*sin(uT*3.0+h*40.0));',
+      ' col+=vec3(1.0,0.85,0.45)*star*1.5;',
+      ' float glow=pow(max(0.0,dot(d,normalize(uDir))),24.0);',
+      ' col+=vec3(1.0,0.72,0.25)*glow*0.9;',
+      ' gl_FragColor=vec4(col,m*0.96);}'
+    ].join('\n')}));
+  vgSky.renderOrder=2;vgSky.frustumCulled=false;vgGrp.add(vgSky);
+  // assimilated ground: oil brush strokes spreading from the cast centre
+  vgGnd=new T.Mesh(new T.CircleGeometry(240,56).rotateX(-Math.PI/2),new T.ShaderMaterial({
+    transparent:true,depthWrite:false,fog:false,
+    uniforms:{uT:{value:0},uA:{value:0},uR:{value:0},uC:{value:new T.Vector2()}},
+    vertexShader:'varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.0);vW=w.xyz;'+
+      'gl_Position=projectionMatrix*viewMatrix*w;}',
+    fragmentShader:[
+      'varying vec3 vW;uniform float uT,uA,uR;uniform vec2 uC;',
+      'float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}',
+      'void main(){vec2 q=vW.xz-uC;float r=length(q);float az=atan(q.y,q.x);',
+      ' float edge=uR*(1.0+0.045*sin(az*11.0+uT*0.8)+0.03*sin(az*23.0-uT*1.3));',
+      ' float m=smoothstep(edge,edge-16.0,r)*uA;',
+      ' if(m<0.004)discard;',
+      ' float stroke=sin(az*6.0+r*0.55-uT*1.1+sin(r*0.22+az*3.0)*2.2);',
+      ' float stroke2=sin(r*1.35-az*9.0+uT*0.7);',
+      ' vec3 deep=vec3(0.02,0.07,0.26),mid=vec3(0.06,0.30,0.66),lite=vec3(0.42,0.70,0.98);',
+      ' vec3 col=mix(deep,mid,0.5+0.5*stroke);col=mix(col,lite,pow(0.5+0.5*stroke2,4.0)*0.8);',
+      ' float sp=step(0.982,hash(floor(vW.xz*2.6)));',
+      ' col+=vec3(1.0,0.78,0.30)*sp*(0.5+0.5*sin(uT*2.4+r*0.4));',
+      ' float rim=smoothstep(7.0,0.0,abs(r-edge));',
+      ' col+=vec3(1.0,0.80,0.35)*rim*0.85;',
+      ' gl_FragColor=vec4(col,m*0.84);}'
+    ].join('\n')}));
+  vgGnd.position.y=0.06;vgGnd.renderOrder=3;vgGnd.frustumCulled=false;vgGrp.add(vgGnd);
+  // paint particles (pooled points, vertex colours)
+  const N=vgP.n,pos=new Float32Array(N*3),col=new Float32Array(N*3);
+  vgP.life=new Float32Array(N);vgP.vel=new Float32Array(N*3);
+  for(let i=0;i<N;i++)pos[i*3+1]=-100;
+  const pg=new T.BufferGeometry();
+  pg.setAttribute('position',new T.BufferAttribute(pos,3));
+  pg.setAttribute('color',new T.BufferAttribute(col,3));
+  vgPts=new T.Points(pg,new T.PointsMaterial({map:soft,size:0.55,transparent:true,
+    opacity:0.95,vertexColors:true,depthWrite:false,blending:T.AdditiveBlending,
+    sizeAttenuation:true}));
+  vgPts.renderOrder=8;vgPts.frustumCulled=false;scene.add(vgPts);
+  // blue oil vignette
+  vgVin=document.createElement('div');
+  vgVin.style.cssText='position:fixed;inset:0;z-index:55;pointer-events:none;opacity:0;'+
+    'background:radial-gradient(ellipse at center,rgba(10,30,90,0) 46%,rgba(8,26,84,.38) 78%,rgba(4,14,54,.72) 100%)';
+  document.body.appendChild(vgVin);
+}
+const VG_COLS=[[1,0.78,0.25],[0.25,0.55,1],[0.55,0.85,1],[1,0.55,0.15],[0.9,0.95,1]];
+function vgSpawn(x,y,z,n,spd,up){
+  if(!vgPts)return;
+  const posA=vgPts.geometry.attributes.position,colA=vgPts.geometry.attributes.color;
+  for(let k=0;k<n;k++){
+    const i=vgP.idx;vgP.idx=(vgP.idx+1)%vgP.n;
+    posA.array[i*3]=x;posA.array[i*3+1]=y;posA.array[i*3+2]=z;
+    const a=Math.random()*6.283,r=(0.25+Math.random()*0.75)*spd;
+    vgP.vel[i*3]=Math.cos(a)*r;vgP.vel[i*3+2]=Math.sin(a)*r;
+    vgP.vel[i*3+1]=(Math.random()-0.25)*(up||2.2);
+    const c=VG_COLS[(Math.random()*VG_COLS.length)|0];
+    colA.array[i*3]=c[0];colA.array[i*3+1]=c[1];colA.array[i*3+2]=c[2];
+    vgP.life[i]=0.7+Math.random()*0.9;
+  }
+  posA.needsUpdate=true;colA.needsUpdate=true;
+}
+function castVG(){
+  if(dead||teState===2)return;
+  if(vgOn){pop('星夜领域展开中');return;}
+  if(gTime<vgCDUntil)return;
+  if(MP<skv('skVgMp',60)){pop('蓝量不足');return;}
+  MP-=skv('skVgMp',60);updMPBar();
+  if(!vgGrp)vgBuild();
+  const t=(world&&pb)?pb.translation():{x:cam.position.x,y:1,z:cam.position.z};
+  vgCX=t.x;vgCZ=t.z;
+  vgFX=-Math.sin(yaw);vgFZ=-Math.cos(yaw);
+  vgMoonDir=new T.Vector3(vgFX,0.42,vgFZ).normalize();
+  vgOn=true;vgT=0;vgFlashCdT=0;vgBtnSec=-999;
+  vgGrp.visible=true;
+  vgGnd.material.uniforms.uC.value.set(vgCX,vgCZ);
+  vgSky.material.uniforms.uDir.value.copy(vgMoonDir);
+  try{vgFogSave={c:scene.fog.color.getHex(),d:scene.fog.density};}catch(e){vgFogSave=null;}
+  const b=$('bvg');if(b)b.classList.add('on');
+  sndVG(0);
+  pop('星夜领域：画月升起，同化天地 '+skv('skVgDur',45)+' 秒，被攻击自动闪身');
+}
+function endVG(){
+  if(!vgOn)return;
+  for(const f of vgKillFx){for(const e of f.meshes)e.o.material=e.m;try{f.bt.grp.scale.set(1,1,1);}catch(e){}}vgKillFx=[];
+  vgOn=false;vgCDUntil=gTime+skv('skVgCd',30);vgBtnSec=-999;
+  if(vgGrp)vgGrp.visible=false;
+  if(vgVin)vgVin.style.opacity='0';
+  try{if(vgFogSave){scene.fog.color.setHex(vgFogSave.c);scene.fog.density=vgFogSave.d;}}catch(e){}
+  vgFogSave=null;
+  const b=$('bvg');if(b){b.classList.remove('on');b.textContent='星夜';}
+  sndVG(2);pop('星夜领域消退');
+}
+function vgFrontier(){
+  // current assimilation radius on the ground (metres)
+  const sp=skv('skVgSpread',12),t0=1.6;
+  if(vgT<t0)return 0;
+  const k=Math.min(1,(vgT-t0)/Math.max(1,sp));
+  return 240*(k*k*(3-2*k));
+}
+function vgSafeSpot(px,py,pz){
+  const maxD=skv('skVgFlashDist',10);
+  for(let tr=0;tr<16;tr++){
+    const a=Math.random()*6.283,d=3.5+Math.random()*Math.max(1,maxD-3.5);
+    const x=px+Math.cos(a)*d,z=pz+Math.sin(a)*d;
+    if(Math.abs(x)>88||Math.abs(z)>88)continue;
+    let fy=null;
+    try{
+      const hit=world.castRay(new RAPIER.Ray({x:x,y:py+7,z:z},{x:0,y:-1,z:0}),
+        16,true,undefined,undefined,undefined,pb);
+      if(hit)fy=py+7-hit.toi;
+    }catch(e){}
+    if(fy===null||fy<-0.5)continue;
+    let solid=false;
+    try{solid=!!world.intersectionWithShape({x:x,y:fy+0.95,z:z},{x:0,y:0,z:0,w:1},
+      new RAPIER.Capsule(0.45,0.3),()=>true,undefined,undefined,undefined,pb);}catch(e){}
+    if(solid)continue;
+    return {x:x,y:fy+0.9,z:z};
+  }
+  return null;
+}
+window.__vgDodge=function(n,src){
+  // called from dmgHP before damage lands: attacked inside the domain ->
+  // flash-step to a random safe spot within range, attack negated.
+  if(!vgOn||dead||vgT<1.0||vgFrozen())return false;
+  if(src&&src.how&&/坠落|墓志铭|熔断/.test(src.how))return false;
+  if(vgFlashCdT>0)return false;
+  const t=(world&&pb)?pb.translation():null;if(!t)return false;
+  const dx=t.x-vgCX,dz=t.z-vgCZ;
+  if(dx*dx+dz*dz>Math.max(30,vgFrontier())**2)return false;
+  const spot=vgSafeSpot(t.x,t.y,t.z);if(!spot)return false;
+  vgSpawn(t.x,t.y+0.6,t.z,46,3.4,2.6);
+  try{pb.setTranslation(spot,true);pb.setLinvel({x:0,y:0,z:0},true);}catch(e){return false;}
+  vgSpawn(spot.x,spot.y+0.4,spot.z,46,3.4,2.6);
+  vgFlashCdT=skv('skVgFlashCd',1);
+  sndVG(1);
+  return true;
+};
+// defeat assimilation, morphing like the video: the body flickers through
+// colour blocks frame by frame (blue shirt -> grey stone crack -> orange
+// brown -> white -> confetti dots -> oil cartoon) while limbs warp/stretch.
+const VG_PAL=[0x2456c8,0x8a8f96,0xb85a1e,0xf2f0e8,0xe83a8a,0xf7c948,0x18b8c8,0x1a3a8a]
+  .map(c=>new T.MeshBasicMaterial({color:c}));
+window.__vgKill=function(bt,pos){
+  if(!vgOn||!bt||!bt.grp)return;
+  const p=bt.grp.position,dx=p.x-vgCX,dz=p.z-vgCZ;
+  if(dx*dx+dz*dz>Math.max(30,vgFrontier())**2)return;
+  const meshes=[];
+  try{bt.grp.traverse(o=>{if(o.isMesh&&o.material)meshes.push({o:o,m:o.material});});}catch(e){}
+  if(!meshes.length)return;
+  vgKillFx.push({bt:bt,t:0,meshes:meshes,
+    bx:p.x,by:p.y,bz:p.z,seed:Math.random()*100});
+  vgSpawn(p.x,p.y+1.1,p.z,70,4.2,3.2);
+  sndVG(1);
+};
+function vgStepKillFx(dt){
+  for(let i=vgKillFx.length-1;i>=0;i--){
+    const f=vgKillFx[i];f.t+=dt;
+    const bt=f.bt,p=bt.grp.position;
+    if(f.t>=1.7||!bt.dead){
+      for(const e of f.meshes)e.o.material=e.m;
+      bt.grp.scale.set(1,1,1);p.x=f.bx;p.z=f.bz;
+      vgKillFx.splice(i,1);continue;
+    }
+    // ~20Hz style flicker: every mesh jumps palette, patchwork per limb
+    const frame=(f.t*20)|0;
+    for(let j=0;j<f.meshes.length;j++)
+      f.meshes[j].o.material=VG_PAL[(frame+j*3+((f.seed+j*7)|0))%VG_PAL.length];
+    // body warping: rapid jitter + non-uniform stretch, easing out
+    const amp=1-f.t/1.7;
+    p.x=f.bx+(Math.random()-0.5)*0.34*amp;
+    p.z=f.bz+(Math.random()-0.5)*0.34*amp;
+    bt.grp.scale.set(1+(Math.random()-0.5)*0.55*amp,
+      1+(Math.random()-0.3)*0.7*amp,1+(Math.random()-0.5)*0.55*amp);
+    if(Math.random()<0.75)vgSpawn(p.x,p.y+0.4+Math.random()*1.4,p.z,3,2.4,2.0);
+  }
+}
+function stepVG(dt){
+  const b=$('bvg');
+  if(b){
+    if(vgOn){const left=Math.max(0,Math.ceil(skv('skVgDur',45)-vgT));
+      if(left!==vgBtnSec){vgBtnSec=left;b.textContent='☾'+left;}}
+    else if(gTime<vgCDUntil){const left=Math.ceil(vgCDUntil-gTime);
+      if(left!==vgBtnSec){vgBtnSec=left;b.textContent='星夜 '+left;}}
+    else if(vgBtnSec!==-1){vgBtnSec=-1;b.textContent='星夜';}
+  }
+  if(!vgOn)return;
+  if(dead){endVG();return;}
+  if(vgFrozen())return; // time-stop domain: frozen on this frame
+  vgT+=dt;
+  if(vgFlashCdT>0)vgFlashCdT-=dt;
+  const dur=skv('skVgDur',45),rise=Math.min(4,skv('skVgRise',3.8));
+  if(vgT>=dur){endVG();return;}
+  const fade=vgT>dur-3?Math.max(0,(dur-vgT)/3):1;
+  const ease=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x);};
+  // phase 1 (0-1.1s): brush arc draws the crescent in front of the player
+  const drawK=ease(vgT/1.1);
+  const arcPos=new T.Vector3(vgCX+vgFX*5.2,1.9,vgCZ+vgFZ*5.2);
+  vgArc.position.copy(arcPos);
+  vgArc.lookAt(cam.position.x,1.9,cam.position.z);
+  const idxN=vgArc.geometry.index?vgArc.geometry.index.count:0;
+  vgArc.geometry.setDrawRange(0,Math.floor(idxN*drawK));
+  vgArc.material.opacity=0.95*(vgT<1.5?1:Math.max(0,1-(vgT-1.5)/0.8))*fade;
+  vgArc.visible=vgArc.material.opacity>0.01;
+  if(vgT<1.2&&Math.random()<0.9){
+    const a=-2.2+drawK*4.0;
+    vgSpawn(arcPos.x+Math.cos(a)*2.2,1.9+Math.sin(a)*2.2,arcPos.z,2,0.8,0.7);
+  }
+  // phase 2: moon rises slowly (draw+rise done within 5s), growing
+  const riseK=ease((vgT-0.7)/rise);
+  const mx=vgCX+vgFX*(5.2+riseK*95),mz=vgCZ+vgFZ*(5.2+riseK*95);
+  const my=1.9+riseK*46;
+  vgMoon.position.set(mx,my,mz);
+  vgMoon.lookAt(cam.position);
+  const ms=(0.25+0.75*drawK)*(1+riseK*7.5);
+  vgMoon.scale.setScalar(ms);
+  vgMoon.material.opacity=Math.min(1,drawK*1.6)*fade;
+  vgMoon.rotateZ(-0.35+0.12*Math.sin(vgT*0.4));
+  vgGlow.position.copy(vgMoon.position);
+  vgGlow.scale.setScalar(ms*4.6*(1+0.08*Math.sin(vgT*2.2)));
+  vgGlow.material.opacity=0.7*drawK*fade;
+  if(riseK>0&&riseK<1&&Math.random()<0.8)
+    vgSpawn(mx,my-2,mz,2,1.6,0.4);
+  // phase 3: assimilation spreads outward from the moon / cast centre
+  const spreadK=ease((vgT-1.6)/Math.max(1,skv('skVgSpread',12)));
+  vgSky.position.copy(cam.position);
+  vgSky.material.uniforms.uT.value=vgT;
+  vgSky.material.uniforms.uA.value=fade;
+  vgSky.material.uniforms.uR.value=spreadK*3.4;
+  vgGnd.material.uniforms.uT.value=vgT;
+  vgGnd.material.uniforms.uA.value=fade;
+  vgGnd.material.uniforms.uR.value=vgFrontier();
+  if(spreadK>0&&spreadK<1){
+    const fr=vgFrontier();
+    for(let k=0;k<3;k++){
+      const a=Math.random()*6.283;
+      vgSpawn(vgCX+Math.cos(a)*fr,0.5,vgCZ+Math.sin(a)*fr,2,1.4,1.8);
+    }
+  }
+  // atmosphere: fog deepens to starry blue as assimilation completes
+  try{
+    if(vgFogSave){
+      const k=spreadK*fade;
+      const c0=new T.Color(vgFogSave.c),c1=new T.Color(0x0a1e4e);
+      scene.fog.color.copy(c0.lerp(c1,k*0.85));
+      scene.fog.density=vgFogSave.d*(1+k*0.7);
+    }
+  }catch(e){}
+  if(vgVin)vgVin.style.opacity=(0.85*spreadK*fade).toFixed(3);
+  vgStepKillFx(dt);
+  // paint particles
+  if(vgPts){
+    const posA=vgPts.geometry.attributes.position;let dirty=false;
+    for(let i=0;i<vgP.n;i++){
+      if(vgP.life[i]<=0)continue;
+      vgP.life[i]-=dt;dirty=true;
+      if(vgP.life[i]<=0){posA.array[i*3+1]=-100;continue;}
+      posA.array[i*3]+=vgP.vel[i*3]*dt;
+      posA.array[i*3+1]+=vgP.vel[i*3+1]*dt;
+      posA.array[i*3+2]+=vgP.vel[i*3+2]*dt;
+      vgP.vel[i*3+1]-=1.1*dt;
+      vgP.vel[i*3]*=(1-1.6*dt);vgP.vel[i*3+2]*=(1-1.6*dt);
+    }
+    if(dirty)posA.needsUpdate=true;
+  }
+}
+try{
+  const _bv=$('bvg');
+  if(_bv)_bv.addEventListener('pointerdown',e=>{e.stopPropagation();if(editUI)return;castVG();});
+}catch(e){}
 /* ===== v6.224: skill stacking (long-press + slide, 4/8 dirs, fully editable) ===== */
 try{
   const SK224=[
@@ -8412,7 +8774,8 @@ try{
     {id:'bgr',n:'飞锁',fn:()=>castGrapple()},
     {id:'bfls',n:'雷驰',fn:()=>{flsStart();setTimeout(()=>flsStop(),1400);}},
     {id:'bppr',n:'飘纸',fn:()=>castPaper()},
-    {id:'bshd',n:'黑影',fn:()=>castShadow()}
+    {id:'bshd',n:'黑影',fn:()=>castShadow()},
+    {id:'bvg',n:'星夜',fn:()=>castVG()}
   ];
   const BASE224=SK224.slice(0,9); // hold-type buttons keep their own gesture as base
   const DIRS224=[['u','上',0,-1],['d','下',0,1],['l','左',-1,0],['r','右',1,0],
@@ -8552,7 +8915,7 @@ try{
   // --- long-press + slide gesture (capture on window, before button handlers) ---
   let hintEl=null;
   const SK_ICON={bdm:'◎',bms:'✕',bepi:'▦',bte:'◐',bheal:'✚',bsd:'◇',
-                 bzap:'⚡',bcr:'▥',bgr:'⌒',bfls:'≋',bppr:'▱',bshd:'◉'};
+                 bzap:'⚡',bcr:'▥',bgr:'⌒',bfls:'≋',bppr:'▱',bshd:'◉',bvg:'☾'};
   // v6.229 wheel: sectors拼合 into ONE complete disc -- no spoke lines,
   // no gaps between sectors; centre 「技能」 hub, icon + name per sector,
   // slide to a direction to select. Empty directions drawn dim so the
