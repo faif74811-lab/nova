@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.224</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.226</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -6840,9 +6840,9 @@ const kname=k=>k===' '?'空格':k==='shift'?'Shift':k.indexOf('arrow')===0?({arr
 function renderKB(){$('kb').innerHTML='';KA.forEach(a=>{const l=document.createElement('label'),b=document.createElement('button');l.textContent=a[1];b.className='b';b.textContent=bindFor===a[0]?'按下新按键…':kname(BK[a[0]]);b.onclick=()=>{bindFor=a[0];renderKB();};l.appendChild(b);$('kb').appendChild(l);});}
 on('kbr','click',()=>{Object.assign(BK,BKD);bindFor=null;save();renderKB();});
 function moveJoy(e){const R2=U.jk.s*0.42,dx=e.clientX-joyC.x,dy=e.clientY-joyC.y,len=Math.hypot(dx,dy)||1,r=Math.min(len,R2);joy.x=dx/len*r/R2;joy.y=dy/len*r/R2;jk.style.transform='translate('+(dx/len*r)+'px,'+(dy/len*r)+'px)';}
-function applyUI(){const W=innerWidth,H=innerHeight;['bj','bs','bsl','br','bl','bp','ba','bdm','bms','bepi','bte','bheal','bsd','bswap','blnL','blnR','bzap','bfls','bppr','bcr','bgr','brune'].forEach(id=>{const u=U[id],el=$(id);if(el)el.style.display=(S['hd_'+id]&&!editUI)?'none':'';const _act=(id==='bj'||id==='bs'||id==='br'||id==='bl'||id==='ba'||id==='blnL'||id==='blnR'||id==='bsl');const _gs=_act?(S.hud.bts||1):(S.hud.sks||1),_go=_act?(S.hud.bto==null?1:S.hud.bto):(S.hud.sko==null?1:S.hud.sko);const _ss=u.s*_gs;
+function applyUI(){const W=innerWidth,H=innerHeight;['bj','bs','bsl','br','bl','bp','ba','bdm','bms','bepi','bte','bheal','bsd','bswap','blnL','blnR','bzap','bfls','bppr','bcr','bgr','brune'].forEach(id=>{const u=U[id],el=$(id);if(el)el.style.display=((S['hd_'+id]||(window.__stackHidden&&window.__stackHidden().has(id)))&&!editUI)?'none':'';const _act=(id==='bj'||id==='bs'||id==='br'||id==='bl'||id==='ba'||id==='blnL'||id==='blnR'||id==='bsl');const _gs=_act?(S.hud.bts||1):(S.hud.sks||1),_go=_act?(S.hud.bto==null?1:S.hud.bto):(S.hud.sko==null?1:S.hud.sko);const _ss=u.s*_gs;
 Object.assign(el.style,{left:(u.x*W-_ss/2)+'px',top:(u.y*H-_ss/2)+'px',right:'auto',bottom:'auto',width:_ss+'px',height:_ss+'px',opacity:(S.pureMode&&!editUI)?0:Math.min(1,u.o*_go),fontSize:Math.max(11,_ss*0.23)+'px'});
-el.style.display=(touch||editUI)?'flex':'none';el.classList.toggle('sel',editUI);});
+el.style.display=((touch||editUI)&&!(window.__stackHidden&&window.__stackHidden().has(id)&&!editUI)&&!(S['hd_'+id]&&!editUI))?'flex':'none';el.classList.toggle('sel',editUI);});
 const j=U.jk;const _js=j.s*(S.hud.bts||1);Object.assign(jb.style,{width:_js+'px',height:_js+'px',opacity:(S.pureMode&&!editUI)?0:Math.min(1,j.o*(S.hud.bto==null?1:S.hud.bto)),left:(j.x*W-_js/2)+'px',top:(j.y*H-_js/2)+'px'});
 Object.assign(jk.style,{width:(_js*0.43)+'px',height:(_js*0.43)+'px',left:(_js*0.285)+'px',top:(_js*0.285)+'px'});
 if(joyId===null)jb.style.display=(S.jm||editUI)?'block':'none';jb.classList.toggle('sel',editUI);jb.style.pointerEvents=editUI?'auto':'none';const hwEl=document.getElementById('hpw');if(hwEl){const hw=U.hpw;Object.assign(hwEl.style,{left:(hw.x*W-hw.s/2)+'px',top:(hw.y*H-16)+'px',bottom:'auto',width:hw.s+'px',opacity:hw.o,pointerEvents:editUI?'auto':'none'});hwEl.classList.toggle('sel',editUI);if(!hwEl._ub){hwEl._ub=1;hwEl.addEventListener('pointerdown',e=>{if(!editUI)return;e.preventDefault();e.stopPropagation();dragB='hpw';selUI='hpw';syncU();hwEl.setPointerCapture(e.pointerId);});hwEl.addEventListener('pointermove',e=>{if(dragB!=='hpw')return;U.hpw.x=Math.min(.97,Math.max(.03,e.clientX/innerWidth));U.hpw.y=Math.min(.97,Math.max(.03,e.clientY/innerHeight));applyUI();});hwEl.addEventListener('pointerup',()=>{if(dragB==='hpw'){dragB=null;save();}});}}}
@@ -7799,43 +7799,73 @@ try{
   lamp(-16,-27.8,0,-1);lamp(18,27.8,0,1);lamp(-22,59.8,0,1);lamp(30,-29.8,0,-1);
   lamp(-34,11.8,0,1);lamp(34,-57.8,0,-1);
   // v6.225 procedural facade/road textures (world-projected UV in merge)
+  // v6.226 clean premium facades: light stone panels / glass curtain wall
   const wallFn=(base,seam,stain)=>(g)=>{
-    g.fillStyle=base;g.fillRect(0,0,256,256);noise(g,2600,210,25,32,26,2);
-    for(let i=0;i<26;i++){const x=rnd()*256;g.fillStyle='rgba(40,38,34,'+(0.05+rnd()*0.13)+')';
-      g.fillRect(x,rnd()*120,2+rnd()*7,60+rnd()*190);}
-    for(let i=0;i<14;i++){g.fillStyle='rgba(255,255,255,'+(0.04+rnd()*0.07)+')';
-      g.fillRect(rnd()*256,rnd()*256,20+rnd()*70,8+rnd()*30);}
-    g.fillStyle=stain;g.fillRect(0,232,256,24);
-    g.fillStyle=seam;g.fillRect(0,0,256,3);g.fillRect(0,85,256,2);g.fillRect(0,170,256,2);
-    g.fillRect(0,0,3,256);g.fillRect(128,0,2,256);};
-  const brickFn=g=>{g.fillStyle='#8a5a44';g.fillRect(0,0,256,256);
+    const gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,base);gr.addColorStop(1,stain);
+    g.fillStyle=gr;g.fillRect(0,0,256,256);noise(g,900,210,12,55,14,1);
+    for(let i=0;i<10;i++){g.fillStyle='rgba(255,255,255,'+(0.05+rnd()*0.06)+')';
+      g.fillRect(rnd()*256,rnd()*256,26+rnd()*70,10+rnd()*26);}
+    g.fillStyle=seam;g.fillRect(0,0,256,2);g.fillRect(0,85,256,1);g.fillRect(0,170,256,1);
+    g.fillRect(0,0,2,256);g.fillRect(64,0,1,256);g.fillRect(128,0,1,256);g.fillRect(192,0,1,256);};
+  const glassFn=(top,bot,frame)=>(g)=>{
+    const gr=g.createLinearGradient(0,0,90,256);gr.addColorStop(0,top);gr.addColorStop(.55,bot);gr.addColorStop(1,top);
+    g.fillStyle=gr;g.fillRect(0,0,256,256);
+    for(let x=0;x<4;x++)for(let y=0;y<3;y++){
+      const px=x*64,py=y*86,l=8+rnd()*22;
+      const pg=g.createLinearGradient(px,py,px+64,py+86);
+      pg.addColorStop(0,'rgba(210,235,255,'+(0.20+l/90)+')');pg.addColorStop(.5,'rgba(120,170,215,.06)');
+      pg.addColorStop(1,'rgba(235,248,255,'+(0.10+l/140)+')');
+      g.fillStyle=pg;g.fillRect(px+3,py+3,58,80);
+      g.fillStyle='rgba(255,255,255,.28)';g.beginPath();
+      g.moveTo(px+8,py+80);g.lineTo(px+34,py+6);g.lineTo(px+46,py+6);g.lineTo(px+20,py+80);g.fill();}
+    g.fillStyle=frame;
+    for(let x=0;x<=4;x++)g.fillRect(x*64-2,0,4,256);
+    for(let y=0;y<=3;y++)g.fillRect(0,y*86-2,256,4);};
+  const stoneFn=(base,vein)=>(g)=>{
+    g.fillStyle=base;g.fillRect(0,0,256,256);noise(g,1200,40,10,58,12,1);
+    g.strokeStyle=vein;g.lineWidth=1;
+    for(let i=0;i<16;i++){g.globalAlpha=.10+rnd()*.16;g.beginPath();
+      let x=rnd()*256,y=0;g.moveTo(x,y);
+      while(y<256){x+=(rnd()-.5)*36;y+=22+rnd()*30;g.lineTo(x,y);}g.stroke();}
+    g.globalAlpha=1;g.fillStyle='rgba(90,96,104,.55)';
+    g.fillRect(0,0,256,2);g.fillRect(0,128,256,2);g.fillRect(0,0,2,256);g.fillRect(128,0,2,256);};
+  const brickFn=g=>{g.fillStyle='#c8b8a6';g.fillRect(0,0,256,256);
     for(let y=0;y<16;y++)for(let x=0;x<4;x++){const ox=(y%2)*32;
-      g.fillStyle='hsl('+(14+rnd()*12)+','+(32+rnd()*18)+'%,'+(30+rnd()*14)+'%)';
+      g.fillStyle='hsl('+(22+rnd()*10)+','+(26+rnd()*14)+'%,'+(52+rnd()*12)+'%)';
       g.fillRect(x*64+ox-32+2,y*16+2,60,12);}
-    noise(g,1800,20,20,24,24,2);
-    for(let i=0;i<18;i++){g.fillStyle='rgba(30,26,22,'+(0.06+rnd()*0.12)+')';
-      g.fillRect(rnd()*256,rnd()*100,3+rnd()*6,80+rnd()*170);}
-    g.fillStyle='rgba(35,30,26,.55)';g.fillRect(0,234,256,22);};
-  const asphFn=g=>{g.fillStyle='#33363c';g.fillRect(0,0,256,256);noise(g,5200,220,12,16,22,1);
-    for(let i=0;i<9;i++){g.strokeStyle='rgba(12,13,16,.65)';g.lineWidth=1+rnd()*1.6;
-      g.beginPath();let x=rnd()*256,y=rnd()*256;g.moveTo(x,y);
-      for(let k=0;k<5;k++){x+=(rnd()-.5)*70;y+=(rnd()-.5)*70;g.lineTo(x,y);}g.stroke();}
-    for(let i=0;i<7;i++){g.fillStyle='rgba(16,17,20,'+(0.18+rnd()*0.25)+')';
-      g.beginPath();g.ellipse(rnd()*256,rnd()*256,18+rnd()*46,10+rnd()*26,rnd()*3,0,7);g.fill();}};
-  const paveFn=g=>{g.fillStyle='#7e838a';g.fillRect(0,0,256,256);noise(g,3000,215,14,34,24,2);
-    g.fillStyle='rgba(30,32,36,.8)';g.fillRect(0,0,256,4);g.fillRect(0,128,256,4);
-    g.fillRect(0,0,4,256);g.fillRect(128,0,4,256);
-    for(let i=0;i<12;i++){g.fillStyle='rgba(40,42,40,'+(0.08+rnd()*0.14)+')';
-      g.beginPath();g.ellipse(rnd()*256,rnd()*256,14+rnd()*36,8+rnd()*20,rnd()*3,0,7);g.fill();}};
-  const roofFn=g=>{g.fillStyle='#3c3f45';g.fillRect(0,0,256,256);noise(g,4200,220,10,18,20,1);
-    g.fillStyle='rgba(14,15,18,.7)';g.fillRect(0,0,256,3);g.fillRect(0,0,3,256);};
+    noise(g,700,30,16,50,16,1);};
+  // v6.226 clean new asphalt: fine aggregate, no cracks/oil stains
+  const asphFn=g=>{g.fillStyle='#3d4149';g.fillRect(0,0,256,256);noise(g,6500,220,10,26,20,1);
+    for(let i=0;i<26;i++){g.fillStyle='rgba(255,255,255,'+(0.03+rnd()*0.05)+')';
+      g.fillRect(rnd()*256,rnd()*256,14+rnd()*40,5+rnd()*12);}};
+  // v6.226 clean stone paving tiles
+  const paveFn=g=>{g.fillStyle='#a7adb6';g.fillRect(0,0,256,256);noise(g,1400,215,10,52,14,1);
+    for(let x=0;x<2;x++)for(let y=0;y<2;y++){
+      const gr=g.createLinearGradient(x*128,y*128,x*128+128,y*128+128);
+      gr.addColorStop(0,'rgba(255,255,255,.16)');gr.addColorStop(1,'rgba(70,80,95,.10)');
+      g.fillStyle=gr;g.fillRect(x*128+3,y*128+3,122,122);}
+    g.fillStyle='rgba(88,96,108,.85)';g.fillRect(0,0,256,3);g.fillRect(0,128,256,3);
+    g.fillRect(0,0,3,256);g.fillRect(128,0,3,256);};
+  const roofFn=g=>{g.fillStyle='#565c66';g.fillRect(0,0,256,256);noise(g,2600,220,10,34,16,1);
+    g.fillStyle='rgba(40,45,54,.6)';g.fillRect(0,0,256,2);g.fillRect(0,0,2,256);};
   const _tx=(fn,px)=>{const t=mkTex(fn,1,true,px||512);t.anisotropy=8;return t;};
-  const wallTexA=_tx(wallFn('#9aa0a4','rgba(52,55,58,.75)','rgba(48,46,42,.5)'));
+  const wallTexA=_tx(wallFn('#c3c9d1','rgba(96,104,116,.65)','#a9b1bc'));
   const wallTexB=_tx(brickFn);
-  const wallTexC=_tx(wallFn('#b3a58e','rgba(84,74,60,.7)','rgba(70,60,48,.5)'));
-  const wallMats=[0xffffff,0xd8c2b2,0xcfd8e2,0xe6dcc8,0xb9c4ce,0xcbb7a4,0xdde3e8].map((tint,i)=>
-    new T.MeshStandardMaterial({map:i%3===1?wallTexB:(i%3===2?wallTexC:wallTexA),color:tint,roughness:0.94}));
-  const mats=[wallMats[0],woodM,new T.MeshStandardMaterial({color:0x5d564c,roughness:0.9}),
+  const wallTexC=_tx(wallFn('#d8cbb4','rgba(130,116,96,.6)','#c2b298'));
+  const corpGlassA=_tx(glassFn('#7fb2d9','#2e5d86','rgba(38,52,68,.95)'));
+  const corpGlassB=_tx(glassFn('#9fd0d8','#33626e','rgba(34,54,60,.95)'));
+  const corpStone=_tx(stoneFn('#cfd4da','rgba(120,130,142,1)'));
+  // grp 0-3 clean light walls; grp 4/5/6 towers = corporate glass curtain /
+  // stone / metal-glass (envMap from scene.environment gives the reflection)
+  const wallMats=[
+    new T.MeshStandardMaterial({map:wallTexA,color:0xffffff,roughness:0.82,metalness:0.05}),
+    new T.MeshStandardMaterial({map:wallTexB,color:0xf2e4d4,roughness:0.85,metalness:0.03}),
+    new T.MeshStandardMaterial({map:wallTexC,color:0xffffff,roughness:0.82,metalness:0.05}),
+    new T.MeshStandardMaterial({map:wallTexA,color:0xdfe8f2,roughness:0.8,metalness:0.06}),
+    new T.MeshStandardMaterial({map:corpGlassA,color:0xffffff,roughness:0.16,metalness:0.72,envMapIntensity:1.35}),
+    new T.MeshStandardMaterial({map:corpStone,color:0xffffff,roughness:0.42,metalness:0.28,envMapIntensity:0.8}),
+    new T.MeshStandardMaterial({map:corpGlassB,color:0xffffff,roughness:0.14,metalness:0.75,envMapIntensity:1.45})];
+  const mats=[wallMats[0],woodM,new T.MeshStandardMaterial({color:0x8b939e,roughness:0.55,metalness:0.35}),
     new T.MeshStandardMaterial({map:_tx(asphFn),roughness:0.97}),
     new T.MeshStandardMaterial({color:0xe8e2cc,roughness:0.75,emissive:0x2c2818}),
     new T.MeshStandardMaterial({color:0xffd9a0,emissive:0xffb45e,emissiveIntensity:0.4,roughness:0.4}),
@@ -7845,7 +7875,7 @@ try{
     new T.MeshStandardMaterial({color:0xffc37a,emissive:0xffa64d,emissiveIntensity:0.25,roughness:0.5}),
     new T.MeshStandardMaterial({color:0x2c3138,roughness:0.6,metalness:0.55}),
     new T.MeshStandardMaterial({map:_tx(paveFn),roughness:0.95}),
-    new T.MeshStandardMaterial({color:0x4a4034,roughness:1})];
+    new T.MeshStandardMaterial({color:0x6d7a5e,roughness:1})];
   // merge per building+material so frustum/shadow culling can skip whole towers
   for(let grp=0;grp<=7;grp++)for(let mi=0;mi<mats.length;mi++){
     const list=boxes.filter(b=>b[8]===grp&&b[7]===mi);if(!list.length)continue;
@@ -7913,7 +7943,10 @@ try{
     geo.computeBoundingSphere();
     const mesh=new T.Mesh(geo,mats[10]);mesh.castShadow=false;mesh.receiveShadow=true;scene.add(mesh);
   }
-  // lamp light effects: glow points + light cones + ground pools (fake, 3 draws)
+  // v6.226 real lamp light: fixed cone/pool removed. Nearest lamps get true
+  // PointLights (radial falloff lights walls/ground/people around them, so
+  // the effect differs from every position/angle); all lamps keep a
+  // camera-facing billboard halo whose size/alpha follows distance+view. 
   const glowCv=document.createElement('canvas');glowCv.width=glowCv.height=128;
   {const gg=glowCv.getContext('2d');const gr=gg.createRadialGradient(64,64,2,64,64,64);
    gr.addColorStop(0,'rgba(255,214,150,1)');gr.addColorStop(0.35,'rgba(255,180,90,.55)');
@@ -7925,18 +7958,44 @@ try{
    AB_LAMPS.forEach((L,i)=>{lp[i*3]=L.x;lp[i*3+1]=L.y;lp[i*3+2]=L.z;});
    const lg=new T.BufferGeometry();lg.setAttribute('position',new T.BufferAttribute(lp,3));
    const pts=new T.Points(lg,lampGlowMat);pts.frustumCulled=false;scene.add(pts);}
-  const coneMat=new T.MeshBasicMaterial({color:0xffbe78,transparent:true,opacity:0,
-    blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide,fog:false});
-  {const cone=new T.InstancedMesh(new T.ConeGeometry(2.9,5.9,18,1,true),coneMat,AB_LAMPS.length);
-   const m4=new T.Matrix4();
-   AB_LAMPS.forEach((L,i)=>{m4.makeTranslation(L.x,2.95,L.z);cone.setMatrixAt(i,m4);});
-   cone.instanceMatrix.needsUpdate=true;cone.frustumCulled=false;scene.add(cone);}
-  const poolMat=new T.MeshBasicMaterial({map:glowTex,transparent:true,opacity:0,
-    blending:T.AdditiveBlending,depthWrite:false});
-  {const pool=new T.InstancedMesh(new T.CircleGeometry(3.6,22).rotateX(-Math.PI/2),poolMat,AB_LAMPS.length);
-   const m4=new T.Matrix4();
-   AB_LAMPS.forEach((L,i)=>{m4.makeTranslation(L.x,0.1,L.z);pool.setMatrixAt(i,m4);});
-   pool.instanceMatrix.needsUpdate=true;pool.frustumCulled=false;scene.add(pool);}
+  // billboard halos (Sprites always face camera; per-lamp scale/opacity set
+  // in __lampTick by distance + viewing angle -> volumetric feel)
+  const lampHalos=AB_LAMPS.map(L=>{
+    const sm=new T.SpriteMaterial({map:glowTex,transparent:true,opacity:0,
+      blending:T.AdditiveBlending,depthWrite:false,fog:false});
+    const sp=new T.Sprite(sm);sp.position.set(L.x,L.y,L.z);sp.scale.set(3.2,3.2,1);
+    sp.frustumCulled=false;scene.add(sp);return sp;});
+  // true point lights: pool of 4, reassigned to nearest lamps (no shadow)
+  const lampLights=[];
+  for(let i=0;i<4;i++){const pl=new T.PointLight(0xffb066,0,26,1.9);
+    pl.position.set(0,-50,0);scene.add(pl);lampLights.push(pl);}
+  let lampNightF=1,lampTickT=0;
+  window.__lampTick=function(dt){
+    lampTickT-=dt;if(lampTickT>0)return;lampTickT=0.12;
+    const cx=cam.position.x,cy=cam.position.y,cz=cam.position.z;
+    const order=AB_LAMPS.map((L,i)=>{const dx=L.x-cx,dz=L.z-cz;
+      return {i:i,d:dx*dx+dz*dz};}).sort((a,b)=>a.d-b.d);
+    for(let k=0;k<lampLights.length;k++){
+      const pl=lampLights[k],o=order[k];
+      if(!o||lampNightF<=0.01){pl.intensity=0;continue;}
+      const L=AB_LAMPS[o.i],dist=Math.sqrt(o.d);
+      pl.position.set(L.x,L.y-0.15,L.z);
+      // radial falloff handled by distance/decay; fade pool edge smoothly
+      pl.intensity=2.6*lampNightF*Math.max(0,1-Math.max(0,dist-20)/22);
+    }
+    for(let i=0;i<AB_LAMPS.length;i++){
+      const L=AB_LAMPS[i],sp=lampHalos[i];
+      const dx=L.x-cx,dy=L.y-cy,dz=L.z-cz,dist=Math.hypot(dx,dy,dz)||1;
+      // brighter/larger when looking toward the lamp, dimmer at grazing angle
+      cam.getWorldDirection(_lampDir);
+      const facing=Math.max(0,(dx*_lampDir.x+dy*_lampDir.y+dz*_lampDir.z)/dist);
+      const near=Math.max(0,1-dist/95);
+      const s=2.4+3.4*near*(0.55+0.45*facing);
+      sp.scale.set(s,s,1);
+      sp.material.opacity=lampNightF*near*(0.16+0.62*facing*facing);
+    }
+  };
+  const _lampDir=new T.Vector3();
   // lit windows behind glass (night)
   const litMat=new T.MeshBasicMaterial({color:0xffc37a,transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide});
   if(AB_LIT.length){
@@ -7956,7 +8015,7 @@ try{
     man.instanceMatrix.needsUpdate=true;man.receiveShadow=true;scene.add(man);
   }
   window.__setNight=function(f){
-    lampGlowMat.opacity=0.9*f;coneMat.opacity=0.11*f;poolMat.opacity=0.34*f;
+    lampNightF=f;lampGlowMat.opacity=0.55*f;
     litMat.opacity=0.88*f;
     mats[5].emissiveIntensity=0.4+3.2*f;
     mats[9].emissiveIntensity=0.25+1.9*f;
@@ -8145,6 +8204,55 @@ try{
   }
   if(!S.stack||!S.stack.map)S.stack=stackDefault();
   if(S.stack.mode!==4&&S.stack.mode!==8)S.stack.mode=8;
+  if(!S.stack.saved||typeof S.stack.saved!=='object')S.stack.saved={};
+  // v6.226: skills placed into a stack direction hide their own button
+  // (saves screen space); layout x/y/s/o is saved first and restored when
+  // stacking is switched off or the skill is removed from every direction.
+  function stackHiddenIds(){
+    const hid=new Set();
+    if(!S.stack.on)return hid;
+    const dirs=S.stack.mode===8?DIRS224:DIRS224.slice(0,4);
+    for(const slot in S.stack.map){
+      for(const d of dirs){
+        const id=(S.stack.map[slot]||{})[d[0]];
+        if(id&&id!==slot&&SK224.some(s=>s.id===id))hid.add(id);
+      }
+    }
+    // a base slot that itself hosts directions must stay visible
+    for(const b of BASE224){
+      const m=S.stack.map[b.id]||{};
+      if(dirs.some(d=>m[d[0]]))hid.delete(b.id);
+    }
+    return hid;
+  }
+  window.__stackHidden=stackHiddenIds;
+  function applyStackHide(){
+    const hid=stackHiddenIds();let changed=false;
+    for(const s of SK224){
+      if(hid.has(s.id)){
+        if(!S.stack.saved[s.id]&&typeof U!=='undefined'&&U[s.id]){
+          S.stack.saved[s.id]={x:U[s.id].x,y:U[s.id].y,s:U[s.id].s,o:U[s.id].o};
+          changed=true;
+        }
+      }else if(S.stack.saved[s.id]){
+        if(typeof U!=='undefined'&&U[s.id])Object.assign(U[s.id],S.stack.saved[s.id]);
+        delete S.stack.saved[s.id];changed=true;
+      }
+    }
+    if(changed)save();
+    try{stackBadge();}catch(e){}
+    try{applyUI();}catch(e){}
+  }
+  window.__applyStackHide=applyStackHide;
+  (function(){const st=document.createElement('style');
+    st.textContent='.stackBase{position:relative}.stackBase::after{content:"技能";'
+      +'position:absolute;right:-4px;top:-8px;padding:1px 5px;border-radius:7px;'
+      +'background:rgba(255,195,60,.92);color:#1a1206;font-size:10px;font-weight:900;'
+      +'letter-spacing:.12em;pointer-events:none;z-index:3}';
+    document.head.appendChild(st);})();
+  function stackBadge(){
+    for(const b of BASE224){const el=$(b.id);if(el)el.classList.toggle('stackBase',!!S.stack.on);}
+  }
   // --- settings group + full editor panel ---
   const setEl=$('set');
   let stackPanel=null;
@@ -8155,7 +8263,12 @@ try{
       +'<div style="font-size:20px;font-weight:800;letter-spacing:.2em;color:#ffe9b0">技能叠放编辑</div>'
       +'<button id="stackClose" class="b" style="padding:6px 14px">关闭</button></div>'
       +'<div style="font-size:12px;opacity:.8;margin-bottom:10px">每个按钮位可叠放多个技能：短按=原技能，长按出方向提示，滑到方向松手释放。'
-      +'当前 '+(mode===8?'8 方向（上下左右+四斜向）':'4 方向（上下左右）')+'。改动立即保存。雷驰/飘纸是按住型技能，只作方向技能、不作叠放位。</div>'
+      +'当前 '+(mode===8?'8 方向（上下左右+四斜向）':'4 方向（上下左右）')+'。改动立即保存。雷驰/飘纸是按住型技能，只作方向技能、不作叠放位。'
+      +'被配进叠放方向的技能，其独立按钮会自动隐藏省地方，位置已保存；关掉叠放或移出后按原位恢复。</div>'
+      +(()=>{const hid=[...stackHiddenIds()];
+        return '<div style="font-size:12px;margin-bottom:10px;color:#ffd98a">'
+          +(S.stack.on?(hid.length?'当前已叠放隐藏的按钮：'+hid.map(skName).join('、'):'当前没有被隐藏的按钮')
+                      :'叠放已关闭：所有技能按钮按保存的位置显示')+'</div>';})()
       +'<div style="display:flex;gap:8px;margin-bottom:14px">'
       +'<button id="stackMode4" class="b" style="flex:1;padding:10px;'+(mode===4?'outline:2px solid #ffc33c;':'')+'">4 方向</button>'
       +'<button id="stackMode8" class="b" style="flex:1;padding:10px;'+(mode===8?'outline:2px solid #ffc33c;':'')+'">8 方向</button>'
@@ -8176,14 +8289,14 @@ try{
     }
     stackPanel.innerHTML=h;
     stackPanel.querySelector('#stackClose').onclick=()=>{stackPanel.style.display='none';};
-    stackPanel.querySelector('#stackMode4').onclick=()=>{S.stack.mode=4;save();syncStackSettings();renderStackEditor();};
-    stackPanel.querySelector('#stackMode8').onclick=()=>{S.stack.mode=8;save();syncStackSettings();renderStackEditor();};
-    stackPanel.querySelector('#stackReset').onclick=()=>{const on=S.stack.on,mode=S.stack.mode;S.stack=stackDefault();S.stack.on=on;S.stack.mode=mode;save();renderStackEditor();pop('叠放已恢复预设');};
+    stackPanel.querySelector('#stackMode4').onclick=()=>{S.stack.mode=4;save();applyStackHide();syncStackSettings();renderStackEditor();};
+    stackPanel.querySelector('#stackMode8').onclick=()=>{S.stack.mode=8;save();applyStackHide();syncStackSettings();renderStackEditor();};
+    stackPanel.querySelector('#stackReset').onclick=()=>{const on=S.stack.on,mode=S.stack.mode;S.stack=stackDefault();S.stack.on=on;S.stack.mode=mode;save();applyStackHide();renderStackEditor();pop('叠放已恢复预设');};
     stackPanel.querySelectorAll('select[data-slot]').forEach(sel=>{
       sel.onchange=()=>{
         const slot=sel.getAttribute('data-slot'),dir=sel.getAttribute('data-dir');
         S.stack.map[slot]=S.stack.map[slot]||{};
-        S.stack.map[slot][dir]=sel.value;save();
+        S.stack.map[slot][dir]=sel.value;save();applyStackHide();renderStackEditor();
       };
     });
   }
@@ -8198,36 +8311,63 @@ try{
       +'<label>技能叠放<select id="stackOn"><option value="1">开（长按滑动选技能）</option><option value="0">关</option></select></label>'
       +'<label>叠放方向数<select id="stackMode"><option value="4">4 方向</option><option value="8">8 方向</option></select></label>'
       +'<button id="stackEdit" class="b" style="width:100%;padding:10px;margin-top:6px">编辑叠放（每个位·每个方向自己选）</button>'
-      +'<div style="font-size:11px;opacity:.75;margin-top:4px">短按=原技能；长按技能键出方向提示，滑到方向松手释放对应技能，省屏幕地方。叠放按钮照常可在按键布局里移动/缩放/隐藏。</div>';
+      +'<div style="font-size:11px;opacity:.75;margin-top:4px">短按=原技能；长按技能键出方向提示，滑到方向松手释放对应技能。被叠放的技能独立按钮自动隐藏、位置保存，关叠放或移出后原位恢复；布局编辑时仍可移动/缩放。</div>';
     setEl.appendChild(g);
-    $('stackOn').onchange=e=>{S.stack.on=+e.target.value;save();};
-    $('stackMode').onchange=e=>{S.stack.mode=+e.target.value;save();renderStackEditor();};
+    $('stackOn').onchange=e=>{S.stack.on=+e.target.value;save();applyStackHide();renderStackEditor();};
+    $('stackMode').onchange=e=>{S.stack.mode=+e.target.value;save();applyStackHide();renderStackEditor();};
     $('stackEdit').onclick=()=>{renderStackEditor();stackPanel.style.display='block';};
     syncStackSettings();
   }
+  applyStackHide();
   stackPanel=document.createElement('div');
   stackPanel.style.cssText='position:fixed;inset:0;z-index:95;display:none;overflow:auto;padding:22px 18px;box-sizing:border-box;background:rgba(6,10,22,.94);color:#fff';
   document.body.appendChild(stackPanel);
   // --- long-press + slide gesture (capture on window, before button handlers) ---
   let hintEl=null;
+  const SK_ICON={bdm:'◎',bms:'✕',bepi:'▦',bte:'◐',bheal:'✚',bsd:'◇',
+                 bzap:'⚡',bcr:'▥',bgr:'⌒',bfls:'≋',bppr:'▱'};
+  // v6.226 radial wheel per user sketch: centre 「技能」 hub, spokes radiate
+  // to fan-sector nodes (icon + name), slide along the spoke to select.
   function showHint(cx,cy,slot,selDir){
     if(!hintEl){hintEl=document.createElement('div');
       hintEl.style.cssText='position:fixed;inset:0;z-index:80;pointer-events:none';
       document.body.appendChild(hintEl);}
-    const mode=S.stack.mode,R=86;
-    let h='';
-    for(const d of DIRS224){
-      if(mode===4&&d[0].length>1)continue;
+    const mode=S.stack.mode,R1=34,R2=118,step=mode===8?45:90;
+    const dirs=DIRS224.filter(d=>mode===8||d[0].length===1);
+    let svg='<svg style="position:absolute;left:0;top:0;width:100%;height:100%" '
+      +'viewBox="0 0 '+innerWidth+' '+innerHeight+'">';
+    let nodes='';
+    for(const d of dirs){
       const id=(S.stack.map[slot]||{})[d[0]];if(!id)continue;
-      const len=Math.hypot(d[2],d[3]),x=cx+d[2]/len*R,y=cy+d[3]/len*R,on=selDir===d[0];
-      h+='<div style="position:absolute;left:'+(x-34)+'px;top:'+(y-34)+'px;width:68px;height:68px;border-radius:50%;'
+      const ang=Math.atan2(d[3],d[2]),on=selDir===d[0];
+      const a0=ang-step*Math.PI/360+0.035,a1=ang+step*Math.PI/360-0.035;
+      const P=(r,a)=>[(cx+r*Math.cos(a)).toFixed(1),(cy+r*Math.sin(a)).toFixed(1)];
+      const p0=P(R1,a0),p1=P(R2,a0),p2=P(R2,a1),p3=P(R1,a1);
+      svg+='<path d="M'+p0+' L'+p1+' A'+R2+' '+R2+' 0 0 1 '+p2+' L'+p3
+        +' A'+R1+' '+R1+' 0 0 0 '+p0+' Z" fill="'
+        +(on?'rgba(255,195,60,.88)':'rgba(16,30,58,.78)')
+        +'" stroke="'+(on?'#ffe9b0':'rgba(140,200,255,.75)')+'" stroke-width="'+(on?2.4:1.4)+'"/>';
+      const tip=P(R2+16,ang),hub=P(10,ang);
+      svg+='<line x1="'+hub[0]+'" y1="'+hub[1]+'" x2="'+tip[0]+'" y2="'+tip[1]
+        +'" stroke="'+(on?'#ffe9b0':'rgba(170,215,255,.85)')
+        +'" stroke-width="'+(on?3:1.6)+'" stroke-linecap="round"/>';
+      const nx=cx+Math.cos(ang)*(R1+R2)/2,ny=cy+Math.sin(ang)*(R1+R2)/2;
+      nodes+='<div style="position:absolute;left:'+(nx-30)+'px;top:'+(ny-24)+'px;width:60px;'
         +'display:flex;flex-direction:column;align-items:center;justify-content:center;'
-        +'background:'+(on?'rgba(255,195,60,.92)':'rgba(14,24,48,.85)')+';color:'+(on?'#14100a':'#eaf3ff')+';'
-        +'border:2px solid '+(on?'#ffe9b0':'rgba(140,200,255,.8)')+';transform:scale('+(on?1.22:1)+');'
-        +'font-size:13px;font-weight:800;box-shadow:0 0 16px rgba(90,170,255,.45)">'
-        +'<span style="font-size:10px;opacity:.75">'+d[1]+'</span>'+skName(id)+'</div>';
+        +'color:'+(on?'#1a1206':'#eaf3ff')+';transform:scale('+(on?1.18:1)+');'
+        +'text-shadow:0 1px 6px rgba(0,0,0,.6)">'
+        +'<span style="font-size:21px;line-height:1.05;font-weight:900">'+(SK_ICON[id]||'◆')+'</span>'
+        +'<span style="font-size:12px;font-weight:800;letter-spacing:.08em">'+skName(id)+'</span></div>';
     }
-    hintEl.innerHTML=h;hintEl.style.display='block';
+    svg+='</svg>';
+    const hub='<div style="position:absolute;left:'+(cx-27)+'px;top:'+(cy-27)+'px;width:54px;height:54px;'
+      +'border-radius:16px;transform:rotate(45deg);background:rgba(10,20,42,.92);'
+      +'border:2px solid rgba(255,217,138,.9);box-shadow:0 0 18px rgba(255,195,60,.45)"></div>'
+      +'<div style="position:absolute;left:'+(cx-27)+'px;top:'+(cy-13)+'px;width:54px;text-align:center;'
+      +'color:#ffe9b0;font-size:16px;font-weight:900;letter-spacing:.18em;text-indent:.18em">技能</div>'
+      +'<div style="position:absolute;left:'+(cx-3)+'px;top:'+(cy+12)+'px;width:6px;height:6px;'
+      +'border-radius:50%;background:#ffd98a"></div>';
+    hintEl.innerHTML=svg+nodes+hub;hintEl.style.display='block';
   }
   function hideHint(){if(hintEl)hintEl.style.display='none';}
   let gest=null;
@@ -8447,7 +8587,7 @@ const lw=reloadT>0?Math.sin(Math.min(1,rp/0.7)*Math.PI):0;const _lsw=Math.sin(ph
 if(sprT>0.3&&(!S.dual||CW.knife==='fan')){const _w=Math.min(1,(sprT-0.3)/0.6),_ph=Math.sin(phase);cam.updateMatrixWorld();gun.updateWorldMatrix(true,false);_lhV.set(-0.25+_ph*0.012,-0.30+_ph*0.028,-0.45+_ph*0.075);cam.localToWorld(_lhV);gun.worldToLocal(_lhV);lhG.position.lerp(_lhV,_w);lhG.rotation.x=-0.7*sprT*_w;}
 gun.visible=!vmHide;if(S.dual&&CW.knife!=='fan'){const _aSig=wBuildN+'|'+WI+'|'+CS.sight+'|'+CS.mz+'|'+CS.grip+'|'+CS.under+'|'+CS.magx+'|'+CS.mode;if(!gunL||gunL.userData.sig!==_aSig){if(gunL)gunL.visible=false;const _gm=gun.userData.mirrors||(gun.userData.mirrors=new Map());if(_gm.has(_aSig)){gunL=_gm.get(_aSig);}else{gunL=gun.clone(true);gunL.userData.wi=WI;gunL.userData.sig=_aSig;gunL.traverse(o=>{if(o.isMesh){o.material=Array.isArray(o.material)?o.material.map(m2=>m2.clone()):o.material.clone();if(o.material.side!==undefined)o.material.side=2;o.castShadow=false;}});{const _li=gun.children.indexOf(lhG);if(_li>=0&&gunL.children[_li])gunL.children[_li].visible=false;}cam.add(gunL);gRebindMirror();gMetalize(gunL.children[gun.children.indexOf(heilun)]);_gm.set(_aSig,gunL);if(_gm.size>4){for(const _ek of _gm.keys()){if(_ek!==_aSig){const _ev=_gm.get(_ek);_ev.traverse(o=>{if(o.isMesh&&o.material&&o.material.dispose)o.material.dispose();});cam.remove(_ev);_gm.delete(_ek);break;}}}}}if(adsT>0.02){gun.position.x+=Math.max(0.02,0.05+S.vx*0.6)*adsT;gun.rotation.z+=(S.dcant||0)*0.01745*adsT;}gunL.position.set(-gun.position.x,gun.position.y,gun.position.z);gunL.rotation.set(gun.rotation.x,-gun.rotation.y,-gun.rotation.z);gunL.scale.set(-gun.scale.x,gun.scale.y,gun.scale.z);gunL.visible=gun.visible;syncMirror(gun,gunL);}else if(gunL)gunL.visible=false;let cycOff=0;const cy2=CYC[WI];if(cy2){if(lockBack)cycOff=cy2.tr;else if(cycT>0){const ph=1-cycT/cy2.dur;cycOff=cy2.tr*(ph<.35?ph/.35:ph<.55?1:1-(ph-.55)/.45);}}boltG.position.z=CW.bz+kick*0.03+cycOff;brlG.position.z=CW.bz+cycOff*.32;brlG.position.y=CW.knife?brlG.position.y:(cy2?-.005*(cycOff/cy2.tr):0);
 flash.visible=flashT>0;flashL.intensity=flashT>0?3:0;if(flashT>0)flash.scale.setScalar(0.7+rnd()*0.8);
-updAtt();step222(dt);stepBullets(dt);stepP(dt);stepT(dt);stepFX(dt);stepPendant(dt*domFrz(cam.position.x,cam.position.z));stepDomain(dt);stepChar(dt,hs,grounded,slideT);stepSkills(dt);stepBots(dt);stepHP(dt);stepKillUI(dt);for(const f of STAT)f.rotation.y+=dt*0.5;
+updAtt();try{window.__lampTick&&window.__lampTick(dt);}catch(e){}step222(dt);stepBullets(dt);stepP(dt);stepT(dt);stepFX(dt);stepPendant(dt*domFrz(cam.position.x,cam.position.z));stepDomain(dt);stepChar(dt,hs,grounded,slideT);stepSkills(dt);stepBots(dt);stepHP(dt);stepKillUI(dt);for(const f of STAT)f.rotation.y+=dt*0.5;
 sun.position.set(ex+sunVec.x*90,ey+sunVec.y*90,ez+sunVec.z*90);sun.target.position.set(ex,0,ez);
 gUni.t.value=cloudU.t.value=dustU.uT.value=now/1000;if(FLW.ready)FLW.tick(now/1000);dustU.uP.value.copy(cam.position);dust.visible=S.q>=2&&!!S.fx.dust&&!wxI;rainU.uT.value=snowU.uT.value=splU.uT.value=now/1000;rainU.uP.value.copy(cam.position);snowU.uP.value.copy(cam.position);splU.uP.value.copy(cam.position);
 wxF+=(wxT-wxF)*Math.min(1,dt*.6);
