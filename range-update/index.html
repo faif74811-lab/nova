@@ -4828,6 +4828,7 @@ setTimeout(()=>{try{const a=d.animate([{opacity:1},{opacity:0}],{duration:350,ea
 function hitZoneAt(fy,ax,az,hp){const h=hp.y-fy,lat=Math.hypot(hp.x-ax,hp.z-az);if(h>=1.5)return['头',3];if(lat>0.24&&h>=0.55&&h<1.5)return h<0.82?['手',0.5]:['胳膊',0.6];if(h>=1.14)return['胸',1.1];if(h>=0.8)return['腹部',1];if(h>=0.32)return['腿',0.6];return['脚',0.5];}
 function hitBot(bt,pos,dmg,how){
   if(!bt||bt.dead)return;
+  if((bt.shdT||0)>0)return; // v6.236 bot 黑影: invincible while shadow
   let _fy=bt.grp.position.y,_ax=bt.grp.position.x,_az=bt.grp.position.z;if(bt.body){const _t=bt.body.translation();_ax=_t.x;_az=_t.z;_fy=_t.y-0.9;}
   const _zn=hitZoneAt(_fy,_ax,_az,pos);let _d2=Math.max(1,Math.round(dmg*_zn[1]));if(gTime<(bt.epiDeathUntil||0)&&dmg<9000)_d2=Math.min(_d2,Math.max(0,bt.hp-1));{const _sb=segOf(bt.sh||0,bt.shMax||1);const _abs=Math.min(bt.sh||0,_d2);bt.sh=(bt.sh||0)-_abs;_d2-=_abs;bt.shLastT=gTime;if(_abs>0)bt.shHitT=0.18;if(segOf(bt.sh,bt.shMax||1)<_sb)bt.shFlashT=0.55;}bt.hp-=_d2;hitMark();
   if(bt.hp<=0){
@@ -5028,6 +5029,15 @@ function stepBotSkills(bt,dt){ if(msRageWindT>0&&bt===msCasterBot)return;
   if((bt.zapCD||0)<=gTime&&bt.mp>=skv('skZapMp',20)&&bt.hp<bt.maxHp*0.25&&bt.see&&distP<9&&Math.random()<0.5*(BOT_AGG/100)){bt.mp-=skv('skZapMp',20);bt.dashT=0.32;bt.dshX=-dxp/distP;bt.dshZ=-dzp/distP;bt.zapCD=gTime+skv('skZapCd',10);sndZapDash();}
 
   if(!MS.active&&gTime>=msBotCDUntil&&bt.mp>=skv('skMsMp',50)&&distP>6&&distP<skv('skMsR',80)&&Math.random()<0.15*(BOT_AGG/100)){ if(msBotCast(bt)) return; }
+  // v6.236: bots learned 黑影 — black ball + red eyes, fly/phase/invincible
+  // + faster, no attack, no other traits. 6s, 20s cooldown, 25 mana.
+  if((bt.shdCD||0)<=gTime&&(bt.shdT||0)<=0&&bt.mp>=skv('skShdMp',25)&&bt.see&&distP>7&&distP<42&&
+     (bt.hp<bt.maxHp*0.55||Math.random()<0.30*(BOT_AGG/100))){
+    bt.mp-=skv('skShdMp',25);bt.shdT=6;bt.shdCD=gTime+20;bt.shdPh=Math.random()*6.283;
+    try{sndShd(true);}catch(e){}
+    feedPush(null,'Muse',false,'黑影');
+    return;
+  }
     if((bt.flsCD||0)<=gTime&&bt.mp>=skv('skFlsMp',30)&&bt.see&&distP>9&&distP<38&&Math.random()<0.35*(BOT_AGG/100)){
     bt.mp-=skv('skFlsMp',30);bt.flsUntil=gTime+skv('skFlsDur',15);bt.flsRamp=0.2;bt.flsCD=gTime+skv('skFlsDur',15)+skv('skFlsCd',12);
     sndZapOn();for(let i=0;i<3;i++)zapBolt(p.x,p.y+1.3,p.z,true);return;
@@ -5064,6 +5074,7 @@ if(S.botSk!==0&&!bt.dead&&bt.id!==curBodyId&&(bt.sdT||0)<=0&&(bt.sdCD||0)<=0&&(b
       if(bt.shadowRig&&bt.shadowRig!==bt.visRig)bt.shadowRig.wrap.visible=lodShadowsOn();}
     if(bt.dead){
       p.y=0;if(bt.sliding)botSlideCol(bt,false);if(bt.crch)botCrouchCol(bt,false);bt.yOff=0;bt.vy=0;
+      if(bt.shdGrp)bt.shdGrp.visible=false;bt.shdT=0;
       bt.deadT+=dt;
       const k=Math.min(1,bt.deadT/0.35),e=k*k*(3-2*k);
       bt.grp.rotation.x=-Math.PI/2*0.96*e;
@@ -5082,6 +5093,43 @@ if(S.botSk!==0&&!bt.dead&&bt.id!==curBodyId&&(bt.sdT||0)<=0&&(bt.sdCD||0)<=0&&(b
     if(fdt>0&&(bt.vy||bt.yOff>0)){bt.vy=(bt.vy||0)-12.5*fdt;bt.yOff=(bt.yOff||0)+bt.vy*fdt;if(bt.yOff<=0){bt.yOff=0;bt.vy=0;}}
     if(fdt>0&&bt.slideT>0){bt.slideT-=fdt;p.x+=(bt.sldX||0)*9.2*fdt;p.z+=(bt.sldZ||0)*9.2*fdt;if(bt.slideT<=0){botSlideCol(bt,false);if(Math.random()<0.25&&(bt.yOff||0)<=0&&(bt.teT||0)<=0)bt.vy=5.2;}}
     if(fdt>0&&(bt.dashT||0)>0){bt.dashT-=fdt;p.x+=(bt.dshX||0)*(skv('skZapDist',13)/0.32)*(skv('skSpd',80)/100)*fdt;p.z+=(bt.dshZ||0)*(skv('skZapDist',13)/0.32)*(skv('skSpd',80)/100)*fdt;if(Math.random()<0.55)zapBolt(p.x,p.y+1.3,p.z,true);}
+    // v6.236 bot 黑影 step: fly fast around the player, phase through
+    // buildings (building push-out skipped in step222), no shooting.
+    if((bt.shdT||0)>0){
+      bt.shdT-=fdt;
+      if(!bt.shdGrp){
+        bt.shdGrp=new T.Group();
+        const _core=new T.Mesh(new T.SphereGeometry(0.72,24,18),
+          new T.MeshBasicMaterial({color:0x020203,transparent:true,opacity:0.96,depthWrite:false}));
+        _core.scale.set(0.95,1.25,0.95);_core.renderOrder=8;_core.frustumCulled=false;
+        bt.shdGrp.add(_core);
+        for(const _sx of[-1,1]){
+          const _eye=new T.Mesh(new T.SphereGeometry(0.06,12,10),
+            new T.MeshBasicMaterial({color:new T.Color(4,0.12,0.08),fog:false,depthWrite:false}));
+          _eye.position.set(_sx*0.17,0.34,0.62);_eye.renderOrder=10;_eye.frustumCulled=false;
+          bt.shdGrp.add(_eye);
+        }
+        scene.add(bt.shdGrp);
+      }
+      const _on=bt.shdT>0&&!bt.dead;
+      bt.shdGrp.visible=_on;
+      if(bt.visRig&&bt.visRig.wrap)bt.visRig.wrap.visible=!_on;
+      if(bt.shadowRig&&bt.shadowRig!==bt.visRig&&bt.shadowRig.wrap)bt.shadowRig.wrap.visible=!_on&&lodShadowsOn();
+      if(bt.gun)bt.gun.visible=!_on&&BOT_GUN>0;
+      if(_on&&fdt>0){
+        bt.shdPh=(bt.shdPh||0)+fdt*0.9;
+        const _tx=cam.position.x+Math.cos(bt.shdPh)*7.5,_tz=cam.position.z+Math.sin(bt.shdPh)*7.5;
+        const _dx=_tx-p.x,_dz=_tz-p.z,_dl=Math.hypot(_dx,_dz)||1;
+        const _sp=Math.min(13.5,_dl/Math.max(fdt,0.001));
+        p.x+=_dx/_dl*_sp*fdt;p.z+=_dz/_dl*_sp*fdt;
+        bt.face=Math.atan2(cam.position.x-p.x,cam.position.z-p.z);
+        bt.grp.rotation.y=bt.face;
+        bt.yOff=2.1+Math.sin(gTime*2.4+(bt.shdPh||0))*0.55;bt.vy=0;
+      }
+      if(_on)bt.shdGrp.position.set(p.x,(bt.yOff||0)+0.95,p.z);
+      if(_on)bt.shdGrp.rotation.y=bt.face;
+      if(!_on&&bt.shdT<=0){bt.yOff=0;try{sndShd(false);}catch(e){}}
+    }
     if(BOT_GUN&&!bt.dead){
       bt.losT=(bt.losT||0)-dt;
       if(bt.losT<=0){bt.losT=0.15;
@@ -5146,7 +5194,7 @@ if(S.botSk!==0&&!bt.dead&&bt.id!==curBodyId&&(bt.sdT||0)<=0&&(bt.sdCD||0)<=0&&(b
     else botSetAct(bt,'idle',1);
       if(gTime<(bt.flsUntil||0)){if(moving||evMove)bt.flsRamp=Math.min(1,(bt.flsRamp==null?0.2:bt.flsRamp)+fdt*0.8/Math.max(1,skv('skFlsRamp',5)));else bt.flsRamp=0.2;}
     bt.mix.update(fdt);if(bt.shadowRig&&bt.shadowRig!==bt.visRig)bt.shadowRig.mix.update(fdt);
-    if(bt.see&&fdt>0&&(bt.teT||0)<=0&&gTime>=(bt.flsUntil||0)){
+    if(bt.see&&fdt>0&&(bt.teT||0)<=0&&(bt.shdT||0)<=0&&gTime>=(bt.flsUntil||0)){
       botAimPose(bt);
       const _pen=domState!==0&&bt.id!==domCasterBody&&(gTime-domCastClock>1.5)&&!((bt.sdT||0)>0)&&gTime>(bt.clashGraceUntil||0)&&((p.x-domCX)*(p.x-domCX)+(p.z-domCZ)*(p.z-domCZ)<domR*domR);
       bt.fireT=(bt.fireT==null?0.4+Math.random()*0.6:bt.fireT)-fdt;
@@ -5157,7 +5205,7 @@ if(S.botSk!==0&&!bt.dead&&bt.id!==curBodyId&&(bt.sdT||0)<=0&&(bt.sdCD||0)<=0&&(b
         else bt.fireT=0.11*((bt.meltT>0)?1.5:1);
       }
     }
-    if(!bt.dead&&!dead&&(gTime<(bt.flsUntil||0)||(bt.dashT||0)>0)&&!bt.ramDone){
+    if(!bt.dead&&!dead&&(bt.shdT||0)<=0&&(gTime<(bt.flsUntil||0)||(bt.dashT||0)>0)&&!bt.ramDone){
       const _rdx=cam.position.x-p.x,_rdz=cam.position.z-p.z;
       if(_rdx*_rdx+_rdz*_rdz<2.1&&Math.abs((p.y||0)+1.6-cam.position.y)<2.4){bt.ramDone=true;dmgHP(99999,{how:(bt.dashT||0)>0?'雷冲冲撞':'雷驰冲撞'});}
     }
@@ -7612,7 +7660,7 @@ function updShieldBar(){
   if(PSH.flashT>0&&!updShieldBar._f){updShieldBar._f=1;shBarEl.style.animation='none';void shBarEl.offsetWidth;shBarEl.style.animation='shFlash .5s ease-out';}
   if(PSH.flashT<=0)updShieldBar._f=0;
 }
-const GHOST_N=56,ghosts=[];let ghostIdx=0,ghostT=0;
+const GHOST_N=168,ghosts=[];let ghostIdx=0,ghostT=0; // v6.236 pool up: shared pool starved enemy ghosts
 try{
   const gg=new T.CapsuleGeometry?new T.CapsuleGeometry(0.34,1.05,4,10):new T.CylinderGeometry(0.34,0.4,1.75,10);
   for(let i=0;i<GHOST_N;i++){
@@ -7621,11 +7669,11 @@ try{
     ghosts.push({m:m,life:0,max:0.65,op:0.8});
   }
 }catch(e){}
-function spawnGhost(x,y,z,ry,col,op){
+function spawnGhost(x,y,z,ry,col,op,life){
   if(S.ghostOn===0||!ghosts.length)return;
   const g=ghosts[ghostIdx++%GHOST_N];
   g.m.position.set(x,y+0.92,z);g.m.rotation.y=ry||0;
-  g.m.material.color.setHex(col);g.life=g.max=0.65;g.op=op*Math.max(0.9,(S.ghostAmt==null?100:+S.ghostAmt)/100);g.m.scale.set(1.18,1.05,1.18);
+  g.m.material.color.setHex(col);g.life=g.max=life||0.65;g.op=op*Math.max(0.9,(S.ghostAmt==null?100:+S.ghostAmt)/100);g.m.scale.set(1.3,1.12,1.3);
   g.m.visible=true;
 }
 const AB_WALLS=[];const AB_ROADS=[];const AB_GLASS=[];const AB_LIT=[];const AB_LAMPS=[];const AB_ARC=[];const AB_TANK=[];const AB_MAN=[];let AB_STATS={};
@@ -8486,7 +8534,7 @@ function stepShd(dt){
   if(shdCore)shdCore.visible=!_fp;
   if(shdInner)shdInner.visible=!_fp;
   for(const _e of shdEyes)_e.visible=!_fp;
-  if(shdFog)shdFog.visible=!_fp;
+  if(shdFog)shdFog.visible=false; // v6.236: smoke/fog shell removed
   const pulse=1+0.1*Math.sin(gTime*5.2)+shdBurst*0.9;
   shdCore.scale.set(0.95*pulse,1.25*pulse,0.95*pulse);
   shdFog.rotation.y+=dt*2.6;shdFog.rotation.x=Math.sin(gTime*1.7)*0.35;
@@ -8496,9 +8544,10 @@ function stepShd(dt){
   for(let i=0;i<shdEyes.length;i+=2){shdEyes[i].scale.setScalar(ep);shdEyes[i+1].scale.setScalar(0.42*ep*(1+shdBurst));}
   try{pBody.visible=false;}catch(e){}
   try{if(typeof pProxy!=='undefined'&&pProxy)pProxy.wrap.visible=false;}catch(e){}
-  if(shdVin)shdVin.style.opacity=Math.min(1,(0.72+0.2*Math.sin(gTime*5.6))*Math.min(1.3,amt)+shdBurst*0.3).toFixed(3);
-  // fog trail spawn (pooled)
+  if(shdVin)shdVin.style.opacity='0'; // v6.236: smoke vignette removed
+  // fog trail spawn removed in v6.236 (smoke effect off)
   shdSpawnT-=dt;
+  if(false)
   if(shdSpawnT<=0){shdSpawnT=0.02;
     const posA=shdTrail.geometry.attributes.position;
     for(let n=0;n<3;n++){const i=shdTrailIdx;shdTrailIdx=(shdTrailIdx+1)%shdTrailLife.length;
@@ -8616,8 +8665,8 @@ function vgBuild(){
     uniforms:{uT:{value:0},uA:{value:0},uR:{value:0},uC:{value:new T.Vector2()}},
     vertexShader:'varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.0);vW=w.xyz;'+
       'gl_Position=projectionMatrix*viewMatrix*w;}',
-    fragmentShader:"varying vec3 vW;uniform float uT,uA,uR;uniform vec2 uC;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);\n return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}\nfloat fbm(vec2 p){float v=0.0,a=0.55;for(int i=0;i<4;i++){v+=a*noise(p);p=p*2.17+vec2(11.3,7.9);a*=0.5;}return v;}\nvoid main(){vec2 q=vW.xz-uC;float r=length(q);float az=atan(q.y,q.x);\n float fing=fbm(vec2(az*3.0,r*0.02)+uT*0.04);\n float edge=uR*(1.0+0.16*(fing-0.5)+0.05*sin(az*5.0-uT*0.5));\n float m=smoothstep(edge,edge-18.0,r)*uA;\n if(m<0.004)discard;\n vec2 wp=q*0.045;\n vec2 warp=vec2(fbm(wp*2.2+uT*0.03),fbm(wp*2.2+vec2(4.7,2.9)-uT*0.025));\n float flow=fbm(wp*3.0+warp*2.4);\n float swirl=az+1.1*sin(r*0.045-uT*0.30)+0.6*sin(r*0.11+az*2.0);\n float stroke=sin(swirl*7.0+r*0.42-uT*1.15+flow*8.0);\n float stroke2=sin(r*1.15-az*10.0+uT*0.6+flow*6.0);\n vec3 deep=vec3(0.01,0.05,0.22),mid=vec3(0.04,0.24,0.60),royal=vec3(0.07,0.36,0.80),lite=vec3(0.45,0.72,0.99);\n vec3 col=mix(deep,mid,smoothstep(0.22,0.75,flow));\n col=mix(col,royal,pow(0.5+0.5*stroke,2.0)*0.7);\n col=mix(col,lite,pow(0.5+0.5*stroke2,5.0)*0.85);\n // yellow impasto dashes like the reference ground\n float dash=step(0.965,hash(floor(vec2(az*36.0,r*0.55))));\n col+=vec3(1.0,0.76,0.26)*dash*(0.6+0.4*sin(uT*2.2+r*0.35))*1.3;\n float sp=step(0.988,hash(floor(vW.xz*2.2)));\n col+=vec3(1.0,0.82,0.38)*sp*1.2;\n float rim=smoothstep(10.0,0.0,abs(r-edge));\n float foam=smoothstep(5.0,0.0,abs(r-edge+1.5))*(0.5+0.5*noise(vec2(az*34.0,r*0.8)+uT*0.8));\n float trough=smoothstep(16.0,5.0,abs(r-edge+12.0));\n col=mix(col,vec3(0.85,0.93,1.0),clamp(foam,0.0,1.0)*0.85);\n col*=1.0-trough*0.42;\n col+=vec3(1.0,0.80,0.35)*rim*0.75;\n gl_FragColor=vec4(col,m*0.88);}\n"}));
-  vgGnd.position.y=0.06;vgGnd.renderOrder=3;vgGnd.frustumCulled=false;vgGrp.add(vgGnd);
+    fragmentShader:"varying vec3 vW;uniform float uT,uA,uR;uniform vec2 uC;\nfloat hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);\n return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}\nfloat fbm(vec2 p){float v=0.0,a=0.55;for(int i=0;i<4;i++){v+=a*noise(p);p=p*2.17+vec2(11.3,7.9);a*=0.5;}return v;}\nvoid main(){vec2 q=vW.xz-uC;float r=length(q);float az=atan(q.y,q.x);\n float fing=fbm(vec2(az*3.0,r*0.02)+uT*0.04);\n float edge=uR*(1.0+0.16*(fing-0.5)+0.05*sin(az*5.0-uT*0.5));\n float m=smoothstep(edge,edge-18.0,r)*uA;\n if(m<0.004)discard;\n vec2 wp=q*0.045;\n vec2 warp=vec2(fbm(wp*2.2+uT*0.03),fbm(wp*2.2+vec2(4.7,2.9)-uT*0.025));\n float flow=fbm(wp*3.0+warp*2.4);\n float swirl=az+1.1*sin(r*0.045-uT*0.30)+0.6*sin(r*0.11+az*2.0);\n float stroke=sin(swirl*7.0+r*0.42-uT*0.22+flow*8.0);\n float stroke2=sin(r*1.15-az*10.0+uT*0.14+flow*6.0);\n vec3 deep=vec3(0.01,0.05,0.22),mid=vec3(0.04,0.24,0.60),royal=vec3(0.07,0.36,0.80),lite=vec3(0.45,0.72,0.99);\n vec3 col=mix(deep,mid,smoothstep(0.22,0.75,flow));\n col=mix(col,royal,pow(0.5+0.5*stroke,2.0)*0.7);\n col=mix(col,lite,pow(0.5+0.5*stroke2,5.0)*0.85);\n // yellow impasto dashes like the reference ground\n float dash=smoothstep(0.965,0.995,hash(floor(vec2(az*36.0,r*0.55))));\n col+=vec3(1.0,0.76,0.26)*dash*0.8;\n float sp=smoothstep(0.988,0.999,hash(floor(vW.xz*2.2)));\n col+=vec3(1.0,0.82,0.38)*sp*0.55;\n float rim=smoothstep(10.0,0.0,abs(r-edge));\n float foam=smoothstep(5.0,0.0,abs(r-edge+1.5))*(0.5+0.5*noise(vec2(az*34.0,r*0.8)+uT*0.12));\n float trough=smoothstep(16.0,5.0,abs(r-edge+12.0));\n col=mix(col,vec3(0.85,0.93,1.0),clamp(foam,0.0,1.0)*0.85);\n col*=1.0-trough*0.42;\n col+=vec3(1.0,0.80,0.35)*rim*0.75;\n gl_FragColor=vec4(col,m*0.88);}\n"}));
+  vgGnd.position.y=0.11; // v6.236 above road tops (0.06): no z-fight flickervgGnd.renderOrder=3;vgGnd.frustumCulled=false;vgGrp.add(vgGnd);
   // v6.235 oil-wave wall: parametric ring whose cross-section is a real
   // curling breaker (concave face -> crest -> lip curling back over the
   // trough), like the reference wave rolling over the landscape.
@@ -8790,10 +8839,16 @@ function vgSafeSpot(px,py,pz){
   }
   return null;
 }
+function vgSpreadDone(){return vgOn&&vgT>=1.6+Math.max(1,skv('skVgSpread',18));}
 window.__vgDodge=function(n,src){
   // called from dmgHP before damage lands: attacked inside the domain ->
   // flash-step to a random safe spot within range, attack negated.
-  if(!vgOn||dead||vgT<1.0||vgFrozen())return false;
+  // v6.236: once expansion has COMPLETED, an enemy 无量空处 covering the
+  // centre no longer suppresses the flash-step (expansion itself still
+  // freezes mid-frame per the standing rule). The flash also IMMUNES
+  // that one hit entirely (dmgHP returns before any damage lands).
+  if(!vgOn||dead||vgT<1.0)return false;
+  if(vgFrozen()&&!vgSpreadDone())return false;
   if(src&&src.how&&/坠落|墓志铭|熔断/.test(src.how))return false;
   if(vgFlashCdT>0)return false;
   const t=(world&&pb)?pb.translation():null;if(!t)return false;
@@ -8805,6 +8860,7 @@ window.__vgDodge=function(n,src){
   vgSpawn(spot.x,spot.y+0.4,spot.z,46,3.4,2.6);
   vgFlashCdT=skv('skVgFlashCd',1);
   sndVG(1);
+  pop('星夜闪身：免疫本次伤害');
   return true;
 };
 // defeat assimilation, morphing like the video: the body flickers through
@@ -8857,7 +8913,10 @@ function stepVG(dt){
   }
   if(!vgOn)return;
   if(dead){endVG();return;}
-  if(vgFrozen())return; // time-stop domain: frozen on this frame
+  if(vgFrozen()){ // time-stop domain: frozen on this frame
+    if(vgSpreadDone()&&vgFlashCdT>0)vgFlashCdT-=dt; // completed: dodge stays live
+    return;
+  }
   vgT+=dt;
   if(vgFlashCdT>0)vgFlashCdT-=dt;
   const dur=skv('skVgDur',45),rise=Math.min(4,skv('skVgRise',3.8));
@@ -9044,9 +9103,11 @@ try{
     }));
     refresh();
   }
-  profState();profBuildUI();
-  setTimeout(()=>{profBuildUI();profApply();},600);
-  setTimeout(()=>{profBuildUI();profApply();},2000);
+  profState();profApply();
+  // v6.236: profession + 3 small skills are chosen in the LOBBY before
+  // entering; no in-game profession picker any more.
+  setTimeout(()=>{profApply();},600);
+  setTimeout(()=>{profApply();},2000);
 }catch(e){}
 /* ===== v6.235: 《心感》墨水点击声 — the ink-drop clip from xingan-v27
    (INKB64, byte-identical) as the UI click sound. ===== */
@@ -9403,7 +9464,7 @@ function step222(dt){
       bt.sh=Math.min(bt.shMax,bt.sh+bt.shMax*0.25*dt);
       if(((bt._shr|0)!==(bt.sh|0))){bt._shr=bt.sh;drawBotBar(bt);}
     }
-    if(!bt.dead&&bt.grp){const p=bt.grp.position;
+    if(!bt.dead&&bt.grp&&(bt.shdT||0)<=0){const p=bt.grp.position;
       for(const A of AB_WALLS){
         if(p.x>A.x0&&p.x<A.x1&&p.z>A.z0&&p.z<A.z1){
           const door=Math.abs(p.x-A.cx)<1.7&&p.z>A.z1-1.2;
@@ -9423,8 +9484,8 @@ function step222(dt){
       spawnGhost(cam.position.x,cam.position.y-1.62,cam.position.z,yaw+Math.PI,0x7fe0ff,0.85);
     for(const bt of bots){
       if(bt.dead||!bt.grp)continue;
-      if((bt.dashT||0)>0||gTime<(bt.flsUntil||0)||gTime<(bt.zapUntil||0))
-        spawnGhost(bt.grp.position.x,bt.grp.position.y,bt.grp.position.z,bt.face,0xffa04d,0.85);
+      if((bt.dashT||0)>0||gTime<(bt.flsUntil||0)||gTime<(bt.zapUntil||0)||(bt.slideT||0)>0||(bt.shdT||0)>0)
+        spawnGhost(bt.grp.position.x,bt.grp.position.y+(bt.shdT>0?1.0:0),bt.grp.position.z,bt.face,0xff7a1e,1.0,0.9);
     }
   }
   for(const g of ghosts){
