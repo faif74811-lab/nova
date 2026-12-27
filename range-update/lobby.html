@@ -339,7 +339,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
     <div class="barRow"><span id="stage">正在加载资源</span><span id="pct">0%</span></div>
   </div>
   <div id="tip"></div>
-  <div class="ver">无限进步 · v6.222 · 更新292 · 单机练习作品</div>
+  <div class="ver">无限进步 · v6.223 · 更新293 · 单机练习作品</div>
 </div>
 
 <!-- 大厅 -->
@@ -354,7 +354,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
         <div class="pid">靶场新兵 · ID 10001</div>
       </div>
     </div>
-    <button class="verChip rise r2" id="updChip">v6.222 · 检查更新</button>
+    <button class="verChip rise r2" id="updChip">v6.223 · 检查更新</button>
       <button class="verChip rise r2" id="impChip" style="display:none">导入更新</button>
   </div>
   <div class="spacer"></div>
@@ -375,6 +375,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
     <button class="btn sub" id="helpBtn"><span class="no">03</span>操作说明<span class="chev">›</span></button>
     <button class="btn sub" id="whBtn"><span class="no">04</span>仓库<span class="chev">›</span></button>
     <button class="btn sub" id="loBtn"><span class="no">05</span>配装<span class="chev">›</span></button>
+    <button class="btn sub" id="runeBtn"><span class="no">06</span>符文<span class="chev">›</span></button>
   </div>
   <div class="bottomRow rise r6">
     <div class="notice"><b>公告</b><span>欢迎来到无限进步 · 自瞄开关在「设置 → 靶场设置」里，开火愉快。</span></div>
@@ -501,6 +502,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
   }
   document.getElementById('startBtn').addEventListener('click', function(){ enter(''); });
   document.getElementById('setBtn').addEventListener('click', function(){ enter('#settings'); });
+  document.getElementById('runeBtn').addEventListener('click', function(){ enter('#runes'); });
   document.getElementById('helpBtn').addEventListener('click', function(){ document.getElementById('help').classList.add('open'); });
   document.getElementById('helpClose').addEventListener('click', function(){ document.getElementById('help').classList.remove('open'); });
   var exitBtn = document.getElementById('exitBtn');
@@ -570,7 +572,7 @@ body.gx #lobby{ animation:lobbyIn .9s .18s var(--ease) both; }
     }
   };
   window.__updLatest = function() { toast('已是最新版本'); };
-  var UPD_MY_CODE = 292, _updLastTry = 0;
+  var UPD_MY_CODE = 293, _updLastTry = 0;
   function updSelfCheck() {
     var now = Date.now(); if (now - _updLastTry < 60000) return; _updLastTry = now;
     try {
