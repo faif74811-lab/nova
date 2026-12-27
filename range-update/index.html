@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.229</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.230</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -7648,6 +7648,24 @@ try{
           else{B(t,0.35,seg,fixed,yb+0.175,c,0,0,grp);B(t,fh-2.35,seg,fixed,yb+2.35+(fh-2.35)/2,c,0,0,grp);pane('x',fixed,c,yb,seg);}
         }}
     };
+    // v6.230 centred rear door (2.6w x 2.5h, opening to the floor, window
+    // each side). The old segment-based rear door sat one segment off
+    // centre on 4 of 7 buildings and kept a 0.35m sill across it.
+    const doorWall=(fixed,yb)=>{
+      const dw2=2.6,side=(W-dw2)/2;
+      for(const sgn of[-1,1]){
+        const scx=cx+sgn*(dw2/2+side/2),winW=Math.min(2.6,side-2.2);
+        const p1=(side-winW)/2;
+        B(p1,fh,t,cx+sgn*(dw2/2+p1/2),yb+fh/2,fixed,0,0,grp);C(p1,fh,t,cx+sgn*(dw2/2+p1/2),yb+fh/2,fixed);
+        B(p1,fh,t,cx+sgn*(W/2-p1/2),yb+fh/2,fixed,0,0,grp);C(p1,fh,t,cx+sgn*(W/2-p1/2),yb+fh/2,fixed);
+        B(winW,0.35,t,scx,yb+0.175,fixed,0,0,grp);C(winW,0.35,t,scx,yb+0.175,fixed);
+        B(winW,fh-2.35,t,scx,yb+2.35+(fh-2.35)/2,fixed,0,0,grp);C(winW,fh-2.35,t,scx,yb+2.35+(fh-2.35)/2,fixed);
+        pane('z',fixed,scx,yb,winW);
+      }
+      B(dw2,fh-2.5,t,cx,yb+2.5+(fh-2.5)/2,fixed,0,0,grp);C(dw2,fh-2.5,t,cx,yb+2.5+(fh-2.5)/2,fixed);
+      B(0.18,2.5,0.55,cx-dw2/2-0.09,yb+1.25,fixed,2,0,grp);B(0.18,2.5,0.55,cx+dw2/2+0.09,yb+1.25,fixed,2,0,grp);
+      B(dw2+0.36,0.18,0.55,cx,yb+2.59,fixed,2,0,grp);
+    };
     for(let f=0;f<floors;f++){
       const yb=f*fh,yc=yb+fh/2,top=f===floors-1;
       if(f===0){
@@ -7667,7 +7685,7 @@ try{
         B(0.18,2.8,0.55,cx-dw/2-0.09,yb+1.4,z1,2,0,grp);B(0.18,2.8,0.55,cx+dw/2+0.09,yb+1.4,z1,2,0,grp);
         B(dw+0.36,0.18,0.55,cx,yb+2.89,z1,2,0,grp);
       }else wallWin(true,z1,x0,x1,yb,false);
-      wallWin(true,z0,x0,x1,yb,f===0);
+      if(f===0)doorWall(z0,yb);else wallWin(true,z0,x0,x1,yb,false);
       wallWin(false,x0,z0,z1,yb,false);
       wallWin(false,x1,z0,z1,yb,false);
       const sy=yb+fh;
@@ -7675,15 +7693,24 @@ try{
         B(sx0-x0,0.3,D,(x0+sx0)/2,sy+0.15,cz,0,0,grp);C(sx0-x0,0.3,D,(x0+sx0)/2,sy+0.15,cz);
         B(3.0,0.3,zTop-z0,x1-1.5,sy+0.15,(z0+zTop)/2,0,0,grp);C(3.0,0.3,zTop-z0,x1-1.5,sy+0.15,(z0+zTop)/2);
         B(3.0,0.3,z1-zBot,x1-1.5,sy+0.15,(zBot+z1)/2,0,0,grp);C(3.0,0.3,z1-zBot,x1-1.5,sy+0.15,(zBot+z1)/2);
-        for(let s=0;s<steps;s++){const th=(s+1)*(fh/steps);
+        for(let s=0;s<steps;s++){const th=(s+1)*((fh+0.3)/steps);
           B(2.7,th,runLen/steps+0.05,x1-1.5,yb+th/2,zBot-(s+0.5)*(runLen/steps),1,0,grp);}
-        const rampLen=Math.hypot(runLen,fh);
-        C(2.7,0.3,rampLen,x1-1.5,yb+fh/2-0.14,(zBot+zTop)/2,Math.atan2(fh,runLen),0);
+        const rampLen=Math.hypot(runLen,fh+0.3);
+        C(2.7,0.3,rampLen,x1-1.5,yb+(fh+0.3)/2-0.14,(zBot+zTop)/2,Math.atan2(fh+0.3,runLen),0);
         const rl=(zBot-1.6)-zTop;
         if(rl>0.5){B(0.15,1.0,rl,sx0+0.08,sy+0.8,zTop+rl/2,2,0,grp);C(0.15,1.0,rl,sx0+0.08,sy+0.8,zTop+rl/2);}
       }else{
-        B(W*0.62,0.3,D,cx-W*0.19,sy+0.15,cz,0,0,grp);C(W*0.62,0.3,D,cx-W*0.19,sy+0.15,cz);
-        for(let i=0;i<5;i++)B(0.28,0.34,D*0.9,x0+2+i*(W-4)/4,sy+0.45,cz,1,0,grp);
+        // v6.230 roof: full slab with the same stair opening + a stair run
+        // from the top floor to the roof (was: 62% slab, no way up).
+        B(sx0-x0,0.3,D,(x0+sx0)/2,sy+0.15,cz,0,0,grp);C(sx0-x0,0.3,D,(x0+sx0)/2,sy+0.15,cz);
+        B(3.0,0.3,zTop-z0,x1-1.5,sy+0.15,(z0+zTop)/2,0,0,grp);C(3.0,0.3,zTop-z0,x1-1.5,sy+0.15,(z0+zTop)/2);
+        B(3.0,0.3,z1-zBot,x1-1.5,sy+0.15,(zBot+z1)/2,0,0,grp);C(3.0,0.3,z1-zBot,x1-1.5,sy+0.15,(zBot+z1)/2);
+        for(let s=0;s<steps;s++){const th=(s+1)*((fh+0.3)/steps);
+          B(2.7,th,runLen/steps+0.05,x1-1.5,yb+th/2,zBot-(s+0.5)*(runLen/steps),1,0,grp);}
+        const rampLen2=Math.hypot(runLen,fh+0.3);
+        C(2.7,0.3,rampLen2,x1-1.5,yb+(fh+0.3)/2-0.14,(zBot+zTop)/2,Math.atan2(fh+0.3,runLen),0);
+        const rl2=(zBot-1.6)-zTop;
+        if(rl2>0.5){B(0.15,1.0,rl2,sx0+0.08,sy+0.8,zTop+rl2/2,2,0,grp);C(0.15,1.0,rl2,sx0+0.08,sy+0.8,zTop+rl2/2);}
       }
       // interior pillars/cover kept out of lobby centre + stair strip
       for(const px of[cx-W/4,cx+W/6])for(const pz of[cz-D/4,cz+D/5]){B(0.7,fh,0.7,px,yc,pz,0,0,grp);C(0.7,fh,0.7,px,yc,pz);}
@@ -7699,7 +7726,12 @@ try{
     for(let f=1;f<floors;f++){const by=f*fh;
       B(W+0.24,0.2,0.14,cx,by,z1+0.1,2,0,grp);B(W+0.24,0.2,0.14,cx,by,z0-0.1,2,0,grp);
       B(0.14,0.2,D+0.24,x0-0.1,by,cz,2,0,grp);B(0.14,0.2,D+0.24,x1+0.1,by,cz,2,0,grp);}
-    B(W+0.3,0.55,0.18,cx,0.27,z1+0.12,6,0,grp);B(W+0.3,0.55,0.18,cx,0.27,z0-0.12,6,0,grp);
+    // v6.230 skirting split around the doors (it ran straight across the
+    // main door as a 0.55m barrier on every building)
+    for(const sgn of[-1,1]){
+      const segS=(W-4.6)/2,segN=(W-3.0)/2;
+      B(segS,0.55,0.18,cx+sgn*(2.3+segS/2),0.27,z1+0.12,6,0,grp);
+      B(segN,0.55,0.18,cx+sgn*(1.5+segN/2),0.27,z0-0.12,6,0,grp);}
     B(0.18,0.55,D+0.3,x0-0.12,0.27,cz,6,0,grp);B(0.18,0.55,D+0.3,x1+0.12,0.27,cz,6,0,grp);
     // parapet + coping on roof edge
     B(W,0.6,0.22,cx,H+0.3,z1-0.11,0,0,grp);B(W,0.6,0.22,cx,H+0.3,z0+0.11,0,0,grp);
@@ -7718,8 +7750,9 @@ try{
     B(2.6,0.9,1.6,cx+W*0.28,H+0.75,cz+D*0.26,8,0,grp); // roof AC plant
     B(1.6,0.7,1.2,cx-W*0.36,H+0.65,cz+D*0.3,8,0,grp);
     // AC outdoor units under facade windows (south + north, staggered)
-    for(let f=0;f<floors;f++)for(let i=0;i<Math.floor(W/6);i++){
+    for(let f=1;f<floors;f++)for(let i=0;i<Math.floor(W/6);i++){
       if((i+f+grp)%2)continue;const ax=x0+3.4+i*6;
+      if(Math.abs(ax-cx)<3.8)continue; // keep the entrance canopy clear
       B(0.95,0.68,0.38,ax,f*fh+0.02,z1+0.42,8,0,grp);B(0.7,0.45,0.05,ax,f*fh+0.02,z1+0.63,10,0,grp);
       if((i+f)%3===0){B(0.95,0.68,0.38,ax,f*fh+0.02,z0-0.42,8,0,grp);B(0.7,0.45,0.05,ax,f*fh+0.02,z0-0.63,10,0,grp);}}
     // drain pipes at corners
@@ -7732,8 +7765,8 @@ try{
     // arc corner turret (alternating corner) + L annex on two towers
     const tc=grp%2?{x:x1,z:z0}:{x:x0,z:z1};
     AB_ARC.push({x:tc.x,z:tc.z,r:grp>=4?2.3:1.9,h:H,grp:grp,floors:floors,fh:fh});
-    C(3.4,H,3.4,tc.x,H/2,tc.z);
-    if(grp===1||grp===4){const ax2=cx+W/2+3.4,az2=cz+D/4;
+    C(2.8,H,2.8,tc.x+(tc.x===x0?-0.5:0.5),H/2,tc.z+(tc.z===z0?-0.5:0.5));
+    if(grp===1||grp===4){const ax2=cx+W/2+5.4,az2=cz+D/4; // v6.230 gap so annex no longer blocks east windows
       B(6.8,6.8,9,ax2,3.4,az2,0,0,grp);C(6.8,6.8,9,ax2,3.4,az2);
       B(7.2,0.3,9.4,ax2,6.95,az2,7,0,grp);
       for(let f=0;f<2;f++)for(let i=0;i<2;i++){B(1.7,1.9,0.12,ax2-1.8+i*3.6,f*fh+1.35,az2+4.56,9,0,grp);}}
@@ -7819,14 +7852,18 @@ try{
     g.fillStyle=frame;
     for(let x=0;x<=4;x++)g.fillRect(x*64-2,0,4,256);
     for(let y=0;y<=3;y++)g.fillRect(0,y*86-2,256,4);};
+  // v6.230 clean stone: the old top-to-bottom vein strokes tiled into
+  // vertical black stripes at grazing angles -- gone. Faint wide blotches
+  // + fine grain only; seam is a single pale 1px line at the tile edge.
   const stoneFn=(base,vein)=>(g)=>{
-    g.fillStyle=base;g.fillRect(0,0,256,256);noise(g,1200,40,10,58,12,1);
-    g.strokeStyle=vein;g.lineWidth=1;
-    for(let i=0;i<16;i++){g.globalAlpha=.10+rnd()*.16;g.beginPath();
-      let x=rnd()*256,y=0;g.moveTo(x,y);
-      while(y<256){x+=(rnd()-.5)*36;y+=22+rnd()*30;g.lineTo(x,y);}g.stroke();}
-    g.globalAlpha=1;g.fillStyle='rgba(90,96,104,.55)';
-    g.fillRect(0,0,256,2);g.fillRect(0,128,256,2);g.fillRect(0,0,2,256);g.fillRect(128,0,2,256);};
+    g.fillStyle=base;g.fillRect(0,0,256,256);
+    for(let i=0;i<14;i++){g.fillStyle='rgba(255,255,255,'+(0.04+rnd()*0.05)+')';
+      g.beginPath();g.ellipse(rnd()*256,rnd()*256,30+rnd()*70,18+rnd()*40,rnd()*3,0,7);g.fill();}
+    for(let i=0;i<10;i++){g.fillStyle='rgba(120,130,142,'+(0.03+rnd()*0.04)+')';
+      g.beginPath();g.ellipse(rnd()*256,rnd()*256,26+rnd()*60,16+rnd()*34,rnd()*3,0,7);g.fill();}
+    noise(g,600,210,10,64,7,2);
+    g.fillStyle='rgba(105,112,122,.30)';
+    g.fillRect(0,0,256,1);g.fillRect(0,0,1,256);};
   const brickFn=g=>{g.fillStyle='#c8b8a6';g.fillRect(0,0,256,256);
     for(let y=0;y<16;y++)for(let x=0;x<4;x++){const ox=(y%2)*32;
       g.fillStyle='hsl('+(22+rnd()*10)+','+(26+rnd()*14)+'%,'+(52+rnd()*12)+'%)';
@@ -7842,21 +7879,18 @@ try{
       const gr=g.createLinearGradient(x*128,y*128,x*128+128,y*128+128);
       gr.addColorStop(0,'rgba(255,255,255,.16)');gr.addColorStop(1,'rgba(70,80,95,.10)');
       g.fillStyle=gr;g.fillRect(x*128+3,y*128+3,122,122);}
-    g.fillStyle='rgba(88,96,108,.85)';g.fillRect(0,0,256,3);g.fillRect(0,128,256,3);
-    g.fillRect(0,0,3,256);g.fillRect(128,0,3,256);};
+    g.fillStyle='rgba(96,104,116,.34)';g.fillRect(0,0,256,1);
+    g.fillRect(0,0,1,256);};
   const roofFn=g=>{g.fillStyle='#565c66';g.fillRect(0,0,256,256);noise(g,2600,220,10,34,16,1);
-    g.fillStyle='rgba(40,45,54,.6)';g.fillRect(0,0,256,2);g.fillRect(0,0,2,256);};
+    g.fillStyle='rgba(40,45,54,.30)';g.fillRect(0,0,256,1);g.fillRect(0,0,1,256);};
   const _tx=(fn,px)=>{const t=mkTex(fn,1,true,px||512);t.anisotropy=8;return t;};
-  const wallTexA=_tx(wallFn('#c3c9d1','rgba(96,104,116,.65)','#a9b1bc'));
-  const wallTexB=_tx(brickFn);
-  const wallTexC=_tx(wallFn('#d8cbb4','rgba(130,116,96,.6)','#c2b298'));
-  const corpGlassA=_tx(glassFn('#7fb2d9','#2e5d86','rgba(38,52,68,.95)'));
-  const corpGlassB=_tx(glassFn('#9fd0d8','#33626e','rgba(34,54,60,.95)'));
-  const corpStone=_tx(stoneFn('#cfd4da','rgba(120,130,142,1)'));
+  // v6.230: brick/glass/wall-variant textures unused since the unified
+  // stone facade -- no longer generated (startup + GPU memory saved).
+  const corpStone=_tx(stoneFn('#cfd4da','rgba(120,130,142,1)'),256);
   // v6.229: EVERY building uses the same light-grey stone tile facade
   // (the stone tower from his screenshot) -- materials unified, glass stays
   // one whole breakable pane. Arc turrets share wallMats so they match too.
-  const _stoneMat=new T.MeshStandardMaterial({map:corpStone,color:0xffffff,roughness:0.42,metalness:0.28,envMapIntensity:0.8});
+  const _stoneMat=new T.MeshStandardMaterial({map:corpStone,color:0xffffff,roughness:0.62,metalness:0.08,envMapIntensity:0.35});
   const wallMats=[_stoneMat,_stoneMat,_stoneMat,_stoneMat,_stoneMat,_stoneMat,_stoneMat];
   const mats=[wallMats[0],woodM,new T.MeshStandardMaterial({color:0x8b939e,roughness:0.55,metalness:0.35}),
     new T.MeshStandardMaterial({map:_tx(asphFn),roughness:0.97}),
@@ -8066,6 +8100,11 @@ try{
   // dash/slide impact shatters instead)
   let _lastT=performance.now();
   const _sm=new T.Matrix4(),_sq=new T.Quaternion(),_se=new T.Euler(),_sv=new T.Vector3(),_ss=new T.Vector3();
+  // v6.230 FPS: panes grouped per building (glass scan was all panes x
+  // all buildings every frame); dead shards no longer compose matrices.
+  const panesByGrp={};for(const p of AB_GLASS)(panesByGrp[p.grp]=panesByGrp[p.grp]||[]).push(p);
+  for(let i=0;i<SH_N;i++){_sm.makeScale(0,0,0);shMesh.setMatrixAt(i,_sm);}
+  shMesh.instanceMatrix.needsUpdate=true;
   function abTick(now){
     requestAnimationFrame(abTick);
     const dt=Math.min(0.05,(now-_lastT)/1000);_lastT=now;
@@ -8075,8 +8114,9 @@ try{
         if(s.y<0.05){s.y=0.05;s.vy*=-0.3;s.vx*=0.6;s.vz*=0.6;}
         _se.set(s.rx*s.life*4,0,s.rz*s.life*4);_sq.setFromEuler(_se);
         _sv.set(s.x,s.y,s.z);_ss.setScalar(s.s*Math.min(1,s.life*2));
-      }else{_sv.set(0,-50,0);_ss.setScalar(0.001);_sq.identity();}
-      _sm.compose(_sv,_sq,_ss);shMesh.setMatrixAt(i,_sm);
+        _sm.compose(_sv,_sq,_ss);shMesh.setMatrixAt(i,_sm);
+        if(s.life<=0){_sm.makeScale(0,0,0);shMesh.setMatrixAt(i,_sm);}
+      }
     }
     if(anyShard)shMesh.instanceMatrix.needsUpdate=true;
     try{
@@ -8085,8 +8125,8 @@ try{
         const spd=Math.hypot(v.x,v.z);
         for(const A of AB_WALLS){
           if(t.x<A.x0-1||t.x>A.x1+1||t.z<A.z0-1||t.z>A.z1+1)continue;
-          for(const p of AB_GLASS){
-            if(p.broken||p.grp!==A.grp)continue;
+          for(const p of (panesByGrp[A.grp]||[])){
+            if(p.broken)continue;
             if(Math.abs(t.y+0.0-(p.y-0.55))>1.7)continue;
             let hit=false,nx=0,nz=0;
             if(p.axis==='z'){
