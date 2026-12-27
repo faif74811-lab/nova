@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.223</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.224</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -7605,81 +7605,121 @@ function spawnGhost(x,y,z,ry,col,op){
   g.m.material.color.setHex(col);g.life=g.max=0.65;g.op=op*Math.max(0.9,(S.ghostAmt==null?100:+S.ghostAmt)/100);g.m.scale.set(1.18,1.05,1.18);
   g.m.visible=true;
 }
-const AB_WALLS=[];
+const AB_WALLS=[];const AB_ROADS=[];const AB_GLASS=[];let AB_STATS={};
 try{
-  const boxes=[];
-  const B=(w,h,d,x,y,z,mat,ry)=>boxes.push([w,h,d,x,y,z,ry||0,mat||0]);
-  // v6.223: stairwell-aligned ruins/towers. Stair strip = east 3.0m, slab opening
-  // exactly over the stair run, landing slab at the north end, railing with a gap
-  // at the landing. Windows: sill 0.45 / top 2.35 (1.9m opening, crouch/jump-in).
-  function ruin(cx,cz,W,D,floors){
+  const boxes=[],cols=[];
+  const B=(w,h,d,x,y,z,mat,ry,grp)=>boxes.push([w,h,d,x,y,z,ry||0,mat||0,grp||0]);
+  const C=(w,h,d,x,y,z,rx,ry)=>cols.push([w,h,d,x,y,z,rx||0,ry||0]);
+  // v6.224: lobby-first layout. South big door -> open lobby (south half),
+  // stair strip on east wall starting mid-building ascending north, slab
+  // opening exactly over stair run, landing at north end. Windows sill 0.35 /
+  // top 2.35 with breakable glass panes (AB_GLASS, instanced, no Rapier
+  // collider per pane; player blocked by cheap AABB push until broken).
+  // Colliders: ONE fixed body, stair steps merged to one ramp collider,
+  // sill/lintel merged to full-length strips -> far fewer bodies/colliders.
+  function ruin(cx,cz,W,D,floors,grp){
     const t=0.45,fh=3.4,x0=cx-W/2,x1=cx+W/2,z0=cz-D/2,z1=cz+D/2;
     const sx0=x1-3.0;
-    const zStart=z1-1.8,runLen=Math.min(D-4.2,11),zTop=zStart-runLen,steps=16;
-    const wallWin=(horiz,fixed,c0,c1,yb,door)=>{
+    const zBot=z1-3.8,runLen=Math.min(8.8,D-5.0),zTop=zBot-runLen,steps=16;
+    const pane=(axis,fixed,c,yb,w)=>{
+      AB_GLASS.push({axis:axis,fixed:fixed,c:c,y:yb+1.35,w:w-0.08,h:1.94,broken:0,grp:grp});
+      // window cross frame (visual only)
+      if(axis==='z'){B(0.07,1.94,0.08,c,yb+1.35,fixed,2,0,grp);B(w-0.08,0.07,0.08,c,yb+1.35,fixed,2,0,grp);}
+      else{B(0.08,1.94,0.07,fixed,yb+1.35,c,2,0,grp);B(0.08,0.07,w-0.08,fixed,yb+1.35,c,2,0,grp);}
+    };
+    const wallWin=(horiz,fixed,c0,c1,yb,doorW)=>{
       const len=c1-c0,n=Math.max(2,Math.round(len/6)),seg=len/(n*2+1);
+      // merged sill + lintel colliders (full length strips)
+      if(horiz){C(len,0.35,t,(c0+c1)/2,yb+0.175,fixed);C(len,fh-2.35,t,(c0+c1)/2,yb+2.35+(fh-2.35)/2,fixed);}
+      else{C(t,0.35,len,fixed,yb+0.175,(c0+c1)/2);C(t,fh-2.35,len,fixed,yb+2.35+(fh-2.35)/2,(c0+c1)/2);}
       for(let i=0;i<=n;i++){const c=c0+seg*(2*i+0.5);
-        if(horiz)B(seg,fh,t,c,yb+fh/2,fixed);else B(t,fh,seg,fixed,yb+fh/2,c);}
+        if(horiz){B(seg,fh,t,c,yb+fh/2,fixed,0,0,grp);C(seg,fh,t,c,yb+fh/2,fixed);}
+        else{B(t,fh,seg,fixed,yb+fh/2,c,0,0,grp);C(t,fh,seg,fixed,yb+fh/2,c);}}
       for(let i=0;i<n;i++){const c=c0+seg*(2*i+1.5);
-        if(door&&i===(n>>1)){
-          if(horiz)B(seg,fh-2.5,t,c,yb+2.5+(fh-2.5)/2,fixed);else B(t,fh-2.5,seg,fixed,yb+2.5+(fh-2.5)/2,c);
+        if(doorW&&i===(n>>1)){
+          // rear door: opening to floor, lintel only (visual+collider above 2.5)
+          if(horiz){B(seg,fh-2.5,t,c,yb+2.5+(fh-2.5)/2,fixed,0,0,grp);B(seg,0.35,t,c,yb+0.175,fixed,0,0,grp);}
+          else{B(t,fh-2.5,seg,fixed,yb+2.5+(fh-2.5)/2,c,0,0,grp);B(t,0.35,seg,fixed,yb+0.175,c,0,0,grp);}
+          // remove sill collider segment effect: sill strip is low (0.35) step-over, acceptable threshold
         }else{
-          if(horiz){B(seg,0.45,t,c,yb+0.225,fixed);B(seg,fh-2.35,t,c,yb+2.35+(fh-2.35)/2,fixed);}
-          else{B(t,0.45,seg,fixed,yb+0.225,c);B(t,fh-2.35,seg,fixed,yb+2.35+(fh-2.35)/2,c);}
+          if(horiz){B(seg,0.35,t,c,yb+0.175,fixed,0,0,grp);B(seg,fh-2.35,t,c,yb+2.35+(fh-2.35)/2,fixed,0,0,grp);pane('z',fixed,c,yb,seg);}
+          else{B(t,0.35,seg,fixed,yb+0.175,c,0,0,grp);B(t,fh-2.35,seg,fixed,yb+2.35+(fh-2.35)/2,c,0,0,grp);pane('x',fixed,c,yb,seg);}
         }}
     };
     for(let f=0;f<floors;f++){
       const yb=f*fh,yc=yb+fh/2,top=f===floors-1;
-      if(f===0){const seg=(W-3.4)/2;B(seg,fh,t,x0+seg/2,yc,z1);B(seg,fh,t,x1-seg/2,yc,z1);
-        B(3.4,fh-2.6,t,cx,yb+2.6+(fh-2.6)/2,z1);}
-      else wallWin(true,z1,x0,x1,yb,false);
+      if(f===0){
+        // south facade: centred BIG door 4.2w x 2.8h, window each side, lobby behind
+        const dw=4.2,side=(W-dw)/2;
+        for(const sgn of[-1,1]){
+          const scx=cx+sgn*(dw/2+side/2),winW=Math.min(2.6,side-2.2);
+          const p1=(side-winW)/2;
+          B(p1,fh,t,cx+sgn*(dw/2+p1/2),yc,z1,0,0,grp);C(p1,fh,t,cx+sgn*(dw/2+p1/2),yc,z1);
+          B(p1,fh,t,cx+sgn*(W/2-p1/2),yc,z1,0,0,grp);C(p1,fh,t,cx+sgn*(W/2-p1/2),yc,z1);
+          B(winW,0.35,t,scx,yb+0.175,z1,0,0,grp);C(winW,0.35,t,scx,yb+0.175,z1);
+          B(winW,fh-2.35,t,scx,yb+2.35+(fh-2.35)/2,z1,0,0,grp);C(winW,fh-2.35,t,scx,yb+2.35+(fh-2.35)/2,z1);
+          pane('z',z1,scx,yb,winW);
+        }
+        B(dw,fh-2.8,t,cx,yb+2.8+(fh-2.8)/2,z1,0,0,grp);C(dw,fh-2.8,t,cx,yb+2.8+(fh-2.8)/2,z1);
+        // door frame trim
+        B(0.18,2.8,0.55,cx-dw/2-0.09,yb+1.4,z1,2,0,grp);B(0.18,2.8,0.55,cx+dw/2+0.09,yb+1.4,z1,2,0,grp);
+        B(dw+0.36,0.18,0.55,cx,yb+2.89,z1,2,0,grp);
+      }else wallWin(true,z1,x0,x1,yb,false);
       wallWin(true,z0,x0,x1,yb,f===0);
       wallWin(false,x0,z0,z1,yb,false);
       wallWin(false,x1,z0,z1,yb,false);
       const sy=yb+fh;
       if(!top){
-        B(sx0-x0,0.3,D,(x0+sx0)/2,sy+0.15,cz);
-        B(3.0,0.3,zTop-z0,x1-1.5,sy+0.15,(z0+zTop)/2);
+        B(sx0-x0,0.3,D,(x0+sx0)/2,sy+0.15,cz,0,0,grp);C(sx0-x0,0.3,D,(x0+sx0)/2,sy+0.15,cz);
+        B(3.0,0.3,zTop-z0,x1-1.5,sy+0.15,(z0+zTop)/2,0,0,grp);C(3.0,0.3,zTop-z0,x1-1.5,sy+0.15,(z0+zTop)/2);
+        B(3.0,0.3,z1-zBot,x1-1.5,sy+0.15,(zBot+z1)/2,0,0,grp);C(3.0,0.3,z1-zBot,x1-1.5,sy+0.15,(zBot+z1)/2);
         for(let s=0;s<steps;s++){const th=(s+1)*(fh/steps);
-          B(2.7,th,runLen/steps+0.05,x1-1.5,yb+th/2,zStart-(s+0.5)*(runLen/steps),1);}
-        const rl=runLen-1.8;
-        B(0.15,1.0,rl,sx0+0.08,sy+0.8,zTop+1.8+rl/2,2);
+          B(2.7,th,runLen/steps+0.05,x1-1.5,yb+th/2,zBot-(s+0.5)*(runLen/steps),1,0,grp);}
+        const rampLen=Math.hypot(runLen,fh);
+        C(2.7,0.3,rampLen,x1-1.5,yb+fh/2-0.14,(zBot+zTop)/2,Math.atan2(fh,runLen),0);
+        const rl=(zBot-1.6)-zTop;
+        if(rl>0.5){B(0.15,1.0,rl,sx0+0.08,sy+0.8,zTop+rl/2,2,0,grp);C(0.15,1.0,rl,sx0+0.08,sy+0.8,zTop+rl/2);}
       }else{
-        B(W*0.62,0.3,D,cx-W*0.19,sy+0.15,cz);
-        for(let i=0;i<5;i++)B(0.28,0.34,D*0.9,x0+2+i*(W-4)/4,sy+0.45,cz,1);
+        B(W*0.62,0.3,D,cx-W*0.19,sy+0.15,cz,0,0,grp);C(W*0.62,0.3,D,cx-W*0.19,sy+0.15,cz);
+        for(let i=0;i<5;i++)B(0.28,0.34,D*0.9,x0+2+i*(W-4)/4,sy+0.45,cz,1,0,grp);
       }
-      for(const px of[cx-W/4,cx+W/5])for(const pz of[cz-D/4,cz+D/4])B(0.7,fh,0.7,px,yc,pz);
-      B(3.2,1.1,0.5,cx-W/5,yb+0.55,cz,2);B(0.5,1.1,3.0,cx+W/7,yb+0.55,cz+D/6,2);
-      B(1.1,1.1,1.1,cx-W/3,yb+0.55,cz+D/4,1);B(1.1,1.1,1.1,cx-W/3,yb+1.65,cz+D/4,1);
+      // interior pillars/cover kept out of lobby centre + stair strip
+      for(const px of[cx-W/4,cx+W/6])for(const pz of[cz-D/4,cz+D/5]){B(0.7,fh,0.7,px,yc,pz,0,0,grp);C(0.7,fh,0.7,px,yc,pz);}
+      B(3.2,1.1,0.5,cx-W/5,yb+0.55,cz-D/6,2,0,grp);C(3.2,1.1,0.5,cx-W/5,yb+0.55,cz-D/6);
+      B(0.5,1.1,3.0,cx-W/8,yb+0.55,cz+D/5,2,0,grp);C(0.5,1.1,3.0,cx-W/8,yb+0.55,cz+D/5);
+      B(1.1,1.1,1.1,cx-W/3,yb+0.55,cz+D/4,1,0,grp);C(1.1,1.1,1.1,cx-W/3,yb+0.55,cz+D/4);
+      B(1.1,1.1,1.1,cx-W/3,yb+1.65,cz+D/4,1,0,grp);C(1.1,1.1,1.1,cx-W/3,yb+1.65,cz+D/4);
     }
-    B(6,1.6,0.45,cx-W/2-3.5,0.8,cz+D/4,0,0.4);B(4.5,1.1,0.45,cx+W/2+3,0.55,cz-D/5,0,-0.3);
-    for(let i=0;i<7;i++)B(0.8+rnd()*1.4,0.5+rnd()*0.7,0.8+rnd()*1.2,cx+(rnd()-0.5)*(W+8),0.35,cz+(rnd()>0.5?1:-1)*(D/2+1.5+rnd()*2.5),0,rnd()*3);
-    AB_WALLS.push({x0:x0-0.4,x1:x1+0.4,z0:z0-0.4,z1:z1+0.4,cx:cx,cz:cz});
+    B(6,1.6,0.45,cx-W/2-3.5,0.8,cz+D/4,0,0.4,grp);B(4.5,1.1,0.45,cx+W/2+3,0.55,cz-D/5,0,-0.3,grp);
+    for(let i=0;i<7;i++)B(0.8+rnd()*1.4,0.5+rnd()*0.7,0.8+rnd()*1.2,cx+(rnd()-0.5)*(W+8),0.35,cz+(rnd()>0.5?1:-1)*(D/2+1.5+rnd()*2.5),0,rnd()*3,grp);
+    AB_WALLS.push({x0:x0-0.4,x1:x1+0.4,z0:z0-0.4,z1:z1+0.4,cx:cx,cz:cz,floors:floors,fh:fh,grp:grp});
   }
-  ruin(-30,-32,26,18,3);
-  ruin(36,32,22,16,2);
-  ruin(-44,64,20,15,2);
-  ruin(58,-34,18,14,2);
-  ruin(-68,16,24,18,7);
-  ruin(68,-62,22,17,8);
-  ruin(6,-74,20,16,6);
+  ruin(-30,-32,26,18,3,0);
+  ruin(36,32,22,16,2,1);
+  ruin(-44,64,20,15,2,2);
+  ruin(58,-34,18,14,2,3);
+  ruin(-68,16,24,18,7,4);
+  ruin(68,-62,22,17,8,5);
+  ruin(6,-74,20,16,6,6);
   const road=(x0,z0,x1,z1,w)=>{
     const horiz=Math.abs(x1-x0)>=Math.abs(z1-z0);
     const len=horiz?Math.abs(x1-x0):Math.abs(z1-z0),cx=(x0+x1)/2,cz=(z0+z1)/2;
-    B(horiz?len+w:w,0.06,horiz?w:len+w,cx,0.03,cz,3);
-    if(horiz){B(len+w,0.12,0.5,cx,0.06,cz-w/2-0.25,6);B(len+w,0.12,0.5,cx,0.06,cz+w/2+0.25,6);}
-    else{B(0.5,0.12,len+w,cx-w/2-0.25,0.06,cz,6);B(0.5,0.12,len+w,cx+w/2+0.25,0.06,cz,6);}
+    B(horiz?len+w:w,0.06,horiz?w:len+w,cx,0.03,cz,3,0,7);
+    AB_ROADS.push(horiz?{x0:cx-(len+w)/2,x1:cx+(len+w)/2,z0:cz-w/2,z1:cz+w/2}
+                       :{x0:cx-w/2,x1:cx+w/2,z0:cz-(len+w)/2,z1:cz+(len+w)/2});
+    if(horiz){B(len+w,0.12,0.5,cx,0.06,cz-w/2-0.25,6,0,7);B(len+w,0.12,0.5,cx,0.06,cz+w/2+0.25,6,0,7);}
+    else{B(0.5,0.12,len+w,cx-w/2-0.25,0.06,cz,6,0,7);B(0.5,0.12,len+w,cx+w/2+0.25,0.06,cz,6,0,7);}
     const nd=Math.floor(len/4);
     for(let i=0;i<nd;i++){const u=-len/2+2+i*4;
-      if(horiz)B(1.8,0.02,0.22,cx+u,0.075,cz,4);else B(0.22,0.02,1.8,cx,0.075,cz+u,4);}
+      if(horiz)B(1.8,0.02,0.22,cx+u,0.075,cz,4,0,7);else B(0.22,0.02,1.8,cx,0.075,cz+u,4,0,7);}
   };
   road(0,-86,0,86,8);road(-86,0,86,0,8);
   road(-30,-32,0,-32,6);road(0,32,36,32,6);road(-44,64,0,64,6);road(0,-34,58,-34,6);
   road(-68,16,0,16,6);road(0,-62,68,-62,6);road(0,-70,14,-70,6);
   const lamp=(x,z,dx,dz)=>{
-    B(0.22,5.2,0.22,x,2.6,z,2);
-    B(Math.abs(dx)*1.6+0.16,0.16,Math.abs(dz)*1.6+0.16,x+dx*0.8,5.15,z+dz*0.8,2);
-    B(0.85,0.18,0.4,x+dx*1.6,5.05,z+dz*1.6,5,Math.atan2(dx,dz));
+    B(0.22,5.2,0.22,x,2.6,z,2,0,7);C(0.22,5.2,0.22,x,2.6,z);
+    B(Math.abs(dx)*1.6+0.16,0.16,Math.abs(dz)*1.6+0.16,x+dx*0.8,5.15,z+dz*0.8,2,0,7);
+    B(0.85,0.18,0.4,x+dx*1.6,5.05,z+dz*1.6,5,Math.atan2(dx,dz),7);
   };
   for(let i=-3;i<=3;i++){if(i===0)continue;
     lamp(i%2?5.2:-5.2,i*24,i%2?-1:1,0);
@@ -7691,8 +7731,9 @@ try{
     new T.MeshStandardMaterial({color:0xf5e9c8,roughness:0.6,emissive:0x554a2a}),
     new T.MeshStandardMaterial({color:0xffd9a0,emissive:0xffb45e,emissiveIntensity:2.2,roughness:0.4}),
     new T.MeshStandardMaterial({color:0x9aa0a8,roughness:0.95})];
-  for(let mi=0;mi<mats.length;mi++){
-    const list=boxes.filter(b=>b[7]===mi);if(!list.length)continue;
+  // merge per building+material so frustum/shadow culling can skip whole towers
+  for(let grp=0;grp<=7;grp++)for(let mi=0;mi<mats.length;mi++){
+    const list=boxes.filter(b=>b[8]===grp&&b[7]===mi);if(!list.length)continue;
     let vcount=0;const geos=[];
     for(const b of list){
       let g=new T.BoxGeometry(b[0],b[1],b[2]);g=g.toNonIndexed?g.toNonIndexed():g;
@@ -7705,21 +7746,325 @@ try{
       pos.set(g.getAttribute('position').array,o*3);
       nor.set(g.getAttribute('normal').array,o*3);
       if(g.getAttribute('uv'))uv.set(g.getAttribute('uv').array,o*2);
-      o+=g.getAttribute('position').count;
+      o+=g.getAttribute('position').count;g.dispose();
     }
     const geo=new T.BufferGeometry();
     geo.setAttribute('position',new T.BufferAttribute(pos,3));
     geo.setAttribute('normal',new T.BufferAttribute(nor,3));
     geo.setAttribute('uv',new T.BufferAttribute(uv,2));
-    const mesh=new T.Mesh(geo,mats[mi]);mesh.castShadow=mi<3;mesh.receiveShadow=true;scene.add(mesh);
+    geo.computeBoundingSphere();
+    const mesh=new T.Mesh(geo,mats[mi]);
+    mesh.castShadow=(grp<7&&mi<2);mesh.receiveShadow=true;scene.add(mesh);
   }
-  for(const lx of[-5.2,5.2])for(const lz of[-24,24]){
-    const pl=new T.PointLight(0xffc98a,0.85,20,2);pl.position.set(lx,5,lz);scene.add(pl);}
-  if(world)for(const b of boxes){
-    if(b[6]||b[7]>=3)continue;
-    mk(null,false,CD().cuboid(b[0]/2,b[1]/2,b[2]/2).setFriction(0.9),b[3],b[4],b[5]);
+  // breakable glass: one InstancedMesh for every pane
+  const glassMat=new T.MeshStandardMaterial({color:0xa8dcf2,transparent:true,opacity:0.30,roughness:0.08,metalness:0.35,emissive:0x2a4a5e,emissiveIntensity:0.55,side:T.DoubleSide,depthWrite:false});
+  const glassMesh=new T.InstancedMesh(new T.PlaneGeometry(1,1),glassMat,AB_GLASS.length);
+  const _gm=new T.Matrix4(),_gq=new T.Quaternion(),_ge=new T.Euler(),_gv=new T.Vector3(),_gs=new T.Vector3();
+  AB_GLASS.forEach((p,i)=>{
+    p.idx=i;
+    _ge.set(0,p.axis==='x'?Math.PI/2:0,0);_gq.setFromEuler(_ge);
+    if(p.axis==='z')_gv.set(p.c,p.y,p.fixed);else _gv.set(p.fixed,p.y,p.c);
+    _gs.set(p.w,p.h,1);_gm.compose(_gv,_gq,_gs);glassMesh.setMatrixAt(i,_gm);
+  });
+  glassMesh.instanceMatrix.needsUpdate=true;glassMesh.frustumCulled=false;scene.add(glassMesh);
+  window.__abGlass=glassMesh;
+  // glass shards pool
+  const SH_N=260,shards=[];
+  const shMesh=new T.InstancedMesh(new T.TetrahedronGeometry(0.09),
+    new T.MeshBasicMaterial({color:0xcfeeff,transparent:true,opacity:0.9}),SH_N);
+  shMesh.frustumCulled=false;scene.add(shMesh);
+  for(let i=0;i<SH_N;i++)shards.push({life:0,x:0,y:-50,z:0,vx:0,vy:0,vz:0,rx:0,rz:0,s:1});
+  let shIdx=0;
+  window.__breakGlass=function(p,dirx,diry,dirz){
+    if(!p||p.broken)return;p.broken=1;
+    _gm.makeScale(0,0,0);glassMesh.setMatrixAt(p.idx,_gm);glassMesh.instanceMatrix.needsUpdate=true;
+    const px=p.axis==='z'?p.c:p.fixed,pz=p.axis==='z'?p.fixed:p.c;
+    for(let i=0;i<30;i++){
+      const s=shards[shIdx++%SH_N];
+      const u=(Math.random()-0.5)*p.w,v=(Math.random()-0.5)*p.h;
+      s.x=px+(p.axis==='z'?u:0);s.y=p.y+v;s.z=pz+(p.axis==='x'?u:0);
+      s.vx=(dirx||0)*2.2+(Math.random()-0.5)*2.4;s.vy=(diry||0)*1.2+Math.random()*1.6;
+      s.vz=(dirz||0)*2.2+(Math.random()-0.5)*2.4;
+      s.rx=Math.random()*9;s.rz=Math.random()*9;s.s=0.6+Math.random()*1.5;s.life=0.9+Math.random()*0.5;
+    }
+    try{if(typeof aOK==='function'&&aOK()){const t=AC.currentTime+0.002;
+      nz(t,0.16,6800,2400,'highpass',1.2,0.85);nz(t+0.03,0.28,5200,1500,'bandpass',2.5,0.6);
+      tn(t,0.22,3400+Math.random()*900,1900,0.30,'sine');tn(t+0.05,0.3,4600,2600,0.18,'sine');}}catch(e){}
+  };
+  // ONE fixed body for every building/road collider
+  if(world){
+    const body=world.createRigidBody(RAPIER.RigidBodyDesc.fixed());
+    const _q=new T.Quaternion(),_e=new T.Euler();
+    for(const c of cols){
+      const cd=CD().cuboid(c[0]/2,c[1]/2,c[2]/2).setFriction(0.9).setTranslation(c[3],c[4],c[5]);
+      if(c[6]||c[7]){_e.set(c[6],c[7],0);_q.setFromEuler(_e);cd.setRotation({x:_q.x,y:_q.y,z:_q.z,w:_q.w});}
+      world.createCollider(cd,body);
+    }
   }
+  AB_STATS={boxes:boxes.length,colliders:cols.length,panes:AB_GLASS.length};
+  window.__abStats=AB_STATS;
+  // per-frame: shard update + glass blocking (push player out of intact panes,
+  // dash/slide impact shatters instead)
+  let _lastT=performance.now();
+  const _sm=new T.Matrix4(),_sq=new T.Quaternion(),_se=new T.Euler(),_sv=new T.Vector3(),_ss=new T.Vector3();
+  function abTick(now){
+    requestAnimationFrame(abTick);
+    const dt=Math.min(0.05,(now-_lastT)/1000);_lastT=now;
+    let anyShard=false;
+    for(let i=0;i<SH_N;i++){const s=shards[i];
+      if(s.life>0){anyShard=true;s.life-=dt;s.vy-=9.8*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;s.z+=s.vz*dt;
+        if(s.y<0.05){s.y=0.05;s.vy*=-0.3;s.vx*=0.6;s.vz*=0.6;}
+        _se.set(s.rx*s.life*4,0,s.rz*s.life*4);_sq.setFromEuler(_se);
+        _sv.set(s.x,s.y,s.z);_ss.setScalar(s.s*Math.min(1,s.life*2));
+      }else{_sv.set(0,-50,0);_ss.setScalar(0.001);_sq.identity();}
+      _sm.compose(_sv,_sq,_ss);shMesh.setMatrixAt(i,_sm);
+    }
+    if(anyShard)shMesh.instanceMatrix.needsUpdate=true;
+    try{
+      if(typeof pb!=='undefined'&&pb){
+        const t=pb.translation(),v=pb.linvel();
+        const spd=Math.hypot(v.x,v.z);
+        for(const A of AB_WALLS){
+          if(t.x<A.x0-1||t.x>A.x1+1||t.z<A.z0-1||t.z>A.z1+1)continue;
+          for(const p of AB_GLASS){
+            if(p.broken||p.grp!==A.grp)continue;
+            if(Math.abs(t.y+0.0-(p.y-0.55))>1.7)continue;
+            let hit=false,nx=0,nz=0;
+            if(p.axis==='z'){
+              if(Math.abs(t.z-p.fixed)<0.42&&Math.abs(t.x-p.c)<p.w/2+0.30){hit=true;nz=t.z>=p.fixed?1:-1;}
+            }else{
+              if(Math.abs(t.x-p.fixed)<0.42&&Math.abs(t.z-p.c)<p.w/2+0.30){hit=true;nx=t.x>=p.fixed?1:-1;}
+            }
+            if(!hit)continue;
+            if(spd>6.5){window.__breakGlass(p,v.x/(spd||1),0,v.z/(spd||1));continue;}
+            const nt={x:t.x,y:t.y,z:t.z};
+            if(p.axis==='z')nt.z=p.fixed+nz*0.43;else nt.x=p.fixed+nx*0.43;
+            pb.setTranslation(nt,true);
+            pb.setLinvel({x:nx?v.x*0.1:v.x,y:v.y,z:nz?v.z*0.1:v.z},true);
+          }
+        }
+      }
+    }catch(e){}
+  }
+  requestAnimationFrame(abTick);
 }catch(e){console.warn('ruins failed',e);}
+/* ===== v6.224: surface footsteps (road/indoor hard, grass original) ===== */
+try{
+  const _sndStep0=sndStep;
+  sndStep=function(run,spd){
+    try{
+      const px=cam.position.x,pz=cam.position.z,py=cam.position.y;
+      let surf=0; // 0 grass 1 road 2 indoor
+      for(const A of AB_WALLS){if(px>A.x0&&px<A.x1&&pz>A.z0&&pz<A.z1&&py<A.floors*A.fh+1.6){surf=2;break;}}
+      if(!surf)for(const r of AB_ROADS){if(px>=r.x0&&px<=r.x1&&pz>=r.z0&&pz<=r.z1&&py<2.2){surf=1;break;}}
+      if(surf&&typeof aOK==='function'&&aOK()){
+        const sv=spd==null?1:Math.max(0.3,Math.min(1,spd/4.6)),t=AC.currentTime+0.003,v=(run?0.62:0.40)*sv;
+        if(surf===1){ // asphalt: hard tap + grit
+          nz(t,0.055,2600+Math.random()*700,700,'bandpass',1.1,v);
+          nz(t,0.035,5200,2200,'highpass',0.8,v*0.5);
+          tn(t,0.07,190,80,v*0.55,'sine');
+        }else{ // indoor concrete: hollow knock + slight reverb
+          const bus=AC.createGain();bus.gain.value=0.5;bus.connect(revIn);
+          nz(t,0.06,1900+Math.random()*500,500,'bandpass',1.4,v,bus);
+          nz(t,0.05,2400,800,'bandpass',1.2,v*0.8);
+          tn(t,0.11,240,95,v*0.7,'sine');
+        }
+        return;
+      }
+    }catch(e){}
+    _sndStep0(run,spd);
+  };
+}catch(e){}
+/* ===== v6.224: shooting shatters glass (nearest pane, wall-occlusion checked) ===== */
+try{
+  const _sndShot0=sndShot,_gv2=new T.Vector3();
+  sndShot=function(k,sup){
+    try{
+      cam.getWorldDirection(_gv2);
+      const ox=cam.position.x,oy=cam.position.y,oz=cam.position.z;
+      let best=null,bestT=130;
+      for(const p of AB_GLASS){
+        if(p.broken)continue;
+        // ray vs pane AABB (thin box)
+        const cx=p.axis==='z'?p.c:p.fixed,cz=p.axis==='z'?p.fixed:p.c;
+        const hx=p.axis==='z'?p.w/2:0.06,hz=p.axis==='x'?p.w/2:0.06,hy=p.h/2;
+        let tmin=0,tmax=bestT,ok=true;
+        const axes=[[ox,_gv2.x,cx-hx,cx+hx],[oy,_gv2.y,p.y-hy,p.y+hy],[oz,_gv2.z,cz-hz,cz+hz]];
+        for(const a of axes){
+          if(Math.abs(a[1])<1e-8){if(a[0]<a[2]||a[0]>a[3]){ok=false;break;}}
+          else{let t1=(a[2]-a[0])/a[1],t2=(a[3]-a[0])/a[1];if(t1>t2){const tt=t1;t1=t2;t2=tt;}
+            tmin=Math.max(tmin,t1);tmax=Math.min(tmax,t2);if(tmin>tmax){ok=false;break;}}
+        }
+        if(ok&&tmin>0.3&&tmin<bestT){bestT=tmin;best=p;}
+      }
+      if(best){
+        let blocked=false;
+        if(world){const hit=world.castRay(new RAPIER.Ray({x:ox,y:oy,z:oz},{x:_gv2.x,y:_gv2.y,z:_gv2.z}),bestT-0.25,true,undefined,undefined,undefined,pb);
+          if(hit)blocked=true;}
+        if(!blocked)window.__breakGlass(best,_gv2.x,_gv2.y,_gv2.z);
+      }
+    }catch(e){}
+    _sndShot0(k,sup);
+  };
+}catch(e){}
+/* ===== v6.224: skill stacking (long-press + slide, 4/8 dirs, fully editable) ===== */
+try{
+  const SK224=[
+    {id:'bdm',n:'领域',fn:()=>toggleDomain()},
+    {id:'bms',n:'御厨子',fn:()=>castShrine()},
+    {id:'bepi',n:'墓志铭',fn:()=>{if(gTime<meltUntil){meltPenalty();return;}toggleEpitaph();}},
+    {id:'bte',n:'时删',fn:()=>{if(gTime<meltUntil){meltPenalty();return;}toggleTimeErase();}},
+    {id:'bheal',n:'治疗',fn:()=>castHeal()},
+    {id:'bsd',n:'简易',fn:()=>castSimpleDomain()},
+    {id:'bzap',n:'雷冲',fn:()=>castZap()},
+    {id:'bcr',n:'高楼',fn:()=>castCity()},
+    {id:'bgr',n:'飞锁',fn:()=>castGrapple()},
+    {id:'bfls',n:'雷驰',fn:()=>{flsStart();setTimeout(()=>flsStop(),1400);}},
+    {id:'bppr',n:'飘纸',fn:()=>castPaper()}
+  ];
+  const BASE224=SK224.slice(0,9); // hold-type buttons keep their own gesture as base
+  const DIRS224=[['u','上',0,-1],['d','下',0,1],['l','左',-1,0],['r','右',1,0],
+                 ['ul','左上',-1,-1],['ur','右上',1,-1],['dl','左下',-1,1],['dr','右下',1,1]];
+  const skName=id=>{const s=SK224.find(x=>x.id===id);return s?s.n:'无';};
+  const skCast=id=>{const s=SK224.find(x=>x.id===id);if(s)try{s.fn();}catch(e){}};
+  function stackDefault(){
+    const map={};
+    BASE224.forEach((b,i)=>{
+      const others=SK224.filter(s=>s.id!==b.id);
+      map[b.id]={};
+      DIRS224.forEach((d,j)=>{map[b.id][d[0]]=others[(i+j)%others.length].id;});
+    });
+    return {on:1,mode:8,map:map};
+  }
+  if(!S.stack||!S.stack.map)S.stack=stackDefault();
+  if(S.stack.mode!==4&&S.stack.mode!==8)S.stack.mode=8;
+  // --- settings group + full editor panel ---
+  const setEl=$('set');
+  let stackPanel=null;
+  function renderStackEditor(){
+    if(!stackPanel)return;
+    const mode=S.stack.mode;
+    let h='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">'
+      +'<div style="font-size:20px;font-weight:800;letter-spacing:.2em;color:#ffe9b0">技能叠放编辑</div>'
+      +'<button id="stackClose" class="b" style="padding:6px 14px">关闭</button></div>'
+      +'<div style="font-size:12px;opacity:.8;margin-bottom:10px">每个按钮位可叠放多个技能：短按=原技能，长按出方向提示，滑到方向松手释放。'
+      +'当前 '+(mode===8?'8 方向（上下左右+四斜向）':'4 方向（上下左右）')+'。改动立即保存。雷驰/飘纸是按住型技能，只作方向技能、不作叠放位。</div>'
+      +'<div style="display:flex;gap:8px;margin-bottom:14px">'
+      +'<button id="stackMode4" class="b" style="flex:1;padding:10px;'+(mode===4?'outline:2px solid #ffc33c;':'')+'">4 方向</button>'
+      +'<button id="stackMode8" class="b" style="flex:1;padding:10px;'+(mode===8?'outline:2px solid #ffc33c;':'')+'">8 方向</button>'
+      +'<button id="stackReset" class="b" style="flex:1;padding:10px">恢复预设</button></div>';
+    for(const b of BASE224){
+      h+='<div style="margin-bottom:14px;background:rgba(16,24,44,.72);border:1px solid rgba(140,180,255,.35);border-radius:12px;padding:10px">'
+        +'<div style="font-weight:800;color:#eaf3ff;margin-bottom:8px">叠放位 · '+b.n+' <span style="font-weight:400;opacity:.65;font-size:12px">短按释放 '+b.n+'</span></div>'
+        +'<div style="display:grid;grid-template-columns:repeat('+(mode===8?4:2)+',1fr);gap:8px">';
+      for(const d of DIRS224){
+        if(mode===4&&d[0].length>1)continue;
+        const cur=(S.stack.map[b.id]||{})[d[0]]||'';
+        h+='<label style="font-size:12px;color:#cfe2ff">'+d[1]+'滑<select data-slot="'+b.id+'" data-dir="'+d[0]+'" style="width:100%;margin-top:4px;padding:7px;border-radius:8px;background:#101a30;color:#fff;border:1px solid rgba(140,180,255,.5)">'
+          +'<option value="">无</option>'
+          +SK224.map(s=>'<option value="'+s.id+'"'+(s.id===cur?' selected':'')+'>'+s.n+'</option>').join('')
+          +'</select></label>';
+      }
+      h+='</div></div>';
+    }
+    stackPanel.innerHTML=h;
+    stackPanel.querySelector('#stackClose').onclick=()=>{stackPanel.style.display='none';};
+    stackPanel.querySelector('#stackMode4').onclick=()=>{S.stack.mode=4;save();syncStackSettings();renderStackEditor();};
+    stackPanel.querySelector('#stackMode8').onclick=()=>{S.stack.mode=8;save();syncStackSettings();renderStackEditor();};
+    stackPanel.querySelector('#stackReset').onclick=()=>{const on=S.stack.on,mode=S.stack.mode;S.stack=stackDefault();S.stack.on=on;S.stack.mode=mode;save();renderStackEditor();pop('叠放已恢复预设');};
+    stackPanel.querySelectorAll('select[data-slot]').forEach(sel=>{
+      sel.onchange=()=>{
+        const slot=sel.getAttribute('data-slot'),dir=sel.getAttribute('data-dir');
+        S.stack.map[slot]=S.stack.map[slot]||{};
+        S.stack.map[slot][dir]=sel.value;save();
+      };
+    });
+  }
+  function syncStackSettings(){
+    const o=$('stackOn'),m=$('stackMode');
+    if(o)o.value=S.stack.on?'1':'0';
+    if(m)m.value=String(S.stack.mode);
+  }
+  if(setEl){
+    const g=document.createElement('div');g.className='sgroup';
+    g.innerHTML='<div class="sgT">技能叠放（v6.224）</div>'
+      +'<label>技能叠放<select id="stackOn"><option value="1">开（长按滑动选技能）</option><option value="0">关</option></select></label>'
+      +'<label>叠放方向数<select id="stackMode"><option value="4">4 方向</option><option value="8">8 方向</option></select></label>'
+      +'<button id="stackEdit" class="b" style="width:100%;padding:10px;margin-top:6px">编辑叠放（每个位·每个方向自己选）</button>'
+      +'<div style="font-size:11px;opacity:.75;margin-top:4px">短按=原技能；长按技能键出方向提示，滑到方向松手释放对应技能，省屏幕地方。叠放按钮照常可在按键布局里移动/缩放/隐藏。</div>';
+    setEl.appendChild(g);
+    $('stackOn').onchange=e=>{S.stack.on=+e.target.value;save();};
+    $('stackMode').onchange=e=>{S.stack.mode=+e.target.value;save();renderStackEditor();};
+    $('stackEdit').onclick=()=>{renderStackEditor();stackPanel.style.display='block';};
+    syncStackSettings();
+  }
+  stackPanel=document.createElement('div');
+  stackPanel.style.cssText='position:fixed;inset:0;z-index:95;display:none;overflow:auto;padding:22px 18px;box-sizing:border-box;background:rgba(6,10,22,.94);color:#fff';
+  document.body.appendChild(stackPanel);
+  // --- long-press + slide gesture (capture on window, before button handlers) ---
+  let hintEl=null;
+  function showHint(cx,cy,slot,selDir){
+    if(!hintEl){hintEl=document.createElement('div');
+      hintEl.style.cssText='position:fixed;inset:0;z-index:80;pointer-events:none';
+      document.body.appendChild(hintEl);}
+    const mode=S.stack.mode,R=86;
+    let h='';
+    for(const d of DIRS224){
+      if(mode===4&&d[0].length>1)continue;
+      const id=(S.stack.map[slot]||{})[d[0]];if(!id)continue;
+      const len=Math.hypot(d[2],d[3]),x=cx+d[2]/len*R,y=cy+d[3]/len*R,on=selDir===d[0];
+      h+='<div style="position:absolute;left:'+(x-34)+'px;top:'+(y-34)+'px;width:68px;height:68px;border-radius:50%;'
+        +'display:flex;flex-direction:column;align-items:center;justify-content:center;'
+        +'background:'+(on?'rgba(255,195,60,.92)':'rgba(14,24,48,.85)')+';color:'+(on?'#14100a':'#eaf3ff')+';'
+        +'border:2px solid '+(on?'#ffe9b0':'rgba(140,200,255,.8)')+';transform:scale('+(on?1.22:1)+');'
+        +'font-size:13px;font-weight:800;box-shadow:0 0 16px rgba(90,170,255,.45)">'
+        +'<span style="font-size:10px;opacity:.75">'+d[1]+'</span>'+skName(id)+'</div>';
+    }
+    hintEl.innerHTML=h;hintEl.style.display='block';
+  }
+  function hideHint(){if(hintEl)hintEl.style.display='none';}
+  let gest=null;
+  window.addEventListener('pointerdown',e=>{
+    if(!S.stack.on||editUI||gest)return;
+    const el=e.target&&e.target.closest?e.target.closest('[id]'):null;
+    if(!el||!BASE224.some(b=>b.id===el.id))return;
+    e.stopPropagation();e.preventDefault();
+    const r=el.getBoundingClientRect();
+    gest={id:e.pointerId,slot:el.id,x0:e.clientX,y0:e.clientY,cx:r.left+r.width/2,cy:r.top+r.height/2,long:false,dir:''};
+    gest.timer=setTimeout(()=>{if(gest){gest.long=true;showHint(gest.cx,gest.cy,gest.slot,'');}},260);
+  },true);
+  window.addEventListener('pointermove',e=>{
+    if(!gest||e.pointerId!==gest.id)return;
+    const dx=e.clientX-gest.x0,dy=e.clientY-gest.y0,dist=Math.hypot(dx,dy);
+    if(!gest.long&&dist>26){ // quick slide also opens the wheel
+      clearTimeout(gest.timer);gest.long=true;showHint(gest.cx,gest.cy,gest.slot,'');
+    }
+    if(gest.long){
+      let dir='';
+      if(dist>30){
+        const ang=Math.atan2(dy,dx)*180/Math.PI;
+        if(S.stack.mode===8){
+          const dirs=['r','dr','d','dl','l','ul','u','ur'];
+          dir=dirs[Math.round(((ang+360)%360)/45)%8];
+        }else{
+          dir=Math.abs(dx)>=Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u');
+        }
+        if(!((S.stack.map[gest.slot]||{})[dir]))dir='';
+      }
+      if(dir!==gest.dir){gest.dir=dir;showHint(gest.cx,gest.cy,gest.slot,dir);}
+    }
+  },true);
+  function gestEnd(e,cancel){
+    if(!gest||e.pointerId!==gest.id)return;
+    const g=gest;gest=null;clearTimeout(g.timer);hideHint();
+    if(cancel)return;
+    if(!g.long){skCast(g.slot);return;} // short tap = original skill
+    if(g.dir){const id=(S.stack.map[g.slot]||{})[g.dir];if(id)skCast(id);}
+    // long-press released at centre = cancel, no accidental cast
+  }
+  window.addEventListener('pointerup',e=>gestEnd(e,false),true);
+  window.addEventListener('pointercancel',e=>gestEnd(e,true),true);
+}catch(e){console.warn('skill stack failed',e);}
 let runePanel=null;
 function renderRunes(){
   if(!runePanel)return;
