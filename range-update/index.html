@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.228</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.229</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -7853,16 +7853,11 @@ try{
   const corpGlassA=_tx(glassFn('#7fb2d9','#2e5d86','rgba(38,52,68,.95)'));
   const corpGlassB=_tx(glassFn('#9fd0d8','#33626e','rgba(34,54,60,.95)'));
   const corpStone=_tx(stoneFn('#cfd4da','rgba(120,130,142,1)'));
-  // grp 0-3 clean light walls; grp 4/5/6 towers = corporate glass curtain /
-  // stone / metal-glass (envMap from scene.environment gives the reflection)
-  const wallMats=[
-    new T.MeshStandardMaterial({map:wallTexA,color:0xffffff,roughness:0.82,metalness:0.05}),
-    new T.MeshStandardMaterial({map:wallTexB,color:0xf2e4d4,roughness:0.85,metalness:0.03}),
-    new T.MeshStandardMaterial({map:wallTexC,color:0xffffff,roughness:0.82,metalness:0.05}),
-    new T.MeshStandardMaterial({map:wallTexA,color:0xdfe8f2,roughness:0.8,metalness:0.06}),
-    new T.MeshStandardMaterial({map:corpGlassA,color:0xffffff,roughness:0.16,metalness:0.72,envMapIntensity:1.35}),
-    new T.MeshStandardMaterial({map:corpStone,color:0xffffff,roughness:0.42,metalness:0.28,envMapIntensity:0.8}),
-    new T.MeshStandardMaterial({map:corpGlassB,color:0xffffff,roughness:0.14,metalness:0.75,envMapIntensity:1.45})];
+  // v6.229: EVERY building uses the same light-grey stone tile facade
+  // (the stone tower from his screenshot) -- materials unified, glass stays
+  // one whole breakable pane. Arc turrets share wallMats so they match too.
+  const _stoneMat=new T.MeshStandardMaterial({map:corpStone,color:0xffffff,roughness:0.42,metalness:0.28,envMapIntensity:0.8});
+  const wallMats=[_stoneMat,_stoneMat,_stoneMat,_stoneMat,_stoneMat,_stoneMat,_stoneMat];
   const mats=[wallMats[0],woodM,new T.MeshStandardMaterial({color:0x8b939e,roughness:0.55,metalness:0.35}),
     new T.MeshStandardMaterial({map:_tx(asphFn),roughness:0.97}),
     new T.MeshStandardMaterial({color:0xe8e2cc,roughness:0.75,emissive:0x2c2818}),
@@ -8175,7 +8170,7 @@ try{
    fly anywhere, phase through buildings/enemies, never through the ground.
    Invincible + faster while active, no attack, no other traits. ===== */
 let shdOn=false,shdUntil=0,shdCDUntil=0,shdBtnSec=-999,shdGrp=null,shdCore=null,
-    shdFog=null,shdFogBase=null,shdEyes=[],shdVin=null,shdBurst=0,shdGrace=false,
+    shdFog=null,shdFogBase=null,shdEyes=[],shdInner=null,shdVin=null,shdBurst=0,shdGrace=false,
     shdGraceT=0,shdTrail=null,shdTrailLife=null,shdTrailIdx=0,shdSpawnT=0;
 const shdHold={up:false,dn:false},_shdV=[0,0,0];
 window.__shdOn=0;
@@ -8193,9 +8188,9 @@ function shdBuild(){
   shdCore=new T.Mesh(new T.SphereGeometry(0.72,24,18),
     new T.MeshBasicMaterial({color:0x020203,transparent:true,opacity:0.94,depthWrite:false}));
   shdCore.scale.set(0.95,1.25,0.95);shdCore.renderOrder=8;shdCore.frustumCulled=false;shdGrp.add(shdCore);
-  const inner=new T.Mesh(new T.SphereGeometry(0.5,20,14),
+  shdInner=new T.Mesh(new T.SphereGeometry(0.5,20,14),
     new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.97,depthWrite:false}));
-  inner.scale.set(0.9,1.3,0.9);inner.renderOrder=8;inner.frustumCulled=false;shdGrp.add(inner);
+  shdInner.scale.set(0.9,1.3,0.9);shdInner.renderOrder=8;shdInner.frustumCulled=false;shdGrp.add(shdInner);
   // two glowing red eyes on the front face
   for(const sx of [-1,1]){
     const eye=new T.Mesh(new T.SphereGeometry(0.055,12,10),
@@ -8312,6 +8307,17 @@ function stepShd(dt){
   const t=(world&&pb)?pb.translation():FB;
   shdGrp.position.set(t.x,t.y+0.08,t.z);
   shdGrp.rotation.y=yaw+Math.PI;
+  // v6.229: the black ball + two red eyes are what OTHER viewers see.
+  // First person (camera inside the ball) must not render own core/eyes/
+  // fog shell blocking the view; only the light vignette + trail remain.
+  // If the camera is ever farther away (third person/replay), the full
+  // form with red eyes shows again.
+  const _fp=(typeof cam!=='undefined'&&cam&&cam.position)
+    ?cam.position.distanceTo(shdGrp.position)<2.2:true;
+  if(shdCore)shdCore.visible=!_fp;
+  if(shdInner)shdInner.visible=!_fp;
+  for(const _e of shdEyes)_e.visible=!_fp;
+  if(shdFog)shdFog.visible=!_fp;
   const pulse=1+0.1*Math.sin(gTime*5.2)+shdBurst*0.9;
   shdCore.scale.set(0.95*pulse,1.25*pulse,0.95*pulse);
   shdFog.rotation.y+=dt*2.6;shdFog.rotation.x=Math.sin(gTime*1.7)*0.35;
@@ -8407,6 +8413,11 @@ try{
       }
     }
     if(changed)save();
+    // v6.229 belt-and-braces: a skill placed into the stack appears ONLY
+    // inside the wheel, never as an outside button (applyUI also hides it;
+    // this direct pass covers any path that re-shows buttons).
+    for(const s of SK224){const el=$(s.id);
+      if(el&&hid.has(s.id)&&!editUI)el.style.display='none';}
     try{stackBadge();}catch(e){}
     try{applyUI();}catch(e){}
   }
@@ -8431,7 +8442,7 @@ try{
     let h='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">'
       +'<div style="font-size:20px;font-weight:800;letter-spacing:.2em;color:#ffe9b0">技能叠放编辑</div>'
       +'<button id="stackClose" class="b" style="padding:6px 14px">关闭</button></div>'
-      +'<div style="font-size:12px;opacity:.8;margin-bottom:10px">只有一个「技能」叠放按钮：长按出放射方向提示，滑到方向松手释放；其他技能都是正常点按的独立按钮。'
+      +'<div style="font-size:12px;opacity:.8;margin-bottom:10px">只有一个「技能」叠放按钮：长按出拼合轮盘，滑到方向松手释放；其他技能都是正常点按的独立按钮。'
       +'当前 '+(mode===8?'8 方向（上下左右+四斜向）':'4 方向（上下左右）')+'。改动立即保存。雷驰/飘纸是按住型技能，只作方向技能、不作叠放位。'
       +'被配进叠放方向的技能，其独立按钮会自动隐藏省地方，位置已保存；关掉叠放或移出后按原位恢复。</div>'
       +(()=>{const hid=[...stackHiddenIds()];
@@ -8478,7 +8489,7 @@ try{
       +'<label>技能叠放<select id="stackOn"><option value="1">开（一个「技能」按钮长按滑动）</option><option value="0">关</option></select></label>'
       +'<label>叠放方向数<select id="stackMode"><option value="4">4 方向</option><option value="8">8 方向</option></select></label>'
       +'<button id="stackEdit" class="b" style="width:100%;padding:10px;margin-top:6px">编辑叠放（一个按钮·每个方向自己选）</button>'
-      +'<div style="font-size:11px;opacity:.75;margin-top:4px">只有一个「技能」叠放按钮：长按出放射方向提示，滑到方向松手释放；其他技能正常点按。被收入叠放的技能独立按钮自动隐藏、位置保存，关叠放或移出后原位恢复；布局编辑时仍可移动/缩放。</div>';
+      +'<div style="font-size:11px;opacity:.75;margin-top:4px">只有一个「技能」叠放按钮：长按出拼合轮盘，滑到方向松手释放；其他技能正常点按。被收入叠放的技能独立按钮自动隐藏、位置保存，关叠放或移出后原位恢复；布局编辑时仍可移动/缩放。</div>';
     const mainEl=$('setMain'),navEl=$('setNav');
     (mainEl||setEl).appendChild(g);
     if(navEl){const nb=document.createElement('button');nb.textContent='技能叠放';
@@ -8497,8 +8508,10 @@ try{
   let hintEl=null;
   const SK_ICON={bdm:'◎',bms:'✕',bepi:'▦',bte:'◐',bheal:'✚',bsd:'◇',
                  bzap:'⚡',bcr:'▥',bgr:'⌒',bfls:'≋',bppr:'▱',bshd:'◉'};
-  // v6.226 radial wheel per user sketch: centre 「技能」 hub, spokes radiate
-  // to fan-sector nodes (icon + name), slide along the spoke to select.
+  // v6.229 wheel: sectors拼合 into ONE complete disc -- no spoke lines,
+  // no gaps between sectors; centre 「技能」 hub, icon + name per sector,
+  // slide to a direction to select. Empty directions drawn dim so the
+  // disc stays whole.
   function showHint(cx,cy,slot,selDir){
     if(!hintEl){hintEl=document.createElement('div');
       hintEl.style.cssText='position:fixed;inset:0;z-index:80;pointer-events:none';
@@ -8509,19 +8522,16 @@ try{
       +'viewBox="0 0 '+innerWidth+' '+innerHeight+'">';
     let nodes='';
     for(const d of dirs){
-      const id=(S.stack.one||{})[d[0]];if(!id)continue;
-      const ang=Math.atan2(d[3],d[2]),on=selDir===d[0];
-      const a0=ang-step*Math.PI/360+0.035,a1=ang+step*Math.PI/360-0.035;
+      const id=(S.stack.one||{})[d[0]];
+      const ang=Math.atan2(d[3],d[2]),on=!!id&&selDir===d[0];
+      const a0=ang-step*Math.PI/360,a1=ang+step*Math.PI/360;
       const P=(r,a)=>[(cx+r*Math.cos(a)).toFixed(1),(cy+r*Math.sin(a)).toFixed(1)];
       const p0=P(R1,a0),p1=P(R2,a0),p2=P(R2,a1),p3=P(R1,a1);
       svg+='<path d="M'+p0+' L'+p1+' A'+R2+' '+R2+' 0 0 1 '+p2+' L'+p3
         +' A'+R1+' '+R1+' 0 0 0 '+p0+' Z" fill="'
-        +(on?'rgba(255,195,60,.88)':'rgba(16,30,58,.78)')
-        +'" stroke="'+(on?'#ffe9b0':'rgba(140,200,255,.75)')+'" stroke-width="'+(on?2.4:1.4)+'"/>';
-      const tip=P(R2+16,ang),hub=P(10,ang);
-      svg+='<line x1="'+hub[0]+'" y1="'+hub[1]+'" x2="'+tip[0]+'" y2="'+tip[1]
-        +'" stroke="'+(on?'#ffe9b0':'rgba(170,215,255,.85)')
-        +'" stroke-width="'+(on?3:1.6)+'" stroke-linecap="round"/>';
+        +(on?'rgba(255,195,60,.92)':id?'rgba(16,30,58,.82)':'rgba(10,18,36,.55)')
+        +'" stroke="none"/>';
+      if(!id)continue;
       const nx=cx+Math.cos(ang)*(R1+R2)/2,ny=cy+Math.sin(ang)*(R1+R2)/2;
       nodes+='<div style="position:absolute;left:'+(nx-30)+'px;top:'+(ny-24)+'px;width:60px;'
         +'display:flex;flex-direction:column;align-items:center;justify-content:center;'
@@ -8530,10 +8540,12 @@ try{
         +'<span style="font-size:21px;line-height:1.05;font-weight:900">'+(SK_ICON[id]||'◆')+'</span>'
         +'<span style="font-size:12px;font-weight:800;letter-spacing:.08em">'+skName(id)+'</span></div>';
     }
-    svg+='</svg>';
+    svg+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R2+'" fill="none" '
+      +'stroke="rgba(170,215,255,.8)" stroke-width="2"/>'
+      +'<circle cx="'+cx+'" cy="'+cy+'" r="'+R1+'" fill="rgba(10,20,42,.94)" '
+      +'stroke="rgba(255,217,138,.9)" stroke-width="2"/></svg>';
     const hub='<div style="position:absolute;left:'+(cx-27)+'px;top:'+(cy-27)+'px;width:54px;height:54px;'
-      +'border-radius:16px;transform:rotate(45deg);background:rgba(10,20,42,.92);'
-      +'border:2px solid rgba(255,217,138,.9);box-shadow:0 0 18px rgba(255,195,60,.45)"></div>'
+      +'border-radius:50%;background:transparent;pointer-events:none"></div>'
       +'<div style="position:absolute;left:'+(cx-27)+'px;top:'+(cy-13)+'px;width:54px;text-align:center;'
       +'color:#ffe9b0;font-size:16px;font-weight:900;letter-spacing:.18em;text-indent:.18em">技能</div>'
       +'<div style="position:absolute;left:'+(cx-3)+'px;top:'+(cy+12)+'px;width:6px;height:6px;'
