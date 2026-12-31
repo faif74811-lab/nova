@@ -161,7 +161,7 @@ body.touch #bheal{display:flex}
 <label>视野 FOV<input type="range" id="sf" min="60" max="100" step="1"><b id="sfv"></b></label>
 <label>实时阴影<select id="ss"><option value="1">开</option><option value="0">关</option></select></label>
 <label>自适应帧率目标<select id="stf"><option value="-1">自动（匹配屏幕）</option><option value="0">关</option><option value="60">60</option><option value="90">90</option><option value="120">120</option><option value="144">144</option><option value="165">165</option></select></label>
-<label>时间 / 天气<select id="wth"><option value="0">正午</option><option value="1">午后</option><option value="2">黄昏</option><option value="3">大暴雨</option><option value="4">大暴雪</option><option value="5">夜晚</option></select></label>
+<label>时间 / 天气<select id="wth"><option value="0">正午</option><option value="1">午后</option><option value="2">黄昏</option><option value="3">大暴雨</option><option value="4">大暴雪</option><option value="5">夜晚</option></select></label><label>雨量强度（雨天生效）<input type="range" id="rainAmt" min="0" max="100" step="5"><b id="rainAmtv"></b></label><label>地面平面反射<select id="reflMode"><option value="0">关</option><option value="1">雨天开（默认）</option><option value="2">常开</option></select></label><label>反射强度<input type="range" id="reflAmt" min="0" max="100" step="5"><b id="reflAmtv"></b></label>
 <label>音量<input type="range" id="svol" min="0" max="1" step="0.05"><b id="svolv"></b></label><label>背景音乐<select id="sbgm"><option value="1">开</option><option value="0">关</option></select></label><label>音乐曲目<select id="sbgmT"><option value="gate">入场曲（仅大厅）</option><option value="orig">原声</option><option value="stay">Stay With Me</option><option value="rain">雨爱</option></select></label><label>大厅音乐音量<input type="range" id="sbgmVol" min="0" max="1" step="0.05"><b id="sbgmVolv"></b></label><label>设置栏背景<select id="ssetBg"><option value="vg">梵高星夜·动态</option><option value="orig">之前·磨砂透明</option></select></label>
 </div>
 <div class="sgroup"><div class="sgT">操作</div>
@@ -979,7 +979,7 @@ const save=()=>{try{localStorage.setItem('fps3d_set',JSON.stringify(S));}catch(e
 window.addEventListener('pagehide',()=>{try{save();}catch(e){}});document.addEventListener('visibilitychange',()=>{if(document.hidden){try{save();}catch(e){}}});
 const lv=()=>LV[S.q]||LV[2];
 let Q=0,composer=null,bloom=null,finalPass=null,rays=null,bhRays=null,EXPO=0.42,resA=1,resPend=false;let chainN=null,chainD=null,chainCur=null;
-S.fx=Object.assign({ao:1,gi:1,fog:1,dof:1,rt:1,rays:1,dust:1,taa:1,fogd:.4,dofa:.4,sharp:.35},S.fx||{});if(S.v2!==1){S.v2=1;S.fx.fogd=.4;S.fx.dofa=.4;}if(S.v3!==1){S.v3=1;S.fx.sharp=.35;S.fx.taa=1;}if(S.v4!==1){S.v4=1;S.fx.dof=0;}if(S.v5!==1){S.v5=1;S.fx.sharp=.5;}
+S.fx=Object.assign({ao:1,gi:1,fog:1,dof:1,rt:1,rays:1,dust:1,taa:1,fogd:.4,dofa:.4,sharp:.35},S.fx||{});if(S.rainAmt==null)S.rainAmt=80;if(S.reflMode==null)S.reflMode=1;if(S.reflAmt==null)S.reflAmt=75;if(S.v2!==1){S.v2=1;S.fx.fogd=.4;S.fx.dofa=.4;}if(S.v3!==1){S.v3=1;S.fx.sharp=.35;S.fx.taa=1;}if(S.v4!==1){S.v4=1;S.fx.dof=0;}if(S.v5!==1){S.v5=1;S.fx.sharp=.5;}
 const QV='varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
 const Final={uniforms:{tDiffuse:{value:null},ex:{value:0.42},vig:{value:0},uInv:{value:new T.Vector2(0.001,0.001)},uSh:{value:.35},uAA:{value:0}},vertexShader:QV,
 fragmentShader:`uniform sampler2D tDiffuse;uniform float ex;uniform float vig;uniform vec2 uInv;uniform float uSh;uniform float uAA;varying vec2 vUv;
@@ -1205,9 +1205,9 @@ const PRE=[{e:48,a:140,fog:0x9fbbd6,i:1.9,r:2.4,fd:0.006},{e:20,a:150,fog:0xc9b7
 let wxI=0,wxT=0,wxF=0,lightT=8,lflash=0;
 let tp=5;let nightF=1;
 function setTime(i){try{envClean=null;}catch(e){}const p=PRE[i];wxI=p.wx||0;wxT=wxI?1:0;sunVec.setFromSphericalCoords(1,(90-p.e)*Math.PI/180,p.a*Math.PI/180);
-sun.intensity=p.i;sun.color.setHex(p.sc||(i===2?0xffb070:i===1?0xffe2b8:0xfff1d6));scene.fog.color.setHex(p.fog);scene.userData.fogT=p.fd*(Q?0.35:1)*fogMul();
+sun.intensity=p.i;sun.color.setHex(p.sc||(i===2?0xffb070:i===1?0xffe2b8:0xfff1d6));scene.fog.color.setHex(p.fog);scene.userData.fogT=p.fd*(Q?0.35:1)*fogMul()*(wxI===1?(0.55+0.85*Math.max(0,Math.min(1,(S.rainAmt==null?80:S.rainAmt)/100))):1);
 EXPO=0.42*(p.ex||1);renderer.toneMappingExposure=EXPO;
-cloudU.cv.value=p.cv||0;cloudU.dk.value=p.dk||1;cirrus.visible=false;cloud.visible=false;rain.visible=wxI===1;spl.visible=wxI===1;snow.visible=wxI===2;grassM.roughness=wxI===1?0.45:0.95;
+cloudU.cv.value=p.cv||0;cloudU.dk.value=p.dk||1;cirrus.visible=false;cloud.visible=false;rain.visible=wxI===1;spl.visible=wxI===1;try{bnc.visible=wxI===1;}catch(e){}snow.visible=wxI===2;grassM.roughness=wxI===1?0.45:0.95;
 if(sky){const u=sky.material.uniforms;u.sunPosition.value.copy(sunVec);u.turbidity.value=wxI?18:7;u.rayleigh.value=p.r;u.mieCoefficient.value=wxI?0.04:0.005;u.mieDirectionalG.value=wxI?0.6:0.82;
 envScene.add(sky);sky.visible=true;if(envRT)envRT.dispose();envRT=pm.fromScene(envScene);scene.environment=envRT.texture;sky.visible=false;scene.add(sky);}
 else scene.background=new T.Color(p.fog);
@@ -1614,7 +1614,7 @@ fragmentShader:'varying float vA;void main(){vec2 c=gl_PointCoord-.5;float a=smo
 dust.frustumCulled=false;scene.add(dust);
 // ---------- 天气粒子：在时间抗锯齿之后叠加 ----------
 const wScene=new T.Scene();
-const wxU=()=>({tDepth:{value:null},uUseD:{value:0},uRes:{value:new T.Vector2(1,1)},uSc:{value:800},uT:{value:0},uP:{value:new T.Vector3()}});
+const wxU=()=>({tDepth:{value:null},uUseD:{value:0},uRes:{value:new T.Vector2(1,1)},uSc:{value:800},uT:{value:0},uP:{value:new T.Vector3()},uAmt:{value:0.8}});const rainAmt01=()=>Math.max(0,Math.min(1,(S.rainAmt==null?80:S.rainAmt)/100));
 const WXD='uniform sampler2D tDepth;uniform float uUseD;uniform vec2 uRes;',WXK='if(uUseD>.5){float sd=texture2D(tDepth,gl_FragCoord.xy/uRes).r;if(gl_FragCoord.z>sd+.0001)discard;}';
 const rainU=wxU(),snowU=wxU(),splU=wxU();
 const NR=7000,rP=new Float32Array(NR*12),rK=new Float32Array(NR*8),rS=new Float32Array(NR*4),rI=new Uint16Array(NR*6);
@@ -1623,12 +1623,12 @@ for(let k=0;k<4;k++){const o=i*4+k;rP[o*3]=x;rP[o*3+1]=y;rP[o*3+2]=z;rK[o*2]=kx[
 const b=i*4;rI.set([b,b+1,b+2,b,b+2,b+3],i*6);}
 const rg=new T.BufferGeometry();rg.setAttribute('position',new T.BufferAttribute(rP,3));rg.setAttribute('aK',new T.BufferAttribute(rK,2));rg.setAttribute('aS',new T.BufferAttribute(rS,1));rg.setIndex(new T.BufferAttribute(rI,1));
 const rainM=new T.ShaderMaterial({uniforms:rainU,transparent:true,depthWrite:false,fog:false,side:T.DoubleSide,
-vertexShader:`uniform float uT;uniform vec3 uP;uniform vec2 uRes;attribute vec2 aK;attribute float aS;varying float vA;
-void main(){vec3 p=position;float sp=11.+aS*5.;p.y-=mod(uT*sp+aS*30.,30.);p=mod(p-uP+15.,30.)-15.+uP;
+vertexShader:`uniform float uT;uniform float uAmt;uniform vec3 uP;uniform vec2 uRes;attribute vec2 aK;attribute float aS;varying float vA;
+void main(){vec3 p=position;float sp=(11.+aS*5.)*(0.72+uAmt*0.6);p.y-=mod(uT*sp+aS*30.,30.);p=mod(p-uP+15.,30.)-15.+uP;
 vec3 dv=normalize(vec3(.22,-1.,.06))*(.35+aS*.3)*(sp/12.);vec4 c0=projectionMatrix*viewMatrix*vec4(p,1.);vec4 c1=projectionMatrix*viewMatrix*vec4(p-dv,1.);
 if(c0.w<.1||c1.w<.1){gl_Position=vec4(2.,2.,2.,1.);vA=0.;return;}
 vec2 s0=c0.xy/c0.w,s1=c1.xy/c1.w;vec2 asp=vec2(uRes.x/uRes.y,1.);vec2 dir=(s1-s0)*asp;float L=length(dir);dir=L>1e-5?dir/L:vec2(0.,1.);vec2 pp=vec2(-dir.y,dir.x)/asp;
-vec4 c=mix(c0,c1,aK.y);c.xy+=pp*aK.x*.0042*c.w;gl_Position=c;float d=c0.w;vA=smoothstep(24.,4.,d)*smoothstep(.2,1.,d)*(1.-aK.y*.6);}`,
+vec4 c=mix(c0,c1,aK.y);c.xy+=pp*aK.x*.0042*c.w;gl_Position=c;float d=c0.w;vA=smoothstep(24.,4.,d)*smoothstep(.2,1.,d)*(1.-aK.y*.6)*step(aS,uAmt)*(0.55+uAmt*0.75);}`,
 fragmentShader:WXD+'varying float vA;void main(){'+WXK+'gl_FragColor=vec4(vec3(.78,.88,1.05),vA*.55);}'});
 const rain=new T.Mesh(rg,rainM);rain.frustumCulled=false;rain.visible=false;wScene.add(rain);
 const NS=9000,sP=new Float32Array(NS*3),sS=new Float32Array(NS);for(let i=0;i<NS;i++){sP[i*3]=rnd()*30;sP[i*3+1]=rnd()*30;sP[i*3+2]=rnd()*30;sS[i]=rnd();}
@@ -1639,16 +1639,93 @@ void main(){vec3 p=position;float sp=.9+aS*1.1;p.y-=mod(uT*sp+aS*30.,30.);p.x+=s
 vec4 mv=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;float d=-mv.z;float dia=.012+aS*.03;gl_PointSize=clamp(dia*uSc/max(d,.3),1.5,48.);vA=smoothstep(26.,3.,d)*smoothstep(.2,.9,d);}`,
 fragmentShader:WXD+'varying float vA;void main(){'+WXK+'vec2 c=gl_PointCoord-.5;float r=length(c)*2.;float a=smoothstep(1.,.35,r)*vA;gl_FragColor=vec4(vec3(1.5,1.55,1.7),a*.95);}'});
 const snow=new T.Points(sg,snowM);snow.frustumCulled=false;snow.visible=false;wScene.add(snow);
-const NSP=500,pS=new Float32Array(NSP*3),pSs=new Float32Array(NSP);for(let i=0;i<NSP;i++){pS[i*3]=rnd()*24;pS[i*3+1]=.03;pS[i*3+2]=rnd()*24;pSs[i]=rnd();}
+const NSP=1800,pS=new Float32Array(NSP*3),pSs=new Float32Array(NSP);for(let i=0;i<NSP;i++){pS[i*3]=rnd()*24;pS[i*3+1]=.03;pS[i*3+2]=rnd()*24;pSs[i]=rnd();}
 const spg=new T.BufferGeometry();spg.setAttribute('position',new T.BufferAttribute(pS,3));spg.setAttribute('aS',new T.BufferAttribute(pSs,1));
 const splM=new T.ShaderMaterial({uniforms:splU,transparent:true,depthWrite:false,fog:false,
-vertexShader:`uniform float uT,uSc;uniform vec3 uP;attribute float aS;varying float vA;
-void main(){vec3 p=position;p.xz=mod(p.xz-uP.xz+12.,24.)-12.+uP.xz;float ph=fract(uT*2.2+aS*9.);vec4 mv=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;float d=-mv.z;
-gl_PointSize=clamp((.08+.32*ph)*uSc/max(d,.3),1.,44.);vA=(1.-ph)*smoothstep(14.,2.,d)*step(.0,d);}`,
-fragmentShader:WXD+'varying float vA;void main(){'+WXK+'float r=length(gl_PointCoord-.5)*2.;float a=smoothstep(.25,0.,abs(r-.7))*vA*.7;gl_FragColor=vec4(vec3(.8,.9,1.),a);}'});
+vertexShader:`uniform float uT,uSc,uAmt;uniform vec3 uP;attribute float aS;varying float vA;varying float vPh;
+void main(){vec3 p=position;p.xz=mod(p.xz-uP.xz+12.,24.)-12.+uP.xz;float cyc=0.85+aS*0.7;float ph=fract(uT/cyc+aS*9.);vPh=ph;vec4 mv=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;float d=-mv.z;
+gl_PointSize=clamp((.10+.85*ph)*uSc/max(d,.3),1.,90.);vA=(1.-ph)*(1.-ph)*smoothstep(17.,2.5,d)*step(aS,uAmt)*(0.5+uAmt*0.9);}`,
+fragmentShader:WXD+'varying float vA;varying float vPh;void main(){'+WXK+'float r=length(gl_PointCoord-.5)*2.;float ring=smoothstep(.16,0.,abs(r-.88))+smoothstep(.13,0.,abs(r-.58))*.75+smoothstep(.11,0.,abs(r-.30))*.5;float a=ring*vA*.85;gl_FragColor=vec4(vec3(.82,.92,1.05),a);}'});
 const spl=new T.Points(spg,splM);spl.frustumCulled=false;spl.visible=false;wScene.add(spl);
-function renderWx(useD,tex,w,h){const sc=h/(2*Math.tan(cam.fov*Math.PI/360));[rainU,snowU,splU].forEach(u=>{u.uUseD.value=useD;u.tDepth.value=tex;u.uRes.value.set(w,h);u.uSc.value=sc;});
-rainM.depthTest=snowM.depthTest=splM.depthTest=!useD;const ac=renderer.autoClear;renderer.autoClear=false;renderer.render(wScene,cam);renderer.autoClear=ac;}
+function renderWx(useD,tex,w,h){const sc=h/(2*Math.tan(cam.fov*Math.PI/360));[rainU,snowU,splU,bncU].forEach(u=>{u.uUseD.value=useD;u.tDepth.value=tex;u.uRes.value.set(w,h);u.uSc.value=sc;});
+rainM.depthTest=snowM.depthTest=splM.depthTest=bncM.depthTest=!useD;const ac=renderer.autoClear;renderer.autoClear=false;renderer.render(wScene,cam);renderer.autoClear=ac;}
+// v6.238 rain bounce droplets: ballistic splash beads jumping off the ground
+const bncU=wxU();
+const NBN=3600,bP=new Float32Array(NBN*3),bS=new Float32Array(NBN),bD=new Float32Array(NBN*2);
+for(let i=0;i<NBN;i++){bP[i*3]=rnd()*24;bP[i*3+1]=0.03;bP[i*3+2]=rnd()*24;bS[i]=rnd();const an=rnd()*6.2832;bD[i*2]=Math.cos(an);bD[i*2+1]=Math.sin(an);}
+const bng=new T.BufferGeometry();bng.setAttribute('position',new T.BufferAttribute(bP,3));bng.setAttribute('aS',new T.BufferAttribute(bS,1));bng.setAttribute('aD',new T.BufferAttribute(bD,2));
+const bncM=new T.ShaderMaterial({uniforms:bncU,transparent:true,depthWrite:false,fog:false,
+vertexShader:`uniform float uT,uSc,uAmt;uniform vec3 uP;attribute float aS;attribute vec2 aD;varying float vA;
+void main(){vec3 p=position;p.xz=mod(p.xz-uP.xz+12.,24.)-12.+uP.xz;float cyc=0.42+aS*0.34;float tt=fract(uT/cyc+aS*11.)*cyc;
+float v0=1.15+fract(aS*7.31)*1.55;p.xz+=aD*(0.22+fract(aS*3.77)*0.85)*tt;p.y=0.03+v0*tt-4.9*tt*tt;
+vec4 mv=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;float d=-mv.z;
+gl_PointSize=clamp((0.020+fract(aS*5.13)*0.022)*uSc/max(d,.3),1.,26.);
+vA=step(0.02,p.y)*smoothstep(16.,2.,d)*step(aS,uAmt)*(0.55+uAmt*0.8);}`,
+fragmentShader:WXD+'varying float vA;void main(){'+WXK+'vec2 c=gl_PointCoord-.5;c.y*=1.5;float a=smoothstep(.5,.08,length(c))*vA;gl_FragColor=vec4(vec3(.85,.94,1.08),a*.9);}'} );
+const bnc=new T.Points(bng,bncM);bnc.frustumCulled=false;bnc.visible=false;wScene.add(bnc);
+// v6.238 planar reflection: mirrored camera -> RT -> projective sample on wet ground plane
+const reflU={tRefl:{value:null},uTexM:{value:new T.Matrix4()},uAmt:{value:0},uT:{value:0},uRain:{value:0}};
+const reflMat=new T.ShaderMaterial({uniforms:reflU,transparent:true,depthWrite:false,fog:false,
+vertexShader:`uniform mat4 uTexM;varying vec4 vP;varying vec3 vWp;
+void main(){vec4 wp=modelMatrix*vec4(position,1.);vWp=wp.xyz;vP=uTexM*vec4(position,1.);gl_Position=projectionMatrix*viewMatrix*wp;}`,
+fragmentShader:`uniform sampler2D tRefl;uniform float uAmt,uT,uRain;varying vec4 vP;varying vec3 vWp;
+float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*vn(p);p*=2.03;a*=.5;}return s;}
+float hardM(vec2 q){vec2 a=abs(q);float m=step(a.x,7.3)*step(a.y,93.)+step(a.y,7.3)*step(a.x,93.);
+m+=step(abs(q.y+32.),6.3)*step(abs(q.x+15.),19.)+step(abs(q.y-32.),6.3)*step(abs(q.x-18.),21.);
+m+=step(abs(q.y-64.),6.3)*step(abs(q.x+22.),25.)+step(abs(q.y+34.),6.3)*step(abs(q.x-29.),32.);
+m+=step(abs(q.y-16.),6.3)*step(abs(q.x+34.),37.)+step(abs(q.y+62.),6.3)*step(abs(q.x-34.),37.);
+return min(m,1.);}
+void main(){vec2 q=vWp.xz;float hard=hardM(q);
+float pud=smoothstep(.52,.74,fbm(q*.055+3.7))*(0.35+0.65*uRain);
+float rip=fbm(q*2.6+vec2(uT*.55,uT*.38))-0.5;float rip2=fbm(q*7.5-vec2(uT*1.15,uT*.8))-0.5;
+vec4 p=vP;p.xy+=(vec2(rip,rip2))*(0.010+0.020*uRain)*p.w;
+vec3 col=texture2DProj(tRefl,p).rgb*vec3(.88,.96,1.08);
+vec3 vd=normalize(cameraPosition-vWp);float graz=pow(1.-max(vd.y,0.),1.6);
+float dist=length(cameraPosition.xz-q);float dfade=1.-smoothstep(55.,110.,dist);
+float alpha=uAmt*dfade*(0.10+hard*0.62+pud*0.42)*(0.45+0.85*graz);
+gl_FragColor=vec4(col,clamp(alpha,0.,0.92));}`});
+const reflPlane=new T.Mesh(new T.PlaneGeometry(400,400).rotateX(-Math.PI/2),reflMat);
+reflPlane.position.y=0.06;reflPlane.renderOrder=3;reflPlane.frustumCulled=false;reflPlane.visible=false;scene.add(reflPlane);
+let reflRT=null,reflW=0;const reflCam=new T.PerspectiveCamera();
+function stepRefl(){
+ const mode=(S.reflMode==null?1:S.reflMode);
+ const on=mode!==0&&(mode===2||wxI===1)&&cam.position.y>0.35;
+ reflPlane.visible=!!on;if(!on)return;
+ const amt=Math.max(0,Math.min(1,(S.reflAmt==null?75:S.reflAmt)/100));
+ reflU.uAmt.value=amt*(wxI===1?(0.45+0.75*rainAmt01()):0.55);
+ reflU.uRain.value=wxI===1?rainAmt01():0;reflU.uT.value=performance.now()/1000;
+ if((fc%(S.q<=1?2:1))!==0&&reflRT)return;
+ const W=[384,512,768,1024,1280][Math.max(0,Math.min(4,S.q|0))],H=Math.round(W*0.56);
+ if(!reflRT||reflW!==W){if(reflRT)reflRT.dispose();reflRT=new T.WebGLRenderTarget(W,H);reflW=W;reflU.tRefl.value=reflRT.texture;}
+ const h=0.06,nor=new T.Vector3(0,1,0);
+ const cp=cam.position.clone();const view=new T.Vector3();cam.getWorldDirection(view);
+ const tgt=cp.clone().add(view);
+ const rcp=cp.clone();rcp.y=2*h-cp.y;const rtgt=tgt.clone();rtgt.y=2*h-tgt.y;
+ const up=new T.Vector3(0,1,0).applyQuaternion(cam.quaternion);up.y=-up.y;
+ reflCam.position.copy(rcp);reflCam.up.copy(up);reflCam.lookAt(rtgt);
+ reflCam.fov=cam.fov;reflCam.aspect=cam.aspect;reflCam.near=cam.near;reflCam.far=cam.far;
+ reflCam.updateMatrixWorld();reflCam.matrixWorldInverse.copy(reflCam.matrixWorld).invert();
+ reflCam.projectionMatrix.copy(cam.projectionMatrix);
+ // oblique near-plane clipping at the ground plane (three.js Reflector method)
+ const plane=new T.Plane();plane.setFromNormalAndCoplanarPoint(nor,new T.Vector3(0,h,0));
+ plane.applyMatrix4(reflCam.matrixWorldInverse);
+ const clip=new T.Vector4(plane.normal.x,plane.normal.y,plane.normal.z,plane.constant);
+ const pm=reflCam.projectionMatrix;const qv=new T.Vector4();
+ qv.x=(Math.sign(clip.x)+pm.elements[8])/pm.elements[0];
+ qv.y=(Math.sign(clip.y)+pm.elements[9])/pm.elements[5];
+ qv.z=-1;qv.w=(1+pm.elements[10])/pm.elements[14];
+ const sc=2/clip.dot(qv);pm.elements[2]=clip.x*sc;pm.elements[6]=clip.y*sc;pm.elements[10]=clip.z*sc+1;pm.elements[14]=clip.w*sc;
+ reflU.uTexM.value.set(0.5,0,0,0.5, 0,0.5,0,0.5, 0,0,0.5,0.5, 0,0,0,1)
+   .multiply(reflCam.projectionMatrix).multiply(reflCam.matrixWorldInverse).multiply(reflPlane.matrixWorld);
+ const hid=[];[reflPlane,dust].forEach(o=>{if(o&&o.visible){o.visible=false;hid.push(o);}});
+ if(typeof GL!=='undefined')GL.forEach(g=>{if(g.visible){g.visible=false;hid.push(g);}});
+ const prevRT=renderer.getRenderTarget();
+ renderer.setRenderTarget(reflRT);renderer.clear();renderer.render(scene,reflCam);
+ renderer.setRenderTarget(prevRT);
+ hid.forEach(o=>o.visible=true);reflPlane.visible=true;
+}
 
 // ---------- 玩家与枪 ----------
 const START={x:0,y:1.2,z:12};
@@ -7222,6 +7299,13 @@ on('hnw','click',()=>setWeapon((WI+1)%W.length));on('hx','click',()=>{$('hp').st
 on('hs','click',()=>{$('set').style.display='none';$('hp').style.display=$('hp').style.display==='block'?'none':'block';syncHUD();});
 
 on('wth','change',()=>{tp=+$('wth').value;setTime(tp);});
+{const ra=$('rainAmt'),rm=$('reflMode'),rf=$('reflAmt');
+ const syncRain=()=>{if(ra){ra.value=S.rainAmt;$('rainAmtv').textContent=S.rainAmt+'% '+(S.rainAmt<30?'小雨':S.rainAmt<60?'中雨':S.rainAmt<85?'大雨':'暴雨');}
+  if(rm)rm.value=''+S.reflMode;if(rf){rf.value=S.reflAmt;$('reflAmtv').textContent=S.reflAmt+'%';}};
+ syncRain();
+ if(ra)ra.addEventListener('input',()=>{S.rainAmt=+ra.value;save();syncRain();if(wxI===1)setTime(tp);});
+ if(rm)rm.addEventListener('change',()=>{S.reflMode=+rm.value;save();syncRain();});
+ if(rf)rf.addEventListener('input',()=>{S.reflAmt=+rf.value;save();syncRain();});}
 {const el=$('lnmd');if(el){el.value=S.leanTog?'1':'0';el.addEventListener('change',()=>{S.leanTog=+el.value;leanBtnL=leanBtnR=false;$('blnL').classList.remove('on');$('blnR').classList.remove('on');save();});}}
 {const el=$('sdw');if(el){el.value=S.dual?'1':'0';el.addEventListener('change',()=>{S.dual=+el.value;save();});}}
 {const el=$('sdc');if(el){el.value=S.dcant||0;$('sdcv').textContent=(S.dcant||0)+'°';el.addEventListener('input',()=>{S.dcant=+el.value;$('sdcv').textContent=el.value+'°';save();});}}
@@ -9565,13 +9649,13 @@ gun.visible=!vmHide&&!window.__shdOn;if(S.dual&&CW.knife!=='fan'){const _aSig=wB
 flash.visible=flashT>0;flashL.intensity=flashT>0?3:0;if(flashT>0)flash.scale.setScalar(0.7+rnd()*0.8);
 updAtt();try{window.__lampTick&&window.__lampTick(dt);}catch(e){}step222(dt);stepBullets(dt);stepP(dt);stepT(dt);stepFX(dt);stepPendant(dt*domFrz(cam.position.x,cam.position.z));stepDomain(dt);stepChar(dt,hs,grounded,slideT);stepSkills(dt);stepBots(dt);stepHP(dt);stepKillUI(dt);for(const f of STAT)f.rotation.y+=dt*0.5;
 sun.position.set(ex+sunVec.x*90,ey+sunVec.y*90,ez+sunVec.z*90);sun.target.position.set(ex,0,ez);
-gUni.t.value=cloudU.t.value=dustU.uT.value=now/1000;if(FLW.ready)FLW.tick(now/1000);dustU.uP.value.copy(cam.position);dust.visible=S.q>=2&&!!S.fx.dust&&!wxI;rainU.uT.value=snowU.uT.value=splU.uT.value=now/1000;rainU.uP.value.copy(cam.position);snowU.uP.value.copy(cam.position);splU.uP.value.copy(cam.position);
+gUni.t.value=cloudU.t.value=dustU.uT.value=now/1000;if(FLW.ready)FLW.tick(now/1000);dustU.uP.value.copy(cam.position);dust.visible=S.q>=2&&!!S.fx.dust&&!wxI;rainU.uT.value=snowU.uT.value=splU.uT.value=bncU.uT.value=now/1000;rainU.uP.value.copy(cam.position);snowU.uP.value.copy(cam.position);splU.uP.value.copy(cam.position);bncU.uP.value.copy(cam.position);rainU.uAmt.value=splU.uAmt.value=bncU.uAmt.value=rainAmt01();
 wxF+=(wxT-wxF)*Math.min(1,dt*.6);
 {const _ft=scene.userData.fogT;if(_ft!=null)scene.fog.density+=(_ft-scene.fog.density)*Math.min(1,dt*2.5);}
 _cullT-=dt;if(_cullT<=0){_cullT=0.25;const _cr=(+S.viewDist||2500)*1.5+20,_cr2=_cr*_cr,_cx=cam.position.x,_cz=cam.position.z;for(const o of targets){if(o.off||o.s)continue;const dx=o.x-_cx,dz=o.z-_cz,v=dx*dx+dz*dz<_cr2;if(o.g.visible!==v)o.g.visible=v;}
-for(let _ci=casings.length-1;_ci>=0;_ci--){const _cb=casings[_ci];if(performance.now()-(casingT.get(_cb)||0)>6000){casingT.delete(_cb);casings.splice(_ci,1);const _cj=dynList.findIndex(a=>a[1]===_cb);if(_cj>=0){scene.remove(dynList[_cj][0]);dynList.splice(_cj,1);}try{world.removeRigidBody(_cb);}catch(_e){}}}for(const d of dynList){const m=d[0],dx=m.position.x-_cx,dz=m.position.z-_cz,v=dx*dx+dz*dz<_cr2;if(m.visible!==v)m.visible=v;}for(const f of STAT){const dx=f.position.x-_cx,dz=f.position.z-_cz,v=dx*dx+dz*dz<_cr2;if(f.visible!==v)f.visible=v;}}gUni.snow.value+=((wxI===2?1:0)-gUni.snow.value)*Math.min(1,dt*.35);gUni.wet.value+=((wxI===1?1:0)-gUni.wet.value)*Math.min(1,dt*.5);
+for(let _ci=casings.length-1;_ci>=0;_ci--){const _cb=casings[_ci];if(performance.now()-(casingT.get(_cb)||0)>6000){casingT.delete(_cb);casings.splice(_ci,1);const _cj=dynList.findIndex(a=>a[1]===_cb);if(_cj>=0){scene.remove(dynList[_cj][0]);dynList.splice(_cj,1);}try{world.removeRigidBody(_cb);}catch(_e){}}}for(const d of dynList){const m=d[0],dx=m.position.x-_cx,dz=m.position.z-_cz,v=dx*dx+dz*dz<_cr2;if(m.visible!==v)m.visible=v;}for(const f of STAT){const dx=f.position.x-_cx,dz=f.position.z-_cz,v=dx*dx+dz*dz<_cr2;if(f.visible!==v)f.visible=v;}}gUni.snow.value+=((wxI===2?1:0)-gUni.snow.value)*Math.min(1,dt*.35);gUni.wet.value+=((wxI===1?(0.35+0.65*rainAmt01()):0)-gUni.wet.value)*Math.min(1,dt*.5);
 if(wxI===1){lightT-=dt;if(lightT<=0){lightT=5+rnd()*14;lflash=1;sndThunder(.3+rnd()*1.2);}}lflash=Math.max(0,lflash-dt*3.2);hemi.intensity=(wxI?.3:.4)*(1-nightF*.55)+nightF*.07+(lflash>0?(Math.sin(lflash*40)>0?1:.4)*lflash*4:0)+(domState!==0?0.13:0);
-if(finalPass)finalPass.uniforms.ex.value=EXPO*domExMul;if(rainG){rainG.gain.value+=((wxI===1?.22:wxI===2?.03:0)-rainG.gain.value)*.03;windG.gain.value+=((wxI?(wxI===2?.16:.1):.05)-windG.gain.value)*.03;}
+if(finalPass)finalPass.uniforms.ex.value=EXPO*domExMul;if(rainG){rainG.gain.value+=((wxI===1?.30*rainAmt01():wxI===2?.03:0)-rainG.gain.value)*.03;windG.gain.value+=((wxI?(wxI===2?.16:.1):.05)-windG.gain.value)*.03;}
 gUni.sv.value.copy(sunVec).transformDirection(cam.matrixWorldInverse);gUni.sc.value.set(sun.color.r*sun.intensity,sun.color.g*sun.intensity,sun.color.b*sun.intensity);cloudU.sd.value.set(sunVec.x,-sunVec.z).normalize();cloudU.sc.value.set(sun.color.r*1.4,sun.color.g*1.4,sun.color.b*1.4);
 if(hzN<120){dts.push(dt);if(++hzN===120){dts.sort((a,b)=>a-b);const m=1/dts[6];hzEst=[60,72,90,120,144,165].reduce((p,c)=>Math.abs(c-m)<Math.abs(p-m)?c:p);}}
 try{if(domState===0){domBH.visible=domBH2.visible=domBall.visible=domBallOut.visible=domSky.visible=domFloor.visible=domRim.visible=domRim2.visible=domMotes.visible=domFlow.visible=false;domLightA.intensity=0;domLightB.intensity=0;}if(teState!==2&&teVoid)teVoid.visible=false;if(typeof clashBall!=='undefined'&&clashBall&&!clashFx)clashBall.visible=false;}catch(e){}
@@ -9582,6 +9666,7 @@ bhRays.uniforms.k.value=bhK*(_bd>0?1:0)*(.25+.75*Math.max(0,Math.min(1,(_eg+.15)
 if(rays){rays.enabled=!!Q&&S.q>=3&&!!S.fx.rays&&!wxI&&domState===0&&!(typeof MS!=='undefined'&&MS&&MS.active)&&(cam.getWorldDirection(fvv),fvv.dot(sunVec)>0.02);if(rays.enabled){rays.uniforms.tDepth.value=fxPass.rt.depthTexture;cam.updateMatrixWorld();cam.matrixWorldInverse.copy(cam.matrixWorld).invert();sdir.copy(sunVec).multiplyScalar(900).add(cam.position);sv2.copy(sdir).project(cam);cam.getWorldDirection(fvv);
 rays.uniforms.sp.value.set(sv2.x*.5+.5,sv2.y*.5+.5);rays.uniforms.k.value=0;;}}if(((fc++)%((domState!==0||(typeof MS!=='undefined'&&MS&&MS.active)?6:(nightF>0.5?6:(S.q<3?3:2)))))===0)renderer.shadowMap.needsUpdate=true;
 fAcc+=dt;fCnt++;if(fCnt>=110){const avg=fAcc/fCnt;fAcc=0;fCnt=0;if(S.tf&&domState===0){const tg=1/(S.tf>0?S.tf:hzEst);let nr=resA;if(avg>tg*1.18&&resA>0.8)nr=Math.max(0.8,resA-0.05);else if(avg<tg*0.82&&resA<1)nr=Math.min(1,resA+0.04);if(Math.abs(nr-resA)>0.001){resA=nr;resPend=true;}}}
+ try{stepRefl();}catch(e){try{reflPlane.visible=false;}catch(_e){}}
 if(Q&&composer){try{
 if(finalPass){finalPass.uniforms.uSh.value=S.fx.sharp*(domState!==0?1.35:1);finalPass.uniforms.uAA.value=1;}if(dofPass){dofPass.enabled=!!S.fx.dof&&domState===0;dofPass.uniforms.tDepth.value=fxPass.rt.depthTexture;dofPass.uniforms.uAp.value=0.55*S.fx.dofa;
 let fd2=focusS;if(world&&pb&&(fc%3===0)){fd2=60;try{cam.getWorldDirection(fvv);const o=cam.position;if(!_rayD)_rayD=new RAPIER.Ray({x:0,y:0,z:0},{x:0,y:0,z:-1});_rayD.origin.x=o.x+fvv.x*.5;_rayD.origin.y=o.y+fvv.y*.5;_rayD.origin.z=o.z+fvv.z*.5;_rayD.dir.x=fvv.x;_rayD.dir.y=fvv.y;_rayD.dir.z=fvv.z;const hh=world.castRay(_rayD,300,true);if(hh&&hh.collider.parent()!==pb)fd2=Math.max(4,Math.min(150,hh.toi+.5));}catch(e){}}
