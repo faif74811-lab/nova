@@ -161,7 +161,7 @@ body.touch #bheal{display:flex}
 <label>视野 FOV<input type="range" id="sf" min="60" max="100" step="1"><b id="sfv"></b></label>
 <label>实时阴影<select id="ss"><option value="1">开</option><option value="0">关</option></select></label>
 <label>自适应帧率目标<select id="stf"><option value="-1">自动（匹配屏幕）</option><option value="0">关</option><option value="60">60</option><option value="90">90</option><option value="120">120</option><option value="144">144</option><option value="165">165</option></select></label>
-<label>时间 / 天气<select id="wth"><option value="0">正午</option><option value="1">午后</option><option value="2">黄昏</option><option value="3">大暴雨</option><option value="4">大暴雪</option><option value="5">夜晚</option></select></label><label>雨量强度（雨天生效）<input type="range" id="rainAmt" min="0" max="100" step="5"><b id="rainAmtv"></b></label><label>地面平面反射<select id="reflMode"><option value="0">关</option><option value="1">雨天开（默认）</option><option value="2">常开</option></select></label><label>反射强度<input type="range" id="reflAmt" min="0" max="100" step="5"><b id="reflAmtv"></b></label><label>光追效果（软件近似）<select id="rtxMode"><option value="0">关</option><option value="1">标准（默认）</option><option value="2">极致</option></select></label>
+<label>时间 / 天气<select id="wth"><option value="0">正午</option><option value="1">午后</option><option value="2">黄昏</option><option value="3">大暴雨</option><option value="4">大暴雪</option><option value="5">夜晚</option></select></label><label>雨量强度（雨天生效）<input type="range" id="rainAmt" min="0" max="100" step="5"><b id="rainAmtv"></b></label><label>地面平面反射<select id="reflMode"><option value="0">关</option><option value="1">雨天开（默认）</option><option value="2">常开</option></select></label><label>反射强度<input type="range" id="reflAmt" min="0" max="100" step="5"><b id="reflAmtv"></b></label><label>光追效果（软件近似）<select id="rtxMode"><option value="0">关</option><option value="1">标准（默认）</option><option value="2">极致</option></select></label><label>镜头光晕<input type="range" id="flareAmt" min="0" max="100" step="5"><b id="flareAmtv"></b></label>
 <label>音量<input type="range" id="svol" min="0" max="1" step="0.05"><b id="svolv"></b></label><label>水墨点击声<select id="inkSnd"><option value="1">开</option><option value="0">关</option></select></label><label>背景音乐<select id="sbgm"><option value="1">开</option><option value="0">关</option></select></label><label>音乐曲目<select id="sbgmT"><option value="gate">入场曲（仅大厅）</option><option value="orig">原声</option><option value="stay">Stay With Me</option><option value="rain">雨爱</option></select></label><label>大厅音乐音量<input type="range" id="sbgmVol" min="0" max="1" step="0.05"><b id="sbgmVolv"></b></label><label>设置栏背景<select id="ssetBg"><option value="vg">梵高星夜·动态</option><option value="orig">之前·磨砂透明</option></select></label>
 </div>
 <div class="sgroup"><div class="sgT">操作</div>
@@ -979,7 +979,7 @@ const save=()=>{try{localStorage.setItem('fps3d_set',JSON.stringify(S));}catch(e
 window.addEventListener('pagehide',()=>{try{save();}catch(e){}});document.addEventListener('visibilitychange',()=>{if(document.hidden){try{save();}catch(e){}}});
 const lv=()=>LV[S.q]||LV[2];
 let Q=0,composer=null,bloom=null,finalPass=null,rays=null,bhRays=null,EXPO=0.42,resA=1,resPend=false;let chainN=null,chainD=null,chainCur=null;
-S.fx=Object.assign({ao:1,gi:1,fog:1,dof:1,rt:1,rays:1,dust:1,taa:1,fogd:.4,dofa:.4,sharp:.35},S.fx||{});if(S.rainAmt==null)S.rainAmt=80;if(S.reflMode==null)S.reflMode=1;if(S.reflAmt==null)S.reflAmt=75;if(S.rtx==null)S.rtx=1;if(S.inkSnd==null)S.inkSnd=1;if(S.v2!==1){S.v2=1;S.fx.fogd=.4;S.fx.dofa=.4;}if(S.v3!==1){S.v3=1;S.fx.sharp=.35;S.fx.taa=1;}if(S.v4!==1){S.v4=1;S.fx.dof=0;}if(S.v5!==1){S.v5=1;S.fx.sharp=.5;}
+S.fx=Object.assign({ao:1,gi:1,fog:1,dof:1,rt:1,rays:1,dust:1,taa:1,fogd:.4,dofa:.4,sharp:.35},S.fx||{});if(S.rainAmt==null)S.rainAmt=80;if(S.reflMode==null)S.reflMode=1;if(S.reflAmt==null)S.reflAmt=75;if(S.rtx==null)S.rtx=1;if(S.inkSnd==null)S.inkSnd=1;if(S.flare==null)S.flare=60;if(S.v2!==1){S.v2=1;S.fx.fogd=.4;S.fx.dofa=.4;}if(S.v3!==1){S.v3=1;S.fx.sharp=.35;S.fx.taa=1;}if(S.v4!==1){S.v4=1;S.fx.dof=0;}if(S.v5!==1){S.v5=1;S.fx.sharp=.5;}
 const QV='varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
 const Final={uniforms:{tDiffuse:{value:null},ex:{value:0.42},vig:{value:0},uInv:{value:new T.Vector2(0.001,0.001)},uSh:{value:.35},uAA:{value:0}},vertexShader:QV,
 fragmentShader:`uniform sampler2D tDiffuse;uniform float ex;uniform float vig;uniform vec2 uInv;uniform float uSh;uniform float uAA;varying vec2 vUv;
@@ -1006,7 +1006,7 @@ vec3 acc=c;float ws=1.;for(int i=0;i<8;i++){float fi=float(i),a=fi*2.39996,r=sqr
 float ds=lin(texture2D(tDepth,su).r),cs=coc(ds),w=.2+cs;if(ds<d0-.5&&cs<c0)w*=.15;acc+=texture2D(tDiffuse,su).rgb*w;ws+=w;}
 gl_FragColor=vec4(acc/ws,1.);}`};
 const FXF=`uniform sampler2D tColor;uniform sampler2D tDepth;uniform mat4 uProj,uProjInv,uView,uViewInv;uniform vec3 uCam,uSunDir,uSunCol,uSkyCol;uniform vec2 uRes;
-uniform float uT,uNear,uFar,uAO,uGI,uFog,uRT,uFogD,uWx,uVG,uRTX,uNight,uFlash,uIn;varying vec2 vUv;
+uniform float uT,uNear,uFar,uAO,uGI,uFog,uRT,uFogD,uWx,uVG,uRTX,uNight,uFlash,uIn,uFlare;varying vec2 vUv;
 float hs(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 float h3(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
 float vn3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
@@ -1092,6 +1092,38 @@ mul*=Tr;add=add*Tr+uSunCol*sc*uFog*.5+uSkyCol*(1.-Tr)*.2*uFog;}
 if(sky){mul*=1.-.8*uWx;add=add*(1.-.8*uWx)+uSkyCol*.5*uWx;}
 if(sky&&uVG>.5){mul=1.;add=vec3(0.);}
 if(sky)add+=vec3(.70,.78,1.)*uFlash*.6*(1.-uIn*.85);
+if(uFlare>.01){
+float ca=dot(rdw,uSunDir);
+float sunUp=smoothstep(-.02,.14,uSunDir.y);
+float vis=smoothstep(.45,.88,ca)*sunUp*(1.-uWx*.92)*(1.-uNight*.85);
+vec3 sv=(uView*vec4(uSunDir,0.)).xyz;
+if(vis>.003&&sv.z<-.05){
+vec4 sp4=uProj*vec4(sv,0.);vec2 suv=sp4.xy/sp4.w*.5+.5;
+float occ=1.;
+if(suv.x>0.&&suv.x<1.&&suv.y>0.&&suv.y<1.){
+float sd0=texture2D(tDepth,suv).r;
+float sd1=texture2D(tDepth,clamp(suv+vec2(.012,0.),0.,1.)).r;
+float sd2=texture2D(tDepth,clamp(suv-vec2(.012,0.),0.,1.)).r;
+float sd3=texture2D(tDepth,clamp(suv+vec2(0.,.012),0.,1.)).r;
+occ=(step(.9999,sd0)+step(.9999,sd1)+step(.9999,sd2)+step(.9999,sd3))*.25;
+occ=.12+.88*occ;}
+float asp=uRes.x/uRes.y;
+vec2 fp=(vUv-suv)*vec2(asp,1.);
+float halo=exp(-dot(fp,fp)*7.)*.55+exp(-dot(fp,fp)*1.6)*.16;
+vec3 fl=vec3(1.,.86,.62)*halo;
+vec2 ax=vec2(.5)-suv;
+for(int i=0;i<4;i++){float fi=float(i);
+vec2 gp=suv+ax*(.45+fi*.42);
+vec2 gd=(vUv-gp)*vec2(asp,1.);
+float gr=.035+fi*.028;
+float g=exp(-dot(gd,gd)/(gr*gr))*.10;
+vec3 gc=fi<.5?vec3(.55,.75,1.):fi<1.5?vec3(1.,.72,.45):fi<2.5?vec3(.65,1.,.8):vec3(.85,.6,1.);
+fl+=gc*g;}
+vec2 rp=(vUv-(suv+ax*1.25))*vec2(asp,1.);
+float ring=smoothstep(.035,.0,abs(length(rp)-.30))*.07;
+fl+=vec3(.9,.75,1.)*ring;
+add+=fl*vis*occ*uFlare*(1.-uIn*.75);
+}}
 gl_FragColor=vec4(add,mul);}`;
 const CMPF=`uniform sampler2D tColor;uniform sampler2D tLow;uniform sampler2D tDepth;uniform vec2 uResL;uniform float uNear,uFar;varying vec2 vUv;
 float lin(float d){float z=d*2.-1.;return 2.*uNear*uFar/(uFar+uNear-z*(uFar-uNear));}
@@ -1115,7 +1147,7 @@ bool ok=pc.w>0.&&pu.x>0.&&pu.x<1.&&pu.y>0.&&pu.y<1.;vec3 h=tc(hist(pu));h=clamp(
 float vel=length((pu-vUv)*uRes);float k=ok?mix(uBlend,.4,clamp(vel/8.,0.,1.)):1.;gl_FragColor=vec4(ti(mix(h,c,k)),1.);}`;
 const FXPass=hasPost?class extends T.Pass{
 constructor(w,h){super();this.needsSwap=true;this.clear=false;this.fi=0;this.hi=0;this.valid=false;this.pvp=new T.Matrix4();this.mk(w,h);
-this.mat=new T.ShaderMaterial({uniforms:{tColor:{value:null},tDepth:{value:null},uProj:{value:new T.Matrix4()},uProjInv:{value:new T.Matrix4()},uView:{value:new T.Matrix4()},uViewInv:{value:new T.Matrix4()},uCam:{value:new T.Vector3()},uSunDir:{value:new T.Vector3(0,1,0)},uSunCol:{value:new T.Vector3()},uSkyCol:{value:new T.Vector3()},uRes:{value:new T.Vector2(w,h)},uT:{value:0},uAO:{value:1},uGI:{value:.5},uFog:{value:1},uRT:{value:1},uFogD:{value:1},uWx:{value:0},uVG:{value:0},uRTX:{value:1},uNight:{value:0},uFlash:{value:0},uIn:{value:0}},
+this.mat=new T.ShaderMaterial({uniforms:{tColor:{value:null},tDepth:{value:null},uProj:{value:new T.Matrix4()},uProjInv:{value:new T.Matrix4()},uView:{value:new T.Matrix4()},uViewInv:{value:new T.Matrix4()},uCam:{value:new T.Vector3()},uSunDir:{value:new T.Vector3(0,1,0)},uSunCol:{value:new T.Vector3()},uSkyCol:{value:new T.Vector3()},uRes:{value:new T.Vector2(w,h)},uT:{value:0},uAO:{value:1},uGI:{value:.5},uFog:{value:1},uRT:{value:1},uFogD:{value:1},uWx:{value:0},uVG:{value:0},uRTX:{value:1},uNight:{value:0},uFlash:{value:0},uIn:{value:0},uFlare:{value:.6}},
 vertexShader:QV,fragmentShader:FXF,defines:{AO_N:8,FOG_N:8,RT_N:10,SSR_N:14},extensions:{derivatives:true}});
 this.comp=new T.ShaderMaterial({uniforms:{tColor:{value:null},tLow:{value:null},tDepth:{value:null},uResL:{value:new T.Vector2(this.lw,this.lh)},uNear:{value:.1},uFar:{value:2500}},vertexShader:QV,fragmentShader:CMPF});
 this.taa=new T.ShaderMaterial({uniforms:{tCur:{value:null},tHist:{value:null},tDepth:{value:null},uProjInv:{value:new T.Matrix4()},uViewInv:{value:new T.Matrix4()},uPrevVP:{value:new T.Matrix4()},uRes:{value:new T.Vector2(w,h)},uBlend:{value:.1}},vertexShader:QV,fragmentShader:TAAF});
@@ -1134,7 +1166,7 @@ renderer.setRenderTarget(this.rt);renderer.clear();renderer.render(scene,cam);
 u.tColor.value=this.rt.texture;u.tDepth.value=this.rt.depthTexture;
 u.uProj.value.copy(cam.projectionMatrix);u.uProjInv.value.copy(cam.projectionMatrixInverse);u.uView.value.copy(cam.matrixWorldInverse);u.uViewInv.value.copy(cam.matrixWorld);u.uCam.value.copy(cam.position);
 u.uSunDir.value.copy(sunVec);u.uSunCol.value.set(sun.color.r*sun.intensity*.4,sun.color.g*sun.intensity*.4,sun.color.b*sun.intensity*.4);u.uSkyCol.value.set(scene.fog.color.r,scene.fog.color.g,scene.fog.color.b);
-u.uT.value=(performance.now()/1000)%1000;u.uWx.value=wxF;u.uRTX.value=(S.rtx==null?1:S.rtx);u.uNight.value=(typeof nightF!=='undefined'?nightF:0);u.uFlash.value=(typeof flashV!=='undefined'?flashV:0);u.uIn.value=(typeof inF!=='undefined'?inF:0);u.uAO.value=f.ao;u.uGI.value=f.gi*.5;u.uFog.value=f.fog;u.uRT.value=f.rt*(1-wxF);u.uFogD.value=f.fogd;u.uVG.value=1;
+u.uT.value=(performance.now()/1000)%1000;u.uWx.value=wxF;u.uRTX.value=(S.rtx==null?1:S.rtx);u.uNight.value=(typeof nightF!=='undefined'?nightF:0);u.uFlash.value=(typeof flashV!=='undefined'?flashV:0);u.uIn.value=(typeof inF!=='undefined'?inF:0);u.uFlare.value=(S.flare==null?60:S.flare)/100;u.uAO.value=f.ao;u.uGI.value=f.gi*.5;u.uFog.value=f.fog;u.uRT.value=f.rt*(1-wxF);u.uFogD.value=f.fogd;u.uVG.value=1;
 this.qm.material=this.mat;renderer.setRenderTarget(this.rtL);renderer.render(this.qm,this.qc);
 const c=this.comp.uniforms;c.tColor.value=this.rt.texture;c.tLow.value=this.rtL.texture;c.tDepth.value=this.rt.depthTexture;c.uNear.value=cam.near;c.uFar.value=cam.far;
 this.qm.material=this.comp;renderer.setRenderTarget(useT?this.rtFX:(this.renderToScreen?null:writeBuffer));renderer.render(this.qm,this.qc);
@@ -1665,7 +1697,7 @@ fragmentShader:'varying float vA;void main(){vec2 c=gl_PointCoord-.5;float a=smo
 dust.frustumCulled=false;scene.add(dust);
 // ---------- 天气粒子：在时间抗锯齿之后叠加 ----------
 const wScene=new T.Scene();
-const wxU=()=>({tDepth:{value:null},uUseD:{value:0},uRes:{value:new T.Vector2(1,1)},uSc:{value:800},uT:{value:0},uP:{value:new T.Vector3()},uAmt:{value:0.8}});const rainAmt01=()=>Math.max(0,Math.min(1,(S.rainAmt==null?80:S.rainAmt)/100));
+const wxU=()=>({tDepth:{value:null},uUseD:{value:0},uRes:{value:new T.Vector2(1,1)},uSc:{value:800},uT:{value:0},uP:{value:new T.Vector3()},uAmt:{value:0.8},uAmb:{value:.5},uNight:{value:0},uIn:{value:0}});const rainAmt01=()=>Math.max(0,Math.min(1,(S.rainAmt==null?80:S.rainAmt)/100));
 const WXD='uniform sampler2D tDepth;uniform float uUseD;uniform vec2 uRes;',WXK='if(uUseD>.5){float sd=texture2D(tDepth,gl_FragCoord.xy/uRes).r;if(gl_FragCoord.z>sd+.0001)discard;}';
 const rainU=wxU(),snowU=wxU(),splU=wxU();
 const NR=7000,rP=new Float32Array(NR*12),rK=new Float32Array(NR*8),rS=new Float32Array(NR*4),rI=new Uint16Array(NR*6);
@@ -1674,13 +1706,26 @@ for(let k=0;k<4;k++){const o=i*4+k;rP[o*3]=x;rP[o*3+1]=y;rP[o*3+2]=z;rK[o*2]=kx[
 const b=i*4;rI.set([b,b+1,b+2,b,b+2,b+3],i*6);}
 const rg=new T.BufferGeometry();rg.setAttribute('position',new T.BufferAttribute(rP,3));rg.setAttribute('aK',new T.BufferAttribute(rK,2));rg.setAttribute('aS',new T.BufferAttribute(rS,1));rg.setIndex(new T.BufferAttribute(rI,1));
 const rainM=new T.ShaderMaterial({uniforms:rainU,transparent:true,depthWrite:false,fog:false,side:T.DoubleSide,
-vertexShader:`uniform float uT;uniform float uAmt;uniform vec3 uP;uniform vec2 uRes;attribute vec2 aK;attribute float aS;varying float vA;
-void main(){vec3 p=position;float sp=(11.+aS*5.)*(0.72+uAmt*0.6);p.y-=mod(uT*sp+aS*30.,30.);p=mod(p-uP+15.,30.)-15.+uP;
-vec3 dv=normalize(vec3(.22,-1.,.06))*(.35+aS*.3)*(sp/12.);vec4 c0=projectionMatrix*viewMatrix*vec4(p,1.);vec4 c1=projectionMatrix*viewMatrix*vec4(p-dv,1.);
-if(c0.w<.1||c1.w<.1){gl_Position=vec4(2.,2.,2.,1.);vA=0.;return;}
+vertexShader:`uniform float uT;uniform float uAmt;uniform float uAmb;uniform float uNight;uniform vec3 uP;uniform vec2 uRes;attribute vec2 aK;attribute float aS;varying float vA;varying float vG;varying float vK;
+float inBox(vec3 p){float m=0.;
+m=max(m,step(abs(p.x+30.),12.6)*step(abs(p.z+32.),8.6)*step(p.y,10.));m=max(m,step(abs(p.x-36.),10.6)*step(abs(p.z-32.),7.6)*step(p.y,6.6));
+m=max(m,step(abs(p.x+44.),9.6)*step(abs(p.z-64.),7.1)*step(p.y,6.6));m=max(m,step(abs(p.x-58.),8.6)*step(abs(p.z+34.),6.6)*step(p.y,6.6));
+m=max(m,step(abs(p.x+68.),11.6)*step(abs(p.z-16.),8.6)*step(p.y,23.6));m=max(m,step(abs(p.x-68.),10.6)*step(abs(p.z+62.),8.1)*step(p.y,27.));
+m=max(m,step(abs(p.x-6.),9.6)*step(abs(p.z+74.),7.6)*step(p.y,20.2));return m;}
+void main(){vec3 p=position;float sp=mix(4.5,10.5,pow(aS,1.3))*(0.8+uAmt*0.35);p.y-=mod(uT*sp+aS*30.,30.);p=mod(p-uP+15.,30.)-15.+uP;
+float wind=.17+.09*sin(uT*.35+aS*2.);
+vec3 dv=normalize(vec3(wind,-1.,.05))*(.20+aS*.30)*(sp/9.);
+vec4 c0=projectionMatrix*viewMatrix*vec4(p,1.);vec4 c1=projectionMatrix*viewMatrix*vec4(p-dv,1.);
+vK=aK.y;
+if(c0.w<.1||c1.w<.1){gl_Position=vec4(2.,2.,2.,1.);vA=0.;vG=0.;return;}
 vec2 s0=c0.xy/c0.w,s1=c1.xy/c1.w;vec2 asp=vec2(uRes.x/uRes.y,1.);vec2 dir=(s1-s0)*asp;float L=length(dir);dir=L>1e-5?dir/L:vec2(0.,1.);vec2 pp=vec2(-dir.y,dir.x)/asp;
-vec4 c=mix(c0,c1,aK.y);c.xy+=pp*aK.x*.0019*c.w;gl_Position=c;float d=c0.w;vA=smoothstep(24.,4.,d)*smoothstep(.2,1.,d)*(1.-aK.y*.6)*step(aS,uAmt)*(0.55+uAmt*0.75);}`,
-fragmentShader:WXD+'varying float vA;void main(){'+WXK+'gl_FragColor=vec4(vec3(.66,.76,.94),vA*.34);}'});
+vec4 c=mix(c0,c1,aK.y);c.xy+=pp*aK.x*.00055*c.w;gl_Position=c;float d=c0.w;
+vec2 q1=vec2(abs(p.x)-5.2,mod(p.z+12.,24.)-12.);vec2 q2=vec2(mod(p.x+12.,24.)-12.,abs(p.z)-5.2);
+float ld=min(length(q1),length(q2));
+vG=exp(-ld*ld*.09)*exp(-max(p.y,0.)*.35)*uNight;
+float osc=.85+.15*sin(uT*(16.+aS*20.)+aS*80.);
+vA=smoothstep(25.,10.,d)*smoothstep(.3,1.3,d)*smoothstep(-.25,.55,p.y)*(1.-inBox(p))*step(aS,uAmt)*osc*(0.4+uAmt*0.7);}`,
+fragmentShader:WXD+'uniform float uAmb;varying float vA;varying float vG;varying float vK;void main(){'+WXK+'float endF=sin(3.14159*clamp(vK,0.,1.));vec3 col=mix(vec3(.42,.5,.66),vec3(.78,.86,1.02),uAmb)+vec3(1.,.72,.42)*vG*1.6;float a=vA*endF*(.16+.30*uAmb+vG*.9);gl_FragColor=vec4(col,a);}'});
 const rain=new T.Mesh(rg,rainM);rain.frustumCulled=false;rain.visible=false;wScene.add(rain);
 const NS=9000,sP=new Float32Array(NS*3),sS=new Float32Array(NS);for(let i=0;i<NS;i++){sP[i*3]=rnd()*30;sP[i*3+1]=rnd()*30;sP[i*3+2]=rnd()*30;sS[i]=rnd();}
 const sg=new T.BufferGeometry();sg.setAttribute('position',new T.BufferAttribute(sP,3));sg.setAttribute('aS',new T.BufferAttribute(sS,1));
@@ -1703,7 +1748,7 @@ float wxNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
 float h00=wxHash(i.x*127.1+i.y*311.7),h10=wxHash((i.x+1.)*127.1+i.y*311.7);
 float h01=wxHash(i.x*127.1+(i.y+1.)*311.7),h11=wxHash((i.x+1.)*127.1+(i.y+1.)*311.7);
 return mix(mix(h00,h10,f.x),mix(h01,h11,f.x),f.y);}
-vec4 wxHit(vec3 base,float seed){float sp=(11.+seed*5.)*(0.72+uAmt*0.6);
+vec4 wxHit(vec3 base,float seed){float sp=mix(4.5,10.5,pow(seed,1.3))*(0.8+uAmt*0.35);
 vec3 p=base;p.y-=mod(uT*sp+seed*30.,30.);p=mod(p-uP+15.,30.)-15.+uP;
 float tt=-p.y/sp;float hard=wxHard(p.xz);
 float pud=smoothstep(.55,.78,wxNoise(p.xz*.14+3.7));
@@ -1720,7 +1765,7 @@ void main(){vec4 h=wxHit(position,aS);float life=.65;float ph=clamp(h.z/life,0.,
 float rad=mix(.035,.27,pow(ph,.6))*(0.75+wxHash(aS*91.7)*0.55);
 vec3 p=vec3(h.x,0.045,h.y);p.xz+=aK*rad;vK=aK;
 float d=length(p.xz-uP.xz);
-vA=step(aS,uAmt)*step(0.,h.z)*step(h.z,life)*pow(1.-ph,1.6)*h.w*smoothstep(18.,6.,d)*smoothstep(.25,.9,d)*.5;
+vA=step(aS,uAmt)*step(0.,h.z)*step(h.z,life)*pow(1.-ph,1.6)*h.w*smoothstep(18.,6.,d)*smoothstep(.25,.9,d)*.38;
 gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
 fragmentShader:WXD+'varying float vA;varying vec2 vK;void main(){'+WXK+'float r=length(vK);float ring=smoothstep(.09,.015,abs(r-.92))+smoothstep(.07,.015,abs(r-.60))*.32;float a=ring*vA;gl_FragColor=vec4(vec3(.74,.84,.98),a);}'} );
 const spl=new T.Mesh(spg,splM);spl.frustumCulled=false;spl.visible=false;spl.renderOrder=2;wScene.add(spl);
@@ -1742,7 +1787,7 @@ vec3 p=vec3(h.x+cos(ang)*vh*tt,0.03+vy*tt-4.2*tt*tt,h.y+sin(ang)*vh*tt);
 vec4 mv=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;float d=-mv.z;
 gl_PointSize=clamp((0.010+h3*0.008)*uSc/max(d,.3),1.,14.);
 float nb=1.5+wxHash(aS*57.31)*2.5;
-vA=step(aS,uAmt)*step(aB,nb)*step(0.,tt)*step(0.015,p.y)*(.22+.78*h.w)*smoothstep(16.,5.,d)*smoothstep(.25,.9,d)*.8;}`,
+vA=step(aS,uAmt)*step(aB,nb)*step(0.,tt)*step(0.015,p.y)*(.22+.78*h.w)*smoothstep(16.,5.,d)*smoothstep(.25,.9,d)*.6;}`,
 fragmentShader:WXD+'varying float vA;void main(){'+WXK+'vec2 c=gl_PointCoord-.5;float a=smoothstep(.5,.1,length(c))*vA;gl_FragColor=vec4(vec3(.80,.89,1.02),a);}'} );
 const bnc=new T.Points(bng,bncM);bnc.frustumCulled=false;bnc.visible=false;bnc.renderOrder=2;wScene.add(bnc);
 // v6.238 planar reflection: mirrored camera -> RT -> projective sample on wet ground plane
@@ -7381,13 +7426,13 @@ on('hnw','click',()=>setWeapon((WI+1)%W.length));on('hx','click',()=>{$('hp').st
 on('hs','click',()=>{$('set').style.display='none';$('hp').style.display=$('hp').style.display==='block'?'none':'block';syncHUD();});
 
 on('wth','change',()=>{tp=+$('wth').value;setTime(tp);});
-{const ra=$('rainAmt'),rm=$('reflMode'),rf=$('reflAmt'),rx=$('rtxMode'),ik=$('inkSnd');
+{const ra=$('rainAmt'),rm=$('reflMode'),rf=$('reflAmt'),rx=$('rtxMode'),ik=$('inkSnd'),fl=$('flareAmt');
  const syncRain=()=>{if(ra){ra.value=S.rainAmt;$('rainAmtv').textContent=S.rainAmt+'% '+(S.rainAmt<30?'小雨':S.rainAmt<60?'中雨':S.rainAmt<85?'大雨':'暴雨');}
-  if(rm)rm.value=''+S.reflMode;if(rf){rf.value=S.reflAmt;$('reflAmtv').textContent=S.reflAmt+'%';}if(rx)rx.value=''+(S.rtx==null?1:S.rtx);if(ik)ik.value=''+(S.inkSnd==null?1:S.inkSnd);};
+  if(rm)rm.value=''+S.reflMode;if(rf){rf.value=S.reflAmt;$('reflAmtv').textContent=S.reflAmt+'%';}if(rx)rx.value=''+(S.rtx==null?1:S.rtx);if(ik)ik.value=''+(S.inkSnd==null?1:S.inkSnd);if(fl){fl.value=S.flare;$('flareAmtv').textContent=S.flare+'%';}};
  syncRain();
  if(ra)ra.addEventListener('input',()=>{S.rainAmt=+ra.value;save();syncRain();if(wxI===1)setTime(tp);});
  if(rm)rm.addEventListener('change',()=>{S.reflMode=+rm.value;save();syncRain();});
- if(rf)rf.addEventListener('input',()=>{S.reflAmt=+rf.value;save();syncRain();});if(rx)rx.addEventListener('change',()=>{S.rtx=+rx.value;save();syncRain();});if(ik)ik.addEventListener('change',()=>{S.inkSnd=+ik.value;save();syncRain();});}
+ if(rf)rf.addEventListener('input',()=>{S.reflAmt=+rf.value;save();syncRain();});if(rx)rx.addEventListener('change',()=>{S.rtx=+rx.value;save();syncRain();});if(ik)ik.addEventListener('change',()=>{S.inkSnd=+ik.value;save();syncRain();});if(fl)fl.addEventListener('input',()=>{S.flare=+fl.value;save();syncRain();});}
 {const el=$('lnmd');if(el){el.value=S.leanTog?'1':'0';el.addEventListener('change',()=>{S.leanTog=+el.value;leanBtnL=leanBtnR=false;$('blnL').classList.remove('on');$('blnR').classList.remove('on');save();});}}
 {const el=$('sdw');if(el){el.value=S.dual?'1':'0';el.addEventListener('change',()=>{S.dual=+el.value;save();});}}
 {const el=$('sdc');if(el){el.value=S.dcant||0;$('sdcv').textContent=(S.dcant||0)+'°';el.addEventListener('input',()=>{S.dcant=+el.value;$('sdcv').textContent=el.value+'°';save();});}}
@@ -9738,7 +9783,7 @@ gun.visible=!vmHide&&!window.__shdOn;if(S.dual&&CW.knife!=='fan'){const _aSig=wB
 flash.visible=flashT>0;flashL.intensity=flashT>0?3:0;if(flashT>0)flash.scale.setScalar(0.7+rnd()*0.8);
 updAtt();try{window.__lampTick&&window.__lampTick(dt);}catch(e){}step222(dt);stepBullets(dt);stepP(dt);stepT(dt);stepFX(dt);stepPendant(dt*domFrz(cam.position.x,cam.position.z));stepDomain(dt);stepChar(dt,hs,grounded,slideT);stepSkills(dt);stepBots(dt);stepHP(dt);stepKillUI(dt);for(const f of STAT)f.rotation.y+=dt*0.5;
 sun.position.set(ex+sunVec.x*90,ey+sunVec.y*90,ez+sunVec.z*90);sun.target.position.set(ex,0,ez);
-gUni.t.value=cloudU.t.value=dustU.uT.value=now/1000;if(FLW.ready)FLW.tick(now/1000);dustU.uP.value.copy(cam.position);dust.visible=S.q>=2&&!!S.fx.dust&&!wxI;rainU.uT.value=snowU.uT.value=splU.uT.value=bncU.uT.value=now/1000;rainU.uP.value.copy(cam.position);snowU.uP.value.copy(cam.position);splU.uP.value.copy(cam.position);bncU.uP.value.copy(cam.position);rainU.uAmt.value=splU.uAmt.value=bncU.uAmt.value=rainAmt01();
+gUni.t.value=cloudU.t.value=dustU.uT.value=now/1000;if(FLW.ready)FLW.tick(now/1000);dustU.uP.value.copy(cam.position);dust.visible=S.q>=2&&!!S.fx.dust&&!wxI;rainU.uT.value=snowU.uT.value=splU.uT.value=bncU.uT.value=now/1000;rainU.uP.value.copy(cam.position);snowU.uP.value.copy(cam.position);splU.uP.value.copy(cam.position);bncU.uP.value.copy(cam.position);rainU.uAmt.value=splU.uAmt.value=bncU.uAmt.value=rainAmt01();rainU.uAmb.value=(wxI===1?(.34+.3*rainAmt01()):.5)*(1-nightF*.72)+flashV*.8;rainU.uNight.value=nightF;rainU.uIn.value=inF;
 wxF+=(wxT-wxF)*Math.min(1,dt*.6);
 {const _ft=scene.userData.fogT;if(_ft!=null)scene.fog.density+=(_ft-scene.fog.density)*Math.min(1,dt*2.5);}
 _cullT-=dt;if(_cullT<=0){_cullT=0.25;const _cr=(+S.viewDist||2500)*1.5+20,_cr2=_cr*_cr,_cx=cam.position.x,_cz=cam.position.z;for(const o of targets){if(o.off||o.s)continue;const dx=o.x-_cx,dz=o.z-_cz,v=dx*dx+dz*dz<_cr2;if(o.g.visible!==v)o.g.visible=v;}
