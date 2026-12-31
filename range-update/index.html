@@ -102,7 +102,7 @@ body.touch #bheal{display:flex}
 </style>
 </head>
 <body>
-<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.235</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
+<div id="hud"><div id="xh" style="position:fixed;left:0;top:0;width:100%;height:100%;z-index:96;pointer-events:none;display:none"><div id="xhU"></div><div id="xhD"></div><div id="xhL"></div><div id="xhR"></div><div id="xhDot"></div></div><div class="col" style="align-items:flex-start"><span id="fps">FPS --</span><span id="cver" style="opacity:.55;font-size:10px;letter-spacing:.14em">内容 v6.243</span><span id="ph">物理：加载中</span><span id="am">弹药 30 / ∞</span><span id="sc">得分 0</span></div>
 <div class="col"><div style="display:flex;gap:6px"><button id="hs">界面</button><button id="st">设置</button></div><button id="q">画质</button><button id="tm">时间</button></div></div>
 <div id="hint"></div>
 <div id="wbox"><small id="wn"></small><b id="a1">030</b><span id="a2"> / ∞</span><small id="wm"></small></div>
@@ -1038,7 +1038,7 @@ float mul=1.;vec3 add=vec3(0.);
 if(!sky&&dist>1.2){
 float rpx=clamp(0.9*uProj[1][1]*0.5*uRes.y/max(-P.z,0.3),3.,70.);float ao=0.;vec3 bn=vec3(0.);float a0=hs(floor(Wp.xz*2.7)+floor(Wp.y*2.7))*6.2832;
 for(int i=0;i<AO_N;i++){float fi=float(i);float a=a0+fi*2.39996;float r=(fi+.5)/float(AO_N);vec2 su=vUv+vec2(cos(a),sin(a))*r*rpx/uRes;
-float sd=texture2D(tDepth,su).r;vec3 sp=vpos(su,sd);vec3 v=sp-P;float dl=length(v)+1e-4;float occ=max(dot(n,v)/dl-.30,0.)*smoothstep(1.1,.15,dl);ao+=occ;bn+=texture2D(tColor,su).rgb*occ;}
+float sd=texture2D(tDepth,su).r;vec3 sp=vpos(su,sd);vec3 v=sp-P;float dl=length(v)+1e-4;float occ=max(dot(n,v)/dl-.30,0.)*(1.-smoothstep(.15,1.1,dl));ao+=occ;bn+=texture2D(tColor,su).rgb*occ;}
 ao/=float(AO_N);bn/=float(AO_N);mul*=1.-clamp(ao*1.5,0.,.55)*uAO;add+=bn*.6*uGI;
 vec3 Lv=normalize((uView*vec4(uSunDir,0.)).xyz);float ndl=dot(n,Lv);float sh=0.;
 if(uRT>0.&&ndl>0.&&dist>2.5){vec3 Q=P+n*.09;for(int i=0;i<RT_N;i++){Q+=Lv*.16;vec4 pc=uProj*vec4(Q,1.);vec2 su=pc.xy/pc.w*.5+.5;if(su.x<0.||su.x>1.||su.y<0.||su.y>1.)break;
@@ -1050,7 +1050,7 @@ float fr=pow(1.-clamp(dot(n,normalize(-P)),0.,1.),3.);
 float rf=uRTX>.5?clamp(wet*.5*(.35+.65*fr)+(1.-abs(nw.y))*fr*.45+fr*.14,0.,.6)*(1.-smoothstep(40.,90.,dist)):0.;
 if(rf>.01){vec3 R=reflect(normalize(P),n);vec3 Rw=normalize((uViewInv*vec4(R,0.)).xyz);vec3 rc=mix(uSkyCol,uSkyCol*vec3(.6,.8,1.4),clamp(Rw.y,0.,1.))*.9;vec3 Q=P+n*.12;float hitF=0.;
 for(int i=0;i<SSR_N;i++){Q+=R*(.3+float(i)*.3);vec4 pc=uProj*vec4(Q,1.);if(pc.w<=0.)break;vec2 su=pc.xy/pc.w*.5+.5;if(su.x<0.||su.x>1.||su.y<0.||su.y>1.)break;
-float sd=texture2D(tDepth,su).r;vec3 sp=vpos(su,sd);if(sp.z>Q.z+.02&&sp.z<Q.z+2.2){rc=texture2D(tColor,su).rgb;hitF=smoothstep(0.,.12,su.x)*smoothstep(1.,.88,su.x)*smoothstep(0.,.12,su.y)*smoothstep(1.,.88,su.y);break;}}
+float sd=texture2D(tDepth,su).r;vec3 sp=vpos(su,sd);if(sp.z>Q.z+.02&&sp.z<Q.z+2.2){rc=texture2D(tColor,su).rgb;hitF=smoothstep(0.,.12,su.x)*(1.-smoothstep(.88,1.,su.x))*smoothstep(0.,.12,su.y)*(1.-smoothstep(.88,1.,su.y));break;}}
 float kk=clamp(rf*(0.55+0.45*hitF),0.,.6),m2=(1.-wet*.25)*(1.-kk);mul*=m2;add=add*m2+rc*kk;}
 if(uRTX>1.5){
 vec3 skyB=uSkyCol*(0.30+0.70*max(nw.y,0.));vec3 gndB=vec3(.17,.16,.14)*(0.5-0.5*nw.y);
@@ -1062,15 +1062,15 @@ float sdI=sceneSDF(Wp);
 if(sdI<-0.3){mul*=0.80;add+=vec3(1.,.78,.52)*0.035*(0.4+0.6*uNight);}
 add+=vec3(1.,.72,.42)*lampGlow(Wp)*uNight*(0.30+0.70*max(nw.y,0.))*0.55;
 }
-float ins=smoothstep(.12,-.45,sceneSDF(Wp));
+float ins=1.-smoothstep(-.45,.12,sceneSDF(Wp));
 if(ins>.01){
 float dayL=clamp(uSunDir.y*1.6,0.,1.)*(1.-uWx*.75);
 mul*=1.-ins*(0.34*dayL+0.16*uNight+0.10);
 vec2 pq=Wp.xz-uSunDir.xz/max(uSunDir.y,.25)*Wp.y;
 vec2 wg=abs(fract(pq/vec2(3.1,3.4))-.5);
-float patch=smoothstep(.34,.16,wg.x)*smoothstep(.38,.18,wg.y);
+float patch=(1.-smoothstep(.16,.34,wg.x))*(1.-smoothstep(.18,.38,wg.y));
 add+=uSunCol*patch*ins*max(nw.y,0.)*dayL*.9;
-float band=smoothstep(.05,.22,fract(Wp.y/3.4))*smoothstep(.95,.70,fract(Wp.y/3.4));
+float band=smoothstep(.05,.22,fract(Wp.y/3.4))*(1.-smoothstep(.70,.95,fract(Wp.y/3.4)));
 float wall=ins*(1.-abs(nw.y));
 add+=(uSkyCol*(0.10+0.40*dayL)+vec3(.75,.82,1.)*uFlash*1.5)*band*wall*.6;
 add+=vec3(.75,.82,1.)*uFlash*patch*ins*max(nw.y,0.)*.9;
@@ -1120,18 +1120,18 @@ float g=exp(-dot(gd,gd)/(gr*gr))*.10;
 vec3 gc=fi<.5?vec3(.55,.75,1.):fi<1.5?vec3(1.,.72,.45):fi<2.5?vec3(.65,1.,.8):vec3(.85,.6,1.);
 fl+=gc*g;}
 vec2 rp=(vUv-(suv+ax*1.25))*vec2(asp,1.);
-float ring=smoothstep(.035,.0,abs(length(rp)-.30))*.07;
+float ring=(1.-smoothstep(.0,.035,abs(length(rp)-.30)))*.07;
 fl+=vec3(.9,.75,1.)*ring;
 add+=fl*vis*occ*uFlare*(1.-uIn*.75);
 }}
-gl_FragColor=vec4(add,mul);}`;
+mul=mul==mul?clamp(mul,0.,1.5):1.;add=vec3(add.x==add.x?add.x:0.,add.y==add.y?add.y:0.,add.z==add.z?add.z:0.);gl_FragColor=vec4(add,mul);}`;
 const CMPF=`uniform sampler2D tColor;uniform sampler2D tLow;uniform sampler2D tDepth;uniform vec2 uResL;uniform float uNear,uFar;varying vec2 vUv;
 float lin(float d){float z=d*2.-1.;return 2.*uNear*uFar/(uFar+uNear-z*(uFar-uNear));}
 void main(){vec3 col=texture2D(tColor,vUv).rgb;float d0=lin(texture2D(tDepth,vUv).r);
 vec2 lp=vUv*uResL-.5;vec2 f=fract(lp);vec2 b=(floor(lp)+.5)/uResL;vec2 ps=1./uResL;vec4 acc=vec4(0.);float ws=0.;
 for(int i=0;i<4;i++){float fx=mod(float(i),2.),fy=floor(float(i)/2.);vec2 uv=clamp(b+vec2(fx,fy)*ps,ps*.5,1.-ps*.5);
 float w=(fx>.5?f.x:1.-f.x)*(fy>.5?f.y:1.-f.y);float dl=lin(texture2D(tDepth,uv).r);w=(w+.001)/(.05+abs(dl-d0)/max(d0,.1)*4.);acc+=texture2D(tLow,uv)*w;ws+=w;}
-vec4 L=acc/max(ws,1e-4);gl_FragColor=vec4(col*L.a+L.rgb,1.);}`;
+vec4 L=acc/max(ws,1e-4);float fa=L.a==L.a?L.a:1.;vec3 frgb=vec3(L.r==L.r?L.r:0.,L.g==L.g?L.g:0.,L.b==L.b?L.b:0.);if(fa<=0.001&&dot(frgb,frgb)<=1e-6)fa=1.;gl_FragColor=vec4(col*fa+frgb,1.);}`;
 const hal=(i,b)=>{let f=1,r=0;while(i>0){f/=b;r+=f*(i%b);i=Math.floor(i/b);}return r;};
 const TAAF=`uniform sampler2D tCur;uniform sampler2D tHist;uniform sampler2D tDepth;uniform mat4 uProjInv,uViewInv,uPrevVP;uniform vec2 uRes;uniform float uBlend;varying vec2 vUv;
 vec3 tc(vec3 c){return c/(1.+dot(c,vec3(.3,.59,.11)));}
