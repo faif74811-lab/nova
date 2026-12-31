@@ -1628,8 +1628,8 @@ void main(){vec3 p=position;float sp=(11.+aS*5.)*(0.72+uAmt*0.6);p.y-=mod(uT*sp+
 vec3 dv=normalize(vec3(.22,-1.,.06))*(.35+aS*.3)*(sp/12.);vec4 c0=projectionMatrix*viewMatrix*vec4(p,1.);vec4 c1=projectionMatrix*viewMatrix*vec4(p-dv,1.);
 if(c0.w<.1||c1.w<.1){gl_Position=vec4(2.,2.,2.,1.);vA=0.;return;}
 vec2 s0=c0.xy/c0.w,s1=c1.xy/c1.w;vec2 asp=vec2(uRes.x/uRes.y,1.);vec2 dir=(s1-s0)*asp;float L=length(dir);dir=L>1e-5?dir/L:vec2(0.,1.);vec2 pp=vec2(-dir.y,dir.x)/asp;
-vec4 c=mix(c0,c1,aK.y);c.xy+=pp*aK.x*.0042*c.w;gl_Position=c;float d=c0.w;vA=smoothstep(24.,4.,d)*smoothstep(.2,1.,d)*(1.-aK.y*.6)*step(aS,uAmt)*(0.55+uAmt*0.75);}`,
-fragmentShader:WXD+'varying float vA;void main(){'+WXK+'gl_FragColor=vec4(vec3(.78,.88,1.05),vA*.55);}'});
+vec4 c=mix(c0,c1,aK.y);c.xy+=pp*aK.x*.0019*c.w;gl_Position=c;float d=c0.w;vA=smoothstep(24.,4.,d)*smoothstep(.2,1.,d)*(1.-aK.y*.6)*step(aS,uAmt)*(0.55+uAmt*0.75);}`,
+fragmentShader:WXD+'varying float vA;void main(){'+WXK+'gl_FragColor=vec4(vec3(.66,.76,.94),vA*.34);}'});
 const rain=new T.Mesh(rg,rainM);rain.frustumCulled=false;rain.visible=false;wScene.add(rain);
 const NS=9000,sP=new Float32Array(NS*3),sS=new Float32Array(NS);for(let i=0;i<NS;i++){sP[i*3]=rnd()*30;sP[i*3+1]=rnd()*30;sP[i*3+2]=rnd()*30;sS[i]=rnd();}
 const sg=new T.BufferGeometry();sg.setAttribute('position',new T.BufferAttribute(sP,3));sg.setAttribute('aS',new T.BufferAttribute(sS,1));
@@ -1639,30 +1639,61 @@ void main(){vec3 p=position;float sp=.9+aS*1.1;p.y-=mod(uT*sp+aS*30.,30.);p.x+=s
 vec4 mv=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;float d=-mv.z;float dia=.012+aS*.03;gl_PointSize=clamp(dia*uSc/max(d,.3),1.5,48.);vA=smoothstep(26.,3.,d)*smoothstep(.2,.9,d);}`,
 fragmentShader:WXD+'varying float vA;void main(){'+WXK+'vec2 c=gl_PointCoord-.5;float r=length(c)*2.;float a=smoothstep(1.,.35,r)*vA;gl_FragColor=vec4(vec3(1.5,1.55,1.7),a*.95);}'});
 const snow=new T.Points(sg,snowM);snow.frustumCulled=false;snow.visible=false;wScene.add(snow);
-const NSP=1800,pS=new Float32Array(NSP*3),pSs=new Float32Array(NSP);for(let i=0;i<NSP;i++){pS[i*3]=rnd()*24;pS[i*3+1]=.03;pS[i*3+2]=rnd()*24;pSs[i]=rnd();}
-const spg=new T.BufferGeometry();spg.setAttribute('position',new T.BufferAttribute(pS,3));spg.setAttribute('aS',new T.BufferAttribute(pSs,1));
-const splM=new T.ShaderMaterial({uniforms:splU,transparent:true,depthWrite:false,fog:false,
-vertexShader:`uniform float uT,uSc,uAmt;uniform vec3 uP;attribute float aS;varying float vA;varying float vPh;
-void main(){vec3 p=position;p.xz=mod(p.xz-uP.xz+12.,24.)-12.+uP.xz;float cyc=0.85+aS*0.7;float ph=fract(uT/cyc+aS*9.);vPh=ph;vec4 mv=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;float d=-mv.z;
-gl_PointSize=clamp((.10+.85*ph)*uSc/max(d,.3),1.,90.);vA=(1.-ph)*(1.-ph)*smoothstep(17.,2.5,d)*step(aS,uAmt)*(0.5+uAmt*0.9);}`,
-fragmentShader:WXD+'varying float vA;varying float vPh;void main(){'+WXK+'float r=length(gl_PointCoord-.5)*2.;float ring=smoothstep(.16,0.,abs(r-.88))+smoothstep(.13,0.,abs(r-.58))*.75+smoothstep(.11,0.,abs(r-.30))*.5;float a=ring*vA*.85;gl_FragColor=vec4(vec3(.82,.92,1.05),a);}'});
-const spl=new T.Points(spg,splM);spl.frustumCulled=false;spl.visible=false;wScene.add(spl);
+// v6.239 rain impact sync: splash/ripple share the raindrops' own base+seed,
+// wxHit() recomputes the streak head; tt=0 exactly when the head crosses y=0.
+const WXSYNC=`
+float wxHash(float n){return fract(sin(n)*43758.5453);}
+float wxHard(vec2 q){vec2 a=abs(q);float m=step(a.x,7.3)*step(a.y,93.)+step(a.y,7.3)*step(a.x,93.);
+m+=step(abs(q.y+32.),6.3)*step(abs(q.x+15.),19.)+step(abs(q.y-32.),6.3)*step(abs(q.x-18.),21.);
+m+=step(abs(q.y-64.),6.3)*step(abs(q.x+22.),25.)+step(abs(q.y+34.),6.3)*step(abs(q.x-29.),32.);
+m+=step(abs(q.y-16.),6.3)*step(abs(q.x+34.),37.)+step(abs(q.y+62.),6.3)*step(abs(q.x-34.),37.);
+return min(m,1.);}
+float wxNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+float h00=wxHash(i.x*127.1+i.y*311.7),h10=wxHash((i.x+1.)*127.1+i.y*311.7);
+float h01=wxHash(i.x*127.1+(i.y+1.)*311.7),h11=wxHash((i.x+1.)*127.1+(i.y+1.)*311.7);
+return mix(mix(h00,h10,f.x),mix(h01,h11,f.x),f.y);}
+vec4 wxHit(vec3 base,float seed){float sp=(11.+seed*5.)*(0.72+uAmt*0.6);
+vec3 p=base;p.y-=mod(uT*sp+seed*30.,30.);p=mod(p-uP+15.,30.)-15.+uP;
+float tt=-p.y/sp;float hard=wxHard(p.xz);
+float pud=smoothstep(.55,.78,wxNoise(p.xz*.14+3.7));
+float w=clamp(.07+hard*.93+pud*.5,0.,1.);
+return vec4(p.xz,tt,w);}`;
+const NSP=1000,pS=new Float32Array(NSP*12),pSs=new Float32Array(NSP*4),pK=new Float32Array(NSP*8),pIdx=new Uint16Array(NSP*6);
+for(let i=0;i<NSP;i++){const b0=i*4,kx=[-1,1,1,-1],kz=[-1,-1,1,1];
+for(let k=0;k<4;k++){const o=i*4+k;pS[o*3]=rP[b0*3];pS[o*3+1]=rP[b0*3+1];pS[o*3+2]=rP[b0*3+2];pSs[o]=rS[b0];pK[o*2]=kx[k];pK[o*2+1]=kz[k];}
+pIdx.set([b0,b0+1,b0+2,b0,b0+2,b0+3],i*6);}
+const spg=new T.BufferGeometry();spg.setAttribute('position',new T.BufferAttribute(pS,3));spg.setAttribute('aS',new T.BufferAttribute(pSs,1));spg.setAttribute('aK',new T.BufferAttribute(pK,2));spg.setIndex(new T.BufferAttribute(pIdx,1));
+const splM=new T.ShaderMaterial({uniforms:splU,transparent:true,depthWrite:false,fog:false,side:T.DoubleSide,
+vertexShader:'uniform float uT,uAmt;uniform vec3 uP;attribute float aS;attribute vec2 aK;varying float vA;varying vec2 vK;'+WXSYNC+`
+void main(){vec4 h=wxHit(position,aS);float life=.65;float ph=clamp(h.z/life,0.,1.);
+float rad=mix(.035,.27,pow(ph,.6))*(0.75+wxHash(aS*91.7)*0.55);
+vec3 p=vec3(h.x,0.045,h.y);p.xz+=aK*rad;vK=aK;
+float d=length(p.xz-uP.xz);
+vA=step(aS,uAmt)*step(0.,h.z)*step(h.z,life)*pow(1.-ph,1.6)*h.w*smoothstep(18.,6.,d)*smoothstep(.25,.9,d)*.5;
+gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
+fragmentShader:WXD+'varying float vA;varying vec2 vK;void main(){'+WXK+'float r=length(vK);float ring=smoothstep(.09,.015,abs(r-.92))+smoothstep(.07,.015,abs(r-.60))*.32;float a=ring*vA;gl_FragColor=vec4(vec3(.74,.84,.98),a);}'} );
+const spl=new T.Mesh(spg,splM);spl.frustumCulled=false;spl.visible=false;spl.renderOrder=2;wScene.add(spl);
 function renderWx(useD,tex,w,h){const sc=h/(2*Math.tan(cam.fov*Math.PI/360));[rainU,snowU,splU,bncU].forEach(u=>{u.uUseD.value=useD;u.tDepth.value=tex;u.uRes.value.set(w,h);u.uSc.value=sc;});
 rainM.depthTest=snowM.depthTest=splM.depthTest=bncM.depthTest=!useD;const ac=renderer.autoClear;renderer.autoClear=false;renderer.render(wScene,cam);renderer.autoClear=ac;}
-// v6.238 rain bounce droplets: ballistic splash beads jumping off the ground
+// v6.239 impact crown: small beads thrown mostly straight up from the exact
+// raindrop impact point/time, gravity brings them back; grass absorbs most.
 const bncU=wxU();
-const NBN=3600,bP=new Float32Array(NBN*3),bS=new Float32Array(NBN),bD=new Float32Array(NBN*2);
-for(let i=0;i<NBN;i++){bP[i*3]=rnd()*24;bP[i*3+1]=0.03;bP[i*3+2]=rnd()*24;bS[i]=rnd();const an=rnd()*6.2832;bD[i*2]=Math.cos(an);bD[i*2+1]=Math.sin(an);}
-const bng=new T.BufferGeometry();bng.setAttribute('position',new T.BufferAttribute(bP,3));bng.setAttribute('aS',new T.BufferAttribute(bS,1));bng.setAttribute('aD',new T.BufferAttribute(bD,2));
+const NBN=NSP*4,bP=new Float32Array(NBN*3),bS=new Float32Array(NBN),bB=new Float32Array(NBN);
+for(let i=0;i<NSP;i++){const b0=i*4;for(let k=0;k<4;k++){const o=i*4+k;
+bP[o*3]=rP[b0*3];bP[o*3+1]=rP[b0*3+1];bP[o*3+2]=rP[b0*3+2];bS[o]=rS[b0];bB[o]=k;}}
+const bng=new T.BufferGeometry();bng.setAttribute('position',new T.BufferAttribute(bP,3));bng.setAttribute('aS',new T.BufferAttribute(bS,1));bng.setAttribute('aB',new T.BufferAttribute(bB,1));
 const bncM=new T.ShaderMaterial({uniforms:bncU,transparent:true,depthWrite:false,fog:false,
-vertexShader:`uniform float uT,uSc,uAmt;uniform vec3 uP;attribute float aS;attribute vec2 aD;varying float vA;
-void main(){vec3 p=position;p.xz=mod(p.xz-uP.xz+12.,24.)-12.+uP.xz;float cyc=0.42+aS*0.34;float tt=fract(uT/cyc+aS*11.)*cyc;
-float v0=1.15+fract(aS*7.31)*1.55;p.xz+=aD*(0.22+fract(aS*3.77)*0.85)*tt;p.y=0.03+v0*tt-4.9*tt*tt;
+vertexShader:'uniform float uT,uSc,uAmt;uniform vec3 uP;attribute float aS;attribute float aB;varying float vA;'+WXSYNC+`
+void main(){vec4 h=wxHit(position,aS);float tt=h.z;
+float h1=wxHash(aS*127.1+aB*17.73),h2=wxHash(aS*269.5+aB*31.31),h3=wxHash(aS*419.2+aB*47.97);
+float vy=0.7+h1*0.8;float ang=h2*6.2832;float vh=0.04+h3*0.28;
+vec3 p=vec3(h.x+cos(ang)*vh*tt,0.03+vy*tt-4.2*tt*tt,h.y+sin(ang)*vh*tt);
 vec4 mv=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;float d=-mv.z;
-gl_PointSize=clamp((0.020+fract(aS*5.13)*0.022)*uSc/max(d,.3),1.,26.);
-vA=step(0.02,p.y)*smoothstep(16.,2.,d)*step(aS,uAmt)*(0.55+uAmt*0.8);}`,
-fragmentShader:WXD+'varying float vA;void main(){'+WXK+'vec2 c=gl_PointCoord-.5;c.y*=1.5;float a=smoothstep(.5,.08,length(c))*vA;gl_FragColor=vec4(vec3(.85,.94,1.08),a*.9);}'} );
-const bnc=new T.Points(bng,bncM);bnc.frustumCulled=false;bnc.visible=false;wScene.add(bnc);
+gl_PointSize=clamp((0.010+h3*0.008)*uSc/max(d,.3),1.,14.);
+float nb=1.5+wxHash(aS*57.31)*2.5;
+vA=step(aS,uAmt)*step(aB,nb)*step(0.,tt)*step(0.015,p.y)*(.22+.78*h.w)*smoothstep(16.,5.,d)*smoothstep(.25,.9,d)*.8;}`,
+fragmentShader:WXD+'varying float vA;void main(){'+WXK+'vec2 c=gl_PointCoord-.5;float a=smoothstep(.5,.1,length(c))*vA;gl_FragColor=vec4(vec3(.80,.89,1.02),a);}'} );
+const bnc=new T.Points(bng,bncM);bnc.frustumCulled=false;bnc.visible=false;bnc.renderOrder=2;wScene.add(bnc);
 // v6.238 planar reflection: mirrored camera -> RT -> projective sample on wet ground plane
 const reflU={tRefl:{value:null},uTexM:{value:new T.Matrix4()},uAmt:{value:0},uT:{value:0},uRain:{value:0}};
 const reflMat=new T.ShaderMaterial({uniforms:reflU,transparent:true,depthWrite:false,fog:false,
